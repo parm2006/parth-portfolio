@@ -434,68 +434,6 @@ export function initMotion() {
     };
     window.addEventListener('pointerup', endPinDrag);
     window.addEventListener('pointercancel', endPinDrag);
-
-    // Card-zone vs outer-edge wheel bypass in #featured
-    const featuredScenesEl = runway?.querySelector('.featured-scenes');
-    const featuredIntroEl = runway?.querySelector('.featured-intro');
-    let edgeSkipUntil = 0;
-
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        if (!wheelActive || prefersReduced || !runway || !featuredScenesEl || Math.abs(e.deltaY) < 4) return;
-        if (
-          document.body.classList.contains('drawer-open') ||
-          document.getElementById('palette-backdrop')?.classList.contains('is-open') ||
-          document.getElementById('project-drawer-backdrop')?.classList.contains('is-open')
-        ) {
-          return;
-        }
-        const sy = window.scrollY;
-        if (sy < metrics.runwayTop - 40 || sy > metrics.runwayTop + metrics.runwayTravel + 40) return;
-
-        const scenesRect = featuredScenesEl.getBoundingClientRect();
-        const activeRect = scenes[currentActiveIdx]?.getBoundingClientRect() || scenesRect;
-        const introRect = featuredIntroEl?.getBoundingClientRect() || scenesRect;
-        const sideGutter = Math.min(scenesRect.left, window.innerWidth - scenesRect.right);
-        const radX = Math.min(28, Math.max(12, sideGutter * 0.28));
-        const zoneLeft = scenesRect.left - radX;
-        const zoneRight = scenesRect.right + radX;
-        const zoneTop = Math.min(introRect.top, activeRect.top) - 18;
-        const zoneBottom = Math.max(activeRect.bottom, scenesRect.bottom) + 28;
-
-        if (e.clientX >= zoneLeft && e.clientX <= zoneRight && e.clientY >= zoneTop && e.clientY <= zoneBottom) {
-          return;
-        }
-
-        e.preventDefault();
-        e.stopPropagation();
-
-        const now = performance.now();
-        if (now < edgeSkipUntil) return;
-        edgeSkipUntil = now + 750;
-
-        let dest = sy;
-        if (e.deltaY > 0) {
-          const nowEl = document.getElementById('now');
-          dest = nowEl
-            ? Math.max(metrics.runwayTop + metrics.runwayHeight - 40, nowEl.getBoundingClientRect().top + sy - 24)
-            : metrics.runwayTop + metrics.runwayHeight;
-        } else {
-          const termEl = document.getElementById('terminal');
-          dest = termEl
-            ? Math.max(0, termEl.getBoundingClientRect().top + sy - 80)
-            : Math.max(0, metrics.runwayTop - window.innerHeight);
-        }
-
-        if (lenis) {
-          lenis.scrollTo(dest, { duration: 0.75 });
-        } else {
-          window.scrollTo({ top: dest, behavior: 'smooth' });
-        }
-      },
-      { passive: false, capture: true },
-    );
   }
 
   // Custom scrollbar drag & track click

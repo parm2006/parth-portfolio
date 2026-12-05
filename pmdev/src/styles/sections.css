@@ -766,11 +766,10 @@ body.wheel-active .featured-pin {
   display: flex;
   align-items: center;
   overflow: hidden;
-  cursor: default;
+  cursor: grab;
 }
 
-body.wheel-dragging .featured-pin,
-body.wheel-dragging .featured-scenes {
+body.wheel-dragging .featured-pin {
   cursor: grabbing;
 }
 
@@ -783,7 +782,6 @@ body.wheel-active .featured-pin-inner {
   flex-direction: column;
   gap: 16px;
   width: 100%;
-  max-width: min(1240px, calc(100% - 144px));
   height: 100%;
   max-height: 100vh;
   padding-block: clamp(16px, 2.2vh, 28px);
@@ -810,7 +808,6 @@ body.wheel-active .featured-scenes {
   flex: 1;
   min-height: 0;
   display: block;
-  cursor: grab;
 }
 
 body.wheel-active .featured-scenes .scene {
