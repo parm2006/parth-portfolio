@@ -36,7 +36,8 @@ export function initMotion() {
   let lenis = null;
   if (!prefersReduced) {
     lenis = new Lenis({
-      duration: 1.0,
+      duration: 1.12,
+      wheelMultiplier: 0.92,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -53,7 +54,9 @@ export function initMotion() {
     const bg = section.dataset.bg || '#06060B';
     const fg = section.dataset.fg || '#F5F2EB';
     const accent = section.dataset.accent || '#F5F2EB';
+    const isLight = section.dataset.theme === 'light';
 
+    document.body.classList.toggle('is-light-chapter', isLight);
     document.documentElement.style.setProperty('--scroll-accent', accent);
     document.body.style.color = fg;
 
@@ -64,6 +67,8 @@ export function initMotion() {
   }
 
   function setWheelColors(bgRgb, accentRgb) {
+    document.body.classList.remove('is-light-chapter');
+    document.body.style.color = '#F5F2EB';
     if (pageBackdrop && bgRgb !== lastBgRgb) {
       lastBgRgb = bgRgb;
       pageBackdrop.style.transition = 'none';
@@ -94,6 +99,8 @@ export function initMotion() {
   };
 
   let wheelActive = false;
+  let targetP = 0;
+  let smoothP = 0;
   let currentActiveIdx = 0;
   let isPinDragging = false;
   let lastScrolledCollapsed = null;
@@ -245,11 +252,26 @@ export function initMotion() {
       timelineList.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
     }
 
-    // 4. Direct GPU-composited Featured depth deck render
+    // 4. Update momentum target for silky Featured scrubbing
     if (wheelActive) {
-      renderWheelAt(getTargetP(sy), sy);
+      targetP = getTargetP(sy);
     }
   }
+
+  let lastWheelTime = gsap.ticker.time;
+  gsap.ticker.add((time) => {
+    const dt = Math.min(0.05, Math.max(0.001, time - lastWheelTime));
+    lastWheelTime = time;
+    if (!wheelActive || !runway || !scenes.length) return;
+    const diff = targetP - smoothP;
+    if (Math.abs(diff) <= 0.0005) return;
+    if (Math.abs(diff) < 0.0012) {
+      smoothP = targetP;
+    } else {
+      smoothP += diff * (1 - Math.exp(-18 * dt));
+    }
+    renderWheelAt(smoothP, window.scrollY);
+  });
 
   function scheduleScrollTick() {
     if (!scrollRafId) {
@@ -283,7 +305,10 @@ export function initMotion() {
       }
     }
     refreshMetrics();
+    targetP = getTargetP(window.scrollY);
+    smoothP = targetP;
     runScrollTick();
+    if (wheelActive) renderWheelAt(smoothP, window.scrollY);
   }
 
   window.__getFeaturedScrollTop = (sceneId) => {
@@ -325,6 +350,7 @@ export function initMotion() {
   // Wheel pills click navigation
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
+      window.__sfx?.playTick();
       const idx = Number(pill.dataset.wheelIdx || 0);
       const y = getWheelStopY(idx);
       if (lenis) {
@@ -505,6 +531,8 @@ export function initMotion() {
 
 function initSplitHeadlines() {
   const headings = [...document.querySelectorAll('[data-split]')];
+  const sectionTweens = [];
+
   headings.forEach((heading) => {
     if (heading.dataset.splitDone) return;
     heading.dataset.splitDone = '1';
@@ -571,21 +599,32 @@ function initSplitHeadlines() {
         window.addEventListener('preloader:done', runHeroReveal, { once: true });
       }
     } else {
-      gsap.from(inners, {
-        yPercent: 100,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.035,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: heading,
-          start: 'top 86%',
-          once: true,
+      const tw = gsap.fromTo(
+        inners,
+        { yPercent: 24, opacity: 0.45 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.028,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 96%',
+            once: true,
+          },
         },
-      });
+      );
+      sectionTweens.push(tw);
     }
   });
+
+  window.__completeHeadings = () => {
+    sectionTweens.forEach((tw) => {
+      if (tw.progress() < 1) tw.progress(1);
+    });
+  };
 }
 
 function initMagneticButtons() {
@@ -678,28 +717,29 @@ function initProjectMarquee(lenis) {
 }
 
 function initFooterCurve() {
-  const curveSpan = document.querySelector('.footer-curve span');
+  const curves = [...document.querySelectorAll('.footer-curve, .chapter-curve')];
+  curves.forEach((curve) => {
+    const span = curve.querySelector('span');
+    if (!span) return;
+    gsap.fromTo(
+      span,
+      { scaleY: 1 },
+      {
+        scaleY: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: curve,
+          start: 'top bottom',
+          end: 'bottom 35%',
+          scrub: true,
+        },
+      },
+    );
+  });
+
   const footer = document.querySelector('.site-footer');
   const orbWrap = document.querySelector('.footer-cta-wrap');
-  if (!curveSpan || !footer) return;
-
-  gsap.fromTo(
-    curveSpan,
-    { scaleY: 1 },
-    {
-      scaleY: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.footer-curve',
-        start: 'top bottom',
-        endTrigger: footer,
-        end: 'top 38%',
-        scrub: true,
-      },
-    },
-  );
-
-  if (orbWrap) {
+  if (footer && orbWrap) {
     gsap.fromTo(
       orbWrap,
       { x: -44 },

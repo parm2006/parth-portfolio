@@ -39,17 +39,22 @@
         <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
-      <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
-        <span>Search…</span>
-        <kbd id="palette-nav-kbd">Ctrl K</kbd>
-      </button>
+      <div class="nav-right">
+        <button type="button" class="sound-toggle" id="sound-toggle" data-sound-toggle aria-pressed="false" aria-label="Toggle subtle UI sound effects">
+          <span class="sound-toggle-dot" aria-hidden="true"></span>
+          <span class="sound-toggle-label">SOUND OFF</span>
+        </button>
+        <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
+          <span>Search…</span>
+          <kbd id="palette-nav-kbd">Ctrl K</kbd>
+        </button>
+      </div>
     </div>
   </header>
 
-  <button type="button" class="fab-search btn-magnetic" id="fab-search" aria-label="Search sections and projects">
-    <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
-    <span class="fab-search-label">Search</span>
+  <button type="button" class="fab-menu btn-magnetic" id="fab-menu" aria-label="Open navigation drawer" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="fab-menu-lines" aria-hidden="true"><span></span><span></span></span>
   </button>
 
   <div class="custom-scrollbar" id="custom-scrollbar" aria-hidden="true">
@@ -57,59 +62,46 @@
   </div>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO (Full-Bleed 3D Solar System Canvas) -->
     <section class="hero" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#F5F2EB" aria-labelledby="hero-title">
       <div class="hero-ambient" id="hero-ambient" aria-hidden="true">
         <div class="hero-ambient-orb"></div>
       </div>
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <p class="hero-kicker">UCSB CS + Applied Math · ArchLab Researcher</p>
-            <h1 class="hero-title" id="hero-title" data-split>
-              Parth Mohnot building <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
-            </h1>
-            <div class="hero-actions">
-              <a class="btn btn-primary btn-magnetic" href="#featured">Explore featured builds ↓</a>
-              <a class="btn btn-magnetic" href="#projects">More projects</a>
-              <a class="btn" href="#terminal">Search with SER</a>
-            </div>
-          </div>
 
-          <div class="hero-stage" data-widget="hero3d" data-loading aria-label="Interactive 3D project solar system">
-            <svg class="hero-stage-fallback" viewBox="0 0 500 400" aria-hidden="true">
-              <g fill="none" stroke="rgba(245,242,235,0.12)" stroke-width="1">
-                <ellipse cx="250" cy="200" rx="85" ry="42" transform="rotate(-12 250 200)" />
-                <ellipse cx="250" cy="200" rx="145" ry="72" transform="rotate(-12 250 200)" />
-                <ellipse cx="250" cy="200" rx="205" ry="102" transform="rotate(-12 250 200)" />
-              </g>
-              <g>
-                <circle cx="250" cy="200" r="18" fill="#F7C948" />
-                <circle cx="170" cy="186" r="8" fill="#C6F432" />
-                <circle cx="328" cy="175" r="8" fill="#3DF5C8" />
-                <circle cx="135" cy="240" r="8" fill="#FF5A36" />
-                <circle cx="372" cy="242" r="8" fill="#FF7A3D" />
-                <circle cx="235" cy="100" r="7" fill="#7CA8FF" />
-                <circle cx="275" cy="295" r="7" fill="#5AC8FA" />
-              </g>
-            </svg>
-            <div class="hero-node-tooltip" id="hero-node-tooltip">Drag to orbit · click any planet to jump.</div>
-          </div>
-        </div>
+      <div class="hero-stage" data-widget="hero3d" data-loading aria-label="Interactive 3D project solar system">
+        <svg class="hero-stage-fallback" viewBox="0 0 1200 640" aria-hidden="true">
+          <g fill="none" stroke="rgba(245,242,235,0.12)" stroke-width="1">
+            <ellipse cx="820" cy="320" rx="125" ry="62" transform="rotate(-12 820 320)" />
+            <ellipse cx="820" cy="320" rx="225" ry="112" transform="rotate(-12 820 320)" />
+            <ellipse cx="820" cy="320" rx="330" ry="164" transform="rotate(-12 820 320)" />
+          </g>
+          <g>
+            <circle cx="820" cy="320" r="22" fill="#F7C948" />
+            <circle cx="712" cy="296" r="9" fill="#C6F432" />
+            <circle cx="932" cy="285" r="9" fill="#3DF5C8" />
+            <circle cx="645" cy="368" r="9" fill="#FF5A36" />
+            <circle cx="1012" cy="365" r="9" fill="#FF7A3D" />
+            <circle cx="805" cy="182" r="8" fill="#7CA8FF" />
+            <circle cx="855" cy="452" r="8" fill="#5AC8FA" />
+          </g>
+        </svg>
+        <div class="hero-node-tooltip" id="hero-node-tooltip">Drag anywhere behind text to orbit · click any planet to jump.</div>
+      </div>
 
-        <div class="hero-legend-wrap">
-          <nav class="hero-legend" aria-label="Project jump links">
-            <a href="#scene-conduit" style="--node-color:#FFC857"><span aria-hidden="true">☀</span> Conduit</a>
-            <a href="#project-clashofclanker" style="--node-color:#A8A6AE"><span class="legend-dot"></span>Clash of Clanker</a>
-            <a href="#project-scholarly-search-engine" style="--node-color:#EED68A"><span class="legend-dot"></span>Scholarly Search Engine</a>
-            <a href="#scene-pilot" style="--node-color:#4A90E2"><span class="legend-dot"></span>Pilot</a>
-            <a href="#scene-terraria" style="--node-color:#E26346"><span class="legend-dot"></span>Terraria Pixel Art Converter</a>
-            <a href="#scene-ser" style="--node-color:#D8A373"><span class="legend-dot"></span>SimpleEnglishRag</a>
-            <a href="#scene-nnrust" style="--node-color:#E7C77A"><span class="legend-dot"></span>NeuralNetworksRust</a>
-            <a href="#scene-windirstat" style="--node-color:#7CE0E6"><span class="legend-dot"></span>WinDirStat AI Companion</a>
-            <a href="#project-freezlit" style="--node-color:#3B6EE8"><span class="legend-dot"></span>Freezlit</a>
-            <a href="#project-ideaqueue" style="--node-color:#D2C2B0"><span class="legend-dot"></span>IdeaQueue</a>
-          </nav>
+      <div class="wrap hero-content">
+        <div class="hero-copy-col">
+          <p class="hero-kicker">UCSB CS + Applied Math · ArchLab Researcher</p>
+          <h1 class="hero-title" id="hero-title" data-split>
+            Parth Mohnot building <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
+          </h1>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-magnetic btn-liquid" href="#featured">
+              <span class="btn-liquid-fill" aria-hidden="true"></span>
+              <span class="btn-liquid-label">Explore featured builds ↓</span>
+            </a>
+            <a class="btn btn-magnetic" href="#projects">More projects</a>
+            <a class="btn btn-magnetic" href="#terminal">Search with SER</a>
+          </div>
         </div>
       </div>
     </section>
@@ -377,55 +369,70 @@
       </div>
     </section>
 
-    <!-- WORKING ON / NOW -->
-    <section class="now-section" id="now" data-bg="#100D1A" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="now-heading">
+    <div class="chapter-curve chapter-curve-to-light" aria-hidden="true"><span></span></div>
+
+    <!-- WORKING WITH (Alabaster Chapter · Asymmetric Editorial Split) -->
+    <section class="now-section" id="now" data-bg="#F4F5F7" data-fg="#111318" data-accent="#2541FF" data-theme="light" aria-labelledby="now-heading">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title" id="now-heading" data-split>Working With</h2>
         </div>
 
-        <!-- TODO(parth): add/confirm current items -->
-        <div class="now-grid">
-          <article class="now-card">
-            <span class="now-tag">Mar 2026 — Present</span>
-            <h3>UCSB ArchLab Research</h3>
-            <p>
-              Undergraduate researcher working on memory-conscious, zeroth-order optimization in PyTorch and Hugging Face, including an on-device zeroth-order training manuscript currently under peer review.
-            </p>
-            <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab people page ↗</a>
-          </article>
+        <div class="now-split">
+          <div class="now-lead">
+            <span class="now-eyebrow">CURRENT FOCUS · 2026</span>
+            <p class="now-statement">Memory-conscious ML research, hands-free desktop interfaces, and mentoring student builders.</p>
+          </div>
 
-          <article class="now-card">
-            <span class="now-tag">May 2026 — Present</span>
-            <h3>Teaching at The Coder School</h3>
-            <p>
-              Coding instructor teaching Python and Scratch, helping students turn ideas into working projects and debug them along the way.
-            </p>
-            <a href="#timeline">Experience timeline ↓</a>
-          </article>
+          <div class="now-rows">
+            <article class="now-row">
+              <div class="now-row-head">
+                <h3>UCSB ArchLab Research</h3>
+                <span class="now-tag">Mar 2026 — Present</span>
+              </div>
+              <p>
+                Undergraduate researcher working on memory-conscious, zeroth-order optimization in PyTorch and Hugging Face, including an on-device zeroth-order training manuscript currently under peer review.
+              </p>
+              <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab people page ↗</a>
+            </article>
 
-          <article class="now-card">
-            <span class="now-tag">Next Up · Demo</span>
-            <h3>Pilot — Hands-Free Control</h3>
-            <p>
-              Refining eye-gaze tracking, blink clicks, and sustained right-eye drag, alongside a lightweight local demo version for Windows and Mac.
-            </p>
-            <a href="#scene-pilot">Try the in-browser Pilot demo ↑</a>
-          </article>
+            <article class="now-row">
+              <div class="now-row-head">
+                <h3>Teaching at The Coder School</h3>
+                <span class="now-tag">May 2026 — Present</span>
+              </div>
+              <p>
+                Coding instructor teaching Python and Scratch, helping students turn ideas into working projects and debug them along the way.
+              </p>
+              <a href="#timeline">Experience timeline ↓</a>
+            </article>
+
+            <article class="now-row">
+              <div class="now-row-head">
+                <h3>Pilot — Hands-Free Control</h3>
+                <span class="now-tag">Next Up · Demo</span>
+              </div>
+              <p>
+                Refining eye-gaze tracking, blink clicks, and sustained right-eye drag, alongside a lightweight local demo version for Windows and Mac.
+              </p>
+              <a href="#scene-pilot">Try the in-browser Pilot demo ↑</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MORE PROJECTS -->
-    <section class="projects-section" id="projects" data-bg="#090A11" data-fg="#F5F2EB" data-accent="#5AC8FA" aria-labelledby="projects-heading">
+    <!-- MORE PROJECTS (Alabaster Chapter · Crisp 1-Line Editorial Rows + Slide-Over Drawer) -->
+    <section class="projects-section" id="projects" data-bg="#F4F5F7" data-fg="#111318" data-accent="#2541FF" data-theme="light" aria-labelledby="projects-heading">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title" id="projects-heading" data-split>More Projects</h2>
+          <span class="section-sub-hint">Hover to preview UI · click any row for full architecture</span>
         </div>
 
         <div class="projects-grid">
           <!-- 7. Freezlit -->
-          <article class="project-card project-row" id="project-freezlit" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="0" data-short="Free offline-first Windows and Mac study app with flashcards, spaced review, and zero telemetry." style="--card-color:#3DF5C8">
+          <article class="project-card project-row" id="project-freezlit" tabindex="0" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#236349" data-preview-idx="0" data-short="Free offline-first Windows and Mac study app with flashcards, spaced review, and zero telemetry." data-detail="Free offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero telemetry or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#236349">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">01</span>
@@ -434,7 +441,7 @@
                 </div>
                 <h3>Freezlit</h3>
               </div>
-              <p class="project-summary">Free offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero telemetry or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer.</p>
+              <p class="project-summary">Free offline-first Windows and Mac study app with flashcards, spaced review, and zero telemetry.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -449,7 +456,7 @@
           </article>
 
           <!-- 8. IdeaQueue -->
-          <article class="project-card project-row" id="project-ideaqueue" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web Apps" data-color="#5AC8FA" data-preview-idx="1" data-short="Spiral-notebook priority queue for ideas, backed by React, Supabase Postgres, and Google OAuth." style="--card-color:#5AC8FA">
+          <article class="project-card project-row" id="project-ideaqueue" tabindex="0" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web Apps" data-color="#2541FF" data-preview-idx="1" data-short="Spiral-notebook priority queue for ideas, backed by React, Supabase Postgres, and Google OAuth." data-detail="Spiral-notebook priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration." style="--card-color:#2541FF">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">02</span>
@@ -458,7 +465,7 @@
                 </div>
                 <h3>IdeaQueue</h3>
               </div>
-              <p class="project-summary">Spiral-notebook priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration.</p>
+              <p class="project-summary">Spiral-notebook priority queue for ideas, backed by React, Supabase Postgres, and Google OAuth.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -474,16 +481,21 @@
           </article>
 
           <!-- 9. Scholarly Search Engine -->
-          <article class="project-card project-row" id="project-scholarly-search-engine" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF5A36" data-preview-idx="2" data-short="Academic paper search prototype spotlighting contributions from women and underrepresented researchers." style="--card-color:#FF5A36">
+          <article class="project-card project-row" id="project-scholarly-search-engine" tabindex="0" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#E04322" data-preview-idx="2" data-short="Academic paper search prototype spotlighting contributions from women and underrepresented researchers." data-detail="Academic paper search prototype built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion, spotlighting contributions from women and underrepresented researchers." style="--card-color:#E04322">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">03</span>
                 <div class="project-visual" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" fill="none" stroke="#FF5A36" stroke-width="2.1"><path d="M6 13l12-5 12 5-12 5-12-5z"/><path d="M10 15.5V24c0 2 3.6 4 8 4s8-2 8-4v-8.5"/></svg>
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="4" y="4" width="32" height="32" rx="8" fill="#FFF1ED" stroke="#E04322" stroke-width="1.4"/>
+                    <path d="M11 16l9-4 9 4-9 4-9-4z" fill="#E04322" fill-opacity="0.18" stroke="#E04322" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M14 18.2V24c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5.8" stroke="#E04322" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="29" cy="12" r="2.2" fill="#E04322"/>
+                  </svg>
                 </div>
                 <h3>Scholarly Search Engine</h3>
               </div>
-              <p class="project-summary">Academic paper search prototype built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion, spotlighting contributions from women and underrepresented researchers.</p>
+              <p class="project-summary">Academic paper search prototype spotlighting contributions from women and underrepresented researchers.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -497,16 +509,21 @@
           </article>
 
           <!-- 10. Clash of Clanker -->
-          <article class="project-card project-row" id="project-clashofclanker" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#F7C948" data-preview-idx="3" data-short="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC free." style="--card-color:#F7C948">
+          <article class="project-card project-row" id="project-clashofclanker" tabindex="0" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#B87A00" data-preview-idx="3" data-short="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC free." data-detail="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC available for other tasks. AutoHotkey v2 coordinates ADB input and framebuffer capture, OCR reads loot and game state, and Python template matching identifies suggested upgrades." style="--card-color:#B87A00">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">04</span>
                 <div class="project-visual" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" fill="none" stroke="#F7C948" stroke-width="2.1"><rect x="10" y="5" width="16" height="26" rx="3"/><path d="M14 14h8M14 19h5"/><circle cx="18" cy="26" r="1.4" fill="#F7C948"/></svg>
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="4" y="4" width="32" height="32" rx="8" fill="#FFF7DF" stroke="#D99B16" stroke-width="1.4"/>
+                    <polygon points="20,9 30,15 30,25 20,31 10,25 10,15" fill="#F7C948" fill-opacity="0.24" stroke="#B87A00" stroke-width="1.6"/>
+                    <circle cx="20" cy="20" r="4" stroke="#E04322" stroke-width="1.6"/>
+                    <circle cx="20" cy="20" r="1.4" fill="#B87A00"/>
+                  </svg>
                 </div>
                 <h3>Clash of Clanker</h3>
               </div>
-              <p class="project-summary">Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC available for other tasks. AutoHotkey v2 coordinates ADB input and framebuffer capture, OCR reads loot and game state, and Python template matching identifies suggested upgrades.</p>
+              <p class="project-summary">Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC free.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -575,8 +592,8 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE TIMELINE -->
-    <section class="timeline-section" id="timeline" data-bg="#141219" data-fg="#F5F2EB" data-accent="#FF5A36" aria-labelledby="experience-title">
+    <!-- EXPERIENCE TIMELINE (Alabaster Chapter + Dark Sticky Technical Matrix) -->
+    <section class="timeline-section" id="timeline" data-bg="#EFEFF2" data-fg="#111318" data-accent="#E04322" data-theme="light" aria-labelledby="experience-title">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title" id="experience-title" data-split>Experience</h2>
@@ -589,7 +606,7 @@
               <div class="timeline-card">
                 <div class="timeline-identity">
                   <span class="timeline-mark" data-mark="archlab">
-                    <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" loading="lazy">
+                    <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" loading="eager">
                   </span>
                   <div>
                     <time class="timeline-date" datetime="2026-03">Mar 2026–present</time>
@@ -608,7 +625,7 @@
               <div class="timeline-card">
                 <div class="timeline-identity">
                   <span class="timeline-mark" data-mark="coder">
-                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="lazy">
+                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
                   </span>
                   <div>
                     <time class="timeline-date" datetime="2026-05">May 2026–present</time>
@@ -625,7 +642,7 @@
               <div class="timeline-card">
                 <div class="timeline-identity">
                   <span class="timeline-mark" data-mark="ucsb">
-                    <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" loading="lazy">
+                    <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" loading="eager">
                   </span>
                   <div>
                     <time class="timeline-date" datetime="2024-09">2024–2028 (expected)</time>
@@ -642,7 +659,7 @@
               <div class="timeline-card">
                 <div class="timeline-identity">
                   <span class="timeline-mark" data-mark="metro">
-                    <img src="/assets/orgs/la-metro.svg" alt="LA Metro logo" loading="lazy">
+                    <img src="/assets/orgs/la-metro.svg" alt="LA Metro logo" loading="eager">
                   </span>
                   <div>
                     <time class="timeline-date" datetime="2023-06">Jun–Aug 2023</time>
@@ -716,7 +733,10 @@
       <div class="footer-divider-band">
         <div class="footer-rule" aria-hidden="true"></div>
         <div class="footer-cta-wrap">
-          <a class="footer-cta btn-magnetic" id="footer-cta-orb" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">Get in touch ↗</a>
+          <a class="footer-cta btn-magnetic btn-liquid" id="footer-cta-orb" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">
+            <span class="btn-liquid-fill" aria-hidden="true"></span>
+            <span class="btn-liquid-label">Get in touch ↗</span>
+          </a>
         </div>
       </div>
 
@@ -898,6 +918,61 @@
         <span class="hover-slide-label"><span class="hover-slide-dot"></span>Clash of Clanker</span>
       </div>
     </div>
+  </div>
+
+  <!-- Curved SVG Navigation Drawer (Mobile + Scrolled Desktop, outside main) -->
+  <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" aria-hidden="true" data-lenis-prevent>
+    <aside class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <svg class="nav-drawer-curve" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="nav-drawer-curve-path" d="M100 0 L100 1000 L100 1000 Q100 500 100 0 Z"/>
+      </svg>
+      <div class="nav-drawer-inner">
+        <div class="nav-drawer-top">
+          <span class="nav-drawer-eyebrow">NAVIGATION</span>
+          <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close navigation menu">✕</button>
+        </div>
+
+        <button type="button" class="nav-drawer-search btn-magnetic" id="drawer-search-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
+          <span>Search sections &amp; projects…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <nav class="nav-drawer-links" aria-label="Drawer links">
+          <a href="#terminal"><span>01</span>SER Terminal</a>
+          <a href="#featured"><span>02</span>Featured Builds</a>
+          <a href="#now"><span>03</span>Working With</a>
+          <a href="#projects"><span>04</span>More Projects</a>
+          <a href="#timeline"><span>05</span>Experience &amp; Stack</a>
+        </nav>
+
+        <div class="nav-drawer-foot">
+          <div class="nav-drawer-socials">
+            <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+          </div>
+          <button type="button" class="sound-toggle" id="drawer-sound-toggle" data-sound-toggle aria-pressed="false">
+            <span class="sound-toggle-dot" aria-hidden="true"></span>
+            <span class="sound-toggle-label">SOUND OFF</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Slide-Over Project Breakdown Drawer (More Projects click, outside main) -->
+  <div class="project-drawer-backdrop" id="project-drawer-backdrop" aria-hidden="true" data-lenis-prevent>
+    <aside class="project-drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="project-drawer-title">
+      <div class="project-drawer-head">
+        <span class="project-drawer-cat" id="project-drawer-cat">Category</span>
+        <button type="button" class="project-drawer-close" id="project-drawer-close" aria-label="Close project details">✕</button>
+      </div>
+      <h3 class="project-drawer-title" id="project-drawer-title">Project</h3>
+      <div class="project-drawer-visual" id="project-drawer-visual" aria-hidden="true"></div>
+      <p class="project-drawer-detail" id="project-drawer-detail"></p>
+      <div class="project-drawer-links" id="project-drawer-links"></div>
+    </aside>
   </div>
 
   <!-- Command Palette (navigation overlay only, outside main) -->

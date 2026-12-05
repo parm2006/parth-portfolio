@@ -148,3 +148,93 @@ export function initLiveClock() {
     start();
   }
 }
+
+export function initProjectDrawer() {
+  const backdrop = document.getElementById('project-drawer-backdrop');
+  const drawer = document.getElementById('project-drawer');
+  const closeBtn = document.getElementById('project-drawer-close');
+  const titleEl = document.getElementById('project-drawer-title');
+  const catEl = document.getElementById('project-drawer-cat');
+  const detailEl = document.getElementById('project-drawer-detail');
+  const visualEl = document.getElementById('project-drawer-visual');
+  const linksEl = document.getElementById('project-drawer-links');
+  const rows = [...document.querySelectorAll('.project-row[data-project]')];
+  const slides = [...document.querySelectorAll('#project-hover-strip .hover-slide')];
+  if (!backdrop || !drawer || !rows.length) return;
+
+  let isOpen = false;
+
+  const openForRow = (row) => {
+    const name = row.dataset.name || row.querySelector('h3')?.textContent?.trim() || '';
+    const category = row.dataset.category || '';
+    const color = row.dataset.color || '#2541FF';
+    const detail = row.dataset.detail || row.querySelector('.project-summary')?.textContent?.trim() || '';
+    const idx = Number(row.dataset.previewIdx || 0);
+
+    if (titleEl) titleEl.textContent = name;
+    if (catEl) {
+      catEl.textContent = category;
+      catEl.style.setProperty('--drawer-accent', color);
+    }
+    if (detailEl) detailEl.textContent = detail;
+
+    if (visualEl) {
+      visualEl.innerHTML = '';
+      const slide = slides[idx];
+      if (slide) {
+        const clone = slide.cloneNode(true);
+        clone.querySelector('.hover-slide-label')?.remove();
+        visualEl.append(clone);
+      }
+    }
+
+    if (linksEl) {
+      linksEl.innerHTML = '';
+      const anchors = [...row.querySelectorAll('.project-card-links a[href]')];
+      anchors.forEach((a, i) => {
+        const clone = document.createElement('a');
+        clone.className = i === 0 ? 'btn btn-primary btn-magnetic' : 'btn btn-magnetic';
+        clone.href = a.href;
+        clone.target = '_blank';
+        clone.rel = 'noopener noreferrer';
+        clone.textContent = a.textContent;
+        linksEl.append(clone);
+      });
+    }
+
+    isOpen = true;
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    window.__lenis?.stop();
+    window.__sfx?.playTick();
+  };
+
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    window.__lenis?.start();
+  };
+
+  rows.forEach((row) => {
+    row.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a')) return;
+      openForRow(row);
+    });
+    row.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !(e.target instanceof Element && e.target.closest('a, button'))) {
+        e.preventDefault();
+        openForRow(row);
+      }
+    });
+  });
+
+  closeBtn?.addEventListener('click', close);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) close();
+  });
+}

@@ -132,7 +132,7 @@ export async function mount(el) {
 
   if (prefersReduced || !projects.length) {
     if (tooltip) {
-      tooltip.textContent = 'Use the links below to jump to any build.';
+      tooltip.textContent = 'Scroll down or open Search (Ctrl K) to jump to any build.';
     }
     return;
   }
@@ -158,7 +158,7 @@ export async function mount(el) {
   } catch {
     container.remove();
     if (tooltip) {
-      tooltip.textContent = 'Use the links below to jump to any build.';
+      tooltip.textContent = 'Scroll down or open Search (Ctrl K) to jump to any build.';
     }
     return;
   }
@@ -224,8 +224,35 @@ export async function mount(el) {
   const stars = new THREE.Points(starGeo, starMat);
   scene.add(stars);
 
+  // Atmospheric nebula backdrop glow behind orbits (1 sprite, zero heavy shader cost)
+  const nebCanvas = document.createElement('canvas');
+  nebCanvas.width = 256;
+  nebCanvas.height = 256;
+  const nctx = nebCanvas.getContext('2d');
+  const ngrad = nctx.createRadialGradient(128, 128, 10, 128, 128, 128);
+  ngrad.addColorStop(0, 'rgba(255, 198, 92, 0.26)');
+  ngrad.addColorStop(0.32, 'rgba(37, 65, 255, 0.22)');
+  ngrad.addColorStop(0.66, 'rgba(90, 200, 250, 0.10)');
+  ngrad.addColorStop(1, 'rgba(6, 6, 11, 0)');
+  nctx.fillStyle = ngrad;
+  nctx.fillRect(0, 0, 256, 256);
+  const nebTex = new THREE.CanvasTexture(nebCanvas);
+  const nebSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: nebTex,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.55,
+    }),
+  );
+  nebSprite.scale.set(16, 11, 1);
+  nebSprite.position.set(width >= 960 ? 2.15 : 0, -0.2, -5);
+  scene.add(nebSprite);
+
   // Orbitable solar system root
   const solarSystem = new THREE.Group();
+  solarSystem.position.x = width >= 960 ? 2.15 : 0;
   solarSystem.rotation.x = 0.26;
   solarSystem.rotation.z = -0.07;
   scene.add(solarSystem);
@@ -366,6 +393,19 @@ export async function mount(el) {
   let targetRotX = 0.28;
   let velY = 0;
   let velX = 0;
+  let camTargetX = 0;
+  let camTargetY = 3.4;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+      const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+      camTargetX = nx * 0.85;
+      camTargetY = 3.4 - ny * 0.65;
+    },
+    { passive: true },
+  );
 
   renderer.domElement.addEventListener('pointerenter', () => {
     pointerInside = true;
@@ -406,6 +446,7 @@ export async function mount(el) {
     isDragging = false;
     renderer.domElement.releasePointerCapture?.(e.pointerId);
     if (dragMoved <= 5 && hoveredMesh?.userData?.target) {
+      window.__sfx?.playPlanet();
       scrollToTarget(hoveredMesh.userData.target);
     }
   }
@@ -439,6 +480,9 @@ export async function mount(el) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    const offsetX = w >= 960 ? 2.15 : 0;
+    solarSystem.position.x = offsetX;
+    nebSprite.position.x = offsetX;
   });
   resizeObserver.observe(el);
 
@@ -458,6 +502,15 @@ export async function mount(el) {
       velX *= 0.92;
     }
 
+    const heroH = Math.max(400, el.offsetHeight || 720);
+    const scrollP = Math.max(0, Math.min(1, window.scrollY / heroH));
+    const disperse = 1 + scrollP * 0.42;
+
+    camera.position.x += (camTargetX - camera.position.x) * 0.06;
+    camera.position.y += (camTargetY - camera.position.y) * 0.06;
+    camera.position.z += (11.2 - scrollP * 2.6 - camera.position.z) * 0.08;
+    camera.lookAt(solarSystem.position.x * 0.35, 0, 0);
+
     solarSystem.rotation.y += (targetRotY - solarSystem.rotation.y) * 0.14;
     solarSystem.rotation.x += (targetRotX - solarSystem.rotation.x) * 0.14;
 
@@ -467,7 +520,8 @@ export async function mount(el) {
     planetOrbits.forEach((planet) => {
       const d = planet.userData;
       d.angle += d.speed;
-      planet.position.set(Math.cos(d.angle) * d.orbitRadius, 0, Math.sin(d.angle) * d.orbitRadius);
+      const r = d.orbitRadius * disperse;
+      planet.position.set(Math.cos(d.angle) * r, 0, Math.sin(d.angle) * r);
       planet.rotation.y += 0.006;
     });
 

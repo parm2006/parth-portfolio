@@ -351,6 +351,7 @@ export function initCommandPalette() {
   }
 
   openBtn?.addEventListener('click', open);
+  window.__openPalette = open;
   document.getElementById('fab-search')?.addEventListener('click', open);
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();

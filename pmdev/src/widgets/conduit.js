@@ -170,7 +170,13 @@ export function mount(el) {
     const clampedY = Math.max(10, Math.min(90, pctY));
     cursor.style.left = `${clampedX.toFixed(1)}%`;
     cursor.style.top = `${clampedY.toFixed(1)}%`;
-    onPc2 = clampedX > 50;
+    const nextPc2 = clampedX > 50;
+    if (nextPc2 !== onPc2) {
+      onPc2 = nextPc2;
+      window.__sfx?.playTick();
+    } else {
+      onPc2 = nextPc2;
+    }
     pc1.classList.toggle('is-active', !onPc2);
     pc2.classList.toggle('is-active', onPc2);
     pc1.querySelector('.conduit-pc-state').textContent = onPc2 ? 'Projecting to PC 2' : 'Input focus: LOCAL';

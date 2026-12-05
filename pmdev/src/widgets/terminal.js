@@ -253,6 +253,7 @@ export function mount(el) {
   function runCommand(raw) {
     const trimmed = raw.trim();
     if (!trimmed) return;
+    if (userInteracted) window.__sfx?.playTerminal();
     history.push(trimmed);
     historyIdx = history.length;
 

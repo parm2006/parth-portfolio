@@ -1,3 +1,5 @@
+import gsap from 'gsap';
+
 export function readProjectsFromDOM() {
   const tpl = document.getElementById('featured-project-data');
   const featuredEls = tpl ? [...tpl.content.querySelectorAll('[data-project]')] : [];
@@ -13,7 +15,7 @@ export function readProjectsFromDOM() {
       color: el.dataset.color || '#5AC8FA',
       featuredId,
       short: el.dataset.short || '',
-      summary: el.querySelector('.project-summary')?.textContent?.trim() || '',
+      summary: el.dataset.detail || el.querySelector('.project-summary')?.textContent?.trim() || '',
       repoUrl: el.querySelector('a[href*="github.com"]')?.href || '',
       el,
     };
@@ -29,6 +31,10 @@ export function scrollToTarget(hashOrId) {
   const cleanId = hashOrId.replace(/^#/, '');
   const target = document.getElementById(cleanId);
   if (!target) return false;
+
+  if (typeof window.__completeHeadings === 'function') {
+    window.__completeHeadings();
+  }
 
   const offset = getNavOffset();
   const lenis = window.__lenis;
@@ -55,13 +61,10 @@ export function scrollToTarget(hashOrId) {
     location.hash = `#${cleanId}`;
   }
 
-  // Briefly pulse highlight if it's a project card
   if (target.hasAttribute('data-project')) {
     target.classList.add('is-highlighted');
     setTimeout(() => {
-      if (!document.querySelector('.filter-chip.is-active[data-filter]:not([data-filter="all"])')) {
-        target.classList.remove('is-highlighted');
-      }
+      target.classList.remove('is-highlighted');
     }, 1800);
   }
   return true;
@@ -79,53 +82,105 @@ export function initNavigation() {
     scrollToTarget(href);
   });
 
-  initProjectCategoryHighlight();
+  initNavDrawer();
 }
 
-function initProjectCategoryHighlight() {
-  const chips = [...document.querySelectorAll('.filter-chip[data-filter]')];
-  const cards = [...document.querySelectorAll('.projects-grid [data-project]')];
-  const statusEl = document.getElementById('filter-status');
-  if (!chips.length || !cards.length) return;
+export function initNavDrawer() {
+  const fab = document.getElementById('fab-menu');
+  const backdrop = document.getElementById('nav-drawer-backdrop');
+  const drawer = document.getElementById('nav-drawer');
+  const closeBtn = document.getElementById('nav-drawer-close');
+  const searchBtn = document.getElementById('drawer-search-btn');
+  const curvePath = document.getElementById('nav-drawer-curve-path');
+  if (!fab || !backdrop || !drawer) return;
 
-  function applyFilter(category, shouldScroll) {
-    const isClear = !category || category === 'all';
-    chips.forEach((chip) => {
-      const active = isClear ? chip.dataset.filter === 'all' : chip.dataset.filter === category;
-      chip.classList.toggle('is-active', active);
-      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const INITIAL_PATH = 'M100 0 L100 1000 L100 1000 Q-40 500 100 0 Z';
+  const FLAT_PATH = 'M100 0 L100 1000 L100 1000 Q100 500 100 0 Z';
+  let isOpen = false;
 
-    let matchCount = 0;
-    let firstMatch = null;
-    cards.forEach((card) => {
-      const matches = isClear || card.dataset.category === category;
-      card.classList.toggle('is-highlighted', !isClear && matches);
-      card.classList.toggle('is-dimmed', !isClear && !matches);
-      if (matches) {
-        matchCount += 1;
-        if (!firstMatch) firstMatch = card;
+  const open = () => {
+    if (isOpen) return;
+    isOpen = true;
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    fab.classList.add('is-open');
+    fab.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('drawer-open');
+    window.__lenis?.stop();
+    window.__sfx?.playTick();
+
+    if (prefersReduced) {
+      drawer.style.transform = 'translate3d(0, 0, 0)';
+      if (curvePath) curvePath.setAttribute('d', FLAT_PATH);
+    } else {
+      gsap.killTweensOf(drawer);
+      gsap.fromTo(drawer, { xPercent: 100 }, { xPercent: 0, duration: 0.62, ease: 'power3.out' });
+      if (curvePath) {
+        gsap.killTweensOf(curvePath);
+        curvePath.setAttribute('d', INITIAL_PATH);
+        gsap.to(curvePath, { attr: { d: FLAT_PATH }, duration: 0.72, ease: 'power3.out' });
       }
-    });
-
-    if (statusEl) {
-      statusEl.textContent = isClear
-        ? ''
-        : `Highlighting ${matchCount} in ${category}`;
     }
+  };
 
-    if (shouldScroll && !isClear && firstMatch) {
-      scrollToTarget(firstMatch.id);
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    fab.classList.remove('is-open');
+    fab.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('drawer-open');
+    window.__sfx?.playTick();
+
+    const finish = () => {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      window.__lenis?.start();
+    };
+
+    if (prefersReduced) {
+      drawer.style.transform = '';
+      finish();
+    } else {
+      if (curvePath) {
+        gsap.to(curvePath, { attr: { d: INITIAL_PATH }, duration: 0.45, ease: 'power2.in' });
+      }
+      gsap.to(drawer, {
+        xPercent: 100,
+        duration: 0.46,
+        ease: 'power3.in',
+        onComplete: finish,
+      });
     }
-  }
+  };
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const cat = chip.dataset.filter;
-      const alreadyActive = chip.classList.contains('is-active') && cat !== 'all';
-      applyFilter(alreadyActive ? 'all' : cat, !alreadyActive);
-    });
+  fab.addEventListener('click', () => {
+    if (isOpen) close();
+    else open();
   });
 
-  applyFilter('all', false);
+  closeBtn?.addEventListener('click', close);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) close();
+  });
+
+  drawer.addEventListener('click', (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (link) {
+      close();
+    }
+  });
+
+  searchBtn?.addEventListener('click', () => {
+    close();
+    setTimeout(() => {
+      window.__openPalette?.();
+    }, prefersReduced ? 10 : 220);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) {
+      close();
+    }
+  });
 }

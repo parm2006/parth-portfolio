@@ -179,8 +179,9 @@ export function initBg3D() {
     { passive: true },
   );
 
-  // Sync accent color smoothly without per-frame style recalculation
+  // Sync accent color and dark/light chapter smoothly without per-frame style recalculation
   let accentRgb = parseColorToRgb(getComputedStyle(document.documentElement).getPropertyValue('--scroll-accent'));
+  let isLightChapter = document.body.classList.contains('is-light-chapter');
   let smoothR = accentRgb[0];
   let smoothG = accentRgb[1];
   let smoothB = accentRgb[2];
@@ -203,6 +204,7 @@ export function initBg3D() {
 
     if (frameTick % 16 === 0) {
       accentRgb = parseColorToRgb(getComputedStyle(document.documentElement).getPropertyValue('--scroll-accent'));
+      isLightChapter = document.body.classList.contains('is-light-chapter');
     }
     frameTick += 1;
     smoothR += (accentRgb[0] - smoothR) * 0.08;
@@ -265,12 +267,14 @@ export function initBg3D() {
     for (let k = 0; k < order.length; k++) {
       const b = bodies[order[k]];
       const depthAlpha = Math.max(0.11, Math.min(0.28, 0.2 + (b.z / 380) * 0.1));
+      const baseNeutral = isLightChapter ? '17, 19, 24' : '245, 242, 235';
+      const strokeAlpha = isLightChapter ? depthAlpha * 0.65 : depthAlpha * 1.05;
       const strokeCol = b.accentMix
-        ? `rgba(${ar}, ${ag}, ${ab}, ${(depthAlpha * 1.05).toFixed(3)})`
-        : `rgba(245, 242, 235, ${depthAlpha.toFixed(3)})`;
+        ? `rgba(${ar}, ${ag}, ${ab}, ${strokeAlpha.toFixed(3)})`
+        : `rgba(${baseNeutral}, ${(isLightChapter ? depthAlpha * 0.55 : depthAlpha).toFixed(3)})`;
       const fillCol = b.accentMix
-        ? `rgba(${ar}, ${ag}, ${ab}, ${(depthAlpha * 0.22).toFixed(3)})`
-        : `rgba(245, 242, 235, ${(depthAlpha * 0.16).toFixed(3)})`;
+        ? `rgba(${ar}, ${ag}, ${ab}, ${(depthAlpha * (isLightChapter ? 0.12 : 0.22)).toFixed(3)})`
+        : `rgba(${baseNeutral}, ${(depthAlpha * (isLightChapter ? 0.08 : 0.16)).toFixed(3)})`;
 
       ctx.strokeStyle = strokeCol;
       ctx.fillStyle = fillCol;
