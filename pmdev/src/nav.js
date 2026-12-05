@@ -32,8 +32,16 @@ export function scrollToTarget(hashOrId) {
 
   const offset = getNavOffset();
   const lenis = window.__lenis;
+  const wheelY = typeof window.__getFeaturedScrollTop === 'function' ? window.__getFeaturedScrollTop(cleanId) : null;
 
-  if (lenis) {
+  if (wheelY !== null) {
+    if (lenis) {
+      lenis.scrollTo(wheelY, { duration: 0.9 });
+    } else {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: wheelY, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+  } else if (lenis) {
     lenis.scrollTo(target, { offset: -offset, duration: 1.0 });
   } else {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

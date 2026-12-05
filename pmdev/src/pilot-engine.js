@@ -1,6 +1,20 @@
+let warmPromise = null;
 let landmarkerPromise = null;
 
+export function warmPilot() {
+  if (!warmPromise) {
+    warmPromise = Promise.allSettled([
+      import('@mediapipe/tasks-vision'),
+      fetch('/mediapipe/face_landmarker.task', { cache: 'force-cache' }),
+      fetch('/mediapipe/wasm/vision_wasm_internal.js', { cache: 'force-cache' }),
+      fetch('/mediapipe/wasm/vision_wasm_internal.wasm', { cache: 'force-cache' }),
+    ]);
+  }
+  return warmPromise;
+}
+
 async function createLandmarker() {
+  await warmPilot();
   const vision = await import('@mediapipe/tasks-vision');
   const fileset = await vision.FilesetResolver.forVisionTasks('/mediapipe/wasm');
   const baseConfig = {
@@ -29,7 +43,7 @@ async function createLandmarker() {
   }
 }
 
-export function warmPilot() {
+export function getLandmarker() {
   if (!landmarkerPromise) {
     landmarkerPromise = createLandmarker().catch((err) => {
       landmarkerPromise = null;
@@ -37,8 +51,4 @@ export function warmPilot() {
     });
   }
   return landmarkerPromise;
-}
-
-export function getLandmarker() {
-  return warmPilot();
 }

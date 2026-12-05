@@ -6,7 +6,6 @@ import './styles/sections.css';
 
 import { initNavigation } from './nav.js';
 import { initMotion } from './motion.js';
-import { initCursor } from './cursor.js';
 import { initCommandPalette } from './palette.js';
 
 const widgetLoaders = {
@@ -142,7 +141,6 @@ function warmPilotAssetsOnIdle() {
 
 initNavigation();
 initMotion();
-initCursor();
 initCommandPalette();
 mountAllWidgetsEagerly();
 warmPilotAssetsOnIdle();

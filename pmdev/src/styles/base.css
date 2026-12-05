@@ -7,9 +7,19 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  background-color: #06060B;
   overflow-x: clip;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #06060B;
+  transition: background-color 0.55s ease;
 }
 
 html::-webkit-scrollbar {
@@ -46,7 +56,7 @@ body {
   margin: 0;
   padding-top: var(--nav-h);
   font-family: var(--font-body);
-  background-color: var(--bg);
+  background-color: transparent;
   color: var(--ink);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -195,6 +205,9 @@ div[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .page-backdrop {
+    transition: none;
   }
   .btn,
   .btn:hover {

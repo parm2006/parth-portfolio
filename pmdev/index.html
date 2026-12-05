@@ -9,6 +9,8 @@
   <title>Parth Mohnot — AI Systems &amp; Tools</title>
 </head>
 <body>
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
+
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
       <div class="preloader-mark">
@@ -61,11 +63,8 @@
           <div>
             <p class="hero-kicker">UCSB CS + Applied Math · ArchLab Researcher</p>
             <h1 class="hero-title" id="hero-title" data-split>
-              Parth Mohnot builds <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
+              Parth Mohnot building <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
             </h1>
-            <p class="hero-sub">
-              Undergraduate researcher at UCSB ArchLab building hands-free vision tools, wireless Windows KVM networking, local RAG engines, and pure-Rust autograd.
-            </p>
             <div class="hero-actions">
               <a class="btn btn-primary btn-magnetic" href="#featured">Explore featured builds ↓</a>
               <a class="btn btn-magnetic" href="#projects">More projects</a>
@@ -163,12 +162,22 @@
 
     <!-- FEATURED BUILDS -->
     <section class="featured-section" id="featured" data-bg="#121442" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="featured-heading">
-      <div class="wrap">
-        <div class="featured-intro">
-          <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
-        </div>
+      <div class="featured-runway" id="featured-runway">
+        <div class="featured-pin">
+          <div class="wrap featured-pin-inner">
+            <div class="featured-intro">
+              <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
+              <div class="featured-wheel-nav" role="tablist" aria-label="Featured builds wheel">
+                <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Pilot</button>
+                <button type="button" class="wheel-pill" data-wheel-idx="1">02 Conduit</button>
+                <button type="button" class="wheel-pill" data-wheel-idx="2">03 SER</button>
+                <button type="button" class="wheel-pill" data-wheel-idx="3">04 Terraria</button>
+                <button type="button" class="wheel-pill" data-wheel-idx="4">05 NNRust</button>
+                <button type="button" class="wheel-pill" data-wheel-idx="5">06 WinDirStat</button>
+              </div>
+            </div>
 
-        <div class="featured-scenes">
+            <div class="featured-scenes">
           <!-- 01 PILOT -->
           <article class="scene scene-pilot" id="scene-pilot" data-bg="#121442" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="scene-pilot-title">
             <div class="scene-copy">
@@ -351,6 +360,8 @@
               <p class="w-note">Click any block to compare deterministic rule checks with sample local LLM notes.</p>
             </div>
           </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>

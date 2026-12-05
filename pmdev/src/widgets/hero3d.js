@@ -1,14 +1,5 @@
 import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
 
-function hasWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch {
-    return false;
-  }
-}
-
 const PLANET_SPEC = [
   { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
   { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
@@ -139,7 +130,7 @@ export async function mount(el) {
   const tooltip = el.querySelector('#hero-node-tooltip');
   const projects = readProjectsFromDOM();
 
-  if (prefersReduced || !hasWebGL() || !projects.length) {
+  if (prefersReduced || !projects.length) {
     if (tooltip) {
       tooltip.textContent = 'Use the links below to jump to any build.';
     }
@@ -156,18 +147,26 @@ export async function mount(el) {
   const width = el.clientWidth || 520;
   const height = el.clientHeight || 420;
 
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'default',
+      failIfMajorPerformanceCaveat: false,
+    });
+  } catch {
+    container.remove();
+    if (tooltip) {
+      tooltip.textContent = 'Use the links below to jump to any build.';
+    }
+    return;
+  }
+
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 160);
   camera.position.set(0, 3.4, 11.2);
   camera.lookAt(0, 0, 0);
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch {
-    container.remove();
-    return;
-  }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width, height);
@@ -356,6 +355,7 @@ export async function mount(el) {
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-9, -9);
+  let pointerInside = false;
   let hoveredMesh = null;
 
   let isDragging = false;
@@ -367,8 +367,13 @@ export async function mount(el) {
   let velY = 0;
   let velX = 0;
 
+  renderer.domElement.addEventListener('pointerenter', () => {
+    pointerInside = true;
+  });
+
   renderer.domElement.addEventListener('pointerdown', (e) => {
     isDragging = true;
+    pointerInside = true;
     dragMoved = 0;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -376,6 +381,7 @@ export async function mount(el) {
   });
 
   renderer.domElement.addEventListener('pointermove', (e) => {
+    pointerInside = true;
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.set(
       ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -407,6 +413,7 @@ export async function mount(el) {
   renderer.domElement.addEventListener('pointerup', endDrag);
   renderer.domElement.addEventListener('pointercancel', endDrag);
   renderer.domElement.addEventListener('pointerleave', () => {
+    pointerInside = false;
     if (!isDragging) pointer.set(-9, -9);
   });
 
@@ -464,9 +471,12 @@ export async function mount(el) {
       planet.rotation.y += 0.006;
     });
 
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(pickables, false);
-    const hit = hits[0]?.object || null;
+    let hit = null;
+    if (pointerInside) {
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickables, false);
+      hit = hits[0]?.object || null;
+    }
 
     if (hit !== hoveredMesh) {
       if (hoveredMesh) hoveredMesh.scale.setScalar(1);
