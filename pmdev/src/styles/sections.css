@@ -967,40 +967,19 @@ body.wheel-active .scene-stage {
   color: #C8C4D8;
 }
 
-/* Curved Chapter Transitions into & out of Warm Linen Flip */
-.chapter-curve {
-  position: relative;
+/* Smooth Gradient Fades into & out of Warm Alabaster Chapter */
+.chapter-fade {
   width: 100%;
-  height: clamp(64px, 8vw, 108px);
-  overflow: hidden;
+  height: clamp(88px, 11vh, 140px);
   pointer-events: none;
 }
 
-.chapter-curve-to-light {
-  background: #EAE9E4;
+.chapter-fade-to-light {
+  background: linear-gradient(180deg, rgba(10, 29, 69, 0) 0%, #EAE9E4 100%);
 }
 
-.chapter-curve-to-light span {
-  background: #0A1D45;
-}
-
-.chapter-curve-to-dark {
-  background: #141219;
-}
-
-.chapter-curve-to-dark span {
-  background: #EAE9E4;
-}
-
-.chapter-curve span {
-  position: absolute;
-  top: 0;
-  left: -25%;
-  width: 150%;
-  height: 190%;
-  border-radius: 0 0 50% 50%;
-  transform-origin: top center;
-  will-change: transform;
+.chapter-fade-to-dark {
+  background: linear-gradient(180deg, #EAE9E4 0%, #141219 100%);
 }
 
 /* Working With (Warm Alabaster Chapter · Asymmetric Editorial Split) */
@@ -1009,6 +988,7 @@ body.wheel-active .scene-stage {
   --section-border: rgba(20, 21, 26, 0.14);
   --section-surface: rgba(20, 21, 26, 0.04);
   --section-ink: #14151A;
+  background: #EAE9E4;
   padding-block: clamp(48px, 6.5vw, 84px);
   color: #14151A;
 }
@@ -1108,6 +1088,7 @@ body.wheel-active .scene-stage {
   --section-border: rgba(20, 21, 26, 0.14);
   --section-surface: #FFFFFF;
   --section-ink: #14151A;
+  background: #EAE9E4;
   padding-block: clamp(48px, 6.5vw, 88px);
   border-top: 1px solid rgba(20, 21, 26, 0.1);
   color: #14151A;
@@ -1373,40 +1354,11 @@ body.wheel-active .scene-stage {
   flex: none;
 }
 
-/* Lagging Circular "View" Cursor Badge */
-.project-view-badge {
-  position: fixed;
-  top: -32px;
-  left: -32px;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #2541FF;
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 58;
-  box-shadow: 0 12px 30px rgba(37, 65, 255, 0.42);
-  opacity: 0;
-  scale: 0.4;
-  transition: opacity 0.22s ease, scale 0.26s var(--ease-spring);
-  will-change: transform, opacity;
-}
-
-.project-view-badge.is-visible {
-  opacity: 1;
-  scale: 1;
-}
-
 /* Experience Timeline (Dark Hairline Chapter + Sticky Technical Matrix) */
 .timeline-section {
   --section-accent: #FF5A36;
+  background: #141219;
   padding-block: clamp(56px, 7.5vw, 96px);
-  border-top: 1px solid var(--section-border);
   color: #F5F2EB;
 }
 
@@ -2635,7 +2587,6 @@ body.wheel-active .scene-stage {
     transition: none;
   }
   .project-hover-preview,
-  .project-view-badge,
   .hero-ambient {
     display: none;
   }

@@ -42,14 +42,11 @@ export function initProjectPreviews() {
 
   const grid = document.querySelector('.projects-grid');
   const modal = document.getElementById('project-hover-preview');
-  const viewBadge = document.getElementById('project-view-badge');
   const rows = [...document.querySelectorAll('.project-row[data-preview-idx]')];
   if (!grid || !modal || !rows.length) return;
 
   const moveX = gsap.quickTo(modal, 'x', { duration: 0.36, ease: 'power3.out' });
   const moveY = gsap.quickTo(modal, 'y', { duration: 0.36, ease: 'power3.out' });
-  const badgeX = viewBadge ? gsap.quickTo(viewBadge, 'x', { duration: 0.26, ease: 'power3.out' }) : null;
-  const badgeY = viewBadge ? gsap.quickTo(viewBadge, 'y', { duration: 0.26, ease: 'power3.out' }) : null;
 
   const MODAL_W = 360;
   const MODAL_H = 240;
@@ -71,8 +68,6 @@ export function initProjectPreviews() {
 
     moveX(targetX);
     moveY(targetY);
-    badgeX?.(clientX);
-    badgeY?.(clientY);
   };
 
   let isShowing = false;
@@ -83,7 +78,6 @@ export function initProjectPreviews() {
     if (!isShowing) {
       isShowing = true;
       modal.classList.add('is-visible');
-      viewBadge?.classList.add('is-visible');
     }
   };
 
@@ -105,7 +99,6 @@ export function initProjectPreviews() {
     if (!isShowing) return;
     isShowing = false;
     modal.classList.remove('is-visible');
-    viewBadge?.classList.remove('is-visible');
   };
 
   grid.addEventListener('pointerleave', hide);

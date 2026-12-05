@@ -861,7 +861,7 @@ function initGalleryParallax() {
 }
 
 function initFooterCurve() {
-  const curves = [...document.querySelectorAll('.footer-curve, .chapter-curve')];
+  const curves = [...document.querySelectorAll('.footer-curve')];
   curves.forEach((curve) => {
     const span = curve.querySelector('span');
     if (!span) return;
