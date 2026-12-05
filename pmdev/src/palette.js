@@ -1,4 +1,5 @@
 import { readProjectsFromDOM, scrollToTarget } from './nav.js';
+import { runtime } from './runtime.js';
 
 const SVG_SECTION = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5 6h6M5 9.5h4"/></svg>';
 const SVG_LINK = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 9.5l3-3M7 4.5l1.5-1.5a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.5 1.5a2.5 2.5 0 01-3.5-3.5L5.5 8"/></svg>';
@@ -172,8 +173,8 @@ export function initCommandPalette() {
     } else if (item.kind === 'action-ser') {
       scrollToTarget('terminal');
       setTimeout(() => {
-        if (typeof window.__serRun === 'function') {
-          window.__serRun(`ser ${item.query}`);
+        if (typeof runtime.serRun === 'function') {
+          runtime.serRun(`ser ${item.query}`);
         }
       }, 300);
     } else if (item.target) {
@@ -338,8 +339,8 @@ export function initCommandPalette() {
     lastPointerY = null;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
-    window.__lenis?.stop();
-    window.__sfx?.playTransition();
+    runtime.lenis?.stop();
+    runtime.sfx?.playTransition();
     input.value = '';
     render('');
     requestAnimationFrame(() => input.focus());
@@ -349,12 +350,12 @@ export function initCommandPalette() {
     if (!backdrop.classList.contains('is-open')) return;
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
-    window.__lenis?.start();
-    window.__sfx?.playTransition();
+    runtime.lenis?.start();
+    runtime.sfx?.playTransition();
   }
 
   openBtn?.addEventListener('click', open);
-  window.__openPalette = open;
+  runtime.openPalette = open;
   document.getElementById('fab-search')?.addEventListener('click', open);
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();

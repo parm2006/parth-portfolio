@@ -1,4 +1,5 @@
 import { AstroSoundLab } from './sound-engine.js';
+import { runtime, exposeForWebdriver } from './runtime.js';
 
 /**
  * Opt-in Web Audio spacey BGM + harmonic-locked SFX engine (starts OFF until user clicks toggle).
@@ -81,7 +82,8 @@ export function initAudio() {
     },
   };
 
-  window.__sfx = api;
+  runtime.sfx = api;
+  exposeForWebdriver('__sfx', api);
 
   document.addEventListener('click', (e) => {
     const btn = e.target instanceof Element ? e.target.closest('[data-sound-toggle]') : null;

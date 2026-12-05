@@ -1,3 +1,5 @@
+import { runtime } from '../runtime.js';
+
 export function mount(el) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const noteEl = el.querySelector('.w-note');
@@ -173,7 +175,7 @@ export function mount(el) {
     const nextPc2 = clampedX > 50;
     if (nextPc2 !== onPc2) {
       onPc2 = nextPc2;
-      window.__sfx?.playTick();
+      runtime.sfx?.playTick();
     } else {
       onPc2 = nextPc2;
     }

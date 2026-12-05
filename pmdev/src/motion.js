@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { runtime, exposeForWebdriver } from './runtime.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,7 +47,8 @@ export function initMotion() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
-    window.__lenis = lenis;
+    runtime.lenis = lenis;
+    exposeForWebdriver('__lenis', lenis);
 
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => {
@@ -127,7 +129,7 @@ export function initMotion() {
         : sy <= metrics.runwayEnd - metrics.winHeight * 0.2
           ? 480
           : 850;
-    window.__sfx?.setSectionFilter(cutoffHz);
+    runtime.sfx?.setSectionFilter(cutoffHz);
 
     if (wheelActive && sceneColors.length && sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel) {
       const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
@@ -417,11 +419,12 @@ export function initMotion() {
     if (wheelActive) renderWheelAt(smoothP, window.scrollY);
   }
 
-  window.__getFeaturedScrollTop = (sceneId) => {
+  runtime.getFeaturedScrollTop = (sceneId) => {
     if (!wheelActive) return null;
     const idx = scenes.findIndex((s) => s.id === sceneId);
     return idx >= 0 ? getWheelStopY(idx) : null;
   };
+  exposeForWebdriver('__getFeaturedScrollTop', runtime.getFeaturedScrollTop);
 
   // Initialize wheel & metrics first so ScrollTriggers see final runway height
   syncWheelMode();
@@ -429,7 +432,7 @@ export function initMotion() {
   // Wheel pills click navigation
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
-      window.__sfx?.playTick();
+      runtime.sfx?.playTick();
       const idx = Number(pill.dataset.wheelIdx || 0);
       const y = getWheelStopY(idx);
       if (lenis) {
@@ -498,7 +501,7 @@ export function initMotion() {
         } else {
           window.scrollTo({ top: glideY, behavior: 'smooth' });
         }
-      } else if (pinMoved && !window.__disableWheelSnap) {
+      } else if (pinMoved && !(runtime.disableWheelSnap || (navigator.webdriver && window.__disableWheelSnap))) {
         const tp = getTargetP(window.scrollY);
         const nearest = Math.round(tp);
         if (Math.abs(tp - nearest) < 0.28) {
@@ -672,7 +675,7 @@ function initSplitHeadlines() {
           },
         );
       };
-      if (window.__preloaderDone) {
+      if (runtime.preloaderDone) {
         runHeroReveal();
       } else {
         gsap.set(inners, { yPercent: 105, opacity: 0 });
@@ -700,7 +703,7 @@ function initSplitHeadlines() {
     }
   });
 
-  window.__completeHeadings = () => {
+  runtime.completeHeadings = () => {
     sectionTweens.forEach((tw) => {
       if (tw.progress() < 1) tw.progress(1);
     });

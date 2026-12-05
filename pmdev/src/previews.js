@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { runtime } from './runtime.js';
 
 export function initHeroAmbient() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -206,8 +207,8 @@ export function initProjectDrawer() {
     isOpen = true;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
-    window.__lenis?.stop();
-    window.__sfx?.playTransition();
+    runtime.lenis?.stop();
+    runtime.sfx?.playTransition();
   };
 
   const close = () => {
@@ -215,8 +216,8 @@ export function initProjectDrawer() {
     isOpen = false;
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
-    window.__lenis?.start();
-    window.__sfx?.playTransition();
+    runtime.lenis?.start();
+    runtime.sfx?.playTransition();
   };
 
   rows.forEach((row) => {

@@ -1,4 +1,5 @@
 import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
+import { runtime } from '../runtime.js';
 
 const STOPWORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'do', 'does', 'for', 'from',
@@ -253,7 +254,7 @@ export function mount(el) {
   function runCommand(raw) {
     const trimmed = raw.trim();
     if (!trimmed) return;
-    if (userInteracted) window.__sfx?.playTerminal();
+    if (userInteracted) runtime.sfx?.playTerminal();
     history.push(trimmed);
     historyIdx = history.length;
 
@@ -428,7 +429,7 @@ export function mount(el) {
     });
   });
 
-  window.__serRun = (cmd) => {
+  runtime.serRun = (cmd) => {
     userInteracted = true;
     runCommand(cmd);
   };

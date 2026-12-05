@@ -1,4 +1,5 @@
 import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
+import { runtime, exposeForWebdriver } from '../runtime.js';
 
 const PLANET_SPEC = [
   { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
@@ -466,7 +467,7 @@ export async function mount(el) {
     isDragging = false;
     renderer.domElement.releasePointerCapture?.(e.pointerId);
     if (dragMoved <= 5 && hoveredMesh?.userData?.target) {
-      window.__sfx?.playPlanet();
+      runtime.sfx?.playPlanet();
       scrollToTarget(hoveredMesh.userData.target);
     }
   }
@@ -578,7 +579,7 @@ export async function mount(el) {
       if (hoveredMesh) {
         hoveredMesh.scale.setScalar(hoveredMesh.userData.isSun ? 1.14 : 1.35);
         renderer.domElement.style.cursor = 'pointer';
-        window.__sfx?.playHover();
+        runtime.sfx?.playHover();
         if (cursorTip && hoveredMesh.userData.tooltipHtml) {
           cursorTip.innerHTML = hoveredMesh.userData.tooltipHtml;
           cursorTip.classList.add('is-visible');
@@ -593,7 +594,7 @@ export async function mount(el) {
     renderer.render(scene, camera);
   }
 
-  window.__hero3dDebug = {
+  runtime.hero3dDebug = {
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     getHovered: () =>
       hoveredMesh ? { isSun: !!hoveredMesh.userData.isSun, name: hoveredMesh.userData.proj?.name || '' } : null,
@@ -611,6 +612,7 @@ export async function mount(el) {
       };
     },
   };
+  exposeForWebdriver('__hero3dDebug', runtime.hero3dDebug);
 
   loop();
 }

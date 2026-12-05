@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { runtime } from './runtime.js';
 
 export function readProjectsFromDOM() {
   const tpl = document.getElementById('featured-project-data');
@@ -32,13 +33,13 @@ export function scrollToTarget(hashOrId) {
   const target = document.getElementById(cleanId);
   if (!target) return false;
 
-  if (typeof window.__completeHeadings === 'function') {
-    window.__completeHeadings();
+  if (typeof runtime.completeHeadings === 'function') {
+    runtime.completeHeadings();
   }
 
   const offset = getNavOffset();
-  const lenis = window.__lenis;
-  const wheelY = typeof window.__getFeaturedScrollTop === 'function' ? window.__getFeaturedScrollTop(cleanId) : null;
+  const lenis = runtime.lenis;
+  const wheelY = typeof runtime.getFeaturedScrollTop === 'function' ? runtime.getFeaturedScrollTop(cleanId) : null;
 
   if (wheelY !== null) {
     if (lenis) {
@@ -107,8 +108,8 @@ export function initNavDrawer() {
     fab.classList.add('is-open');
     fab.setAttribute('aria-expanded', 'true');
     document.body.classList.add('drawer-open');
-    window.__lenis?.stop();
-    window.__sfx?.playTransition();
+    runtime.lenis?.stop();
+    runtime.sfx?.playTransition();
 
     if (prefersReduced) {
       drawer.style.transform = 'translate3d(0, 0, 0)';
@@ -130,13 +131,13 @@ export function initNavDrawer() {
     fab.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('drawer-open');
-    window.__sfx?.playTransition();
+    runtime.sfx?.playTransition();
 
     const finish = () => {
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
-      window.__lenis?.start();
-      window.__lenis?.scrollTo(window.scrollY, { immediate: true });
+      runtime.lenis?.start();
+      runtime.lenis?.scrollTo(window.scrollY, { immediate: true });
     };
 
     if (prefersReduced) {
@@ -177,7 +178,7 @@ export function initNavDrawer() {
   searchBtn?.addEventListener('click', () => {
     close();
     setTimeout(() => {
-      window.__openPalette?.();
+      runtime.openPalette?.();
     }, prefersReduced ? 10 : 220);
   });
 
