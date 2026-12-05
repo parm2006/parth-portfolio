@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
 
+import gsap from 'gsap';
 import { initNavigation } from './nav.js';
 import { initMotion } from './motion.js';
 import { initCommandPalette } from './palette.js';
@@ -39,10 +40,18 @@ function finishPreloader(preloaderEl, counterEl, fillEl, startLenis = true) {
   if (startLenis) window.__lenis?.start();
 
   if (!preloaderEl) return;
+  const curvePath = document.getElementById('preloader-curve-path');
+  if (curvePath) {
+    gsap.to(curvePath, {
+      attr: { d: 'M0 0 L1440 0 L1440 0 Q720 0 0 0 Z' },
+      duration: 0.68,
+      ease: 'power3.inOut',
+    });
+  }
   preloaderEl.classList.add('is-leaving');
   setTimeout(() => {
     preloaderEl.remove();
-  }, 720);
+  }, 760);
 }
 
 function mountAllWidgetsEagerly() {

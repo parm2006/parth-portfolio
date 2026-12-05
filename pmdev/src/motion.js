@@ -523,6 +523,7 @@ export function initMotion() {
     initSplitHeadlines();
     initMagneticButtons();
     initProjectMarquee(lenis);
+    initGalleryParallax();
     initFooterCurve();
   }
 
@@ -601,17 +602,17 @@ function initSplitHeadlines() {
     } else {
       const tw = gsap.fromTo(
         inners,
-        { yPercent: 24, opacity: 0.45 },
+        { yPercent: 110, opacity: 1 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.55,
-          stagger: 0.028,
+          duration: 0.62,
+          stagger: 0.032,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: heading,
-            start: 'top 96%',
+            start: 'top 95%',
             once: true,
           },
         },
@@ -630,10 +631,23 @@ function initSplitHeadlines() {
 function initMagneticButtons() {
   const buttons = [...document.querySelectorAll('.btn-magnetic')];
   buttons.forEach((btn) => {
-    const xTo = gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
-    const yTo = gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
+    const inner = btn.querySelector('.btn-liquid-label, .fab-menu-lines');
     const isOrb = btn.classList.contains('footer-cta');
-    const strength = isOrb ? 0.34 : 0.22;
+    const strength = isOrb ? 0.34 : 0.24;
+
+    const xTo = gsap.quickTo(btn, 'x', { duration: 0.72, ease: 'elastic.out(1, 0.35)' });
+    const yTo = gsap.quickTo(btn, 'y', { duration: 0.72, ease: 'elastic.out(1, 0.35)' });
+    const innerX = inner ? gsap.quickTo(inner, 'x', { duration: 0.72, ease: 'elastic.out(1, 0.35)' }) : null;
+    const innerY = inner ? gsap.quickTo(inner, 'y', { duration: 0.72, ease: 'elastic.out(1, 0.35)' }) : null;
+
+    const fill = btn.classList.contains('btn-liquid') ? btn.querySelector('.btn-liquid-fill') : null;
+
+    btn.addEventListener('pointerenter', () => {
+      if (fill) {
+        gsap.killTweensOf(fill);
+        gsap.fromTo(fill, { top: '100%' }, { top: '-25%', duration: 0.44, ease: 'power3.out' });
+      }
+    });
 
     btn.addEventListener('pointermove', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -641,10 +655,18 @@ function initMagneticButtons() {
       const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
       xTo(dx);
       yTo(dy);
+      innerX?.(dx * 0.45);
+      innerY?.(dy * 0.45);
     });
+
     btn.addEventListener('pointerleave', () => {
       xTo(0);
       yTo(0);
+      innerX?.(0);
+      innerY?.(0);
+      if (fill) {
+        gsap.to(fill, { top: '-150%', duration: 0.36, ease: 'power2.in' });
+      }
     });
   });
 }
@@ -712,7 +734,30 @@ function initProjectMarquee(lenis) {
     if (x <= -halfWidth) x += halfWidth;
     else if (x > 0) x -= halfWidth;
 
-    track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    const signedVel = Math.max(-4.5, Math.min(4.5, (lenis ? lenis.velocity : (currentScrollY - prevScrollY)) * 0.16));
+    track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) skewX(${(-signedVel).toFixed(2)}deg)`;
+  });
+}
+
+function initGalleryParallax() {
+  const rows = [...document.querySelectorAll('.gallery-row[data-gallery-dir]')];
+  if (!rows.length) return;
+  rows.forEach((row) => {
+    const dir = Number(row.dataset.galleryDir || 1);
+    gsap.fromTo(
+      row,
+      { x: -dir * 72 },
+      {
+        x: dir * 72,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.gallery-section',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      },
+    );
   });
 }
 
@@ -730,7 +775,7 @@ function initFooterCurve() {
         scrollTrigger: {
           trigger: curve,
           start: 'top bottom',
-          end: 'bottom 35%',
+          end: 'bottom 30%',
           scrub: true,
         },
       },
@@ -742,13 +787,13 @@ function initFooterCurve() {
   if (footer && orbWrap) {
     gsap.fromTo(
       orbWrap,
-      { x: -22 },
+      { x: -100 },
       {
         x: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: footer,
-          start: 'top 85%',
+          start: 'top 90%',
           end: 'top 25%',
           scrub: true,
         },

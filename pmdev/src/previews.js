@@ -42,11 +42,14 @@ export function initProjectPreviews() {
 
   const grid = document.querySelector('.projects-grid');
   const modal = document.getElementById('project-hover-preview');
+  const viewBadge = document.getElementById('project-view-badge');
   const rows = [...document.querySelectorAll('.project-row[data-preview-idx]')];
   if (!grid || !modal || !rows.length) return;
 
   const moveX = gsap.quickTo(modal, 'x', { duration: 0.36, ease: 'power3.out' });
   const moveY = gsap.quickTo(modal, 'y', { duration: 0.36, ease: 'power3.out' });
+  const badgeX = viewBadge ? gsap.quickTo(viewBadge, 'x', { duration: 0.26, ease: 'power3.out' }) : null;
+  const badgeY = viewBadge ? gsap.quickTo(viewBadge, 'y', { duration: 0.26, ease: 'power3.out' }) : null;
 
   const MODAL_W = 360;
   const MODAL_H = 240;
@@ -55,18 +58,21 @@ export function initProjectPreviews() {
   const positionModal = (clientX, clientY) => {
     const vw = window.innerWidth || 1440;
     const vh = window.innerHeight || 900;
-    // Offset upward-right from pointer, flipping cleanly before viewport edges
-    let targetX = clientX + 26;
-    if (targetX + MODAL_W + PAD > vw) {
-      targetX = clientX - MODAL_W - 26;
-    }
-    targetX = Math.max(PAD, Math.min(vw - MODAL_W - PAD, targetX));
+    // Offset toward the open center-right gap so row titles remain completely legible
+    const minX = Math.max(vw * 0.45, clientX + 44);
+    const maxX = vw - MODAL_W - 210;
+    const targetX =
+      maxX > minX
+        ? Math.min(maxX, minX)
+        : Math.max(PAD, Math.min(vw - MODAL_W - PAD, vw * 0.52 - MODAL_W * 0.5));
 
     let targetY = clientY - MODAL_H * 0.52;
     targetY = Math.max(PAD, Math.min(vh - MODAL_H - PAD, targetY));
 
     moveX(targetX);
     moveY(targetY);
+    badgeX?.(clientX);
+    badgeY?.(clientY);
   };
 
   let isShowing = false;
@@ -77,6 +83,7 @@ export function initProjectPreviews() {
     if (!isShowing) {
       isShowing = true;
       modal.classList.add('is-visible');
+      viewBadge?.classList.add('is-visible');
     }
   };
 
@@ -98,6 +105,7 @@ export function initProjectPreviews() {
     if (!isShowing) return;
     isShowing = false;
     modal.classList.remove('is-visible');
+    viewBadge?.classList.remove('is-visible');
   };
 
   grid.addEventListener('pointerleave', hide);

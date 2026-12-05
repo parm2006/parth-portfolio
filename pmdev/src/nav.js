@@ -95,7 +95,7 @@ export function initNavDrawer() {
   if (!fab || !backdrop || !drawer) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INITIAL_PATH = 'M100 0 L100 1000 L100 1000 Q-40 500 100 0 Z';
+  const INITIAL_PATH = 'M100 0 L100 1000 L100 1000 Q-100 500 100 0 Z';
   const FLAT_PATH = 'M100 0 L100 1000 L100 1000 Q100 500 100 0 Z';
   let isOpen = false;
 
@@ -115,11 +115,11 @@ export function initNavDrawer() {
       if (curvePath) curvePath.setAttribute('d', FLAT_PATH);
     } else {
       gsap.killTweensOf(drawer);
-      gsap.fromTo(drawer, { xPercent: 100 }, { xPercent: 0, duration: 0.62, ease: 'power3.out' });
+      gsap.fromTo(drawer, { xPercent: 100 }, { xPercent: 0, duration: 0.65, ease: 'power3.out' });
       if (curvePath) {
         gsap.killTweensOf(curvePath);
         curvePath.setAttribute('d', INITIAL_PATH);
-        gsap.to(curvePath, { attr: { d: FLAT_PATH }, duration: 0.72, ease: 'power3.out' });
+        gsap.to(curvePath, { attr: { d: FLAT_PATH }, duration: 0.78, ease: 'power3.out' });
       }
     }
   };
@@ -136,13 +136,16 @@ export function initNavDrawer() {
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
       window.__lenis?.start();
+      window.__lenis?.scrollTo(window.scrollY, { immediate: true });
     };
 
     if (prefersReduced) {
       drawer.style.transform = '';
       finish();
     } else {
+      gsap.killTweensOf(drawer);
       if (curvePath) {
+        gsap.killTweensOf(curvePath);
         gsap.to(curvePath, { attr: { d: INITIAL_PATH }, duration: 0.45, ease: 'power2.in' });
       }
       gsap.to(drawer, {
