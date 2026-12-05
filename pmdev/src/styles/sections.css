@@ -1016,19 +1016,79 @@ body.nav-collapsed .fab-search {
   padding-right: 14px;
 }
 
-/* Footer */
+/* Curved Section Transition & Dennis Footer CTA */
+.footer-curve {
+  position: relative;
+  width: 100%;
+  height: clamp(60px, 8vw, 120px);
+  overflow: hidden;
+  background: #08080D;
+  pointer-events: none;
+}
+
+.footer-curve span {
+  position: absolute;
+  top: 0;
+  left: -25%;
+  width: 150%;
+  height: 200%;
+  border-radius: 0 0 50% 50%;
+  background: #141219;
+  transform-origin: top center;
+}
+
 .site-footer {
   --section-accent: var(--lime);
-  padding-block: clamp(40px, 5.5vw, 64px);
-  border-top: 1px solid var(--section-border);
+  background: #08080D;
+  padding-block: clamp(44px, 6vw, 84px) clamp(30px, 4vw, 48px);
 }
 
 .footer-inner {
   display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.footer-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.footer-cta-row {
+  display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 24px;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: 8px 28px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+}
+
+.footer-cta {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #08080D;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  flex: none;
+  box-shadow: 0 20px 50px rgba(198, 244, 50, 0.22);
+  transition: scale 0.28s var(--ease-spring), filter 0.2s ease;
+}
+
+.footer-cta:hover {
+  scale: 1.06;
+  filter: brightness(1.06);
 }
 
 .footer-links {
@@ -1037,11 +1097,37 @@ body.nav-collapsed .fab-search {
   gap: 14px;
 }
 
-.footer-note {
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: #C8C4D8;
-  margin: 8px 0 0;
+}
+
+.footer-bottom a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.28);
+  padding-bottom: 2px;
+}
+
+.footer-bottom a:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+
+@media (max-width: 640px) {
+  .footer-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-cta {
+    width: 148px;
+    height: 148px;
+  }
 }
 
 /* Command Palette Overlay (Raycast / Linear style, navigation only) */
@@ -1568,7 +1654,158 @@ body.nav-collapsed .fab-search {
   .palette-shell::before,
   .hero-stage[data-loading]::after,
   .terminal-shell[data-loading]::after,
-  .scene-stage[data-loading]::after {
+  .scene-stage[data-loading]::after,
+  body::after {
     animation: none;
   }
+  .project-marquee-track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+  }
+}
+
+/* Scroll-Velocity Project Marquee */
+.project-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(18px, 3vw, 36px);
+  border-top: 1px solid var(--section-border);
+  border-bottom: 1px solid var(--section-border);
+}
+
+.project-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  white-space: nowrap;
+  will-change: transform;
+  padding-inline: 18px;
+}
+
+.project-marquee-track a {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-decoration: none;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 242, 235, 0.55);
+  transition: color 0.22s ease, -webkit-text-stroke-color 0.22s ease;
+}
+
+.project-marquee-track a:hover,
+.project-marquee-track a:focus-visible {
+  color: #F5F2EB;
+  -webkit-text-stroke-color: transparent;
+}
+
+.marquee-sep {
+  font-size: clamp(1.1rem, 2.2vw, 2rem);
+  color: rgba(245, 242, 235, 0.35);
+  user-select: none;
+}
+
+/* Custom Cursor Follower */
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F5F2EB;
+  pointer-events: none;
+  z-index: 130;
+  mix-blend-mode: difference;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 130;
+  mix-blend-mode: difference;
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) translate(-50%, -50%);
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #F5F2EB;
+  transition: transform 0.24s var(--ease-out), background-color 0.2s ease;
+}
+
+.cursor-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #F5F2EB;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+body.cursor-hover .cursor-ring::before {
+  transform: scale(1.6);
+}
+
+body.cursor-drag .cursor-ring::before {
+  transform: scale(2.2);
+  background: rgba(245, 242, 235, 0.14);
+}
+
+body.cursor-open .cursor-ring::before {
+  transform: scale(2.6);
+  background: rgba(245, 242, 235, 0.16);
+}
+
+body.cursor-drag .cursor-label,
+body.cursor-open .cursor-label {
+  opacity: 1;
+}
+
+body.cursor-hidden .cursor-dot,
+body.cursor-hidden .cursor-ring {
+  opacity: 0;
+}
+
+/* Subtle Film Grain Overlay */
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 3%); }
+  40% { transform: translate(3%, -2%); }
+  60% { transform: translate(-3%, -1%); }
+  80% { transform: translate(2%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 110;
+  opacity: 0.045;
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grain-shift 0.6s steps(6) infinite;
 }

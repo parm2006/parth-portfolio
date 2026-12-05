@@ -141,7 +141,7 @@ export async function mount(el) {
 
   if (prefersReduced || !hasWebGL() || !projects.length) {
     if (tooltip) {
-      tooltip.textContent = 'Use the planet pills below to jump to any build.';
+      tooltip.textContent = 'Use the links below to jump to any build.';
     }
     return;
   }
@@ -245,7 +245,7 @@ export async function mount(el) {
   sunMesh.userData = {
     isSun: true,
     proj: conduitProj,
-    tooltipHtml: `<strong style="color:#FFC857">Conduit</strong> · Systems (the sun)`,
+    tooltipHtml: `<strong style="color:#FFC857">Conduit</strong> · Systems`,
     target: 'scene-conduit',
   };
   solarSystem.add(sunMesh);
@@ -320,7 +320,7 @@ export async function mount(el) {
       orbitRadius: spec.orbit,
       angle: angle0,
       speed: spec.speed,
-      tooltipHtml: `<strong style="color:${spec.color}">${escapeHtml(spec.planet)}</strong> · ${escapeHtml(proj.name)}`,
+      tooltipHtml: `<strong style="color:${spec.color}">${escapeHtml(proj.name)}</strong> · ${escapeHtml(proj.category)}`,
       target: proj.featuredId || proj.domId,
     };
     orbitGroup.add(planet);
@@ -480,7 +480,7 @@ export async function mount(el) {
       } else {
         renderer.domElement.style.cursor = isDragging ? 'grabbing' : 'grab';
         if (tooltip) {
-          tooltip.textContent = 'Drag to orbit · click Conduit (sun) or any planet to jump.';
+          tooltip.textContent = 'Drag to orbit · click any planet to jump.';
         }
       }
     }

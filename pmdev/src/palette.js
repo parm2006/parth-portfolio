@@ -100,6 +100,7 @@ export function initCommandPalette() {
         color: p.color,
         category: p.category,
         meta: p.featuredId ? `featured · ${p.category}` : p.category,
+        short: p.short,
         summary: p.summary,
         githubUrl: p.repoUrl,
         liveUrl: liveAnchor?.getAttribute('href') || '',
@@ -204,8 +205,7 @@ export function initCommandPalette() {
 
     const body = document.createElement('p');
     if (item.kind === 'project') {
-      const text = item.summary || '';
-      body.textContent = text.length > 160 ? `${text.slice(0, 157)}…` : text;
+      body.textContent = item.short || item.summary || '';
     } else {
       body.textContent = item.desc || '';
     }

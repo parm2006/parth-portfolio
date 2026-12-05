@@ -37,16 +37,7 @@ function formatConciseSummary(summary) {
   const clean = (summary || '').replace(/\s+/g, ' ').trim();
   if (!clean) return '';
   const sentences = clean.split(/(?<=[.!?])\s+/);
-  let out = sentences[0] || clean;
-  if (out.length < 60 && sentences.length > 1) {
-    const two = `${out} ${sentences[1]}`;
-    if (two.length <= 240) out = two;
-  }
-  if (out.length > 240) {
-    const cut = out.slice(0, 239).replace(/\s+\S*$/, '');
-    out = `${cut || out.slice(0, 239)}…`;
-  }
-  return out;
+  return sentences[0] || clean;
 }
 
 export function mount(el) {
@@ -170,7 +161,7 @@ export function mount(el) {
     const top = scored.slice(0, 2);
     const blocks = top.map((item) => {
       const target = item.proj.featuredId || item.proj.domId;
-      const summaryLine = formatConciseSummary(item.proj.summary);
+      const summaryLine = item.proj.short || formatConciseSummary(item.proj.summary);
       return `<a href="#${target}">${escapeHtml(item.proj.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.proj.category)}</span>\n${escapeHtml(summaryLine)}`;
     });
 

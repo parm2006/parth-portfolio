@@ -7,8 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 export function initMotion() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let lenis = null;
   if (!prefersReduced) {
-    const lenis = new Lenis({
+    lenis = new Lenis({
       duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
@@ -62,6 +63,9 @@ export function initMotion() {
     initSplitHeadlines();
     initMagneticButtons();
     initCardTilt();
+    initProjectMarquee(lenis);
+    initFooterCurve();
+    initSceneReveal();
   }
 
   initNavAutoHide();
@@ -317,6 +321,127 @@ function initTimelineProgress() {
   );
   window.addEventListener('resize', update);
   update();
+}
+
+function initProjectMarquee(lenis) {
+  const band = document.querySelector('.project-marquee');
+  const track = document.getElementById('project-marquee-track');
+  if (!band || !track) return;
+
+  const originals = [...track.children];
+  originals.forEach((node) => {
+    const clone = node.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    if (clone.tagName === 'A') clone.setAttribute('tabindex', '-1');
+    track.append(clone);
+  });
+
+  let x = 0;
+  let dir = -1;
+  let paused = false;
+  let prevScrollY = window.scrollY;
+  let halfWidth = Math.max(1, track.scrollWidth / 2);
+
+  const updateHalf = () => {
+    halfWidth = Math.max(1, track.scrollWidth / 2);
+  };
+  window.addEventListener('resize', updateHalf);
+  if (document.fonts?.ready) document.fonts.ready.then(updateHalf);
+
+  band.addEventListener('pointerenter', () => {
+    paused = true;
+  });
+  band.addEventListener('pointerleave', () => {
+    paused = false;
+  });
+
+  let lastTime = gsap.ticker.time;
+  gsap.ticker.add((time) => {
+    const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
+    lastTime = time;
+    if (paused) return;
+
+    const currentScrollY = window.scrollY;
+    const rawVel = lenis ? lenis.velocity : (currentScrollY - prevScrollY) * 1.4;
+    prevScrollY = currentScrollY;
+
+    if (rawVel > 0.25) dir = -1;
+    else if (rawVel < -0.25) dir = 1;
+
+    const step = dir * (40 * dt + Math.min(60, Math.abs(rawVel) * 0.6));
+    x += step;
+    if (x <= -halfWidth) x += halfWidth;
+    else if (x > 0) x -= halfWidth;
+
+    track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+  });
+}
+
+function initFooterCurve() {
+  const curveSpan = document.querySelector('.footer-curve span');
+  const footer = document.querySelector('.site-footer');
+  if (!curveSpan || !footer) return;
+
+  gsap.fromTo(
+    curveSpan,
+    { height: '200%' },
+    {
+      height: '0%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.footer-curve',
+        start: 'top bottom',
+        endTrigger: footer,
+        end: 'top 40%',
+        scrub: true,
+      },
+    },
+  );
+}
+
+function initSceneReveal() {
+  const scenes = [...document.querySelectorAll('.featured-scenes .scene')];
+  scenes.forEach((scene) => {
+    const radius = getComputedStyle(scene).borderRadius || '24px';
+    // Check if scale breaks sticky; wait: Chromium treats transform != none as non-sticky? Actually transform only affects fixed, or sticky in some browsers. Let's inspect in check.mjs!
+    gsap.fromTo(
+      scene,
+      { scale: 0.94, borderRadius: '48px', opacity: 0.6 },
+      {
+        scale: 1,
+        borderRadius: radius,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top 95%',
+          end: 'top 45%',
+          scrub: true,
+        },
+      },
+    );
+  });
+
+  const cards = [...document.querySelectorAll('.projects-grid .project-card')];
+  cards.forEach((card) => {
+    const radius = getComputedStyle(card).borderRadius || '18px';
+    gsap.fromTo(
+      card,
+      { scale: 0.97, opacity: 0.72, borderRadius: '32px' },
+      {
+        scale: 1,
+        opacity: 1,
+        borderRadius: radius,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 96%',
+          end: 'top 65%',
+          scrub: true,
+        },
+      },
+    );
+  });
 }
 
 function initActiveNavLinks() {

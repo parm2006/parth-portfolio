@@ -12,6 +12,7 @@ export function readProjectsFromDOM() {
       category: el.dataset.category || 'Other',
       color: el.dataset.color || '#5AC8FA',
       featuredId,
+      short: el.dataset.short || '',
       summary: el.querySelector('.project-summary')?.textContent?.trim() || '',
       repoUrl: el.querySelector('a[href*="github.com"]')?.href || '',
       el,

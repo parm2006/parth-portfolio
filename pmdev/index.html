@@ -90,26 +90,42 @@
                 <circle cx="275" cy="295" r="7" fill="#5AC8FA" />
               </g>
             </svg>
-            <div class="hero-node-tooltip" id="hero-node-tooltip">Drag to orbit · click Conduit (sun) or any planet to jump.</div>
+            <div class="hero-node-tooltip" id="hero-node-tooltip">Drag to orbit · click any planet to jump.</div>
           </div>
         </div>
 
         <div class="hero-legend-wrap">
           <nav class="hero-legend" aria-label="Project jump links">
             <a href="#scene-conduit" style="--node-color:#FFC857"><span aria-hidden="true">☀</span> Conduit</a>
-            <a href="#project-clashofclanker" style="--node-color:#A8A6AE"><span class="legend-dot"></span>Mercury · Clash of Clanker</a>
-            <a href="#project-scholarly-search-engine" style="--node-color:#EED68A"><span class="legend-dot"></span>Venus · Scholarly Search Engine</a>
-            <a href="#scene-pilot" style="--node-color:#4A90E2"><span class="legend-dot"></span>Earth · Pilot</a>
-            <a href="#scene-terraria" style="--node-color:#E26346"><span class="legend-dot"></span>Mars · Terraria Pixel Art Converter</a>
-            <a href="#scene-ser" style="--node-color:#D8A373"><span class="legend-dot"></span>Jupiter · SimpleEnglishRag</a>
-            <a href="#scene-nnrust" style="--node-color:#E7C77A"><span class="legend-dot"></span>Saturn · NeuralNetworksRust</a>
-            <a href="#scene-windirstat" style="--node-color:#7CE0E6"><span class="legend-dot"></span>Uranus · WinDirStat AI Companion</a>
-            <a href="#project-freezlit" style="--node-color:#3B6EE8"><span class="legend-dot"></span>Neptune · Freezlit</a>
-            <a href="#project-ideaqueue" style="--node-color:#D2C2B0"><span class="legend-dot"></span>Pluto · IdeaQueue</a>
+            <a href="#project-clashofclanker" style="--node-color:#A8A6AE"><span class="legend-dot"></span>Clash of Clanker</a>
+            <a href="#project-scholarly-search-engine" style="--node-color:#EED68A"><span class="legend-dot"></span>Scholarly Search Engine</a>
+            <a href="#scene-pilot" style="--node-color:#4A90E2"><span class="legend-dot"></span>Pilot</a>
+            <a href="#scene-terraria" style="--node-color:#E26346"><span class="legend-dot"></span>Terraria Pixel Art Converter</a>
+            <a href="#scene-ser" style="--node-color:#D8A373"><span class="legend-dot"></span>SimpleEnglishRag</a>
+            <a href="#scene-nnrust" style="--node-color:#E7C77A"><span class="legend-dot"></span>NeuralNetworksRust</a>
+            <a href="#scene-windirstat" style="--node-color:#7CE0E6"><span class="legend-dot"></span>WinDirStat AI Companion</a>
+            <a href="#project-freezlit" style="--node-color:#3B6EE8"><span class="legend-dot"></span>Freezlit</a>
+            <a href="#project-ideaqueue" style="--node-color:#D2C2B0"><span class="legend-dot"></span>IdeaQueue</a>
           </nav>
         </div>
       </div>
     </section>
+
+    <!-- SCROLL-VELOCITY PROJECT MARQUEE -->
+    <div class="project-marquee" aria-label="Project shortcuts">
+      <div class="project-marquee-track" id="project-marquee-track">
+        <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-pilot">Pilot</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-ser">SimpleEnglishRag</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-terraria">Terraria Pixel Art Converter</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-nnrust">NeuralNetworksRust</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-windirstat">WinDirStat AI Companion</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#project-freezlit">Freezlit</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#project-ideaqueue">IdeaQueue</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#project-scholarly-search-engine">Scholarly Search Engine</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#project-clashofclanker">Clash of Clanker</a><span class="marquee-sep" aria-hidden="true">✦</span>
+      </div>
+    </div>
 
     <!-- SER SEARCH TERMINAL -->
     <section class="terminal-section" id="terminal" data-bg="#0B0B14" data-fg="#F5F2EB" data-accent="#5AC8FA" aria-labelledby="terminal-heading">
@@ -387,7 +403,7 @@
 
         <div class="projects-grid">
           <!-- 7. Freezlit -->
-          <article class="project-card" id="project-freezlit" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" style="--card-color:#3DF5C8">
+          <article class="project-card" id="project-freezlit" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-short="Free offline-first Windows and Mac study app with flashcards, spaced review, and zero telemetry." style="--card-color:#3DF5C8">
             <div class="project-card-top">
               <div class="project-visual">
                 <img src="/assets/freezlit-icon.svg" alt="Freezlit app icon: splayed deck of flashcards" width="60" height="60" loading="lazy">
@@ -403,7 +419,7 @@
           </article>
 
           <!-- 8. IdeaQueue -->
-          <article class="project-card" id="project-ideaqueue" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web Apps" data-color="#5AC8FA" style="--card-color:#5AC8FA">
+          <article class="project-card" id="project-ideaqueue" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web Apps" data-color="#5AC8FA" data-short="Spiral-notebook priority queue for ideas, backed by React, Supabase Postgres, and Google OAuth." style="--card-color:#5AC8FA">
             <div class="project-card-top">
               <div class="project-visual is-note">
                 <img src="/assets/ideaqueue-note.png" alt="IdeaQueue sticky note" width="60" height="60" loading="lazy">
@@ -420,7 +436,7 @@
           </article>
 
           <!-- 9. Scholarly Search Engine -->
-          <article class="project-card" id="project-scholarly-search-engine" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF5A36" style="--card-color:#FF5A36">
+          <article class="project-card" id="project-scholarly-search-engine" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF5A36" data-short="Academic paper search prototype spotlighting contributions from women and underrepresented researchers." style="--card-color:#FF5A36">
             <div class="project-card-top">
               <div class="project-visual" aria-hidden="true">
                 <svg viewBox="0 0 36 36" fill="none" stroke="#FF5A36" stroke-width="2.1"><path d="M6 13l12-5 12 5-12 5-12-5z"/><path d="M10 15.5V24c0 2 3.6 4 8 4s8-2 8-4v-8.5"/></svg>
@@ -435,7 +451,7 @@
           </article>
 
           <!-- 10. Clash of Clanker -->
-          <article class="project-card" id="project-clashofclanker" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#F7C948" style="--card-color:#F7C948">
+          <article class="project-card" id="project-clashofclanker" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#F7C948" data-short="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC free." style="--card-color:#F7C948">
             <div class="project-card-top">
               <div class="project-visual" aria-hidden="true">
                 <svg viewBox="0 0 36 36" fill="none" stroke="#F7C948" stroke-width="2.1"><rect x="10" y="5" width="16" height="26" rx="3"/><path d="M14 14h8M14 19h5"/><circle cx="18" cy="26" r="1.4" fill="#F7C948"/></svg>
@@ -451,7 +467,7 @@
         </div>
 
         <template id="featured-project-data">
-          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C6F432" data-featured="scene-pilot" style="--card-color:#C6F432">
+          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C6F432" data-featured="scene-pilot" data-short="Hands-free Windows desktop control via webcam eye-gaze tracking, blink gestures, and local voice commands." style="--card-color:#C6F432">
             <h3>Pilot</h3>
             <p class="project-summary">Hands-free Windows desktop control combining webcam eye-gaze pointer tracking, intentional blink gestures (click, double-click, sustained right-eye drag), local voice commands, Whisper dictation, palm-gesture voice muting, emergency-stop shortcuts, an optional Windows Speech wake listener, and a Windows installer.</p>
             <div class="project-card-links">
@@ -460,7 +476,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" style="--card-color:#3DF5C8">
+          <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" data-short="Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs." style="--card-color:#3DF5C8">
             <h3>Conduit</h3>
             <p class="project-summary">Windows wireless KVM sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, Chrome tab/window handoff, clipboard sync, on-paste file relay, TLS/RSA pairing, and SHA-256-verified updates.</p>
             <div class="project-card-links">
@@ -469,7 +485,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="SimpleEnglishRag" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" style="--card-color:#FF5A36">
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="SimpleEnglishRag" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks." style="--card-color:#FF5A36">
             <h3>SimpleEnglishRag</h3>
             <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with fallback to main English Wikipedia, FastEmbed ONNX dense + BM25 sparse retrieval, RRF fusion, cross-encoder re-ranking, multi-format ingestion, Qdrant INT8 storage with auto-wake, and confidence-threshold citation guardrails.</p>
             <div class="project-card-links">
@@ -477,7 +493,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games &amp; Creativity" data-color="#F7C948" data-featured="scene-terraria" style="--card-color:#F7C948">
+          <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games &amp; Creativity" data-color="#F7C948" data-featured="scene-terraria" data-short="Turns pixel art into a Terraria block and wall preview plus an in-game material list." style="--card-color:#F7C948">
             <h3>Terraria Pixel Art Converter</h3>
             <p class="project-summary">Converts pixel art images into Terraria block and wall previews and material lists via grid reconstruction, consensus color cleaning, palette quantization, and CIE Lab perceptual color matching.</p>
             <div class="project-card-links">
@@ -486,7 +502,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="NeuralNetworksRust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" style="--card-color:#FF7A3D">
+          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="NeuralNetworksRust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="Pure-Rust deep-learning framework built from scratch using only the standard library." style="--card-color:#FF7A3D">
             <h3>NeuralNetworksRust</h3>
             <p class="project-summary">Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary .bin checkpoints, and finite-difference gradient verification against PyTorch.</p>
             <div class="project-card-links">
@@ -494,7 +510,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" style="--card-color:#7CA8FF">
+          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion." style="--card-color:#7CA8FF">
             <h3>WinDirStat AI Companion</h3>
             <p class="project-summary">Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls.</p>
             <div class="project-card-links">
@@ -579,16 +595,22 @@
     </section>
   </main>
 
+  <div class="footer-curve" aria-hidden="true"><span></span></div>
+
   <footer class="site-footer" id="contact" data-bg="#08080D" data-fg="#F5F2EB" data-accent="#F5F2EB">
     <div class="wrap footer-inner">
-      <div>
-        <strong>Parth Mohnot</strong>
-        <p class="footer-note">AI systems, low-latency tools, and hands-free software.</p>
+      <h2 class="footer-headline" data-split>Let's build something.</h2>
+      <div class="footer-cta-row">
+        <a class="footer-cta btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">Get in touch ↗</a>
+        <div class="footer-links">
+          <a class="btn" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Portfolio Repo ↗</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a class="btn" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Portfolio Repo ↗</a>
+      <div class="footer-bottom">
+        <span>© 2026 Parth Mohnot</span>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
