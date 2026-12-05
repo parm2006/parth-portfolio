@@ -14,7 +14,7 @@
       ]
     },
     {
-      "source": "/mediapipe/wasm/(.*)",
+      "source": "/mediapipe/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

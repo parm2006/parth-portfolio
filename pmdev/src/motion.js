@@ -25,6 +25,8 @@ export function initMotion() {
   function applyTheme(section, animate) {
     const bg = section.dataset.bg || '#06060B';
     const fg = section.dataset.fg || '#F5F2EB';
+    const accent = section.dataset.accent || '#F5F2EB';
+    document.documentElement.style.setProperty('--scroll-accent', accent);
 
     if (animate && !prefersReduced) {
       gsap.to(document.body, {
@@ -62,6 +64,7 @@ export function initMotion() {
     initCardTilt();
   }
 
+  initNavAutoHide();
   initScrollPill();
   initTimelineProgress();
   initActiveNavLinks();
@@ -110,14 +113,26 @@ function initSplitHeadlines() {
 
     const isHero = heading.closest('.hero') !== null;
     if (isHero) {
-      gsap.from(inners, {
-        yPercent: 105,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.04,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
+      const runHeroReveal = () => {
+        gsap.fromTo(
+          inners,
+          { yPercent: 105, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.04,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+        );
+      };
+      if (window.__preloaderDone) {
+        runHeroReveal();
+      } else {
+        gsap.set(inners, { yPercent: 105, opacity: 0 });
+        window.addEventListener('preloader:done', runHeroReveal, { once: true });
+      }
     } else {
       gsap.from(inners, {
         yPercent: 100,
@@ -166,20 +181,12 @@ function initCardTilt() {
   });
 }
 
-function initScrollPill() {
-  const pill = document.querySelector('.scroll-pill');
-  const thumb = document.querySelector('.scroll-pill-thumb');
-  if (!pill || !thumb) return;
-
+function initNavAutoHide() {
   let rafId = 0;
   function update() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-    const travel = Math.max(0, pill.clientHeight - thumb.offsetHeight);
-    thumb.style.setProperty('--scroll-thumb-y', `${(pct * travel).toFixed(1)}px`);
+    document.body.classList.toggle('nav-collapsed', window.scrollY > 140);
     rafId = 0;
   }
-
   window.addEventListener(
     'scroll',
     () => {
@@ -187,6 +194,100 @@ function initScrollPill() {
     },
     { passive: true },
   );
+  update();
+}
+
+function initScrollPill() {
+  const track = document.getElementById('custom-scrollbar');
+  const thumb = document.getElementById('custom-scrollbar-thumb');
+  if (!track || !thumb) return;
+
+  let rafId = 0;
+  let hideTimer = 0;
+  let dragging = false;
+  let dragOffset = 0;
+
+  function scrollToRatio(ratio) {
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const targetY = clamped * maxScroll;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(targetY, { immediate: true });
+    } else {
+      window.scrollTo(0, targetY);
+    }
+  }
+
+  function update() {
+    const docH = Math.max(window.innerHeight, document.documentElement.scrollHeight);
+    const trackH = Math.max(60, track.clientHeight);
+    const thumbH = Math.max(36, Math.min(trackH * 0.65, (trackH * window.innerHeight) / docH));
+    thumb.style.height = `${thumbH.toFixed(1)}px`;
+
+    const maxScroll = Math.max(1, docH - window.innerHeight);
+    const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const travel = Math.max(0, trackH - thumbH);
+    thumb.style.setProperty('--scroll-thumb-y', `${(pct * travel).toFixed(1)}px`);
+    rafId = 0;
+  }
+
+  function flashActive() {
+    track.classList.add('is-active');
+    clearTimeout(hideTimer);
+    if (!dragging) {
+      hideTimer = setTimeout(() => {
+        track.classList.remove('is-active');
+      }, 900);
+    }
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      flashActive();
+      if (!rafId) rafId = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+
+  thumb.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dragging = true;
+    track.classList.add('is-dragging', 'is-active');
+    clearTimeout(hideTimer);
+    const thumbRect = thumb.getBoundingClientRect();
+    dragOffset = e.clientY - thumbRect.top;
+    thumb.setPointerCapture?.(e.pointerId);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const trackRect = track.getBoundingClientRect();
+    const travel = Math.max(1, track.clientHeight - thumb.offsetHeight);
+    const y = e.clientY - trackRect.top - dragOffset;
+    scrollToRatio(y / travel);
+  });
+
+  const stopDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove('is-dragging');
+    flashActive();
+  };
+  window.addEventListener('pointerup', stopDrag);
+  window.addEventListener('pointercancel', stopDrag);
+
+  track.addEventListener('pointerdown', (e) => {
+    if (e.target === thumb) return;
+    const trackRect = track.getBoundingClientRect();
+    const thumbH = thumb.offsetHeight;
+    const travel = Math.max(1, track.clientHeight - thumbH);
+    const y = e.clientY - trackRect.top - thumbH / 2;
+    scrollToRatio(y / travel);
+    flashActive();
+  });
+
   window.addEventListener('resize', update);
   update();
 }

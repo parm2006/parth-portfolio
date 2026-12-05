@@ -6,8 +6,8 @@ Public portfolio website for `parthmohnot.dev`. The repository-root `README.md` 
 
 - **Build:** Vite (vanilla JavaScript + HTML + CSS)
 - **Motion & scroll:** GSAP (`ScrollTrigger`) and Lenis smooth scroll
-- **3D Solar System hero:** Three.js (orbitable 10-planet solar system with starfield and click-and-drag rotation; falls back to an inline SVG solar system when WebGL is unavailable or `prefers-reduced-motion` is enabled)
-- **Client-hosted Pilot demo:** `@mediapipe/tasks-vision` (`FaceLandmarker`) with self-hosted WASM in `public/mediapipe/wasm/`, warmed in the background on idle and activated on user click
+- **3D Solar System hero:** Three.js (Conduit as the central sun plus 9 procedurally textured planets from Mercury to Pluto with dotted orbital paths, twinkling starfield, and click-and-drag rotation; falls back to an inline SVG solar system when WebGL is unavailable or `prefers-reduced-motion` is enabled)
+- **Client-hosted Pilot demo:** `@mediapipe/tasks-vision` (`FaceLandmarker`) with self-hosted WASM and `face_landmarker.task` in `public/mediapipe/`, warmed in the background on idle and activated on user click
 - **Typography:** `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/jetbrains-mono`
 
 ## Running locally

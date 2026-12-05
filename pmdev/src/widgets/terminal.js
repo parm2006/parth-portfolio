@@ -6,6 +6,49 @@ const STOPWORDS = new Set([
   'was', 'what', 'when', 'where', 'which', 'who', 'why', 'with',
 ]);
 
+const SER_COMMAND_DOCS = [
+  { cmd: 'ser <question> [--hybrid] [--rerank]', desc: 'Ask/search using SER retrieval over project index', web: true },
+  { cmd: 'ser ask <question> | /ask', desc: 'Project index retrieval (local Ollama RAG on desktop)', web: true },
+  { cmd: 'ser search <query> | /search', desc: 'Keyword BM25 search over indexed items', web: true },
+  { cmd: 'ser stats | /stats', desc: 'Show indexed document & BM25 vocabulary metrics', web: true },
+  { cmd: 'ser help | --help | -h | /help', desc: 'Show this SER command table', web: true },
+  { cmd: '/exit, /quit', desc: 'Exit REPL (stays open in web terminal)', web: true },
+  { cmd: 'ser add <target> | /add', desc: 'Ingest file, folder, PDF, URL, or Wikipedia title', web: false },
+  { cmd: 'ser ingest-wiki <title> | /ingest-wiki', desc: 'Crawl and index a live Wikipedia article by title', web: false },
+  { cmd: 'ser download-dump | /download-dump', desc: 'Download Simple Wikipedia compressed dump (339 MB)', web: false },
+  { cmd: 'ser ingest-dump [N] | /ingest-dump', desc: 'Stream-ingest N articles from downloaded dump', web: false },
+  { cmd: 'ser transfer [c2l|l2c] [-y] [--keep-source]', desc: 'Transfer Qdrant database between Cloud & Local SSD', web: false },
+  { cmd: 'ser eval [k] | benchmark | /eval', desc: 'Run Hit Rate & latency evaluation benchmark', web: false },
+];
+
+const DESKTOP_ONLY_SER = new Set([
+  'add',
+  'ingest-wiki',
+  'download-dump',
+  'ingest-dump',
+  'transfer',
+  'eval',
+  'benchmark',
+]);
+
+const SER_FLAG_SET = new Set(['--hybrid', '-h', '--hyb', '--rerank', '-r', '--re-rank']);
+
+function formatConciseSummary(summary) {
+  const clean = (summary || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const sentences = clean.split(/(?<=[.!?])\s+/);
+  let out = sentences[0] || clean;
+  if (out.length < 60 && sentences.length > 1) {
+    const two = `${out} ${sentences[1]}`;
+    if (two.length <= 240) out = two;
+  }
+  if (out.length > 240) {
+    const cut = out.slice(0, 239).replace(/\s+\S*$/, '');
+    out = `${cut || out.slice(0, 239)}…`;
+  }
+  return out;
+}
+
 export function mount(el) {
   const log = el.querySelector('#terminal-log');
   const form = el.querySelector('#terminal-form');
@@ -14,11 +57,28 @@ export function mount(el) {
   if (!log || !form || !input) return;
 
   const projects = readProjectsFromDOM();
+  const serProj = projects.find((p) => p.id === 'simpleenglishrag');
+  const serRepoUrl = serProj?.repoUrl || 'https://github.com/parm2006/SimpleEnglishRag';
   const history = [];
   let historyIdx = -1;
   let userInteracted = false;
 
-  const commands = ['help', 'ls', 'open', 'whoami', 'now', 'timeline', 'featured', 'contact', 'clear', 'ser'];
+  const commands = [
+    'help',
+    'ls',
+    'open',
+    'whoami',
+    'now',
+    'timeline',
+    'featured',
+    'contact',
+    'clear',
+    'ser help',
+    'ser search',
+    'ser ask',
+    'ser stats',
+    'ser',
+  ];
 
   function appendLine(text, cls = 'term-entry-out', isHtml = false) {
     const div = document.createElement('div');
@@ -37,20 +97,37 @@ export function mount(el) {
       .filter((t) => t.length > 1 && !STOPWORDS.has(t));
   }
 
-  function runSerSearch(query) {
+  const docs = projects.map((p) => {
+    const text = `${p.name} ${p.category} ${p.summary}`;
+    const tokens = tokenize(text);
+    const counts = new Map();
+    tokens.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
+    return { proj: p, tokens, counts };
+  });
+
+  const vocab = new Set();
+  docs.forEach((d) => d.tokens.forEach((t) => vocab.add(t)));
+
+  function stripSerFlags(tokens) {
+    let hadFlags = false;
+    const kept = [];
+    tokens.forEach((t) => {
+      const low = t.toLowerCase();
+      if (SER_FLAG_SET.has(low) || t === '-H') {
+        hadFlags = true;
+      } else {
+        kept.push(t);
+      }
+    });
+    return { kept, hadFlags };
+  }
+
+  function runSerSearch(query, prefixLine = '') {
     const qTokens = tokenize(query);
     if (!qTokens.length) {
-      appendLine('Usage: ser <keywords> — example: ser rust autograd');
+      appendLine('Usage: ser <keywords> — example: ser rust autograd. Type "ser help" for all commands.');
       return;
     }
-
-    const docs = projects.map((p) => {
-      const text = `${p.name} ${p.category} ${p.summary}`;
-      const tokens = tokenize(text);
-      const counts = new Map();
-      tokens.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
-      return { proj: p, tokens, counts };
-    });
 
     const N = docs.length;
     const avgLen = docs.reduce((s, d) => s + d.tokens.length, 0) / Math.max(1, N);
@@ -86,17 +163,87 @@ export function mount(el) {
       .sort((a, b) => b.score - a.score);
 
     if (!scored.length) {
-      appendLine(`No matching project found for "${query}". Try "ls" to list all projects.`);
+      appendLine(`No matching project found for "${query}". Try "ls" to list all projects or "ser help" for commands.`);
       return;
     }
 
-    const top = scored.slice(0, 3);
-    const lines = top.map((item, i) => {
+    const top = scored.slice(0, 2);
+    const blocks = top.map((item) => {
       const target = item.proj.featuredId || item.proj.domId;
-      const snippet = item.proj.summary.slice(0, 118) + (item.proj.summary.length > 118 ? '...' : '');
-      return `${i + 1}. <a href="#${target}">${escapeHtml(item.proj.name)}</a> (${escapeHtml(item.proj.category)}, score ${item.score.toFixed(2)}) — ${escapeHtml(snippet)}`;
+      const summaryLine = formatConciseSummary(item.proj.summary);
+      return `<a href="#${target}">${escapeHtml(item.proj.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.proj.category)}</span>\n${escapeHtml(summaryLine)}`;
     });
-    appendLine(lines.join('\n'), 'term-entry-out', true);
+
+    const outputHtml = prefixLine
+      ? `<span class="term-entry-note">${escapeHtml(prefixLine)}</span>\n${blocks.join('\n')}`
+      : blocks.join('\n');
+    appendLine(outputHtml, 'term-entry-out', true);
+  }
+
+  function printSerHelp() {
+    const rows = SER_COMMAND_DOCS.map(
+      (c) =>
+        `<span class="term-help-cmd">${escapeHtml(c.cmd)}</span><span class="term-help-desc">${escapeHtml(c.desc)}</span><span class="term-help-badge ${c.web ? 'is-web' : 'is-desktop'}">${c.web ? 'web ✓' : 'desktop only'}</span>`,
+    ).join('');
+    const html = `SER commands (website + desktop CLI):<div class="term-help-grid">${rows}</div><span class="term-entry-note">Full desktop CLI &amp; MCP server: <a href="${escapeHtml(serRepoUrl)}" target="_blank" rel="noopener noreferrer">github.com/parm2006/SimpleEnglishRag ↗</a></span>`;
+    appendLine(html, 'term-entry-out', true);
+  }
+
+  function handleSerSubcommand(tokens) {
+    if (!tokens.length) {
+      appendLine('Usage: ser <query> — example: ser rust autograd. Type "ser help" for all commands.');
+      return;
+    }
+
+    const firstRaw = tokens[0].toLowerCase();
+    const firstNorm = firstRaw.replace(/^--?/, '');
+
+    if (firstRaw === 'help' || firstRaw === '--help' || firstRaw === '-h') {
+      printSerHelp();
+      return;
+    }
+
+    if (firstNorm === 'stats') {
+      const featCount = projects.filter((p) => p.featuredId).length;
+      const otherCount = projects.length - featCount;
+      appendLine(
+        `SER website index: ${projects.length} projects indexed (${featCount} featured builds, ${otherCount} more projects) · ${vocab.size} unique BM25 terms.`,
+      );
+      return;
+    }
+
+    if (DESKTOP_ONLY_SER.has(firstNorm)) {
+      const html = `<code>ser ${escapeHtml(firstNorm)}</code> runs in the desktop CLI only — not enabled in the website version. <a href="${escapeHtml(serRepoUrl)}" target="_blank" rel="noopener noreferrer">SimpleEnglishRag on GitHub ↗</a>`;
+      appendLine(html, 'term-entry-out', true);
+      return;
+    }
+
+    if (firstNorm === 'ask' || firstNorm === 'search') {
+      const { kept, hadFlags } = stripSerFlags(tokens.slice(1));
+      const query = kept.join(' ');
+      if (!query) {
+        appendLine(`Usage: ser ${firstNorm} <query>`);
+        return;
+      }
+      const prefix =
+        firstNorm === 'ask' ? "Answer from Parth's project index (no LLM on the web version):" : '';
+      runSerSearch(query, prefix);
+      if (hadFlags) {
+        appendLine('<span class="term-entry-note">flags ignored in the website version</span>', 'term-entry-out', true);
+      }
+      return;
+    }
+
+    const { kept, hadFlags } = stripSerFlags(tokens);
+    const query = kept.join(' ');
+    if (!query) {
+      appendLine('Usage: ser <query> — example: ser rust autograd. Type "ser help" for all commands.');
+      return;
+    }
+    runSerSearch(query);
+    if (hadFlags) {
+      appendLine('<span class="term-entry-note">flags ignored in the website version</span>', 'term-entry-out', true);
+    }
   }
 
   function findProjectFuzzy(query) {
@@ -129,6 +276,7 @@ export function mount(el) {
             '  ls              list projects',
             '  open <name>     scroll to a project (e.g. open conduit)',
             '  ser <query>     search Parth\'s projects with SER',
+            '  ser help        list all SER CLI commands (web & desktop)',
             '  featured        list featured interactive builds',
             '  now             current research & teaching',
             '  timeline        experience timeline',
@@ -159,8 +307,7 @@ export function mount(el) {
         }
         const target = match.domId;
         scrollToTarget(target);
-        const extra = match.featuredId ? ` · <a href="#${match.featuredId}">Jump to interactive widget ↑</a>` : '';
-        appendLine(`Scrolled to <a href="#${target}">${escapeHtml(match.name)}</a>${extra}`, 'term-entry-out', true);
+        appendLine(`Scrolled to <a href="#${target}">${escapeHtml(match.name)}</a>`, 'term-entry-out', true);
         break;
       }
 
@@ -204,11 +351,32 @@ export function mount(el) {
         break;
 
       case 'ser':
-        runSerSearch(arg);
+        handleSerSubcommand(rest);
+        break;
+
+      case '/exit':
+      case '/quit':
+      case 'exit':
+      case 'quit':
+        appendLine('Nothing to exit — this is the website version of SER.');
+        break;
+
+      case '/help':
+      case '/stats':
+      case '/ask':
+      case '/search':
+      case '/add':
+      case '/eval':
+      case '/benchmark':
+      case '/ingest-wiki':
+      case '/download-dump':
+      case '/ingest-dump':
+      case '/transfer':
+        handleSerSubcommand([cmd.slice(1), ...rest]);
         break;
 
       default:
-        appendLine(`Unknown command "${cmd}". Type "help" for commands.`);
+        appendLine(`Unknown command "${cmd}". Type "help" or "ser help" for commands.`);
     }
   }
 
@@ -239,15 +407,19 @@ export function mount(el) {
       }
     } else if (e.key === 'Tab') {
       e.preventDefault();
+      const lower = input.value.toLowerCase();
       const parts = input.value.split(/\s+/);
-      if (parts.length <= 1) {
-        const q = (parts[0] || '').toLowerCase();
-        const hit = commands.find((c) => c.startsWith(q));
-        if (hit) input.value = hit + (hit === 'open' || hit === 'ser' ? ' ' : '');
-      } else if (parts[0].toLowerCase() === 'open') {
+      if (parts[0].toLowerCase() === 'open' && parts.length > 1) {
         const q = parts.slice(1).join(' ').toLowerCase();
         const hit = projects.find((p) => p.name.toLowerCase().startsWith(q) || p.id.toLowerCase().startsWith(q));
         if (hit) input.value = `open ${hit.id}`;
+      } else if (lower.startsWith('ser ') && parts.length <= 2) {
+        const hit = commands.find((c) => c.startsWith(lower));
+        if (hit) input.value = hit + (hit === 'ser search' || hit === 'ser ask' ? ' ' : '');
+      } else if (parts.length <= 1) {
+        const q = (parts[0] || '').toLowerCase();
+        const hit = commands.find((c) => c.startsWith(q));
+        if (hit) input.value = hit + (hit === 'open' || hit === 'ser' ? ' ' : '');
       }
     }
   });
@@ -260,6 +432,11 @@ export function mount(el) {
       runCommand(cmd);
     });
   });
+
+  window.__serRun = (cmd) => {
+    userInteracted = true;
+    runCommand(cmd);
+  };
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced) {

@@ -1,15 +1,22 @@
 export function readProjectsFromDOM() {
-  return [...document.querySelectorAll('[data-project]')].map((el) => ({
-    id: el.dataset.project,
-    domId: el.id || `project-${el.dataset.project}`,
-    name: el.dataset.name || el.querySelector('h3')?.textContent?.trim() || el.dataset.project,
-    category: el.dataset.category || 'Other',
-    color: el.dataset.color || '#5AC8FA',
-    featuredId: el.dataset.featured || '',
-    summary: el.querySelector('.project-summary')?.textContent?.trim() || '',
-    repoUrl: el.querySelector('a[href*="github.com"]')?.href || '',
-    el,
-  }));
+  const tpl = document.getElementById('featured-project-data');
+  const featuredEls = tpl ? [...tpl.content.querySelectorAll('[data-project]')] : [];
+  const liveEls = [...document.querySelectorAll('[data-project]')];
+  return [...featuredEls, ...liveEls].map((el) => {
+    const featuredId = el.dataset.featured || '';
+    const domId = featuredId || el.id || `project-${el.dataset.project}`;
+    return {
+      id: el.dataset.project,
+      domId,
+      name: el.dataset.name || el.querySelector('h3')?.textContent?.trim() || el.dataset.project,
+      category: el.dataset.category || 'Other',
+      color: el.dataset.color || '#5AC8FA',
+      featuredId,
+      summary: el.querySelector('.project-summary')?.textContent?.trim() || '',
+      repoUrl: el.querySelector('a[href*="github.com"]')?.href || '',
+      el,
+    };
+  });
 }
 
 export function getNavOffset() {

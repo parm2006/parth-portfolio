@@ -25,7 +25,7 @@ const STOPWORDS = new Set([
   'this', 'to', 'via', 'was', 'what', 'when', 'where', 'which', 'while', 'who', 'why', 'with',
 ]);
 
-const VEC_DIM = 256;
+const VEC_DIM = 1024;
 
 function tokenize(str) {
   return str
@@ -126,6 +126,7 @@ export function mount(el) {
         background: rgba(255,255,255,0.045);
         color: #F5F2EB;
       }
+      .ser-row.is-empty { color: #A7A3B8; font-style: italic; }
       .ser-row span:last-child { font-family: var(--font-mono); font-size: 0.72rem; color: #C8C4D8; flex: none; }
       .ser-fused {
         padding: 12px;
@@ -209,15 +210,15 @@ export function mount(el) {
       })
       .sort((a, b) => b.score - a.score);
 
-    denseList.innerHTML = denseRanked
-      .slice(0, 4)
-      .map((r, i) => `<li class="ser-row"><span>${i + 1}. ${r.doc.title}</span><span>${r.score.toFixed(2)}</span></li>`)
-      .join('');
+    const denseHits = denseRanked.filter((r) => r.score >= 0.15).slice(0, 4);
+    denseList.innerHTML = denseHits.length
+      ? denseHits.map((r, i) => `<li class="ser-row"><span>${i + 1}. ${r.doc.title}</span><span>${r.score.toFixed(2)}</span></li>`).join('')
+      : '<li class="ser-row is-empty"><span>No semantic match</span><span>—</span></li>';
 
-    bm25List.innerHTML = bm25Ranked
-      .slice(0, 4)
-      .map((r, i) => `<li class="ser-row"><span>${i + 1}. ${r.doc.title}</span><span>${r.score.toFixed(2)}</span></li>`)
-      .join('');
+    const bm25Hits = bm25Ranked.filter((r) => r.score > 0).slice(0, 4);
+    bm25List.innerHTML = bm25Hits.length
+      ? bm25Hits.map((r, i) => `<li class="ser-row"><span>${i + 1}. ${r.doc.title}</span><span>${r.score.toFixed(2)}</span></li>`).join('')
+      : '<li class="ser-row is-empty"><span>No keyword matches</span><span>—</span></li>';
 
     const bestBm25 = bm25Ranked[0]?.score || 0;
     const bestDense = denseRanked[0]?.score || 0;

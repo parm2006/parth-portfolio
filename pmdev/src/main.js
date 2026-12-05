@@ -27,59 +27,100 @@ function scheduleIdle(cb, timeout = 2000) {
   }
 }
 
-function mountWidgetsLazily() {
+function finishPreloader(preloaderEl, counterEl, fillEl, startLenis = true) {
+  if (window.__preloaderDone) return;
+  window.__preloaderDone = true;
+  if (counterEl) counterEl.textContent = '100';
+  if (fillEl) fillEl.style.transform = 'scaleX(1)';
+  window.dispatchEvent(new CustomEvent('preloader:done'));
+  if (startLenis) window.__lenis?.start();
+
+  if (!preloaderEl) return;
+  preloaderEl.classList.add('is-leaving');
+  setTimeout(() => {
+    preloaderEl.remove();
+  }, 720);
+}
+
+function mountAllWidgetsEagerly() {
   const nodes = [...document.querySelectorAll('[data-widget]')];
-  if (!nodes.length) return;
+  const preloaderEl = document.getElementById('preloader');
+  const counterEl = document.getElementById('preloader-counter');
+  const fillEl = document.getElementById('preloader-bar-fill');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skipCurtain = prefersReduced || (navigator.webdriver && !window.__forcePreloader);
+
+  let targetPct = 8;
+  let displayPct = 0;
+
+  const setTarget = (pct) => {
+    targetPct = Math.max(targetPct, Math.min(100, pct));
+  };
+
+  if (skipCurtain) {
+    preloaderEl?.remove();
+    window.__preloaderDone = true;
+    window.dispatchEvent(new CustomEvent('preloader:done'));
+  } else {
+    window.__lenis?.stop();
+    const tick = () => {
+      if (window.__preloaderDone) return;
+      displayPct += (targetPct - displayPct) * 0.22;
+      const shown = Math.min(99, Math.round(displayPct));
+      if (counterEl) counterEl.textContent = String(shown).padStart(3, '0');
+      if (fillEl) fillEl.style.transform = `scaleX(${(shown / 100).toFixed(3)})`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  let doneCount = 0;
+  const totalWidgets = Math.max(1, nodes.length);
 
   const mountOne = async (el) => {
     if (el.dataset.mounted) return;
     const key = el.dataset.widget;
     const loader = widgetLoaders[key];
-    if (!loader) return;
+    if (!loader) {
+      el.removeAttribute('data-loading');
+      return;
+    }
     el.dataset.mounted = '1';
     try {
       const mod = await loader();
       if (typeof mod.mount === 'function') {
-        mod.mount(el);
+        await mod.mount(el);
       }
     } catch (err) {
       console.error(`Failed to mount widget "${key}":`, err);
+    } finally {
+      el.removeAttribute('data-loading');
+      doneCount += 1;
+      setTarget(15 + (doneCount / totalWidgets) * 70);
     }
   };
 
-  // Mount hero3d immediately so above-the-fold solar system renders right away
-  const heroStage = nodes.find((el) => el.dataset.widget === 'hero3d');
-  if (heroStage) mountOne(heroStage);
+  const widgetsDone = Promise.allSettled(nodes.map(mountOne));
+  const fontsDone = (document.fonts?.ready || Promise.resolve()).then(() => setTarget(targetPct + 10));
+  const pageLoaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  }).then(() => setTarget(targetPct + 15));
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            observer.unobserve(entry.target);
-            mountOne(entry.target);
-          }
-        });
-      },
-      { rootMargin: '250px 0px' },
-    );
-    nodes.forEach((el) => observer.observe(el));
+  if (!skipCurtain) {
+    const hardCap = setTimeout(() => {
+      finishPreloader(preloaderEl, counterEl, fillEl, true);
+    }, 2500);
 
-    // Pre-mount remaining lightweight widgets during idle so jumps render immediately
-    scheduleIdle(() => {
-      nodes.forEach((el) => {
-        if (!el.dataset.mounted && el.dataset.widget !== 'hero3d') {
-          observer.unobserve(el);
-          mountOne(el);
-        }
-      });
-    }, 1800);
-  } else {
-    nodes.forEach(mountOne);
+    Promise.all([widgetsDone, fontsDone, pageLoaded]).then(() => {
+      clearTimeout(hardCap);
+      finishPreloader(preloaderEl, counterEl, fillEl, true);
+    });
   }
 }
 
-// Background-warm MediaPipe vision WASM + model on idle without delaying first paint
+// Background-warm MediaPipe vision WASM + face_landmarker.task on idle without delaying first paint
 function warmPilotAssetsOnIdle() {
   if (navigator.webdriver) return; // keep headless verification deterministic
   window.addEventListener(
@@ -87,14 +128,10 @@ function warmPilotAssetsOnIdle() {
     () => {
       scheduleIdle(async () => {
         try {
-          await import('@mediapipe/tasks-vision');
-          fetch('/mediapipe/wasm/vision_wasm_internal.js', { cache: 'force-cache' }).catch(() => {});
-          fetch(
-            'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
-            { mode: 'cors', cache: 'force-cache' },
-          ).catch(() => {});
-        } catch {
-          // Ignore background prefetch errors
+          const mod = await import('./pilot-engine.js');
+          await mod.warmPilot();
+        } catch (err) {
+          console.warn('Pilot background preload deferred:', err?.message || err);
         }
       }, 2500);
     },
@@ -105,5 +142,5 @@ function warmPilotAssetsOnIdle() {
 initNavigation();
 initMotion();
 initCommandPalette();
-mountWidgetsLazily();
+mountAllWidgetsEagerly();
 warmPilotAssetsOnIdle();

@@ -1,3 +1,7 @@
+import { getLandmarker, warmPilot } from '../pilot-engine.js';
+
+const MIRROR_X = -1;
+
 export function mount(el) {
   const noteEl = el.querySelector('.w-note');
 
@@ -8,7 +12,7 @@ export function mount(el) {
       .pilot-widget { display: flex; flex-direction: column; gap: 12px; }
       .pilot-arena {
         position: relative;
-        height: 270px;
+        height: 400px;
         border-radius: 12px;
         border: 1px solid rgba(198,244,50,0.3);
         background: radial-gradient(circle at 20% 20%, rgba(198,244,50,0.12), transparent 55%), #090C18;
@@ -18,13 +22,13 @@ export function mount(el) {
       }
       .pilot-target {
         position: absolute;
-        padding: 9px 14px;
+        padding: 10px 15px;
         border-radius: 8px;
         border: 1px solid rgba(245,242,235,0.24);
         background: rgba(255,255,255,0.06);
         color: #F5F2EB;
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         font-weight: 600;
         transition: border-color .15s, background-color .15s, transform .15s;
       }
@@ -35,15 +39,15 @@ export function mount(el) {
       }
       .pilot-drag-card {
         position: absolute;
-        width: 170px;
-        padding: 11px 13px;
+        width: 196px;
+        padding: 13px 15px;
         border-radius: 10px;
         border: 1.5px dashed #5AC8FA;
         background: rgba(90,200,250,0.12);
         color: #F5F2EB;
         font-family: var(--font-mono);
-        font-size: 0.75rem;
-        line-height: 1.4;
+        font-size: 0.78rem;
+        line-height: 1.45;
       }
       .pilot-drag-card.is-dragging {
         border-style: solid;
@@ -52,11 +56,11 @@ export function mount(el) {
       }
       .pilot-pip {
         position: absolute;
-        right: 12px;
-        bottom: 12px;
-        width: 112px;
-        height: 84px;
-        border-radius: 8px;
+        right: 14px;
+        bottom: 14px;
+        width: 150px;
+        height: 112px;
+        border-radius: 10px;
         border: 1px solid rgba(245,242,235,0.24);
         background: #05060C;
         overflow: hidden;
@@ -71,9 +75,9 @@ export function mount(el) {
       }
       .pilot-cursor {
         position: absolute;
-        width: 22px;
-        height: 22px;
-        margin: -11px 0 0 -11px;
+        width: 24px;
+        height: 24px;
+        margin: -12px 0 0 -12px;
         border-radius: 50%;
         border: 2px solid #C6F432;
         background: rgba(198,244,50,0.22);
@@ -108,13 +112,17 @@ export function mount(el) {
       }
       .pilot-fallback-recenter { display: none; }
       .pilot-fallback-recenter.is-shown { display: inline-flex; }
+      @media (max-width: 560px) {
+        .pilot-arena { height: 300px; }
+        .pilot-pip { width: 112px; height: 84px; }
+      }
     </style>
 
     <div class="pilot-arena" role="application" aria-label="Pilot in-browser head-tracking and wink demo">
-      <button type="button" class="pilot-target" data-role="a" style="left:16px;top:16px;">Target A (0)</button>
-      <button type="button" class="pilot-target" data-role="b" style="left:16px;top:76px;">Target B (0)</button>
-      <button type="button" class="pilot-target" data-role="c" style="left:16px;bottom:16px;">Target C (0)</button>
-      <div class="pilot-drag-card" style="left:210px;top:64px;">Hold right eye closed (~0.5s) over me &amp; move head to drag</div>
+      <button type="button" class="pilot-target" data-role="a" style="left:22px;top:24px;">Target A (0)</button>
+      <button type="button" class="pilot-target" data-role="b" style="left:22px;top:42%;">Target B (0)</button>
+      <button type="button" class="pilot-target" data-role="c" style="left:22px;bottom:24px;">Target C (0)</button>
+      <div class="pilot-drag-card" style="right:28px;top:36px;">Hold right eye closed (~0.5s) over me &amp; move head to drag</div>
       <div class="pilot-pip">
         <video playsinline muted autoplay></video>
       </div>
@@ -126,7 +134,7 @@ export function mount(el) {
         <button type="button" class="w-btn is-active" data-pilot-toggle>Start Camera Demo</button>
         <button type="button" class="w-btn pilot-fallback-recenter" data-pilot-recenter>Recenter</button>
       </div>
-      <span class="pilot-voice-badge" data-pilot-status>Camera off — click Start Camera Demo</span>
+      <span class="pilot-voice-badge" data-pilot-status>Loading tracker…</span>
     </div>
   `;
 
@@ -150,8 +158,8 @@ export function mount(el) {
   let recognition = null;
   let rafId = 0;
   let isVisible = true;
+  let trackerReady = false;
 
-  // Neutral default calibration + state mirroring pilot.py
   let centerYaw = 0;
   let centerPitch = 0;
   let lastRawYaw = 0;
@@ -175,6 +183,20 @@ export function mount(el) {
     statusEl.textContent = msg;
   }
 
+  // Track background warm-up status without touching camera/mic
+  if (!navigator.webdriver) {
+    warmPilot()
+      .then(() => {
+        trackerReady = true;
+        if (!running) setStatus('Tracker ready — click Start Camera Demo');
+      })
+      .catch(() => {
+        if (!running) setStatus('Camera off — click Start Camera Demo');
+      });
+  } else {
+    setStatus('Camera off — click Start Camera Demo');
+  }
+
   function clickTargetAt(normX, normY) {
     const ar = arena.getBoundingClientRect();
     const cx = ar.left + normX * ar.width;
@@ -194,7 +216,6 @@ export function mount(el) {
     return false;
   }
 
-  // Allow clicking targets normally when inspecting with a mouse
   targets.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.role;
@@ -243,7 +264,7 @@ export function mount(el) {
       };
       recognition.onend = () => {
         if (running) {
-          try { recognition.start(); } catch { /* ignore restart errors */ }
+          try { recognition.start(); } catch { /* ignore */ }
         }
       };
       recognition.start();
@@ -255,7 +276,6 @@ export function mount(el) {
   }
 
   function extractHeadAngles(res) {
-    // Prefer facial transformation matrix when available, else nose landmark relative to eye midpoint
     const mat = res.facialTransformationMatrixes?.[0]?.data;
     if (mat && mat.length >= 16) {
       const yaw = Math.atan2(mat[8], mat[10]);
@@ -296,7 +316,6 @@ export function mount(el) {
     const bl = bs.eyeBlinkLeft ?? 0;
     const br = bs.eyeBlinkRight ?? 0;
 
-    // 1. Sustained right-eye closure (~0.5s) -> drag WITHOUT freezing head movement
     if (dragging) {
       if (br < 0.32) {
         rightOpenFrames += 1;
@@ -326,8 +345,7 @@ export function mount(el) {
             rightOpenFrames = 0;
             dragCardOffsetX = cx - dr.left;
             dragCardOffsetY = cy - dr.top;
-            // Pin prediction offset at drag onset so squinting causes zero jump
-            const rawTargetX = Math.max(0.03, Math.min(0.97, 0.5 + (lastRawYaw - centerYaw) * 2.2));
+            const rawTargetX = Math.max(0.03, Math.min(0.97, 0.5 + MIRROR_X * (lastRawYaw - centerYaw) * 2.2));
             const rawTargetY = Math.max(0.05, Math.min(0.95, 0.5 + (lastRawPitch - centerPitch) * 2.4));
             dragPoseBiasX = curX - rawTargetX;
             dragPoseBiasY = curY - rawTargetY;
@@ -341,7 +359,6 @@ export function mount(el) {
       }
     }
 
-    // 2. Left-eye wink -> brief aim freeze + single click (suppressed during drag)
     if (!dragging) {
       const leftCond = bl >= 0.50 && br <= 0.40 && (bl - br) >= 0.20;
       if (leftCond) {
@@ -359,10 +376,15 @@ export function mount(el) {
       }
     }
 
-    // 3. Head movement updates cursor (phase-aware: frozen briefly on left wink, NEVER frozen during drag!)
     if (dragging || now >= freezeUntil) {
-      const targetX = Math.max(0.03, Math.min(0.97, 0.5 + (lastRawYaw - centerYaw) * 2.2 + (dragging ? dragPoseBiasX : 0)));
-      const targetY = Math.max(0.05, Math.min(0.95, 0.5 + (lastRawPitch - centerPitch) * 2.4 + (dragging ? dragPoseBiasY : 0)));
+      const targetX = Math.max(
+        0.03,
+        Math.min(0.97, 0.5 + MIRROR_X * (lastRawYaw - centerYaw) * 2.2 + (dragging ? dragPoseBiasX : 0)),
+      );
+      const targetY = Math.max(
+        0.05,
+        Math.min(0.95, 0.5 + (lastRawPitch - centerPitch) * 2.4 + (dragging ? dragPoseBiasY : 0)),
+      );
       curX += (targetX - curX) * 0.24;
       curY += (targetY - curY) * 0.24;
       cursorEl.style.left = `${(curX * 100).toFixed(1)}%`;
@@ -380,21 +402,10 @@ export function mount(el) {
 
   async function startDemo() {
     toggleBtn.disabled = true;
-    setStatus('Loading MediaPipe face tracker...');
+    setStatus(trackerReady ? 'Starting camera…' : 'Loading tracker…');
     try {
-      const vision = await import('@mediapipe/tasks-vision');
-      const fileset = await vision.FilesetResolver.forVisionTasks('/mediapipe/wasm');
-      landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
-        baseOptions: {
-          modelAssetPath:
-            'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
-          delegate: 'GPU',
-        },
-        runningMode: 'VIDEO',
-        numFaces: 1,
-        outputFaceBlendshapes: true,
-        outputFacialTransformationMatrixes: true,
-      });
+      landmarker = await getLandmarker();
+      trackerReady = true;
 
       stream = await navigator.mediaDevices.getUserMedia({
         video: { width: { ideal: 480 }, height: { ideal: 360 }, facingMode: 'user' },
@@ -439,7 +450,7 @@ export function mount(el) {
     pip.classList.remove('is-live');
     recenterFallbackBtn?.classList.remove('is-shown');
     toggleBtn.textContent = 'Start Camera Demo';
-    setStatus('Camera off — click Start Camera Demo');
+    setStatus(trackerReady ? 'Tracker ready — click Start Camera Demo' : 'Camera off — click Start Camera Demo');
   }
 
   toggleBtn?.addEventListener('click', () => {

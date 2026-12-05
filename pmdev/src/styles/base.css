@@ -8,6 +8,29 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.palette-list,
+.terminal-log {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 242, 235, 0.25) transparent;
+}
+
+.palette-list::-webkit-scrollbar,
+.terminal-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.palette-list::-webkit-scrollbar-thumb,
+.terminal-log::-webkit-scrollbar-thumb {
+  background: rgba(245, 242, 235, 0.25);
+  border-radius: 999px;
 }
 
 html.lenis,

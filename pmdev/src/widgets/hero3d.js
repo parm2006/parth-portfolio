@@ -9,6 +9,131 @@ function hasWebGL() {
   }
 }
 
+const PLANET_SPEC = [
+  { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
+  { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
+  { id: 'pilot', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
+  { id: 'terraria-pixel-converter', planet: 'Mars', radius: 0.11, orbit: 2.20, kind: 'mars', color: '#E26346', speed: 0.0026 },
+  { id: 'simpleenglishrag', planet: 'Jupiter', radius: 0.29, orbit: 2.78, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
+  { id: 'neuralnetworksrust', planet: 'Saturn', radius: 0.25, orbit: 3.45, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
+  { id: 'windirstat-companion', planet: 'Uranus', radius: 0.18, orbit: 4.08, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
+  { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.62, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
+  { id: 'ideaqueue', planet: 'Pluto', radius: 0.07, orbit: 5.08, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
+];
+
+function makePlanetTexture(THREE, kind) {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+
+  switch (kind) {
+    case 'earth': {
+      ctx.fillStyle = '#1E5BB8';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = '#48A95A';
+      [
+        [24, 24, 16, 10],
+        [58, 18, 22, 13],
+        [92, 34, 18, 12],
+        [40, 44, 12, 8],
+      ].forEach(([x, y, rx, ry]) => {
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = 'rgba(255,255,255,0.42)';
+      ctx.fillRect(0, 0, 128, 5);
+      ctx.fillRect(0, 59, 128, 5);
+      break;
+    }
+    case 'mars': {
+      ctx.fillStyle = '#C94D30';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = '#9E331B';
+      ctx.beginPath();
+      ctx.ellipse(46, 30, 22, 11, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(98, 42, 16, 9, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,235,220,0.5)';
+      ctx.fillRect(0, 0, 128, 4);
+      break;
+    }
+    case 'jupiter': {
+      const bands = ['#D8AE84', '#F0DEC4', '#B9784F', '#E6C9A5', '#C88B5E', '#EDD9BE', '#B6754B'];
+      bands.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(0, i * 9.5, 128, 10);
+      });
+      ctx.fillStyle = '#C64830';
+      ctx.beginPath();
+      ctx.ellipse(82, 40, 11, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'saturn': {
+      const bands = ['#DFC484', '#F1DFB4', '#CBB06E', '#EAD49D', '#D8BC7A'];
+      bands.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(0, i * 13, 128, 14);
+      });
+      break;
+    }
+    case 'uranus': {
+      ctx.fillStyle = '#89E5EC';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.fillRect(0, 22, 128, 8);
+      ctx.fillRect(0, 40, 128, 6);
+      break;
+    }
+    case 'neptune': {
+      ctx.fillStyle = '#2B57D4';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = '#1D3FA8';
+      ctx.fillRect(0, 16, 128, 10);
+      ctx.fillStyle = 'rgba(180,215,255,0.35)';
+      ctx.beginPath();
+      ctx.ellipse(54, 38, 12, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'venus': {
+      ctx.fillStyle = '#E8CC7D';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = '#F5E4AE';
+      ctx.fillRect(0, 14, 128, 14);
+      ctx.fillRect(0, 42, 128, 10);
+      break;
+    }
+    case 'mercury': {
+      ctx.fillStyle = '#9C9BA3';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = '#75747C';
+      [[22, 20, 6], [64, 34, 8], [96, 18, 5], [44, 48, 7], [110, 44, 5]].forEach(([x, y, r]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      break;
+    }
+    default: {
+      // Pluto
+      ctx.fillStyle = '#C9B8A6';
+      ctx.fillRect(0, 0, 128, 64);
+      ctx.fillStyle = '#E6D8C8';
+      ctx.beginPath();
+      ctx.ellipse(68, 34, 18, 13, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export async function mount(el) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tooltip = el.querySelector('#hero-node-tooltip');
@@ -22,6 +147,7 @@ export async function mount(el) {
   }
 
   const THREE = await import('three');
+  const projectMap = new Map(projects.map((p) => [p.id, p]));
 
   const container = document.createElement('div');
   container.className = 'hero-stage-canvas';
@@ -32,7 +158,7 @@ export async function mount(el) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 160);
-  camera.position.set(0, 2.9, 9.2);
+  camera.position.set(0, 3.4, 11.2);
   camera.lookAt(0, 0, 0);
 
   let renderer;
@@ -62,7 +188,7 @@ export async function mount(el) {
   ];
 
   for (let i = 0; i < starCount; i++) {
-    const r = 14 + Math.random() * 28;
+    const r = 16 + Math.random() * 28;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
     starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -73,6 +199,7 @@ export async function mount(el) {
     starCol[i * 3 + 1] = c.g;
     starCol[i * 3 + 2] = c.b;
   }
+
   const starTexCanvas = document.createElement('canvas');
   starTexCanvas.width = 32;
   starTexCanvas.height = 32;
@@ -93,27 +220,34 @@ export async function mount(el) {
     vertexColors: true,
     transparent: true,
     depthWrite: false,
-    opacity: 0.9,
+    opacity: 0.88,
   });
   const stars = new THREE.Points(starGeo, starMat);
   scene.add(stars);
 
   // Orbitable solar system root
   const solarSystem = new THREE.Group();
-  solarSystem.rotation.x = 0.24;
-  solarSystem.rotation.z = -0.08;
+  solarSystem.rotation.x = 0.26;
+  solarSystem.rotation.z = -0.07;
   scene.add(solarSystem);
 
-  const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-  const sunLight = new THREE.PointLight(0xffd27a, 3.2, 40, 1.1);
-  const rimLight = new THREE.DirectionalLight(0x5ac8fa, 0.65);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.52);
+  const sunLight = new THREE.PointLight(0xffd27a, 3.6, 45, 1.0);
+  const rimLight = new THREE.DirectionalLight(0x5ac8fa, 0.55);
   rimLight.position.set(-5, 4, -5);
   scene.add(ambient, sunLight, rimLight);
 
-  // Central Sun + Glow
-  const sunGeo = new THREE.SphereGeometry(0.56, 32, 32);
+  // Central Sun = Conduit
+  const conduitProj = projectMap.get('conduit') || { id: 'conduit', name: 'Conduit', category: 'Systems', domId: 'project-conduit', featuredId: 'scene-conduit' };
+  const sunGeo = new THREE.SphereGeometry(0.58, 32, 32);
   const sunMat = new THREE.MeshBasicMaterial({ color: 0xffc857 });
   const sunMesh = new THREE.Mesh(sunGeo, sunMat);
+  sunMesh.userData = {
+    isSun: true,
+    proj: conduitProj,
+    tooltipHtml: `<strong style="color:#FFC857">Conduit</strong> · Systems (the sun)`,
+    target: 'scene-conduit',
+  };
   solarSystem.add(sunMesh);
 
   const glowCanvas = document.createElement('canvas');
@@ -130,74 +264,96 @@ export async function mount(el) {
   const glowSprite = new THREE.Sprite(
     new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }),
   );
-  glowSprite.scale.set(3.2, 3.2, 1);
+  glowSprite.scale.set(3.1, 3.1, 1);
   sunMesh.add(glowSprite);
 
-  // 10 Project Planets on tilted orbital tracks
+  // 9 Planets (Mercury -> Pluto) with dotted neutral orbital lines and procedural CanvasTextures
   const planetMeshes = [];
   const planetOrbits = [];
+  const orbitDashMat = new THREE.LineDashedMaterial({
+    color: 0xf5f2eb,
+    dashSize: 0.06,
+    gapSize: 0.1,
+    transparent: true,
+    opacity: 0.13,
+  });
 
-  projects.forEach((proj, idx) => {
-    const isFeatured = !!proj.featuredId;
-    const orbitRadius = 1.15 + idx * 0.34;
-    const tiltX = ((idx % 3) - 1) * 0.08;
-    const tiltZ = (((idx + 1) % 3) - 1) * 0.06;
+  PLANET_SPEC.forEach((spec, idx) => {
+    const proj = projectMap.get(spec.id);
+    if (!proj) return;
+
+    const tiltX = ((idx % 3) - 1) * 0.05;
+    const tiltZ = (((idx + 1) % 3) - 1) * 0.04;
 
     const orbitGroup = new THREE.Group();
     orbitGroup.rotation.set(tiltX, 0, tiltZ);
     solarSystem.add(orbitGroup);
 
-    // Orbital ring path
-    const segments = 72;
+    // Dotted orbital path
+    const segments = 96;
     const ringPts = [];
-    for (let s = 0; s < segments; s++) {
+    for (let s = 0; s <= segments; s++) {
       const a = (s / segments) * Math.PI * 2;
-      ringPts.push(new THREE.Vector3(Math.cos(a) * orbitRadius, 0, Math.sin(a) * orbitRadius));
+      ringPts.push(new THREE.Vector3(Math.cos(a) * spec.orbit, 0, Math.sin(a) * spec.orbit));
     }
     const orbitGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
-    const orbitMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color(proj.color),
-      transparent: true,
-      opacity: isFeatured ? 0.28 : 0.14,
-    });
-    orbitGroup.add(new THREE.LineLoop(orbitGeo, orbitMat));
+    const orbitLine = new THREE.Line(orbitGeo, orbitDashMat);
+    orbitLine.computeLineDistances();
+    orbitGroup.add(orbitLine);
 
-    // Planet sphere
-    const radius = isFeatured ? 0.22 : 0.145;
-    const planetGeo = new THREE.SphereGeometry(radius, 24, 24);
+    // Planet sphere with procedural texture
+    const planetGeo = new THREE.SphereGeometry(spec.radius, 24, 24);
     const planetMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(proj.color),
-      emissive: new THREE.Color(proj.color),
-      emissiveIntensity: isFeatured ? 0.38 : 0.22,
-      roughness: 0.38,
-      metalness: 0.18,
+      map: makePlanetTexture(THREE, spec.kind),
+      roughness: 0.58,
+      metalness: 0.08,
+      emissive: new THREE.Color(spec.color),
+      emissiveIntensity: 0.12,
     });
     const planet = new THREE.Mesh(planetGeo, planetMat);
     const angle0 = (idx * 2.39996) % (Math.PI * 2);
-    const speed = 0.0028 / (0.65 + idx * 0.22);
 
-    planet.position.set(Math.cos(angle0) * orbitRadius, 0, Math.sin(angle0) * orbitRadius);
-    planet.userData = { proj, orbitRadius, angle: angle0, speed };
+    planet.position.set(Math.cos(angle0) * spec.orbit, 0, Math.sin(angle0) * spec.orbit);
+    planet.userData = {
+      proj,
+      planetName: spec.planet,
+      orbitRadius: spec.orbit,
+      angle: angle0,
+      speed: spec.speed,
+      tooltipHtml: `<strong style="color:${spec.color}">${escapeHtml(spec.planet)}</strong> · ${escapeHtml(proj.name)}`,
+      target: proj.featuredId || proj.domId,
+    };
     orbitGroup.add(planet);
     planetMeshes.push(planet);
     planetOrbits.push(planet);
 
-    // Planetary rings on select featured builds
-    if (idx === 1 || idx === 3 || idx === 5) {
-      const ringGeo = new THREE.RingGeometry(radius * 1.45, radius * 2.05, 32);
+    if (spec.ring === 'prominent') {
+      const ringGeo = new THREE.RingGeometry(spec.radius * 1.4, spec.radius * 2.15, 36);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color(proj.color),
+        color: 0xebd399,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.68,
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = Math.PI / 2.4;
+      ring.rotation.x = Math.PI / 2.3;
+      planet.add(ring);
+    } else if (spec.ring === 'thin') {
+      const ringGeo = new THREE.RingGeometry(spec.radius * 1.45, spec.radius * 1.72, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x8be4ea,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.34,
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 1.9;
       planet.add(ring);
     }
   });
 
-  // Click-and-drag 3D orbit rotation with smooth inertia
+  const pickables = [sunMesh, ...planetMeshes];
+
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-9, -9);
   let hoveredMesh = null;
@@ -206,7 +362,7 @@ export async function mount(el) {
   let dragMoved = 0;
   let lastX = 0;
   let lastY = 0;
-  let targetRotY = 0.35;
+  let targetRotY = 0.28;
   let targetRotX = 0.28;
   let velY = 0;
   let velX = 0;
@@ -243,9 +399,8 @@ export async function mount(el) {
     if (!isDragging) return;
     isDragging = false;
     renderer.domElement.releasePointerCapture?.(e.pointerId);
-    if (dragMoved <= 5 && hoveredMesh?.userData?.proj) {
-      const p = hoveredMesh.userData.proj;
-      scrollToTarget(p.featuredId || p.domId);
+    if (dragMoved <= 5 && hoveredMesh?.userData?.target) {
+      scrollToTarget(hoveredMesh.userData.target);
     }
   }
 
@@ -290,7 +445,7 @@ export async function mount(el) {
     clock += 0.016;
 
     if (!isDragging) {
-      targetRotY += velY + 0.0011;
+      targetRotY += velY + 0.0009;
       targetRotX = Math.max(-1.05, Math.min(1.15, targetRotX + velX));
       velY *= 0.92;
       velX *= 0.92;
@@ -299,33 +454,33 @@ export async function mount(el) {
     solarSystem.rotation.y += (targetRotY - solarSystem.rotation.y) * 0.14;
     solarSystem.rotation.x += (targetRotX - solarSystem.rotation.x) * 0.14;
 
-    stars.rotation.y += 0.00025;
+    stars.rotation.y += 0.0002;
     starMat.opacity = 0.72 + Math.sin(clock * 1.4) * 0.15;
 
     planetOrbits.forEach((planet) => {
       const d = planet.userData;
       d.angle += d.speed;
       planet.position.set(Math.cos(d.angle) * d.orbitRadius, 0, Math.sin(d.angle) * d.orbitRadius);
+      planet.rotation.y += 0.006;
     });
 
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(planetMeshes, false);
+    const hits = raycaster.intersectObjects(pickables, false);
     const hit = hits[0]?.object || null;
 
     if (hit !== hoveredMesh) {
       if (hoveredMesh) hoveredMesh.scale.setScalar(1);
       hoveredMesh = hit;
       if (hoveredMesh) {
-        hoveredMesh.scale.setScalar(1.38);
-        const p = hoveredMesh.userData.proj;
+        hoveredMesh.scale.setScalar(hoveredMesh.userData.isSun ? 1.14 : 1.35);
         renderer.domElement.style.cursor = 'pointer';
-        if (tooltip) {
-          tooltip.innerHTML = `<strong style="color:${p.color}">${escapeHtml(p.name)}</strong> · ${escapeHtml(p.category)}`;
+        if (tooltip && hoveredMesh.userData.tooltipHtml) {
+          tooltip.innerHTML = hoveredMesh.userData.tooltipHtml;
         }
       } else {
         renderer.domElement.style.cursor = isDragging ? 'grabbing' : 'grab';
         if (tooltip) {
-          tooltip.textContent = 'Drag to orbit · click any planet to jump.';
+          tooltip.textContent = 'Drag to orbit · click Conduit (sun) or any planet to jump.';
         }
       }
     }

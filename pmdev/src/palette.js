@@ -1,73 +1,341 @@
 import { readProjectsFromDOM, scrollToTarget } from './nav.js';
 
+const SVG_SECTION = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5 6h6M5 9.5h4"/></svg>';
+const SVG_LINK = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 9.5l3-3M7 4.5l1.5-1.5a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.5 1.5a2.5 2.5 0 01-3.5-3.5L5.5 8"/></svg>';
+const SVG_ACTION = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2L4 9h4l-1 5 5-7H8l1-5z" stroke-linejoin="round"/></svg>';
+
+function fuzzyMatch(query, text) {
+  if (!query) return { score: 0, indices: [] };
+  const q = query.toLowerCase();
+  const t = text.toLowerCase();
+  let qi = 0;
+  let score = 0;
+  let streak = 0;
+  const indices = [];
+
+  for (let ti = 0; ti < t.length && qi < q.length; ti++) {
+    if (t[ti] === q[qi]) {
+      indices.push(ti);
+      streak += 1;
+      score += 1 + streak * 2;
+      if (ti === 0 || /[\s\-_/]/.test(t[ti - 1])) score += 4;
+      qi += 1;
+    } else {
+      streak = 0;
+    }
+  }
+  return qi === q.length ? { score, indices } : null;
+}
+
+function renderHighlighted(label, indices) {
+  const frag = document.createDocumentFragment();
+  const hitSet = new Set(indices);
+  let i = 0;
+  while (i < label.length) {
+    if (hitSet.has(i)) {
+      let j = i;
+      while (j < label.length && hitSet.has(j)) j += 1;
+      const mark = document.createElement('mark');
+      mark.className = 'palette-hl';
+      mark.textContent = label.slice(i, j);
+      frag.append(mark);
+      i = j;
+    } else {
+      let j = i;
+      while (j < label.length && !hitSet.has(j)) j += 1;
+      frag.append(document.createTextNode(label.slice(i, j)));
+      i = j;
+    }
+  }
+  return frag;
+}
+
 export function initCommandPalette() {
   const backdrop = document.getElementById('palette-backdrop');
   const input = document.getElementById('palette-input');
   const list = document.getElementById('palette-list');
+  const preview = document.getElementById('palette-preview');
   const openBtn = document.getElementById('open-palette');
-  if (!backdrop || !input || !list) return;
+  if (!backdrop || !input || !list || !preview) return;
+
+  // Platform shortcut hint
+  const plat = navigator.userAgentData?.platform || navigator.platform || '';
+  const isMac = /mac/i.test(plat);
+  const navKbd = document.getElementById('palette-nav-kbd');
+  const dlgKbd = document.getElementById('palette-dialog-kbd');
+  const openKbd = document.getElementById('palette-open-kbd');
+  if (navKbd) navKbd.textContent = isMac ? '⌘K' : 'Ctrl K';
+  if (dlgKbd) dlgKbd.textContent = isMac ? '⌘K' : 'Ctrl K';
+  if (openKbd) openKbd.textContent = isMac ? '⌘↵' : 'Ctrl+↵';
 
   const sections = [
-    { label: 'Top / Hero', target: 'top', meta: 'section' },
-    { label: 'SER Site Search', target: 'terminal', meta: 'section' },
-    { label: 'Featured Builds', target: 'featured', meta: 'section' },
-    { label: 'Working On', target: 'now', meta: 'section' },
-    { label: 'Projects', target: 'projects', meta: 'section' },
-    { label: 'Experience', target: 'timeline', meta: 'section' },
-    { label: 'Contact & Links', target: 'contact', meta: 'section' },
+    { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with Conduit as the sun and 9 project planets.' },
+    { group: 'Sections', kind: 'section', label: 'SER Site Search', target: 'terminal', meta: 'section', desc: 'Search Parth\'s projects directly using SER keyword commands (type ser help for all commands).' },
+    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers including Pilot, Conduit, SER, and Terraria.' },
+    { group: 'Sections', kind: 'section', label: 'Working On', target: 'now', meta: 'section', desc: 'Current UCSB ArchLab research, coding instruction, and Pilot control work.' },
+    { group: 'Sections', kind: 'section', label: 'Projects', target: 'projects', meta: 'section', desc: 'Other open-source projects beyond the featured builds.' },
+    { group: 'Sections', kind: 'section', label: 'Experience Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, UC Santa Barbara, and LA Metro.' },
+  ];
+
+  const externalLinks = [
+    { group: 'Links', kind: 'link', label: 'Open GitHub profile ↗', url: 'https://github.com/parm2006', meta: 'github.com', desc: 'Browse all public repositories and releases by Parth Mohnot.' },
+    { group: 'Links', kind: 'link', label: 'Open LinkedIn ↗', url: 'https://www.linkedin.com/in/parthmohnot/', meta: 'linkedin.com', desc: 'View Parth Mohnot\'s LinkedIn profile and background.' },
+    { group: 'Links', kind: 'link', label: 'Portfolio Repository ↗', url: 'https://github.com/parm2006/parth-portfolio', meta: 'github.com', desc: 'Source repository and project index for parthmohnot.dev.' },
   ];
 
   let activeItems = [];
   let selectedIdx = 0;
+  let lastPointerX = null;
+  let lastPointerY = null;
 
-  function getAllItems() {
-    const projects = readProjectsFromDOM().map((p) => ({
-      label: p.name,
-      target: p.featuredId || p.domId,
-      meta: p.featuredId ? `featured · ${p.category}` : p.category,
-    }));
-    return [...sections, ...projects];
+  function buildItems(query) {
+    const domProjects = readProjectsFromDOM().map((p) => {
+      const liveAnchor = [...p.el.querySelectorAll('a[href^="http"]')].find((a) => !(a.getAttribute('href') || '').includes('github.com'));
+      return {
+        group: p.featuredId ? 'Featured Builds' : 'Projects',
+        kind: 'project',
+        label: p.name,
+        target: p.featuredId || p.domId,
+        cardTarget: p.domId,
+        color: p.color,
+        category: p.category,
+        meta: p.featuredId ? `featured · ${p.category}` : p.category,
+        summary: p.summary,
+        githubUrl: p.repoUrl,
+        liveUrl: liveAnchor?.getAttribute('href') || '',
+      };
+    });
+
+    const featuredItems = domProjects.filter((p) => p.group === 'Featured Builds');
+    const otherItems = domProjects.filter((p) => p.group === 'Projects');
+
+    const actions = [
+      {
+        group: 'Actions',
+        kind: 'action-pilot',
+        label: 'Go to Pilot demo',
+        meta: 'focus start',
+        desc: 'Scrolls directly to the Pilot browser demo and focuses Start Camera Demo without turning on your camera.',
+      },
+    ];
+
+    const basePool = [...featuredItems, ...otherItems, ...sections, ...externalLinks, ...actions];
+    const q = query.trim();
+
+    let matched;
+    if (!q) {
+      matched = [
+        ...sections.map((it) => ({ ...it, matchIndices: [], score: 0 })),
+        ...featuredItems.map((it) => ({ ...it, matchIndices: [], score: 0 })),
+        ...otherItems.map((it) => ({ ...it, matchIndices: [], score: 0 })),
+        ...externalLinks.map((it) => ({ ...it, matchIndices: [], score: 0 })),
+        ...actions.map((it) => ({ ...it, matchIndices: [], score: 0 })),
+      ];
+    } else {
+      matched = basePool
+        .map((it) => {
+          const m = fuzzyMatch(q, it.label);
+          if (!m) {
+            const catMatch = fuzzyMatch(q, it.meta || '');
+            return catMatch ? { ...it, matchIndices: [], score: catMatch.score * 0.4 } : null;
+          }
+          return { ...it, matchIndices: m.indices, score: m.score + (it.kind === 'project' ? 5 : 0) };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score);
+
+      matched.push({
+        group: 'Actions',
+        kind: 'action-ser',
+        label: `Search with SER: '${q}'`,
+        query: q,
+        meta: 'run ser',
+        desc: `Scroll to SER and run keyword search for "${q}" across all project summaries.`,
+        matchIndices: [],
+      });
+    }
+
+    return matched;
   }
 
-  function render(query) {
-    const q = query.trim().toLowerCase();
-    const all = getAllItems();
-    activeItems = q
-      ? all.filter((item) => item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q))
-      : all;
-    selectedIdx = 0;
+  function executeItem(item) {
+    if (!item) return;
+    close();
+    if (item.kind === 'link' && item.url) {
+      window.open(item.url, '_blank', 'noopener,noreferrer');
+    } else if (item.kind === 'action-pilot') {
+      scrollToTarget('scene-pilot');
+      setTimeout(() => {
+        document.querySelector('[data-pilot-toggle]')?.focus();
+      }, 450);
+    } else if (item.kind === 'action-ser') {
+      scrollToTarget('terminal');
+      setTimeout(() => {
+        if (typeof window.__serRun === 'function') {
+          window.__serRun(`ser ${item.query}`);
+        }
+      }, 300);
+    } else if (item.target) {
+      scrollToTarget(item.target);
+    }
+  }
 
-    list.innerHTML = '';
-    if (!activeItems.length) {
-      const empty = document.createElement('li');
-      empty.className = 'palette-item';
-      empty.textContent = 'No matching section or project.';
-      list.append(empty);
+  function renderPreview(item) {
+    preview.innerHTML = '';
+    if (!item) {
+      const p = document.createElement('p');
+      p.textContent = 'Type to search projects, sections, or run a SER query.';
+      preview.append(p);
       return;
     }
 
+    const badge = document.createElement('span');
+    badge.className = 'palette-preview-badge';
+    if (item.color) {
+      const dot = document.createElement('span');
+      dot.className = 'palette-item-dot';
+      dot.style.background = item.color;
+      badge.append(dot);
+    }
+    badge.append(document.createTextNode(item.category || item.group));
+
+    const title = document.createElement('h4');
+    title.textContent = item.label.replace(/\s*↗$/, '');
+
+    const body = document.createElement('p');
+    if (item.kind === 'project') {
+      const text = item.summary || '';
+      body.textContent = text.length > 160 ? `${text.slice(0, 157)}…` : text;
+    } else {
+      body.textContent = item.desc || '';
+    }
+
+    const actionsRow = document.createElement('div');
+    actionsRow.className = 'palette-preview-actions';
+
+    const jumpBtn = document.createElement('button');
+    jumpBtn.type = 'button';
+    jumpBtn.className = 'w-btn is-active';
+    jumpBtn.textContent = item.kind === 'link' ? 'Open ↗' : item.kind === 'action-ser' ? 'Run SER' : 'Jump';
+    jumpBtn.addEventListener('click', () => executeItem(item));
+    actionsRow.append(jumpBtn);
+
+    if (item.githubUrl) {
+      const gh = document.createElement('a');
+      gh.className = 'w-btn';
+      gh.href = item.githubUrl;
+      gh.target = '_blank';
+      gh.rel = 'noopener noreferrer';
+      gh.textContent = 'GitHub ↗';
+      actionsRow.append(gh);
+    }
+
+    if (item.liveUrl) {
+      const live = document.createElement('a');
+      live.className = 'w-btn';
+      live.href = item.liveUrl;
+      live.target = '_blank';
+      live.rel = 'noopener noreferrer';
+      live.textContent = 'Live site ↗';
+      actionsRow.append(live);
+    }
+
+    preview.append(badge, title, body, actionsRow);
+  }
+
+  function render(query) {
+    activeItems = buildItems(query);
+    selectedIdx = 0;
+    list.innerHTML = '';
+
+    if (!activeItems.length) {
+      const empty = document.createElement('li');
+      empty.className = 'palette-group-header';
+      empty.textContent = 'No matches.';
+      list.append(empty);
+      renderPreview(null);
+      return;
+    }
+
+    const showHeaders = !query.trim();
+    let lastGroup = '';
+
     activeItems.forEach((item, idx) => {
+      if (showHeaders && item.group !== lastGroup) {
+        lastGroup = item.group;
+        const hdr = document.createElement('li');
+        hdr.className = 'palette-group-header';
+        hdr.setAttribute('role', 'presentation');
+        hdr.textContent = lastGroup;
+        list.append(hdr);
+      } else if (!showHeaders && item.kind === 'action-ser') {
+        const hdr = document.createElement('li');
+        hdr.className = 'palette-group-header';
+        hdr.setAttribute('role', 'presentation');
+        hdr.textContent = 'Actions';
+        list.append(hdr);
+      }
+
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `palette-item${idx === 0 ? ' is-selected' : ''}`;
-      btn.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="palette-item-meta">${escapeHtml(item.meta)}</span>`;
-      btn.addEventListener('click', () => {
-        close();
-        scrollToTarget(item.target);
+      btn.dataset.idx = String(idx);
+
+      const left = document.createElement('span');
+      left.className = 'palette-item-left';
+
+      if (item.color) {
+        const dot = document.createElement('span');
+        dot.className = 'palette-item-dot';
+        dot.style.background = item.color;
+        left.append(dot);
+      } else {
+        const icon = document.createElement('span');
+        icon.className = 'palette-item-icon';
+        icon.innerHTML = item.kind === 'link' ? SVG_LINK : item.kind.startsWith('action') ? SVG_ACTION : SVG_SECTION;
+        left.append(icon);
+      }
+
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'palette-item-label';
+      labelSpan.append(renderHighlighted(item.label, item.matchIndices || []));
+      left.append(labelSpan);
+
+      const meta = document.createElement('span');
+      meta.className = 'palette-item-meta';
+      meta.textContent = item.meta || '';
+
+      btn.append(left, meta);
+      btn.addEventListener('mousemove', (e) => {
+        if (lastPointerX === e.clientX && lastPointerY === e.clientY) return;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        if (selectedIdx !== idx) {
+          selectedIdx = idx;
+          updateSelection(false);
+        }
       });
+      btn.addEventListener('click', () => executeItem(item));
+
       li.append(btn);
       list.append(li);
     });
+
+    renderPreview(activeItems[0]);
   }
 
-  function updateSelection() {
-    const items = [...list.querySelectorAll('.palette-item')];
-    items.forEach((el, i) => el.classList.toggle('is-selected', i === selectedIdx));
-    items[selectedIdx]?.scrollIntoView({ block: 'nearest' });
+  function updateSelection(scrollInto = true) {
+    const btns = [...list.querySelectorAll('.palette-item[data-idx]')];
+    btns.forEach((b) => b.classList.toggle('is-selected', Number(b.dataset.idx) === selectedIdx));
+    const current = btns.find((b) => Number(b.dataset.idx) === selectedIdx);
+    if (scrollInto) current?.scrollIntoView({ block: 'nearest' });
+    renderPreview(activeItems[selectedIdx]);
   }
 
   function open() {
+    lastPointerX = null;
+    lastPointerY = null;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     window.__lenis?.stop();
@@ -83,11 +351,11 @@ export function initCommandPalette() {
   }
 
   openBtn?.addEventListener('click', open);
+  document.getElementById('fab-search')?.addEventListener('click', open);
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();
   });
 
-  // Prevent wheel scroll from leaking through backdrop to document
   backdrop.addEventListener(
     'wheel',
     (e) => {
@@ -107,21 +375,24 @@ export function initCommandPalette() {
       e.preventDefault();
       if (activeItems.length) {
         selectedIdx = (selectedIdx + 1) % activeItems.length;
-        updateSelection();
+        updateSelection(true);
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (activeItems.length) {
         selectedIdx = (selectedIdx - 1 + activeItems.length) % activeItems.length;
-        updateSelection();
+        updateSelection(true);
+      }
+    } else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      const item = activeItems[selectedIdx];
+      if (item?.githubUrl) {
+        close();
+        window.open(item.githubUrl, '_blank', 'noopener,noreferrer');
       }
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      const item = activeItems[selectedIdx];
-      if (item) {
-        close();
-        scrollToTarget(item.target);
-      }
+      executeItem(activeItems[selectedIdx]);
     }
   });
 
@@ -134,8 +405,4 @@ export function initCommandPalette() {
       close();
     }
   });
-}
-
-function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
