@@ -172,11 +172,14 @@ export function mount(el) {
   }
 
   function printSerHelp() {
-    const rows = SER_COMMAND_DOCS.map(
-      (c) =>
-        `<span class="term-help-cmd">${escapeHtml(c.cmd)}</span><span class="term-help-desc">${escapeHtml(c.desc)}</span><span class="term-help-badge ${c.web ? 'is-web' : 'is-desktop'}">${c.web ? 'web ✓' : 'desktop only'}</span>`,
-    ).join('');
-    const html = `SER commands (website + desktop CLI):<div class="term-help-grid">${rows}</div><span class="term-entry-note">Full desktop CLI &amp; MCP server: <a href="${escapeHtml(serRepoUrl)}" target="_blank" rel="noopener noreferrer">github.com/parm2006/SimpleEnglishRag ↗</a></span>`;
+    const webDocs = SER_COMMAND_DOCS.filter((c) => c.web);
+    const rows = webDocs
+      .map(
+        (c) =>
+          `<span class="term-help-cmd">${escapeHtml(c.cmd)}</span><span class="term-help-desc">${escapeHtml(c.desc)}</span>`,
+      )
+      .join('');
+    const html = `SER website commands:<div class="term-help-grid">${rows}</div><span class="term-entry-note">Desktop-only CLI commands (add, ingest-wiki, dump, transfer, eval) are available in <a href="${escapeHtml(serRepoUrl)}" target="_blank" rel="noopener noreferrer">SimpleEnglishRag on GitHub ↗</a>.</span>`;
     appendLine(html, 'term-entry-out', true);
   }
 
