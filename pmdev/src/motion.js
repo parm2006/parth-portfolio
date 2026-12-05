@@ -64,11 +64,18 @@ export function initMotion() {
   }
 
   function setWheelColors(bgRgb, accentRgb) {
-    if (pageBackdrop) {
+    if (pageBackdrop && bgRgb !== lastBgRgb) {
+      lastBgRgb = bgRgb;
       pageBackdrop.style.transition = 'none';
       pageBackdrop.style.backgroundColor = bgRgb;
     }
-    document.documentElement.style.setProperty('--scroll-accent', accentRgb);
+    if (accentRgb !== lastAccentRgb) {
+      lastAccentRgb = accentRgb;
+      document.documentElement.style.setProperty('--scroll-accent', accentRgb);
+      if (featuredSection) {
+        featuredSection.style.setProperty('--section-accent', accentRgb);
+      }
+    }
   }
 
   // Cached layout geometry so the scroll tick does ZERO layout reads
@@ -87,17 +94,14 @@ export function initMotion() {
   };
 
   let wheelActive = false;
-  let wheelInView = true;
-  let wheelDirty = true;
-  let targetP = 0;
-  let smoothP = 0;
   let currentActiveIdx = 0;
   let isPinDragging = false;
-  let snapTimer = 0;
   let lastScrolledCollapsed = null;
   let hideScrollTimer = 0;
   let scrollbarDragging = false;
   let scrollRafId = 0;
+  let lastBgRgb = '';
+  let lastAccentRgb = '';
 
   const sceneColors = scenes.map((s) => ({
     bg: hexToRgb(s.dataset.bg || '#121442'),
@@ -155,44 +159,48 @@ export function initMotion() {
   function renderWheelAt(p, sy) {
     if (!wheelActive || !runway || !scenes.length) return;
 
+    const clampedP = Math.max(0, Math.min(scenes.length - 1, p));
+    const base = Math.min(scenes.length - 1, Math.floor(clampedP));
+    const frac = clampedP - base;
+    const eased = frac * frac * (3 - 2 * frac);
+
     for (let i = 0; i < scenes.length; i++) {
       const scene = scenes[i];
-      const delta = i - p;
-      const absD = Math.abs(delta);
-
-      if (absD > 1.35) {
+      if (i === base) {
+        const scale = 1 - eased * 0.075;
+        const yOffsetPx = -eased * 28;
+        const isActive = frac < 0.5;
+        scene.style.visibility = 'visible';
+        scene.style.opacity = '1';
+        scene.style.zIndex = '5';
+        scene.style.transform = `translate3d(0, calc(-50% + ${yOffsetPx.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
+        scene.style.setProperty('--wheel-dim', (eased * 0.52).toFixed(3));
+        scene.classList.toggle('is-wheel-active', isActive);
+      } else if (i === base + 1 && frac > 0.004) {
+        const enterVh = (1 - eased) * 108;
+        const scale = 0.96 + eased * 0.04;
+        const isActive = frac >= 0.5;
+        scene.style.visibility = 'visible';
+        scene.style.opacity = '1';
+        scene.style.zIndex = '10';
+        scene.style.transform = `translate3d(0, calc(-50% + ${enterVh.toFixed(2)}vh), 0) scale(${scale.toFixed(4)})`;
+        scene.style.setProperty('--wheel-dim', '0');
+        scene.classList.toggle('is-wheel-active', isActive);
+      } else {
         scene.style.visibility = 'hidden';
         scene.style.zIndex = '0';
         scene.classList.remove('is-wheel-active');
-        continue;
       }
-
-      const theta = delta * 0.72;
-      const sinT = Math.sin(theta);
-      const cosT = Math.cos(theta);
-      const focus = Math.pow(Math.max(0, cosT), 2.4);
-      const dy = sinT * 96;
-      const tz = (cosT - 1) * 440;
-      const rx = -theta * (180 / Math.PI) * 0.85;
-      const scale = 0.86 + 0.14 * Math.max(0, cosT);
-
-      scene.style.visibility = 'visible';
-      scene.style.opacity = '1';
-      scene.style.transform = `translate3d(0, calc(-50% + ${dy.toFixed(2)}%), ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-      scene.style.setProperty('--wheel-dim', ((1 - Math.max(0, cosT)) * 0.62).toFixed(3));
-      scene.style.setProperty('--wheel-focus', focus.toFixed(3));
-      scene.style.zIndex = absD < 0.45 ? '10' : String(Math.max(1, Math.round(8 - absD * 4)));
-      scene.classList.toggle('is-wheel-active', absD < 0.45);
     }
 
-    currentActiveIdx = Math.max(0, Math.min(scenes.length - 1, Math.round(p)));
+    currentActiveIdx = Math.max(0, Math.min(scenes.length - 1, Math.round(clampedP)));
     pills.forEach((pill, i) => pill.classList.toggle('is-active', i === currentActiveIdx));
 
     if (wheelCounterEl) {
       wheelCounterEl.textContent = `${String(currentActiveIdx + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
     }
     if (wheelProgressFill) {
-      const norm = p / Math.max(1, scenes.length - 1);
+      const norm = clampedP / Math.max(1, scenes.length - 1);
       wheelProgressFill.style.setProperty('--wheel-progress', norm.toFixed(4));
     }
 
@@ -201,16 +209,14 @@ export function initMotion() {
       sy >= metrics.runwayTop - metrics.winHeight * 0.35 &&
       sy <= metrics.runwayTop + metrics.runwayHeight - metrics.winHeight * 0.65;
     if (inRunwayView && sceneColors.length) {
-      const i0 = Math.max(0, Math.min(sceneColors.length - 1, Math.floor(p)));
-      const i1 = Math.max(0, Math.min(sceneColors.length - 1, Math.ceil(p)));
-      const fracRaw = p - i0;
-      const frac = fracRaw * fracRaw * (3 - 2 * fracRaw);
-      const bgRgb = lerpRgb(sceneColors[i0].bg, sceneColors[i1].bg, frac);
-      const accentRgb = lerpRgb(sceneColors[i0].accent, sceneColors[i1].accent, frac);
+      const i0 = Math.max(0, Math.min(sceneColors.length - 1, base));
+      const i1 = Math.max(0, Math.min(sceneColors.length - 1, Math.ceil(clampedP)));
+      const bgRgb = lerpRgb(sceneColors[i0].bg, sceneColors[i1].bg, eased);
+      const accentRgb = lerpRgb(sceneColors[i0].accent, sceneColors[i1].accent, eased);
       setWheelColors(bgRgb, accentRgb);
-      if (featuredSection) {
-        featuredSection.style.setProperty('--section-accent', accentRgb);
-      }
+    } else {
+      lastBgRgb = '';
+      lastAccentRgb = '';
     }
   }
 
@@ -239,10 +245,9 @@ export function initMotion() {
       timelineList.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
     }
 
-    // 4. Update damped wheel target
+    // 4. Direct GPU-composited Featured depth deck render
     if (wheelActive) {
-      targetP = getTargetP(sy);
-      wheelDirty = true;
+      renderWheelAt(getTargetP(sy), sy);
     }
   }
 
@@ -278,69 +283,8 @@ export function initMotion() {
       }
     }
     refreshMetrics();
-    targetP = getTargetP(window.scrollY);
-    smoothP = targetP;
-    wheelDirty = true;
     runScrollTick();
-    if (wheelActive) renderWheelAt(smoothP, window.scrollY);
   }
-
-  function cancelMagneticSnap() {
-    clearTimeout(snapTimer);
-    snapTimer = 0;
-  }
-
-  function scheduleMagneticSnap() {
-    cancelMagneticSnap();
-    if (!wheelActive || isPinDragging || scrollbarDragging || prefersReduced) return;
-    snapTimer = window.setTimeout(() => {
-      snapTimer = 0;
-      if (!wheelActive || isPinDragging || scrollbarDragging || window.__disableWheelSnap) return;
-      const sy = window.scrollY;
-      if (sy <= metrics.runwayTop + 20 || sy >= metrics.runwayTop + metrics.runwayTravel - 20) return;
-      const tp = getTargetP(sy);
-      const nearest = Math.round(tp);
-      const dist = Math.abs(tp - nearest);
-      if (dist > 0.04 && dist < 0.44) {
-        const snapY = getWheelStopY(nearest);
-        if (lenis) {
-          lenis.scrollTo(snapY, { duration: 0.45 });
-        } else {
-          window.scrollTo({ top: snapY, behavior: 'smooth' });
-        }
-      }
-    }, 650);
-  }
-
-  if (runway && 'IntersectionObserver' in window) {
-    const wheelObs = new IntersectionObserver(
-      (entries) => {
-        wheelInView = entries[0]?.isIntersecting ?? true;
-        if (wheelInView) wheelDirty = true;
-      },
-      { rootMargin: '250px 0px' },
-    );
-    wheelObs.observe(runway);
-  }
-
-  let lastWheelTime = gsap.ticker.time;
-  gsap.ticker.add((time) => {
-    const dt = Math.min(0.05, Math.max(0.001, time - lastWheelTime));
-    lastWheelTime = time;
-    if (!wheelActive || !wheelInView || !runway || !scenes.length) return;
-
-    const diff = targetP - smoothP;
-    if (wheelDirty || Math.abs(diff) > 0.00025) {
-      if (Math.abs(diff) < 0.0005) {
-        smoothP = targetP;
-      } else {
-        const alpha = 1 - Math.exp(-11 * dt);
-        smoothP += diff * alpha;
-      }
-      wheelDirty = false;
-      renderWheelAt(smoothP, window.scrollY);
-    }
-  });
 
   window.__getFeaturedScrollTop = (sceneId) => {
     if (!wheelActive) return null;
@@ -401,7 +345,6 @@ export function initMotion() {
       'a, button, input, textarea, select, label, canvas, svg, .pilot-arena, .wds-map, .conduit-monitors, .ser-form, .nn-controls';
 
     pin.addEventListener('pointerdown', (e) => {
-      cancelMagneticSnap();
       if (!wheelActive || e.button !== 0) return;
       if (e.target instanceof Element && e.target.closest(INTERACTIVE_SEL)) return;
       isPinDragging = true;
@@ -450,8 +393,17 @@ export function initMotion() {
         } else {
           window.scrollTo({ top: glideY, behavior: 'smooth' });
         }
-      } else if (pinMoved) {
-        scheduleMagneticSnap();
+      } else if (pinMoved && !window.__disableWheelSnap) {
+        const tp = getTargetP(window.scrollY);
+        const nearest = Math.round(tp);
+        if (Math.abs(tp - nearest) < 0.28) {
+          const snapY = getWheelStopY(nearest);
+          if (lenis) {
+            lenis.scrollTo(snapY, { duration: 0.35 });
+          } else {
+            window.scrollTo({ top: snapY, behavior: 'smooth' });
+          }
+        }
       }
     };
     window.addEventListener('pointerup', endPinDrag);
@@ -506,16 +458,11 @@ export function initMotion() {
     });
   }
 
-  window.addEventListener('wheel', cancelMagneticSnap, { passive: true });
-  window.addEventListener('touchstart', cancelMagneticSnap, { passive: true });
-  window.addEventListener('keydown', cancelMagneticSnap, { passive: true });
-
   window.addEventListener(
     'scroll',
     () => {
       flashScrollbar();
       scheduleScrollTick();
-      scheduleMagneticSnap();
     },
     { passive: true },
   );
@@ -524,7 +471,6 @@ export function initMotion() {
     lenis.on('scroll', () => {
       flashScrollbar();
       scheduleScrollTick();
-      scheduleMagneticSnap();
     });
   }
 
@@ -550,7 +496,6 @@ export function initMotion() {
   if (!prefersReduced) {
     initSplitHeadlines();
     initMagneticButtons();
-    initCardTilt();
     initProjectMarquee(lenis);
     initFooterCurve();
   }
@@ -587,15 +532,19 @@ function initSplitHeadlines() {
           }
         });
       } else if (node.nodeType === Node.ELEMENT_NODE) {
-        const clone = node.cloneNode(true);
-        const outer = document.createElement('span');
-        outer.className = 'split-word';
-        const inner = document.createElement('span');
-        inner.className = 'split-word-inner';
-        inner.append(clone);
-        outer.append(inner);
-        heading.append(outer);
-        inners.push(inner);
+        if (node.tagName === 'BR') {
+          heading.append(document.createElement('br'));
+        } else {
+          const clone = node.cloneNode(true);
+          const outer = document.createElement('span');
+          outer.className = 'split-word';
+          const inner = document.createElement('span');
+          inner.className = 'split-word-inner';
+          inner.append(clone);
+          outer.append(inner);
+          heading.append(outer);
+          inners.push(inner);
+        }
       }
     });
 
@@ -642,29 +591,21 @@ function initSplitHeadlines() {
 function initMagneticButtons() {
   const buttons = [...document.querySelectorAll('.btn-magnetic')];
   buttons.forEach((btn) => {
+    const xTo = gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
+    const yTo = gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
+    const isOrb = btn.classList.contains('footer-cta');
+    const strength = isOrb ? 0.34 : 0.22;
+
     btn.addEventListener('pointermove', (e) => {
       const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
-      gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: 'power2.out' });
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+      xTo(dx);
+      yTo(dy);
     });
     btn.addEventListener('pointerleave', () => {
-      gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: 'elastic.out(1, 0.45)' });
-    });
-  });
-}
-
-function initCardTilt() {
-  const cards = [...document.querySelectorAll('.project-card')];
-  cards.forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-      const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-      card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
+      xTo(0);
+      yTo(0);
     });
   });
 }
@@ -687,6 +628,7 @@ function initProjectMarquee(lenis) {
   let paused = false;
   let inView = true;
   let prevScrollY = window.scrollY;
+  let smoothVel = 0;
   let halfWidth = Math.max(1, track.scrollWidth / 2);
 
   if ('IntersectionObserver' in window) {
@@ -725,7 +667,8 @@ function initProjectMarquee(lenis) {
     if (rawVel > 0.25) dir = -1;
     else if (rawVel < -0.25) dir = 1;
 
-    const step = dir * (40 * dt + Math.min(60, Math.abs(rawVel) * 0.6));
+    smoothVel += (Math.min(72, Math.abs(rawVel) * 0.7) - smoothVel) * Math.min(1, dt * 8);
+    const step = dir * (44 * dt + smoothVel * dt * 4.5);
     x += step;
     if (x <= -halfWidth) x += halfWidth;
     else if (x > 0) x -= halfWidth;
@@ -737,23 +680,41 @@ function initProjectMarquee(lenis) {
 function initFooterCurve() {
   const curveSpan = document.querySelector('.footer-curve span');
   const footer = document.querySelector('.site-footer');
+  const orbWrap = document.querySelector('.footer-cta-wrap');
   if (!curveSpan || !footer) return;
 
   gsap.fromTo(
     curveSpan,
-    { height: '200%' },
+    { scaleY: 1 },
     {
-      height: '0%',
+      scaleY: 0,
       ease: 'none',
       scrollTrigger: {
         trigger: '.footer-curve',
         start: 'top bottom',
         endTrigger: footer,
-        end: 'top 40%',
+        end: 'top 38%',
         scrub: true,
       },
     },
   );
+
+  if (orbWrap) {
+    gsap.fromTo(
+      orbWrap,
+      { x: -44 },
+      {
+        x: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: footer,
+          start: 'top 85%',
+          end: 'top 25%',
+          scrub: true,
+        },
+      },
+    );
+  }
 }
 
 function initActiveNavLinks() {

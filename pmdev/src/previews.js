@@ -1,0 +1,150 @@
+import gsap from 'gsap';
+
+export function initHeroAmbient() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero = document.querySelector('.hero');
+  const orb = document.querySelector('.hero-ambient-orb');
+  const ringA = document.querySelector('.hero-ambient-ring-a');
+  const ringB = document.querySelector('.hero-ambient-ring-b');
+  if (!hero || !orb) return;
+
+  const orbX = gsap.quickTo(orb, 'x', { duration: 0.75, ease: 'power3.out' });
+  const orbY = gsap.quickTo(orb, 'y', { duration: 0.75, ease: 'power3.out' });
+  const ringAX = ringA ? gsap.quickTo(ringA, 'x', { duration: 0.9, ease: 'power3.out' }) : null;
+  const ringAY = ringA ? gsap.quickTo(ringA, 'y', { duration: 0.9, ease: 'power3.out' }) : null;
+  const ringBX = ringB ? gsap.quickTo(ringB, 'x', { duration: 1.05, ease: 'power3.out' }) : null;
+  const ringBY = ringB ? gsap.quickTo(ringB, 'y', { duration: 1.05, ease: 'power3.out' }) : null;
+
+  hero.addEventListener('pointermove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    orbX(nx * rect.width * 0.42);
+    orbY(ny * rect.height * 0.42);
+    ringAX?.(nx * 24);
+    ringAY?.(ny * 18);
+    ringBX?.(-nx * 18);
+    ringBY?.(-ny * 14);
+  });
+
+  hero.addEventListener('pointerleave', () => {
+    orbX(0);
+    orbY(0);
+    ringAX?.(0);
+    ringAY?.(0);
+    ringBX?.(0);
+    ringBY?.(0);
+  });
+}
+
+export function initProjectPreviews() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const grid = document.querySelector('.projects-grid');
+  const modal = document.getElementById('project-hover-preview');
+  const rows = [...document.querySelectorAll('.project-row[data-preview-idx]')];
+  if (!grid || !modal || !rows.length) return;
+
+  const moveX = gsap.quickTo(modal, 'x', { duration: 0.36, ease: 'power3.out' });
+  const moveY = gsap.quickTo(modal, 'y', { duration: 0.36, ease: 'power3.out' });
+
+  const MODAL_W = 320;
+  const MODAL_H = 220;
+  const PAD = 18;
+
+  const positionModal = (clientX, clientY) => {
+    const vw = window.innerWidth || 1440;
+    const vh = window.innerHeight || 900;
+    // Offset upward-right from pointer, flipping cleanly before viewport edges
+    let targetX = clientX + 26;
+    if (targetX + MODAL_W + PAD > vw) {
+      targetX = clientX - MODAL_W - 26;
+    }
+    targetX = Math.max(PAD, Math.min(vw - MODAL_W - PAD, targetX));
+
+    let targetY = clientY - MODAL_H * 0.52;
+    targetY = Math.max(PAD, Math.min(vh - MODAL_H - PAD, targetY));
+
+    moveX(targetX);
+    moveY(targetY);
+  };
+
+  let isShowing = false;
+
+  const showRow = (row, clientX, clientY) => {
+    modal.style.setProperty('--preview-idx', row.dataset.previewIdx || '0');
+    positionModal(clientX, clientY);
+    if (!isShowing) {
+      isShowing = true;
+      modal.classList.add('is-visible');
+    }
+  };
+
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
+      showRow(row, e.clientX, e.clientY);
+    });
+  });
+
+  grid.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
+    const row = e.target instanceof Element ? e.target.closest('.project-row[data-preview-idx]') : null;
+    if (!row) return;
+    showRow(row, e.clientX, e.clientY);
+  });
+
+  const hide = () => {
+    if (!isShowing) return;
+    isShowing = false;
+    modal.classList.remove('is-visible');
+  };
+
+  grid.addEventListener('pointerleave', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+}
+
+export function initLiveClock() {
+  const el = document.getElementById('footer-local-time');
+  const footer = document.getElementById('contact');
+  if (!el) return;
+
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  });
+
+  const update = () => {
+    el.textContent = `Santa Barbara · ${formatter.format(new Date())} PT`;
+  };
+
+  update();
+
+  let timer = 0;
+  const start = () => {
+    if (timer) return;
+    update();
+    timer = window.setInterval(update, 1000);
+  };
+  const stop = () => {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = 0;
+  };
+
+  if (footer && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0.01 },
+    );
+    obs.observe(footer);
+  } else {
+    start();
+  }
+}

@@ -7,6 +7,7 @@ import './styles/sections.css';
 import { initNavigation } from './nav.js';
 import { initMotion } from './motion.js';
 import { initCommandPalette } from './palette.js';
+import { initHeroAmbient, initProjectPreviews, initLiveClock } from './previews.js';
 
 const widgetLoaders = {
   hero3d: () => import('./widgets/hero3d.js'),
@@ -141,6 +142,9 @@ function warmPilotAssetsOnIdle() {
 
 initNavigation();
 initMotion();
+initHeroAmbient();
+initProjectPreviews();
+initLiveClock();
 initCommandPalette();
 mountAllWidgetsEagerly();
 warmPilotAssetsOnIdle();
