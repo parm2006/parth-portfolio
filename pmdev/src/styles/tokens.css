@@ -1,0 +1,37 @@
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --bg: #06060B;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.085);
+  --ink: #F5F2EB;
+  --muted: #C8C4D8;
+
+  --coral: #FF5A36;
+  --lime: #C6F432;
+  --sky: #5AC8FA;
+  --mint: #3DF5C8;
+  --amber: #F7C948;
+  --rust: #FF7A3D;
+  --cobalt: #7CA8FF;
+
+  --section-accent: var(--lime);
+  --section-surface: rgba(255, 255, 255, 0.045);
+  --section-surface-strong: rgba(255, 255, 255, 0.09);
+  --section-border: rgba(245, 242, 235, 0.16);
+  --section-muted: #C8C4D8;
+  --section-ink: #F5F2EB;
+  --section-on-accent: #08080D;
+
+  --nav-h: 66px;
+  --wrap: 1520px;
+  --gutter: clamp(16px, 3vw, 44px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

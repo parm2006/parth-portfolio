@@ -3,180 +3,646 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parth Mohnot builds AI systems, game projects, and practical tools. Explore selected work including Conduit, Terraria Pixel Art Converter, and SimpleEnglishRag.">
-  <meta name="theme-color" content="#f3f3ef">
+  <meta name="description" content="Parth Mohnot — UCSB CS + Applied Math & ArchLab researcher building AI systems, low-latency tools, and hands-free software.">
+  <meta name="theme-color" content="#06060B">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Parth Mohnot | Projects</title>
-  <style>
-    :root{--paper:#f3f3ef;--ink:#172c30;--muted:#526469;--line:#cdd8d5;--accent:#197066;--accent-soft:#d8eee8;--panel:#fcfcf8;--mono:Consolas,"Courier New",monospace;font-family:"Aptos","Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,a{font:inherit}button{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}::selection{background:#aee0cf;color:#172c30}.wrap{max-width:1370px;margin:auto;padding-inline:clamp(22px,5vw,76px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:76px;border-bottom:1px solid var(--line)}.brand{font-size:1.12rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}.links{display:flex;gap:clamp(14px,3vw,34px);align-items:center;font-size:.9rem;font-weight:650}.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-underline-offset:5px}.hero{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(35px,7vw,104px);align-items:center;min-height:min(700px,calc(100dvh - 76px));padding-block:74px 68px}.hero h1{font-size:clamp(3.5rem,6.4vw,6.5rem);line-height:.98;letter-spacing:-.055em;margin:0 0 27px;max-width:9ch}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{font-size:clamp(1.05rem,1.3vw,1.18rem);line-height:1.55;max-width:48ch;color:#3e5055;margin:0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 17px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:700;font-size:.9rem;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}.button.primary{background:var(--ink);color:#fff}.button.secondary:hover{background:#e5ece9}.workspace{border:1px solid #9eaaa7;background:#e2eae5;border-radius:16px;box-shadow:0 30px 75px #18393c22;overflow:hidden;transform:rotate(-1.3deg);transition:transform .35s}.workspace:hover{transform:rotate(0)}.workspace-top{height:50px;background:#d2e0d9;border-bottom:1px solid #aec4ba;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font:700 .8rem var(--mono)}.window-buttons{display:flex;gap:7px}.window-buttons i{width:10px;height:10px;border-radius:50%;background:#649a87}.window-buttons i:nth-child(2){background:#a0bd8d}.window-buttons i:nth-child(3){background:#e1b46a}.workspace-body{min-height:365px;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between}.command{font:700 clamp(.88rem,1.15vw,1.08rem)/1.65 var(--mono);color:#1c5f58;min-height:65px}.command .cursor{display:inline-block;width:8px;height:1.05em;background:#1c5f58;vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}.reply{font:clamp(.94rem,1.16vw,1.08rem)/1.55 var(--mono);max-width:45ch;min-height:105px;margin:0;color:#263c40}.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mini-grid button{border:1px solid #90b3a7;border-radius:5px;background:#f6faf6;color:#1f4844;min-height:65px;padding:10px;text-align:left;font-size:.78rem;font-weight:750;line-height:1.2;transition:background .2s,transform .2s}.mini-grid button:hover,.mini-grid button.active{background:#b5dac9;transform:translateY(-2px)}.mini-grid button span{display:block;font-size:1.17rem;margin-bottom:5px}.workspace-note{font-size:.72rem;color:#5b6c69;margin-top:10px;text-align:right}.work{padding-block:50px 72px;border-top:1px solid var(--line)}.work h2{font-size:clamp(2rem,3vw,3.2rem);letter-spacing:-.055em;margin:0 0 8px}.work-intro{color:var(--muted);margin:0 0 24px;line-height:1.45}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:1px solid #a9b7b2;background:transparent;padding:10px 13px;border-radius:5px;color:#32484b;font-size:.82rem;font-weight:700}.tabs button:hover{background:#e0ece6}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}.feature{display:grid;grid-template-columns:1fr .8fr;gap:clamp(18px,5vw,80px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(23px,4vw,52px);min-height:315px}.feature h3{font-size:clamp(2.1rem,3.8vw,4.2rem);letter-spacing:-.06em;line-height:1.04;margin:0 0 18px}.feature p{font-size:1.05rem;line-height:1.55;max-width:50ch;color:#425357}.feature-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:24px}.feature-links a{font-weight:750;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.feature-links a[hidden]{display:none}.project-art{height:230px;border-radius:8px;background:#dceae3;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate}.project-art:before,.project-art:after{content:"";position:absolute;border:2px solid #4282776b;border-radius:18px;width:43%;height:63%;background:#f8fbf5;box-shadow:0 14px 25px #15382f27;transform:rotate(-7deg) translateX(-36%)}.project-art:after{transform:rotate(7deg) translateX(36%);background:#cadfd4}.project-art strong{position:relative;z-index:1;color:#184e46;font:800 clamp(2.5rem,5vw,5rem)/1 var(--mono);letter-spacing:-.08em}.project-art[data-kind="pixels"]{background:#e4e2d1}.project-art[data-kind="pixels"]:before,.project-art[data-kind="pixels"]:after{border-radius:0;width:39px;height:39px;box-shadow:40px 0 #8ab893,80px 0 #418e7b,0 40px #f3bd75,40px 40px #d87567,80px 40px #afc696,0 80px #b3c9a5,40px 80px #5c998d,80px 80px #e9b064;transform:translate(-42px,-36px);border:0}.project-art[data-kind="pixels"]:after{display:none}.project-art[data-kind="pixels"] strong{display:none}.project-art[data-kind="search"]:before,.project-art[data-kind="search"]:after{width:90px;height:90px;border:14px solid #498d7c;border-radius:50%;transform:translate(-22px,-22px);background:transparent}.project-art[data-kind="search"]:after{width:105px;height:15px;border:0;border-radius:6px;transform:rotate(47deg) translate(61px,46px);background:#498d7c}.project-art[data-kind="search"] strong{display:none}.project-art[data-kind="queue"]:before,.project-art[data-kind="queue"]:after{width:100px;height:100px;border-radius:6px;transform:rotate(-9deg) translate(-38px,-20px);background:#f0cf91}.project-art[data-kind="queue"]:after{transform:rotate(8deg) translate(43px,18px);background:#b7d8ab}.project-art[data-kind="queue"] strong{font-size:2rem}.project-art[data-kind="code"]:before,.project-art[data-kind="code"]:after{width:57%;height:59%;transform:rotate(-3deg);border-radius:7px;background:#254640}.project-art[data-kind="code"]:after{display:none}.project-art[data-kind="code"] strong{color:#b4e8cb}.project-art[data-kind="game"]:before,.project-art[data-kind="game"]:after{width:45%;height:45%;border-radius:16px;transform:rotate(12deg) translate(-21px,-4px);background:#719991}.project-art[data-kind="game"]:after{display:none}.project-art[data-kind="game"] strong{color:#fff}.footer{border-top:1px solid var(--line);padding-block:25px 40px;color:#536569;font-size:.87rem;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}.footer a{font-weight:700}@keyframes blink{50%{opacity:0}}@media(max-width:850px){.hero,.feature{grid-template-columns:1fr}.hero{padding-block:55px;min-height:unset}.hero h1{max-width:11ch}.workspace{transform:none}.feature{gap:32px}.project-art{height:190px}.mini-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.links{gap:12px;font-size:.78rem}.nav{min-height:65px}.hero{padding-block:43px 58px}.hero h1{font-size:3.2rem}.workspace-body{min-height:300px}.command{min-height:60px}.reply{min-height:85px}.mini-grid button{min-height:55px}.work{padding-block:42px 60px}.feature h3{font-size:2.25rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.command .cursor{animation:none}.workspace,.mini-grid button,.button{transition:none}.workspace:hover,.mini-grid button:hover,.button:hover{transform:none}}
-    .workspace{box-shadow:0 28px 60px #25343022}.workspace-note{font-size:.82rem}.workspace-top{font-size:.85rem}.mini-grid button{font-size:.84rem}
-    .project-art{margin:0;height:260px;background:#e8eee9;display:block}.project-art:before,.project-art:after,.project-art strong{display:none!important}.project-art img{display:block;width:100%;height:100%;object-fit:cover}.project-art[data-image-style="logo"]{background:#121c1e}.project-art[data-image-style="logo"] img{object-fit:contain;padding:16px}.project-art[data-image-style="screenshot"]{background:#f7f5ec}.project-art[data-image-style="screenshot"] img{object-fit:cover;object-position:center 41%}@media(max-width:850px){.project-art{height:220px}}@media(max-width:480px){.project-art{height:185px}.links a:nth-child(3){display:none}}
-    :root{--paper:#f1f3f4;--ink:#172731;--muted:#4f6068;--line:#c9d2d5;--accent:#aa451b;--accent-soft:#f5dbc5;--panel:#fbfcfc}
-    ::selection{background:#f4c18f;color:#172731}
-    .hero h1 em{color:#ae471d}.hero p,.feature p{color:#364b57}
-    .button.secondary:hover{background:#e0e8eb}
-    .workspace{border-color:#8aa6b1;background:#e2edf0;box-shadow:0 28px 60px #1d303d24}
-    .workspace-top{background:#cddfe5;border-color:#aec5ce}
-    .window-buttons i{background:#d7764b}.window-buttons i:nth-child(2){background:#e8b470}.window-buttons i:nth-child(3){background:#74a6b2}
-    .command,.command .cursor{color:#265b71}.command .cursor{background:#b8572a}
-    .reply{color:#29404d}.mini-grid button{border-color:#9db8c0;background:#f8fbfa;color:#24495a}
-    .mini-grid button:hover,.mini-grid button.active{background:#f3cfad;border-color:#bf7547;color:#633019}
-    .workspace-note{color:#536772}.tabs button{border-color:#aab8bd;color:#2e4653}.tabs button:hover{background:#e3ebee}
-    .tabs button[aria-selected=true]{background:#a94319;border-color:#a94319;color:#fff}.feature{border-color:#cad5d8}
-    .project-art[data-image-style="logo"]{background:#142732}.footer{color:#4d5d66}
-    .timeline{padding-block:78px 110px;border-top:1px solid var(--line)}
-    .timeline-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
-    .timeline h2{font-size:clamp(2.1rem,3.3vw,3.4rem);letter-spacing:-.055em;line-height:1.08;margin:0}
-    .timeline-head p{color:var(--muted);line-height:1.5;max-width:35ch;margin:0}
-    .timeline-list{--line-progress:0%;position:relative;list-style:none;margin:0;padding:14px 0 12px}
-    .timeline-list::before,.timeline-list::after{content:"";position:absolute;left:calc(50% - 1px);top:0;width:2px;border-radius:2px}
-    .timeline-list::before{height:100%;background:#b8cbd2}
-    .timeline-list::after{height:var(--line-progress);background:#aa451b;transition:height .12s linear}
-    .timeline-item{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:0;min-height:210px;align-items:start;position:relative}
-    .timeline-node{grid-column:2;grid-row:1;justify-self:center;z-index:1;width:15px;height:15px;margin-top:35px;background:#f1f3f4;border:3px solid #aa451b;border-radius:50%;box-shadow:0 0 0 6px #f1f3f4}
-    .timeline-identity,.timeline-detail{grid-row:1}
-    .timeline-identity{display:flex;align-items:center;gap:16px;padding:22px 0}
-    .timeline-item[data-side="left"] .timeline-identity{grid-column:1;justify-content:flex-end;text-align:right}
-    .timeline-item[data-side="right"] .timeline-identity{grid-column:3;justify-content:flex-start;text-align:left}
-    .timeline-mark{flex:none;width:66px;height:66px;display:grid;place-items:center;padding:8px;border:1px solid #d4dfe3;border-radius:12px;background:#fff;overflow:hidden}
-    .timeline-mark img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-    .timeline-mark[data-mark="ucsb"] img{width:100%}
-    .timeline-mark[data-mark="archlab"] img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;transform:scale(1.2)}
-    .timeline-copy{min-width:0}
-    .timeline-date{display:block;font:700 .78rem/1.4 var(--mono);color:#a94319;margin-bottom:6px}
-    .timeline-place{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.16;margin:0}
-    .timeline-place a{text-decoration:underline;text-decoration-color:#a94319;text-decoration-thickness:1px;text-underline-offset:4px}
-    .timeline-place a:hover{text-decoration-thickness:2px}
-    .timeline-role{font-size:.88rem;color:#4c6670;margin:7px 0 0;font-weight:700}
-    .timeline-detail{color:#364b57;line-height:1.62;margin:42px 0 0;max-width:39ch;font-size:1rem}
-    .timeline-item[data-side="left"] .timeline-detail{grid-column:3;padding-left:24px}
-    .timeline-item[data-side="right"] .timeline-detail{grid-column:1;justify-self:end;text-align:right;padding-right:24px}
-    @media(max-width:760px){.timeline{padding-block:60px 78px}.timeline-head{display:block;margin-bottom:24px}.timeline-head p{margin-top:12px}.timeline-list{padding-left:20px}.timeline-list::before,.timeline-list::after{left:0}.timeline-item{grid-template-columns:30px minmax(0,1fr);min-height:0;padding-bottom:34px}.timeline-node{grid-column:1;margin-top:28px;justify-self:start;transform:translateX(-27px)}.timeline-item[data-side] .timeline-identity{grid-column:2;grid-row:1;justify-content:flex-start;text-align:left;padding:12px 0}.timeline-item[data-side] .timeline-detail{grid-column:2;grid-row:2;justify-self:start;text-align:left;padding:0;margin:0}.timeline-mark{width:54px;height:54px}.timeline-place{font-size:1.15rem}}
-    @media(max-width:650px){.links a:nth-child(n+3){display:none}.links{gap:16px}.brand{flex:none}}
-    @media(prefers-reduced-motion:reduce){.timeline-list::after{transition:none}}
-    .work h2{margin-bottom:24px}.project-jumps a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #a9b7b2;padding:10px 13px;border-radius:5px;color:var(--ink);font-size:.82rem;font-weight:700;text-decoration:none}.project-jumps a:hover{background:var(--accent-soft)}.project-list{display:grid;gap:24px}.project-list .feature{scroll-margin-top:24px}.project-list .feature:focus{outline:none}.project-list .feature:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-  </style>
+  <title>Parth Mohnot — AI Systems &amp; Tools</title>
 </head>
 <body>
-  <header class="wrap nav"><a class="brand" href="#top">Parth Mohnot</a><nav class="links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav></header>
-  <main id="top">
-    <section class="wrap hero"><div><h1>Useful things, <em>built well.</em></h1><p>I build AI systems, game projects, and practical tools for problems I want to solve.</p><div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub profile</a></div></div><div><div class="workspace" aria-label="Interactive overview of Parth's projects"><div class="workspace-top"><span>parth@workspace</span><span class="window-buttons" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="workspace-body"><div class="command">parth@workspace:~$ <span id="command">ser what is Conduit?</span><span class="cursor" aria-hidden="true"></span></div><p class="reply" id="reply">A Windows KVM for sharing input, clipboard, files, and video between nearby PCs.</p><div class="mini-grid" role="group" aria-label="Explore a project"><button type="button" class="active" data-hero="0"><span aria-hidden="true">↔</span>Conduit</button><button type="button" data-hero="1"><span aria-hidden="true">▦</span>Terraria</button><button type="button" data-hero="2"><span aria-hidden="true">⌕</span>SimpleEnglishRag</button><button type="button" data-hero="4"><span aria-hidden="true">✎</span>IdeaQueue</button></div></div></div></div></section>
-    <section class="wrap work" id="work" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <nav class="tabs project-jumps" aria-label="Jump to a project">
-        <a href="#project-conduit">Conduit</a>
-        <a href="#project-terraria-pixel-art-converter">Terraria Pixel Art Converter</a>
-        <a href="#project-simpleenglishrag">SimpleEnglishRag</a>
-        <a href="#project-clash-of-clanker">Clash of Clanker</a>
-        <a href="#project-ideaqueue">IdeaQueue</a>
-        <a href="#project-windirstat-ai-companion">WinDirStat AI Companion</a>
-        <a href="#project-neuralnetworksrust">NeuralNetworksRust</a>
-        <a href="#project-orator-ai">Orator AI</a>
-        <a href="#project-scholarly-search-engine">Scholarly Search Engine</a>
-        <a href="#project-freezlit">Freezlit</a>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span>Parth Mohnot</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#terminal">SER</a>
+        <a href="#featured">Featured</a>
+        <a href="#now">Now</a>
+        <a href="#projects">Projects</a>
+        <a href="#timeline">Timeline</a>
+        <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
-      <div class="project-list">
-        <article class="feature" id="project-conduit" aria-labelledby="project-conduit-title" tabindex="-1">
-          <div><h3 id="project-conduit-title">Conduit</h3><p>A Windows app that shares your mouse, keyboard, clipboard, files, and video across nearby PCs. Its native video pipeline combines DXGI desktop capture, hardware H.264 encoding and decoding, AES-GCM encrypted UDP transport, and Direct3D 11 rendering.</p><div class="feature-links"><a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="logo"><img src="assets/conduit-icon.png" alt="Conduit app icon" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-terraria-pixel-art-converter" aria-labelledby="project-terraria-pixel-art-converter-title" tabindex="-1">
-          <div><h3 id="project-terraria-pixel-art-converter-title">Terraria Pixel Art Converter</h3><p>Turn pixel art into a Terraria build preview and a list of blocks and walls to collect. A Python endpoint reconstructs the source pixel grid, cleans cell colors with consensus detection and fallback logic, and matches materials by CIE Lab color distance.</p><div class="feature-links"><a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">Explore the code ↗</a><a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">terraria-pixel-art-converter.vercel.app/</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/terraria-art.webp" alt="Illustration of pixel-art terrain and a small house built from square tiles" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-simpleenglishrag" aria-labelledby="project-simpleenglishrag-title" tabindex="-1">
-          <div><h3 id="project-simpleenglishrag-title">SimpleEnglishRag</h3><p>Search Simple English Wikipedia and generate answers grounded in retrieved sources. The Python retrieval pipeline uses local FastEmbed ONNX embeddings, Qdrant vector storage with INT8 quantization, and Ollama generation with source citations and a retrieval-confidence threshold.</p><div class="feature-links"><a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/ser-art.webp" alt="Illustration of document pages connected to a search magnifying glass" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-clash-of-clanker" aria-labelledby="project-clash-of-clanker-title" tabindex="-1">
-          <div><h3 id="project-clash-of-clanker-title">Clash of Clanker</h3><p>Automate Clash of Clans battles, resource collection, and upgrades while keeping your PC available for other tasks. AutoHotkey v2 coordinates ADB input and framebuffer capture, OCR reads loot and game state, and Python template matching identifies suggested upgrades.</p><div class="feature-links"><a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/clash-art.webp" alt="Illustration of a strategy game map on a phone with automation waypoints" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-ideaqueue" aria-labelledby="project-ideaqueue-title" tabindex="-1">
-          <div><h3 id="project-ideaqueue-title">IdeaQueue</h3><p>A private idea box that captures thoughts by text, dictation, or an iPhone Shortcut and brings the next priority into view. React and TypeScript use a browser binary heap with matching indexed Postgres ordering, while Supabase Auth and row-level security isolate accounts and Vercel functions handle Shortcut capture.</p><div class="feature-links"><a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">Explore the code ↗</a><a href="https://ideaqueue.vercel.app" target="_blank" rel="noopener noreferrer">ideaqueue.vercel.app</a></div></div>
-          <figure class="project-art" data-image-style="screenshot"><img src="assets/ideaqueue-site.webp" alt="Actual IdeaQueue sign-in screen" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-windirstat-ai-companion" aria-labelledby="project-windirstat-ai-companion-title" tabindex="-1">
-          <div><h3 id="project-windirstat-ai-companion-title">WinDirStat AI Companion</h3><p>An unofficial WinDirStat fork that explains disk usage and helps you assess cleanup decisions with local AI. A native C++/MFC application passes scan metadata to a C# WPF companion backed by Ollama, with deterministic deletion guidance kept separate from model responses.</p><div class="feature-links"><a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/windirstat-art.webp" alt="Illustration of a disk usage treemap under a magnifying glass" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-neuralnetworksrust" aria-labelledby="project-neuralnetworksrust-title" tabindex="-1">
-          <div><h3 id="project-neuralnetworksrust-title">NeuralNetworksRust</h3><p>A framework for building and training neural networks from scratch in Rust. Its tensor runtime builds a reference-counted reverse-mode autograd graph, supports multidimensional broadcasting and composable modules, and provides SGD, AdamW, binary checkpoints, and finite-difference gradient checks.</p><div class="feature-links"><a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/neural-art.webp" alt="Illustration of a neural network graph with a highlighted computation path" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-orator-ai" aria-labelledby="project-orator-ai-title" tabindex="-1">
-          <div><h3 id="project-orator-ai-title">Orator AI</h3><p>Practice conversations and interviews with AI personas through real-time voice interactions. A Next.js and React frontend streams audio over Socket.IO to a Python FastAPI backend that connects Deepgram transcription, Gemini responses, and ElevenLabs speech synthesis.</p><div class="feature-links"><a href="https://github.com/parm2006/Orator-AI" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/orator-art.webp" alt="Illustration of a voice conversation with waveform and microphone" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-scholarly-search-engine" aria-labelledby="project-scholarly-search-engine-title" tabindex="-1">
-          <div><h3 id="project-scholarly-search-engine-title">Scholarly Search Engine</h3><p>Discover research papers and explore their authors, citations, and related work. A React and TypeScript frontend calls a FastAPI backend using SQLAlchemy and PostgreSQL, with ingestion and enrichment integrations for arXiv, Crossref, and OpenAlex.</p><div class="feature-links"><a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">Explore the code ↗</a></div></div>
-          <figure class="project-art" data-image-style="illustration"><img src="assets/scholarly-art.webp" alt="Illustration of research papers, citations, and a search magnifying glass" width="512" height="512" loading="lazy"></figure>
-        </article>
-        <article class="feature" id="project-freezlit" aria-labelledby="project-freezlit-title" tabindex="-1">
-          <div><h3 id="project-freezlit-title">Freezlit</h3><p>A free Windows and Mac study app with flashcards, spaced review, practice tests, and study games that keeps your cards and progress on your computer. A shared JavaScript study engine runs in a Python/pywebview Windows shell and a native macOS app, with SM-2-inspired scheduling, atomic JSON storage, and portable deck exports.</p><div class="feature-links"><a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">Explore the code ↗</a><a href="https://github.com/parm2006/freezlit/releases" target="_blank" rel="noopener noreferrer">Download for Windows &amp; Mac ↗</a></div></div>
-          <figure class="project-art" data-image-style="logo"><img src="assets/freezlit-icon.svg" alt="Freezlit app icon: a splayed deck of flashcards" width="512" height="512" loading="lazy"></figure>
-        </article>
+      <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Open command palette">
+        <span>Jump</span>
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <div class="scroll-pill" aria-hidden="true">
+    <div class="scroll-pill-thumb"></div>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-bg="#06060B" data-fg="#F5F2EB" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">UCSB CS + Applied Math · ArchLab Researcher</p>
+            <h1 class="hero-title" id="hero-title" data-split>
+              Parth Mohnot builds <span class="accent-coral">AI systems,</span> low-latency tools &amp; <span class="accent-lime">things you can actually use.</span>
+            </h1>
+            <p class="hero-sub">
+              Undergraduate researcher at UCSB ArchLab building hands-free vision tools, wireless Windows KVM networking, local RAG engines, and pure-Rust autograd.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-magnetic" href="#featured">Explore featured builds ↓</a>
+              <a class="btn btn-magnetic" href="#projects">All projects</a>
+              <a class="btn" href="#terminal">Search with SER</a>
+            </div>
+          </div>
+
+          <div class="hero-stage" data-widget="hero3d" aria-label="Interactive 3D project solar system">
+            <svg class="hero-stage-fallback" viewBox="0 0 500 400" aria-hidden="true">
+              <g fill="none" stroke="rgba(245,242,235,0.12)" stroke-width="1">
+                <ellipse cx="250" cy="200" rx="85" ry="42" transform="rotate(-12 250 200)" />
+                <ellipse cx="250" cy="200" rx="145" ry="72" transform="rotate(-12 250 200)" />
+                <ellipse cx="250" cy="200" rx="205" ry="102" transform="rotate(-12 250 200)" />
+              </g>
+              <g>
+                <circle cx="250" cy="200" r="18" fill="#F7C948" />
+                <circle cx="170" cy="186" r="8" fill="#C6F432" />
+                <circle cx="328" cy="175" r="8" fill="#3DF5C8" />
+                <circle cx="135" cy="240" r="8" fill="#FF5A36" />
+                <circle cx="372" cy="242" r="8" fill="#FF7A3D" />
+                <circle cx="235" cy="100" r="7" fill="#7CA8FF" />
+                <circle cx="275" cy="295" r="7" fill="#5AC8FA" />
+              </g>
+            </svg>
+            <div class="hero-node-tooltip" id="hero-node-tooltip">Drag to orbit · click any planet to jump.</div>
+          </div>
+        </div>
+
+        <div class="hero-legend-wrap">
+          <nav class="hero-legend" aria-label="Project jump links">
+            <a href="#project-pilot" style="--node-color:#C6F432"><span class="legend-dot"></span>Pilot</a>
+            <a href="#project-conduit" style="--node-color:#3DF5C8"><span class="legend-dot"></span>Conduit</a>
+            <a href="#project-simpleenglishrag" style="--node-color:#FF5A36"><span class="legend-dot"></span>SimpleEnglishRag</a>
+            <a href="#project-neuralnetworksrust" style="--node-color:#FF7A3D"><span class="legend-dot"></span>NeuralNetworksRust</a>
+            <a href="#project-windirstat-companion" style="--node-color:#7CA8FF"><span class="legend-dot"></span>WinDirStat AI Companion</a>
+            <a href="#project-terraria-pixel-converter" style="--node-color:#F7C948"><span class="legend-dot"></span>Terraria Pixel Art Converter</a>
+            <a href="#project-freezlit" style="--node-color:#3DF5C8"><span class="legend-dot"></span>Freezlit</a>
+            <a href="#project-ideaqueue" style="--node-color:#5AC8FA"><span class="legend-dot"></span>IdeaQueue</a>
+            <a href="#project-scholarly-search-engine" style="--node-color:#FF5A36"><span class="legend-dot"></span>Scholarly Search Engine</a>
+            <a href="#project-clashofclanker" style="--node-color:#F7C948"><span class="legend-dot"></span>Clash of Clanker</a>
+          </nav>
+        </div>
       </div>
     </section>
-    <section class="wrap timeline" id="experience" aria-labelledby="experience-title">
-      <div class="timeline-head"><h2 id="experience-title">Where I've learned & built</h2><p>A few stops behind the projects: transit design, computer science, research, and teaching.</p></div>
-      <ol class="timeline-list" id="timeline-list" aria-label="Experience, featured current roles first"></ol>
+
+    <!-- SER SEARCH TERMINAL -->
+    <section class="terminal-section" id="terminal" data-bg="#0B0B14" data-fg="#F5F2EB" aria-labelledby="terminal-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="terminal-heading" data-split>Search the site with SER.</h2>
+        </div>
+
+        <div class="terminal-shell" data-widget="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>ser@parth — workspace</span>
+            <span class="terminal-badge">SER · local index</span>
+          </div>
+          <div class="terminal-chips" aria-label="Quick SER commands">
+            <button type="button" class="terminal-chip" data-cmd="help">help</button>
+            <button type="button" class="terminal-chip" data-cmd="ls">ls</button>
+            <button type="button" class="terminal-chip" data-cmd="open conduit">open conduit</button>
+            <button type="button" class="terminal-chip" data-cmd="ser rust autograd">ser rust autograd</button>
+            <button type="button" class="terminal-chip" data-cmd="now">now</button>
+            <button type="button" class="terminal-chip" data-cmd="timeline">timeline</button>
+          </div>
+          <div class="terminal-log" id="terminal-log" aria-live="polite">
+            <div class="term-entry-out">Use SER to search Parth's projects (<code>ser &lt;query&gt;</code>), <code>ls</code>, or <code>open &lt;name&gt;</code>.</div>
+          </div>
+          <form class="terminal-form" id="terminal-form">
+            <label for="terminal-input" class="terminal-prompt">ser@parth:~$</label>
+            <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: ser wireless kvm" aria-label="SER command input">
+            <button type="submit" class="terminal-run-btn">Run ↵</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED BUILDS -->
+    <section class="featured-section" id="featured" data-bg="#0D101D" data-fg="#F5F2EB" aria-labelledby="featured-heading">
+      <div class="wrap">
+        <div class="featured-intro">
+          <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
+        </div>
+
+        <div class="featured-scenes">
+          <!-- 01 PILOT -->
+          <article class="scene scene-pilot" id="scene-pilot" data-bg="#0D101D" data-fg="#F5F2EB" aria-labelledby="scene-pilot-title">
+            <div class="scene-copy">
+              <span class="scene-num">01 / ACCESSIBILITY · VISION · VOICE</span>
+              <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
+              <p class="scene-summary">
+                Hands-free Windows desktop control via webcam eye-gaze tracking, blink gestures, and local voice commands.
+              </p>
+              <p class="scene-tech">
+                Pairs head/eye tracking, intentional left-eye click and sustained right-eye drag, Whisper dictation, palm mute, E-stop hotkeys, and <code>PilotSetup.exe</code>.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">Head &amp; Gaze Tracking</span>
+                <span class="chip">Wink Click &amp; Drag</span>
+                <span class="chip">Whisper Voice</span>
+                <span class="chip">PilotSetup.exe</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="#project-pilot">Index card ↓</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="pilot">
+              <div class="widget-header">
+                <span class="widget-title">PILOT — IN-BROWSER DEMO</span>
+                <span class="widget-disclaimer">Client-hosted MediaPipe · video never leaves your device</span>
+              </div>
+              <p class="w-note">Move head to move cursor · Wink left eye to click · Hold right eye closed to drag · Say "recenter" to center.</p>
+            </div>
+          </article>
+
+          <!-- 02 CONDUIT -->
+          <article class="scene scene-conduit" id="scene-conduit" data-bg="#071619" data-fg="#F5F2EB" aria-labelledby="scene-conduit-title">
+            <div class="scene-copy">
+              <span class="scene-num">02 / SYSTEMS · NETWORKING · HARDWARE VIDEO</span>
+              <h3 class="scene-title" id="scene-conduit-title">Conduit</h3>
+              <p class="scene-summary">
+                Windows wireless KVM (<code>v7.3.1</code> / <code>v7.3.2-beta.1</code>) sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs.
+              </p>
+              <p class="scene-tech">
+                Hardware scan-code injection + 1:1 cursor projection, DXGI capture → H.264 MFT → AES-256-GCM UDP → Direct3D 11 rendering, Chrome tab handoff, and TLS/RSA pairing.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">DXGI + H.264 MFT</span>
+                <span class="chip">AES-256-GCM UDP</span>
+                <span class="chip">Direct3D 11</span>
+                <span class="chip">TLS/RSA Pairing</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="#project-conduit">Index card ↓</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="conduit">
+              <div class="widget-header">
+                <span class="widget-title">MULTI-PC KVM &amp; VIDEO PIPELINE</span>
+                <span class="widget-disclaimer">Simplified browser illustration</span>
+              </div>
+              <p class="w-note">Drag across the center edge to jump PCs or type into PC 1's clipboard.</p>
+            </div>
+          </article>
+
+          <!-- 03 SIMPLEENGLISHRAG -->
+          <article class="scene scene-ser" id="scene-ser" data-bg="#1A1214" data-fg="#F5F2EB" aria-labelledby="scene-ser-title">
+            <div class="scene-copy">
+              <span class="scene-num">03 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
+              <h3 class="scene-title" id="scene-ser-title">SimpleEnglishRag</h3>
+              <p class="scene-summary">
+                Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks with automatic English Wikipedia fallback.
+              </p>
+              <p class="scene-tech">
+                FastEmbed ONNX dense + BM25 sparse retrieval fused via RRF and cross-encoder reranking, INT8 Qdrant storage, multi-format ingestion, and citation guardrails.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">FastEmbed ONNX</span>
+                <span class="chip">BM25 + RRF</span>
+                <span class="chip">Qdrant INT8</span>
+                <span class="chip">MCP Server</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="#project-simpleenglishrag">Index card ↓</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="ser">
+              <div class="widget-header">
+                <span class="widget-title">HYBRID SEARCH + RRF (k=60)</span>
+                <span class="widget-disclaimer">Toy corpus illustration</span>
+              </div>
+              <p class="w-note">Dense cosine + BM25 sparse ranks fuse via RRF, with a confidence threshold guardrail.</p>
+            </div>
+          </article>
+
+          <!-- 04 NEURALNETWORKSRUST -->
+          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#1B0D09" data-fg="#F5F2EB" aria-labelledby="scene-nnrust-title">
+            <div class="scene-copy">
+              <span class="scene-num">04 / DEEP LEARNING · RUST · AUTOGRAD</span>
+              <h3 class="scene-title" id="scene-nnrust-title">NeuralNetworksRust</h3>
+              <p class="scene-summary">
+                Pure-Rust deep-learning framework built from scratch using only the standard library.
+              </p>
+              <p class="scene-tech">
+                Dynamic reverse-mode autograd, strided broadcasting tensors, Linear/Conv2d/MaxPool2d/ReLU/Softmax, SGD/Adam/AdamW, <code>.bin</code> checkpoints, and PyTorch gradient checks.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">Rust std-only</span>
+                <span class="chip">Reverse Autograd</span>
+                <span class="chip">Strided Tensors</span>
+                <span class="chip">Grad-Checked</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="#project-neuralnetworksrust">Index card ↓</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="nnrust">
+              <div class="widget-header">
+                <span class="widget-title">LIVE AUTOGRAD GRAPH</span>
+                <span class="widget-disclaimer">Single-neuron JS graph</span>
+              </div>
+              <p class="w-note">Adjust parameters, run Backward for partial derivatives, and Step SGD to lower loss.</p>
+            </div>
+          </article>
+
+          <!-- 05 WINDIRSTAT AI COMPANION -->
+          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0B111E" data-fg="#F5F2EB" aria-labelledby="scene-windirstat-title">
+            <div class="scene-copy">
+              <span class="scene-num">05 / LOCAL LLM · C++23 / MFC · C# / .NET 10</span>
+              <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
+              <p class="scene-summary">
+                Unofficial WinDirStat fork (<code>v2.8.5-ai.1</code>) pairing native disk scans with a local Ollama companion.
+              </p>
+              <p class="scene-tech">
+                Bridges C++23/MFC scan metadata over versioned JSON to an isolated C#/.NET 10 WPF assistant, keeping nondeterministic model text separate from deterministic safety rules.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">C++23 / MFC</span>
+                <span class="chip">C# / .NET 10</span>
+                <span class="chip">Ollama Local</span>
+                <span class="chip">Safety Boundary</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="#project-windirstat-companion">Index card ↓</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="windirstat">
+              <div class="widget-header">
+                <span class="widget-title">TREEMAP &amp; SAFETY BOUNDARY</span>
+                <span class="widget-disclaimer">Simulated disk map</span>
+              </div>
+              <p class="w-note">Click any block to compare deterministic rule checks with sample local LLM notes.</p>
+            </div>
+          </article>
+
+          <!-- 06 TERRARIA PIXEL ART CONVERTER -->
+          <article class="scene scene-terraria" id="scene-terraria" data-bg="#0B1A0F" data-fg="#F5F2EB" aria-labelledby="scene-terraria-title">
+            <div class="scene-copy">
+              <span class="scene-num">06 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
+              <h3 class="scene-title" id="scene-terraria-title">Terraria Pixel Art Converter</h3>
+              <p class="scene-summary">
+                Turns pixel art into a Terraria block and wall preview plus an in-game material list.
+              </p>
+              <p class="scene-tech">
+                Reconstructs the source pixel grid, cleans cell colors with consensus logic, and matches blocks and walls by CIE Lab perceptual color distance.
+              </p>
+              <!-- TODO(parth): place real in-game build screenshot at public/assets/terraria-build.png -->
+              <div class="scene-chips">
+                <span class="chip">CIE Lab ΔE</span>
+                <span class="chip">Grid Consensus</span>
+                <span class="chip">Python</span>
+                <span class="chip">Material List</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a>
+                <a class="btn" href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="terraria">
+              <div class="widget-header">
+                <span class="widget-title">PIXEL-TO-BLOCK QUANTIZER</span>
+                <span class="widget-disclaimer">Runs locally in browser · 16×16 compressed preview</span>
+              </div>
+              <p class="w-note">Runs completely client-side (no file upload) and compresses your image to a 16×16 preview grid using a simplified 16-block CIE Lab palette.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKING ON / NOW -->
+    <section class="now-section" id="now" data-bg="#100D1A" data-fg="#F5F2EB" aria-labelledby="now-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="now-heading" data-split>Working On</h2>
+        </div>
+
+        <!-- TODO(parth): add/confirm current items -->
+        <div class="now-grid">
+          <article class="now-card">
+            <span class="now-tag">Mar 2026 — Present</span>
+            <h3>UCSB ArchLab Research</h3>
+            <p>
+              Undergraduate researcher working on memory-conscious, zeroth-order optimization in PyTorch and Hugging Face, including an on-device zeroth-order training manuscript currently under peer review.
+            </p>
+            <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab people page ↗</a>
+          </article>
+
+          <article class="now-card">
+            <span class="now-tag">May 2026 — Present</span>
+            <h3>Teaching at The Coder School</h3>
+            <p>
+              Coding instructor teaching Python and Scratch, helping students turn ideas into working projects and debug them along the way.
+            </p>
+            <a href="#timeline">Experience timeline ↓</a>
+          </article>
+
+          <article class="now-card">
+            <span class="now-tag">Next Up · Demo</span>
+            <h3>Pilot — Hands-Free Control</h3>
+            <p>
+              Refining eye-gaze tracking, blink clicks, and sustained right-eye drag, alongside a lightweight local demo version for Windows and Mac.
+            </p>
+            <a href="#scene-pilot">Try the in-browser Pilot demo ↑</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 10 PROJECTS -->
+    <section class="projects-section" id="projects" data-bg="#090A11" data-fg="#F5F2EB" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="projects-heading" data-split>Projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Highlight projects by category">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="AI &amp; search" aria-pressed="false">AI &amp; search</button>
+          <button type="button" class="filter-chip" data-filter="Systems" aria-pressed="false">Systems</button>
+          <button type="button" class="filter-chip" data-filter="Desktop tools" aria-pressed="false">Desktop tools</button>
+          <button type="button" class="filter-chip" data-filter="Web apps" aria-pressed="false">Web apps</button>
+          <button type="button" class="filter-chip" data-filter="Games &amp; creative" aria-pressed="false">Games &amp; creative</button>
+          <span class="filter-status" id="filter-status"></span>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 1. Pilot -->
+          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C6F432" data-featured="scene-pilot" style="--card-color:#C6F432">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="#C6F432" stroke-width="2.2"><circle cx="18" cy="18" r="11"/><circle cx="18" cy="18" r="4" fill="#C6F432"/><path d="M18 3v5M18 28v5M3 18h5M28 18h5"/></svg>
+              </div>
+              <span class="project-cat">Systems</span>
+            </div>
+            <h3>Pilot</h3>
+            <p class="project-summary">Hands-free Windows desktop control combining webcam eye-gaze pointer tracking, intentional blink gestures (click, double-click, sustained right-eye drag), local voice commands, Whisper dictation, palm-gesture voice muting, emergency-stop shortcuts, an optional Windows Speech wake listener, and a <code>PilotSetup.exe</code> installer.</p>
+            <div class="project-card-links">
+              <a class="live-jump" href="#scene-pilot">See live demo ↑</a>
+              <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 2. Conduit -->
+          <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" style="--card-color:#3DF5C8">
+            <div class="project-card-top">
+              <div class="project-visual">
+                <img src="/assets/conduit-icon.png" alt="Conduit application icon" width="60" height="60" loading="lazy">
+              </div>
+              <span class="project-cat">Systems</span>
+            </div>
+            <h3>Conduit</h3>
+            <p class="project-summary">Windows wireless KVM (<code>v7.3.1</code> / <code>v7.3.2-beta.1</code>) sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, Chrome tab/window handoff, clipboard sync, on-paste file relay, TLS/RSA pairing, and SHA-256-verified updates.</p>
+            <div class="project-card-links">
+              <a class="live-jump" href="#scene-conduit">See explainer ↑</a>
+              <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 3. SimpleEnglishRag -->
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="SimpleEnglishRag" data-category="AI & search" data-color="#FF5A36" data-featured="scene-ser" style="--card-color:#FF5A36">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="#FF5A36" stroke-width="2.2"><rect x="6" y="7" width="14" height="22" rx="3"/><path d="M10 13h6M10 18h6M10 23h4"/><circle cx="24" cy="20" r="6"/><path d="M28.5 24.5L32 28"/></svg>
+              </div>
+              <span class="project-cat">AI &amp; search</span>
+            </div>
+            <h3>SimpleEnglishRag</h3>
+            <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with fallback to main English Wikipedia, FastEmbed ONNX dense + BM25 sparse retrieval, RRF fusion, cross-encoder re-ranking, multi-format ingestion, Qdrant INT8 storage with auto-wake, and confidence-threshold citation guardrails.</p>
+            <div class="project-card-links">
+              <a class="live-jump" href="#scene-ser">See explainer ↑</a>
+              <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 4. NeuralNetworksRust -->
+          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="NeuralNetworksRust" data-category="AI & search" data-color="#FF7A3D" data-featured="scene-nnrust" style="--card-color:#FF7A3D">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="#FF7A3D" stroke-width="2.1"><circle cx="8" cy="11" r="3"/><circle cx="8" cy="25" r="3"/><circle cx="18" cy="18" r="3.5"/><circle cx="28" cy="18" r="3"/><path d="M11 12.5l4.2 3.8M11 23.5l4.2-3.8M21.5 18h3.5"/></svg>
+              </div>
+              <span class="project-cat">AI &amp; search</span>
+            </div>
+            <h3>NeuralNetworksRust</h3>
+            <p class="project-summary">Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary <code>.bin</code> checkpoints, and finite-difference gradient verification against PyTorch.</p>
+            <div class="project-card-links">
+              <a class="live-jump" href="#scene-nnrust">See autograd graph ↑</a>
+              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 5. WinDirStat AI Companion -->
+          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop tools" data-color="#7CA8FF" data-featured="scene-windirstat" style="--card-color:#7CA8FF">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="#7CA8FF" stroke-width="2"><rect x="5" y="6" width="14" height="14" rx="2"/><rect x="21" y="6" width="10" height="8" rx="2"/><rect x="21" y="16" width="10" height="14" rx="2"/><rect x="5" y="22" width="14" height="8" rx="2"/></svg>
+              </div>
+              <span class="project-cat">Desktop tools</span>
+            </div>
+            <h3>WinDirStat AI Companion</h3>
+            <p class="project-summary">Unofficial WinDirStat fork (<code>v2.8.5-ai.1</code>) bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls.</p>
+            <div class="project-card-links">
+              <a class="live-jump" href="#scene-windirstat">See treemap ↑</a>
+              <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 6. Terraria Pixel Art Converter -->
+          <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games & creative" data-color="#F7C948" data-featured="scene-terraria" style="--card-color:#F7C948">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect x="6" y="6" width="8" height="8" fill="#63C74D"/><rect x="14" y="6" width="8" height="8" fill="#F7C948"/><rect x="22" y="6" width="8" height="8" fill="#5AC8FA"/><rect x="6" y="14" width="8" height="8" fill="#C28554"/><rect x="14" y="14" width="8" height="8" fill="#FF5A36"/><rect x="22" y="14" width="8" height="8" fill="#63C74D"/><rect x="6" y="22" width="8" height="8" fill="#6E7889"/><rect x="14" y="22" width="8" height="8" fill="#C28554"/><rect x="22" y="22" width="8" height="8" fill="#6E7889"/></svg>
+              </div>
+              <span class="project-cat">Games &amp; creative</span>
+            </div>
+            <h3>Terraria Pixel Art Converter</h3>
+            <p class="project-summary">Converts pixel art images into Terraria block and wall previews and material lists via grid reconstruction, consensus color cleaning, palette quantization, and CIE Lab perceptual color matching.</p>
+            <div class="project-card-links">
+              <a class="live-jump" href="#scene-terraria">See preview ↑</a>
+              <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
+              <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 7. Freezlit -->
+          <article class="project-card" id="project-freezlit" data-project="freezlit" data-name="Freezlit" data-category="Desktop tools" data-color="#3DF5C8" style="--card-color:#3DF5C8">
+            <div class="project-card-top">
+              <div class="project-visual">
+                <img src="/assets/freezlit-icon.svg" alt="Freezlit app icon: splayed deck of flashcards" width="60" height="60" loading="lazy">
+              </div>
+              <span class="project-cat">Desktop tools</span>
+            </div>
+            <h3>Freezlit</h3>
+            <p class="project-summary">Free offline-first Windows and Mac study app (<code>v1.5.5</code>) storing decks, images, and SQLite progress locally with zero telemetry or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating <code>FreezlitSetup.exe</code> installer.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/parm2006/freezlit/releases" target="_blank" rel="noopener noreferrer">Releases (Win &amp; Mac) ↗</a>
+            </div>
+          </article>
+
+          <!-- 8. IdeaQueue -->
+          <article class="project-card" id="project-ideaqueue" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web apps" data-color="#5AC8FA" style="--card-color:#5AC8FA">
+            <div class="project-card-top">
+              <div class="project-visual is-note">
+                <img src="/assets/ideaqueue-note.png" alt="IdeaQueue sticky note" width="60" height="60" loading="lazy">
+              </div>
+              <span class="project-cat">Web apps</span>
+            </div>
+            <h3>IdeaQueue</h3>
+            <p class="project-summary">Spiral-notebook priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration.</p>
+            <div class="project-card-links">
+              <a href="https://ideaqueue.vercel.app" target="_blank" rel="noopener noreferrer">Live website ↗</a>
+              <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.icloud.com/shortcuts/ace61478ef2547c68fb6341b2e522e24" target="_blank" rel="noopener noreferrer">iPhone Shortcut ↗</a>
+            </div>
+          </article>
+
+          <!-- 9. Scholarly Search Engine -->
+          <article class="project-card" id="project-scholarly-search-engine" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI & search" data-color="#FF5A36" style="--card-color:#FF5A36">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="#FF5A36" stroke-width="2.1"><path d="M6 13l12-5 12 5-12 5-12-5z"/><path d="M10 15.5V24c0 2 3.6 4 8 4s8-2 8-4v-8.5"/></svg>
+              </div>
+              <span class="project-cat">AI &amp; search</span>
+            </div>
+            <h3>Scholarly Search Engine</h3>
+            <p class="project-summary">Academic paper search prototype built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion, spotlighting contributions from women and underrepresented researchers.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 10. Clash of Clanker -->
+          <article class="project-card" id="project-clashofclanker" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games & creative" data-color="#F7C948" style="--card-color:#F7C948">
+            <div class="project-card-top">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="#F7C948" stroke-width="2.1"><rect x="10" y="5" width="16" height="26" rx="3"/><path d="M14 14h8M14 19h5"/><circle cx="18" cy="26" r="1.4" fill="#F7C948"/></svg>
+              </div>
+              <span class="project-cat">Games &amp; creative</span>
+            </div>
+            <h3>Clash of Clanker</h3>
+            <p class="project-summary">Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC available for other tasks. AutoHotkey v2 coordinates ADB input and framebuffer capture, OCR reads loot and game state, and Python template matching identifies suggested upgrades.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section class="timeline-section" id="timeline" data-bg="#141219" data-fg="#F5F2EB" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="experience-title" data-split>Experience</h2>
+        </div>
+
+        <ol class="timeline-list" id="timeline-list" aria-label="Experience, featured current roles first">
+          <li class="timeline-item" data-side="left">
+            <div class="timeline-identity">
+              <span class="timeline-mark" data-mark="archlab">
+                <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" loading="lazy">
+              </span>
+              <div>
+                <time class="timeline-date" datetime="2026-03">Mar 2026–present</time>
+                <h3 class="timeline-place">
+                  <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">UCSB ArchLab</a>
+                </h3>
+                <p class="timeline-role">Undergraduate researcher</p>
+              </div>
+            </div>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <p class="timeline-detail">Researching memory-conscious, zeroth-order methods for adapting language and speech models.</p>
+          </li>
+
+          <li class="timeline-item" data-side="right">
+            <div class="timeline-identity">
+              <span class="timeline-mark" data-mark="coder">
+                <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="lazy">
+              </span>
+              <div>
+                <time class="timeline-date" datetime="2026-05">May 2026–present</time>
+                <h3 class="timeline-place">The Coder School</h3>
+                <p class="timeline-role">Coding instructor</p>
+              </div>
+            </div>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
+          </li>
+
+          <li class="timeline-item" data-side="left">
+            <div class="timeline-identity">
+              <span class="timeline-mark" data-mark="ucsb">
+                <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" loading="lazy">
+              </span>
+              <div>
+                <time class="timeline-date" datetime="2024-09">2024–2028 (expected)</time>
+                <h3 class="timeline-place">UC Santa Barbara</h3>
+                <p class="timeline-role">Computer science + applied mathematics</p>
+              </div>
+            </div>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <p class="timeline-detail">Studying the foundations behind the systems I build, from algorithms to applied math.</p>
+          </li>
+
+          <li class="timeline-item" data-side="right">
+            <div class="timeline-identity">
+              <span class="timeline-mark" data-mark="metro">
+                <img src="/assets/orgs/la-metro.svg" alt="LA Metro logo" loading="lazy">
+              </span>
+              <div>
+                <time class="timeline-date" datetime="2023-06">Jun–Aug 2023</time>
+                <h3 class="timeline-place">LA Metro</h3>
+                <p class="timeline-role">Project intern</p>
+              </div>
+            </div>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <p class="timeline-detail">Made station-design visualizations in AutoCAD and SketchUp, then used rider survey responses to inform the work.</p>
+          </li>
+        </ol>
+      </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>Parth Mohnot · AI, games, and useful tools</span><span><a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> &nbsp; <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Full project index ↗</a></span></footer>
-  <script>
-    const experience=[
-      {start:'2026-03',date:'Mar 2026–present',place:'UCSB ArchLab',url:'https://www.arch.cs.ucsb.edu/people/index.html',role:'Undergraduate researcher',detail:'Researching memory-conscious, zeroth-order methods for adapting language and speech models.',logo:'assets/orgs/ucsb-cs.png',logoAlt:'UCSB Computer Science logo',mark:'archlab'},
-      {start:'2026-05',date:'May 2026–present',place:'The Coder School',role:'Coding instructor',detail:'Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.',logo:'assets/orgs/coder-school-favicon.png',logoAlt:'The Coder School icon',mark:'coder'},
-      {start:'2024-09',date:'2024–2028 (expected)',place:'UC Santa Barbara',role:'Computer science + applied mathematics',detail:'Studying the foundations behind the systems I build, from algorithms to applied math.',logo:'assets/orgs/ucsb.svg',logoAlt:'UC Santa Barbara wordmark',mark:'ucsb'},
-      {start:'2023-06',date:'Jun–Aug 2023',place:'LA Metro',role:'Project intern',detail:'Made station-design visualizations in AutoCAD and SketchUp, then used rider survey responses to inform the work.',logo:'assets/orgs/la-metro.svg',logoAlt:'LA Metro logo',mark:'metro'}
-    ];
-    const timelineList=document.getElementById('timeline-list');
-    experience.forEach((item,index)=>{
-      const row=document.createElement('li');row.className='timeline-item';row.dataset.side=index%2===0?'left':'right';
-      const identity=document.createElement('div');identity.className='timeline-identity';
-      const mark=document.createElement('span');mark.className='timeline-mark';mark.dataset.mark=item.mark;
-      const logo=document.createElement('img');logo.src=item.logo;logo.alt=item.logoAlt;logo.loading='lazy';mark.append(logo);
-      const copy=document.createElement('div');copy.className='timeline-copy';
-      const date=document.createElement('time');date.className='timeline-date';date.dateTime=item.start;date.textContent=item.date;
-      const place=document.createElement('h3');place.className='timeline-place';
-      if(item.url){const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.place;place.append(link)}else{place.textContent=item.place}
-      const role=document.createElement('p');role.className='timeline-role';role.textContent=item.role;
-      copy.append(date,place,role);identity.append(mark,copy);
-      const node=document.createElement('span');node.className='timeline-node';node.setAttribute('aria-hidden','true');
-      const detail=document.createElement('p');detail.className='timeline-detail';detail.textContent=item.detail;
-      row.append(identity,node,detail);timelineList.append(row);
-    });
-    let timelineFrame=0;
-    function updateTimeline(){
-      const bounds=timelineList.getBoundingClientRect();
-      const listTop=bounds.top+window.scrollY;
-      const start=listTop-window.innerHeight*.55;
-      const pageBottom=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-      const end=Math.min(listTop+bounds.height-window.innerHeight*.55,pageBottom);
-      const progress=Math.max(0,Math.min(1,(window.scrollY-start)/Math.max(1,end-start)));
-      timelineList.style.setProperty('--line-progress',`${(progress*100).toFixed(1)}%`);
-      timelineFrame=0;
-    }
-    window.addEventListener('scroll',()=>{if(!timelineFrame)timelineFrame=requestAnimationFrame(updateTimeline)},{passive:true});
-    window.addEventListener('resize',updateTimeline);updateTimeline();
-    const heroButtons=[...document.querySelectorAll('[data-hero]')];
-    const questions=[
-      {project:0,command:'ser what is Conduit?',reply:'A Windows KVM for sharing input, clipboard, files, and video between nearby PCs.'},
-      {project:null,command:'ser why is the sky blue?',reply:'Air molecules scatter short blue wavelengths of sunlight more strongly than longer red wavelengths.'},
-      {project:1,command:'ser what does the Terraria converter do?',reply:'It turns pixel art into a Terraria build preview and a list of blocks and walls.'},
-      {project:null,command:'ser how does a steam engine work?',reply:'Expanding steam moves a piston or turbine, converting heat into mechanical work.'},
-      {project:2,command:'ser what is SimpleEnglishRag?',reply:'A retrieval engine that searches Simple English Wikipedia and uses local models to answer with source citations.'},
-      {project:null,command:'ser what is photosynthesis?',reply:'Plants use light energy to turn water and carbon dioxide into sugars, releasing oxygen along the way.'},
-      {project:4,command:'ser where should this idea go?',reply:'IdeaQueue captures it now and brings it back when it is worth revisiting.'},
-      {project:null,command:'ser why does the Moon have phases?',reply:'As the Moon orbits Earth, we see different portions of its sunlit half.'}
-    ];
-    function showQuestion(q){heroButtons.forEach(b=>b.classList.toggle('active',Number(b.dataset.hero)===q.project&&q.project!==null));document.getElementById('command').textContent=q.command;document.getElementById('reply').textContent=q.reply}
-    let questionPosition=0,holdUntil=Date.now()+5400;
-    heroButtons.forEach(b=>b.addEventListener('click',()=>{questionPosition=questions.findIndex(q=>q.project===Number(b.dataset.hero));showQuestion(questions[questionPosition]);holdUntil=Date.now()+9500}));
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      setInterval(()=>{if(document.hidden||Date.now()<holdUntil)return;questionPosition=(questionPosition+1)%questions.length;showQuestion(questions[questionPosition])},5400)
-    }
-  </script>
+
+  <footer class="site-footer" id="contact" data-bg="#08080D" data-fg="#F5F2EB">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Parth Mohnot</strong>
+        <p class="footer-note">AI systems, low-latency tools, and hands-free software.</p>
+      </div>
+      <div class="footer-links">
+        <a class="btn" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Portfolio Repo ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette (navigation overlay only, outside main) -->
+  <div class="palette-backdrop" id="palette-backdrop" aria-hidden="true" data-lenis-prevent>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Jump to section or project">
+      <div class="palette-input-row">
+        <span aria-hidden="true">⌘K</span>
+        <input id="palette-input" class="palette-input" type="text" placeholder="Jump to any section or project..." autocomplete="off">
+      </div>
+      <ul class="palette-list" id="palette-list" data-lenis-prevent></ul>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

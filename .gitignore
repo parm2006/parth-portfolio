@@ -6,6 +6,10 @@ Thumbs.db
 *.tmp
 *.log
 
+# Build and dependencies
+node_modules/
+/pmdev/dist/
+
 # Git worktrees
 .worktrees/
 
