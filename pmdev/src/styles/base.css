@@ -19,7 +19,7 @@ html {
   z-index: -2;
   pointer-events: none;
   background-color: #06060B;
-  transition: background-color 0.55s ease;
+  transition: none;
 }
 
 .bg-3d-canvas {

@@ -964,30 +964,31 @@ body.wheel-active .scene-stage {
   color: #C8C4D8;
 }
 
-/* Smooth Gradient Fades into & out of Warm Alabaster Chapter */
-.chapter-fade {
-  width: 100%;
-  height: clamp(88px, 11vh, 140px);
-  pointer-events: none;
-}
-
-.chapter-fade-to-light {
-  background: linear-gradient(180deg, rgba(10, 29, 69, 0) 0%, #EAE9E4 100%);
-}
-
-.chapter-fade-to-dark {
-  background: linear-gradient(180deg, #EAE9E4 0%, #141219 100%);
+.now-section,
+.now-statement,
+.now-row h3,
+.now-row p,
+.now-eyebrow,
+.now-tag,
+.now-row a,
+.projects-section,
+.section-sub-hint,
+.project-row p,
+.timeline-section,
+.timeline-place,
+.timeline-role,
+.timeline-detail {
+  transition: color 0.22s ease;
 }
 
 /* Working With (Warm Alabaster Chapter · Asymmetric Editorial Split) */
 .now-section {
-  --section-accent: #2541FF;
-  --section-border: rgba(20, 21, 26, 0.14);
+  --section-accent: var(--page-accent-blue);
+  --section-border: var(--page-border);
   --section-surface: rgba(20, 21, 26, 0.04);
-  --section-ink: #14151A;
-  background: #EAE9E4;
+  --section-ink: var(--page-ink);
   padding-block: clamp(48px, 6.5vw, 84px);
-  color: #14151A;
+  color: var(--page-ink);
 }
 
 .now-split {
@@ -1008,7 +1009,7 @@ body.wheel-active .scene-stage {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #2541FF;
+  color: var(--page-accent-blue);
   margin-bottom: 12px;
 }
 
@@ -1019,18 +1020,18 @@ body.wheel-active .scene-stage {
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.03em;
-  color: #14151A;
+  color: var(--page-ink);
 }
 
 .now-rows {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(20, 21, 26, 0.14);
+  border-top: 1px solid var(--page-border);
 }
 
 .now-row {
   padding-block: 24px;
-  border-bottom: 1px solid rgba(20, 21, 26, 0.14);
+  border-bottom: 1px solid var(--page-border);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1051,20 +1052,20 @@ body.wheel-active .scene-stage {
   font-weight: 800;
   letter-spacing: -0.025em;
   margin: 0;
-  color: #14151A;
+  color: var(--page-ink);
 }
 
 .now-tag {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #2541FF;
+  color: var(--page-accent-blue);
   letter-spacing: 0.04em;
 }
 
 .now-row p {
   margin: 0;
-  color: #464954;
+  color: var(--page-muted);
   font-size: 0.96rem;
   line-height: 1.58;
   max-width: 64ch;
@@ -1074,21 +1075,20 @@ body.wheel-active .scene-stage {
   align-self: flex-start;
   font-weight: 700;
   font-size: 0.9rem;
-  color: #2541FF;
+  color: var(--page-accent-blue);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 /* Projects Index (Warm Alabaster Chapter · Crisp 1-Line Editorial Rows) */
 .projects-section {
-  --section-accent: #2541FF;
-  --section-border: rgba(20, 21, 26, 0.14);
+  --section-accent: var(--page-accent-blue);
+  --section-border: var(--page-border);
   --section-surface: #FFFFFF;
-  --section-ink: #14151A;
-  background: #EAE9E4;
+  --section-ink: var(--page-ink);
   padding-block: clamp(48px, 6.5vw, 88px);
-  border-top: 1px solid rgba(20, 21, 26, 0.1);
-  color: #14151A;
+  border-top: 1px solid var(--page-border);
+  color: var(--page-ink);
 }
 
 .projects-section .section-head {
@@ -1098,13 +1098,13 @@ body.wheel-active .scene-stage {
 .section-sub-hint {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: #545764;
+  color: var(--page-muted);
 }
 
 .projects-grid {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(20, 21, 26, 0.14);
+  border-top: 1px solid var(--page-border);
 }
 
 .project-row {
@@ -1114,14 +1114,14 @@ body.wheel-active .scene-stage {
   gap: clamp(18px, 3vw, 36px);
   align-items: center;
   padding: clamp(22px, 3vw, 34px) 12px;
-  border-bottom: 1px solid rgba(20, 21, 26, 0.14);
+  border-bottom: 1px solid var(--page-border);
   cursor: pointer;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .project-row:hover {
   background: rgba(20, 21, 26, 0.035);
-  border-bottom-color: color-mix(in srgb, var(--card-color, #2541FF) 55%, rgba(20, 21, 26, 0.14));
+  border-bottom-color: color-mix(in srgb, var(--card-color, #2541FF) 55%, var(--page-border));
 }
 
 .project-row.is-highlighted {
@@ -1191,7 +1191,7 @@ body.wheel-active .scene-stage {
   font-weight: 800;
   letter-spacing: -0.03em;
   margin: 0;
-  color: #14151A;
+  color: var(--page-ink);
   transition: color 0.25s ease;
 }
 
@@ -1201,7 +1201,7 @@ body.wheel-active .scene-stage {
 
 .project-row p {
   margin: 0;
-  color: #464954;
+  color: var(--page-muted);
   font-size: 0.96rem;
   line-height: 1.5;
   max-width: 68ch;
@@ -1240,12 +1240,12 @@ body.wheel-active .scene-stage {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(20, 21, 26, 0.18);
+  border: 1px solid var(--page-border);
   display: grid;
   place-items: center;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #14151A;
+  color: var(--page-ink);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
 }
 
@@ -1354,9 +1354,8 @@ body.wheel-active .scene-stage {
 /* Experience Timeline (Dark Hairline Chapter + Sticky Technical Matrix) */
 .timeline-section {
   --section-accent: #FF5A36;
-  background: #141219;
   padding-block: clamp(56px, 7.5vw, 96px);
-  color: #F5F2EB;
+  color: var(--page-ink);
 }
 
 .timeline-layout {
@@ -1390,7 +1389,7 @@ body.wheel-active .scene-stage {
 
 .timeline-list::before {
   height: calc(100% - 16px);
-  background: rgba(245, 242, 235, 0.14);
+  background: var(--page-border);
 }
 
 .timeline-list::after {
@@ -1411,14 +1410,14 @@ body.wheel-active .scene-stage {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #141219;
+  background: var(--page-bg);
   border: 3px solid #FF5A36;
-  box-shadow: 0 0 0 5px #141219;
+  box-shadow: 0 0 0 5px var(--page-bg);
 }
 
 .timeline-card {
   padding: 18px 8px 22px;
-  border-bottom: 1px solid rgba(245, 242, 235, 0.13);
+  border-bottom: 1px solid var(--page-border);
 }
 
 .timeline-identity {
@@ -1463,7 +1462,7 @@ body.wheel-active .scene-stage {
   font-size: 1.24rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #F5F2EB;
+  color: var(--page-ink);
   margin: 0;
 }
 
@@ -1477,12 +1476,12 @@ body.wheel-active .scene-stage {
   margin: 2px 0 0;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #C8C4D8;
+  color: var(--page-muted);
 }
 
 .timeline-detail {
   margin: 12px 0 0;
-  color: #E4E0EE;
+  color: var(--page-muted);
   font-size: 0.95rem;
   line-height: 1.56;
 }
@@ -1562,7 +1561,6 @@ body.wheel-active .scene-stage {
 .gallery-section {
   --section-accent: var(--lime);
   padding-block: clamp(44px, 6vw, 84px);
-  background: #0F0F16;
   overflow: hidden;
   border-top: 1px solid rgba(245, 242, 235, 0.1);
   display: flex;

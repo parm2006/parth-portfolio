@@ -19,6 +19,11 @@ function lerpRgb(a, b, t) {
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
+function smoothstep(t) {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
 export function initMotion() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pageBackdrop = document.getElementById('page-backdrop');
@@ -50,39 +55,6 @@ export function initMotion() {
     gsap.ticker.lagSmoothing(0);
   }
 
-  function applyTheme(section, animate) {
-    const bg = section.dataset.bg || '#06060B';
-    const fg = section.dataset.fg || '#F5F2EB';
-    const accent = section.dataset.accent || '#F5F2EB';
-    const isLight = section.dataset.theme === 'light';
-
-    document.body.classList.toggle('is-light-chapter', isLight);
-    document.documentElement.style.setProperty('--scroll-accent', accent);
-    document.body.style.color = fg;
-
-    if (pageBackdrop) {
-      pageBackdrop.style.transition = animate && !prefersReduced ? 'background-color 0.55s ease' : 'none';
-      pageBackdrop.style.backgroundColor = bg;
-    }
-  }
-
-  function setWheelColors(bgRgb, accentRgb) {
-    document.body.classList.remove('is-light-chapter');
-    document.body.style.color = '#F5F2EB';
-    if (pageBackdrop && bgRgb !== lastBgRgb) {
-      lastBgRgb = bgRgb;
-      pageBackdrop.style.transition = 'none';
-      pageBackdrop.style.backgroundColor = bgRgb;
-    }
-    if (accentRgb !== lastAccentRgb) {
-      lastAccentRgb = accentRgb;
-      document.documentElement.style.setProperty('--scroll-accent', accentRgb);
-      if (featuredSection) {
-        featuredSection.style.setProperty('--section-accent', accentRgb);
-      }
-    }
-  }
-
   // Cached layout geometry so the scroll tick does ZERO layout reads
   const metrics = {
     winHeight: window.innerHeight || 900,
@@ -109,6 +81,84 @@ export function initMotion() {
   let scrollRafId = 0;
   let lastBgRgb = '';
   let lastAccentRgb = '';
+  let lastIsLight = null;
+  let bgStops = [];
+
+  function applyInterpolatedTheme(bgRgb, accentRgb, light) {
+    const isLight = light >= 0.46;
+    if (bgRgb === lastBgRgb && accentRgb === lastAccentRgb && isLight === lastIsLight) return;
+
+    const rootStyle = document.documentElement.style;
+    if (bgRgb !== lastBgRgb) {
+      lastBgRgb = bgRgb;
+      if (pageBackdrop) {
+        pageBackdrop.style.transition = 'none';
+        pageBackdrop.style.backgroundColor = bgRgb;
+      }
+      rootStyle.setProperty('--page-bg', bgRgb);
+    }
+
+    if (accentRgb !== lastAccentRgb) {
+      lastAccentRgb = accentRgb;
+      rootStyle.setProperty('--scroll-accent', accentRgb);
+      if (featuredSection) {
+        featuredSection.style.setProperty('--section-accent', accentRgb);
+      }
+    }
+
+    if (isLight !== lastIsLight) {
+      lastIsLight = isLight;
+      const inkHex = isLight ? '#14151A' : '#F5F2EB';
+      rootStyle.setProperty('--page-ink', inkHex);
+      rootStyle.setProperty('--page-muted', isLight ? '#3D404B' : '#D2CEE0');
+      rootStyle.setProperty('--page-border', isLight ? 'rgba(20, 21, 26, 0.16)' : 'rgba(245, 242, 235, 0.16)');
+      rootStyle.setProperty('--page-accent-blue', isLight ? '#2541FF' : '#7AB4FF');
+      document.body.style.color = inkHex;
+      document.body.classList.toggle('is-light-chapter', isLight);
+    }
+  }
+
+  function updateBackdropForScroll(sy, wheelP = 0) {
+    if (wheelActive && sceneColors.length && sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel) {
+      const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
+      const base = Math.min(sceneColors.length - 1, Math.floor(clampedP));
+      const next = Math.min(sceneColors.length - 1, Math.ceil(clampedP));
+      const eased = smoothstep(clampedP - base);
+      const bgRgb = lerpRgb(sceneColors[base].bg, sceneColors[next].bg, eased);
+      const accentRgb = lerpRgb(sceneColors[base].accent, sceneColors[next].accent, eased);
+      applyInterpolatedTheme(bgRgb, accentRgb, 0);
+      return;
+    }
+
+    if (!bgStops.length) return;
+    if (sy <= bgStops[0].y) {
+      const s = bgStops[0];
+      applyInterpolatedTheme(`rgb(${s.bg[0]}, ${s.bg[1]}, ${s.bg[2]})`, `rgb(${s.accent[0]}, ${s.accent[1]}, ${s.accent[2]})`, s.light);
+      return;
+    }
+    const lastStop = bgStops[bgStops.length - 1];
+    if (sy >= lastStop.y) {
+      applyInterpolatedTheme(
+        `rgb(${lastStop.bg[0]}, ${lastStop.bg[1]}, ${lastStop.bg[2]})`,
+        `rgb(${lastStop.accent[0]}, ${lastStop.accent[1]}, ${lastStop.accent[2]})`,
+        lastStop.light,
+      );
+      return;
+    }
+
+    let i = 0;
+    while (i < bgStops.length - 2 && sy > bgStops[i + 1].y) {
+      i += 1;
+    }
+    const a = bgStops[i];
+    const b = bgStops[i + 1];
+    const span = Math.max(1, b.y - a.y);
+    const t = smoothstep((sy - a.y) / span);
+    const bgRgb = lerpRgb(a.bg, b.bg, t);
+    const accentRgb = lerpRgb(a.accent, b.accent, t);
+    const light = a.light + (b.light - a.light) * t;
+    applyInterpolatedTheme(bgRgb, accentRgb, light);
+  }
 
   const sceneColors = scenes.map((s) => ({
     bg: hexToRgb(s.dataset.bg || '#121442'),
@@ -140,6 +190,62 @@ export function initMotion() {
       metrics.timelineTop = tb.top + sy;
       metrics.timelineHeight = tb.height || 1;
     }
+
+    const winH = metrics.winHeight;
+    const termEl = document.getElementById('terminal');
+    const nowEl = document.getElementById('now');
+    const timelineEl = document.getElementById('timeline');
+    const galleryEl = document.getElementById('gallery');
+    const contactEl = document.getElementById('contact');
+
+    const termTop = termEl ? termEl.getBoundingClientRect().top + sy : winH;
+    const nowTop = nowEl ? nowEl.getBoundingClientRect().top + sy : metrics.runwayTop + metrics.runwayHeight;
+    const timelineTop = timelineEl ? timelineEl.getBoundingClientRect().top + sy : nowTop + winH;
+    const galleryTop = galleryEl ? galleryEl.getBoundingClientRect().top + sy : timelineTop + winH;
+    const contactTop = contactEl ? contactEl.getBoundingClientRect().top + sy : galleryTop + winH;
+
+    const stops = [
+      { y: 0, bg: hexToRgb('#06060B'), accent: hexToRgb('#F5F2EB'), light: 0 },
+      { y: Math.max(1, termTop - winH * 0.45), bg: hexToRgb('#0B0B14'), accent: hexToRgb('#5AC8FA'), light: 0 },
+    ];
+
+    let startLightY = metrics.runwayTop + metrics.runwayTravel;
+    if (wheelActive && runway && sceneColors.length) {
+      stops.push({ y: metrics.runwayTop, bg: sceneColors[0].bg, accent: sceneColors[0].accent, light: 0 });
+      stops.push({
+        y: metrics.runwayTop + metrics.runwayTravel,
+        bg: sceneColors[sceneColors.length - 1].bg,
+        accent: sceneColors[sceneColors.length - 1].accent,
+        light: 0,
+      });
+      startLightY = metrics.runwayTop + metrics.runwayTravel;
+    } else if (scenes.length) {
+      scenes.forEach((s, idx) => {
+        const sr = s.getBoundingClientRect();
+        stops.push({
+          y: Math.max(stops[stops.length - 1].y + 1, sr.top + sy - winH * 0.35),
+          bg: sceneColors[idx].bg,
+          accent: sceneColors[idx].accent,
+          light: 0,
+        });
+      });
+      const lastRect = scenes[scenes.length - 1].getBoundingClientRect();
+      startLightY = Math.max(stops[stops.length - 1].y, lastRect.bottom + sy - winH * 0.65);
+    }
+
+    const endLightY = Math.max(startLightY + 120, nowTop - winH * 0.12);
+    const startDarkY = Math.max(endLightY + 60, timelineTop - winH * 0.72);
+    const endDarkY = Math.max(startDarkY + 120, timelineTop - winH * 0.08);
+    const galY = Math.max(endDarkY + 60, galleryTop - winH * 0.45);
+    const conY = Math.max(galY + 60, contactTop - winH * 0.45);
+
+    stops.push({ y: endLightY, bg: hexToRgb('#EAE9E4'), accent: hexToRgb('#2541FF'), light: 1 });
+    stops.push({ y: startDarkY, bg: hexToRgb('#EAE9E4'), accent: hexToRgb('#2541FF'), light: 1 });
+    stops.push({ y: endDarkY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
+    stops.push({ y: galY, bg: hexToRgb('#0F0F16'), accent: hexToRgb('#C6F432'), light: 0 });
+    stops.push({ y: conY, bg: hexToRgb('#08080D'), accent: hexToRgb('#C6F432'), light: 0 });
+
+    bgStops = stops;
   }
 
   function clearWheelSceneStyles() {
@@ -211,20 +317,7 @@ export function initMotion() {
       wheelProgressFill.style.setProperty('--wheel-progress', norm.toFixed(4));
     }
 
-    // Continuous smoothstep backdrop & accent color interpolation inside Featured runway
-    const inRunwayView =
-      sy >= metrics.runwayTop - metrics.winHeight * 0.35 &&
-      sy <= metrics.runwayTop + metrics.runwayHeight - metrics.winHeight * 0.65;
-    if (inRunwayView && sceneColors.length) {
-      const i0 = Math.max(0, Math.min(sceneColors.length - 1, base));
-      const i1 = Math.max(0, Math.min(sceneColors.length - 1, Math.ceil(clampedP)));
-      const bgRgb = lerpRgb(sceneColors[i0].bg, sceneColors[i1].bg, eased);
-      const accentRgb = lerpRgb(sceneColors[i0].accent, sceneColors[i1].accent, eased);
-      setWheelColors(bgRgb, accentRgb);
-    } else {
-      lastBgRgb = '';
-      lastAccentRgb = '';
-    }
+    updateBackdropForScroll(sy, clampedP);
   }
 
   function runScrollTick() {
@@ -252,10 +345,11 @@ export function initMotion() {
       timelineList.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
     }
 
-    // 4. Update momentum target for silky Featured scrubbing
+    // 4. Update momentum target for silky Featured scrubbing & continuous page backdrop morph
     if (wheelActive) {
       targetP = getTargetP(sy);
     }
+    updateBackdropForScroll(sy, smoothP);
   }
 
   let lastWheelTime = gsap.ticker.time;
@@ -319,33 +413,6 @@ export function initMotion() {
 
   // Initialize wheel & metrics first so ScrollTriggers see final runway height
   syncWheelMode();
-
-  const themedSections = [...document.querySelectorAll('[data-bg]')];
-  if (themedSections.length) {
-    applyTheme(themedSections[0], false);
-    themedSections.forEach((sec) => {
-      if (sec.classList.contains('scene') && !prefersReduced && window.innerWidth >= 1024) return;
-      ScrollTrigger.create({
-        trigger: sec,
-        start: 'top 55%',
-        end: 'bottom 55%',
-        onEnter: () => {
-          if (sec.id === 'featured' && wheelActive && scenes[currentActiveIdx]) {
-            applyTheme(scenes[currentActiveIdx], true);
-          } else {
-            applyTheme(sec, true);
-          }
-        },
-        onEnterBack: () => {
-          if (sec.id === 'featured' && wheelActive && scenes[currentActiveIdx]) {
-            applyTheme(scenes[currentActiveIdx], true);
-          } else {
-            applyTheme(sec, true);
-          }
-        },
-      });
-    });
-  }
 
   // Wheel pills click navigation
   pills.forEach((pill) => {

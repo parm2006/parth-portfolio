@@ -4,6 +4,11 @@
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --bg: #06060B;
+  --page-bg: #06060B;
+  --page-ink: #F5F2EB;
+  --page-muted: #C8C4D8;
+  --page-border: rgba(245, 242, 235, 0.14);
+  --page-accent-blue: #7AB4FF;
   --surface: rgba(255, 255, 255, 0.045);
   --surface-2: rgba(255, 255, 255, 0.085);
   --ink: #F5F2EB;
