@@ -247,12 +247,12 @@ export async function mount(el) {
     }),
   );
   nebSprite.scale.set(16, 11, 1);
-  nebSprite.position.set(width >= 960 ? 2.15 : 0, -0.2, -5);
+  nebSprite.position.set(width >= 960 ? 2.85 : 0, -0.2, -5);
   scene.add(nebSprite);
 
   // Orbitable solar system root
   const solarSystem = new THREE.Group();
-  solarSystem.position.x = width >= 960 ? 2.15 : 0;
+  solarSystem.position.x = width >= 960 ? 2.85 : 0;
   solarSystem.rotation.x = 0.26;
   solarSystem.rotation.z = -0.07;
   scene.add(solarSystem);
@@ -480,7 +480,7 @@ export async function mount(el) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    const offsetX = w >= 960 ? 2.15 : 0;
+    const offsetX = w >= 960 ? 2.85 : 0;
     solarSystem.position.x = offsetX;
     nebSprite.position.x = offsetX;
   });
@@ -509,7 +509,7 @@ export async function mount(el) {
     camera.position.x += (camTargetX - camera.position.x) * 0.06;
     camera.position.y += (camTargetY - camera.position.y) * 0.06;
     camera.position.z += (11.2 - scrollP * 2.6 - camera.position.z) * 0.08;
-    camera.lookAt(solarSystem.position.x * 0.35, 0, 0);
+    camera.lookAt(solarSystem.position.x * 0.2, 0, 0);
 
     solarSystem.rotation.y += (targetRotY - solarSystem.rotation.y) * 0.14;
     solarSystem.rotation.x += (targetRotX - solarSystem.rotation.x) * 0.14;

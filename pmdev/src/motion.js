@@ -36,8 +36,8 @@ export function initMotion() {
   let lenis = null;
   if (!prefersReduced) {
     lenis = new Lenis({
-      duration: 1.12,
-      wheelMultiplier: 0.92,
+      duration: 1.2,
+      wheelMultiplier: 0.72,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -742,7 +742,7 @@ function initFooterCurve() {
   if (footer && orbWrap) {
     gsap.fromTo(
       orbWrap,
-      { x: -44 },
+      { x: -22 },
       {
         x: 0,
         ease: 'none',
