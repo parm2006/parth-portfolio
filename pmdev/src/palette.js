@@ -72,7 +72,7 @@ export function initCommandPalette() {
     { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with Conduit as the sun and 9 project planets.' },
     { group: 'Sections', kind: 'section', label: 'SER Site Search', target: 'terminal', meta: 'section', desc: 'Search Parth\'s projects directly using SER keyword commands (type ser help for all commands).' },
     { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers including Pilot, Conduit, SER, and Terraria.' },
-    { group: 'Sections', kind: 'section', label: 'Working On', target: 'now', meta: 'section', desc: 'Current UCSB ArchLab research, coding instruction, and Pilot control work.' },
+    { group: 'Sections', kind: 'section', label: 'Working With', target: 'now', meta: 'section', desc: 'Current UCSB ArchLab research, coding instruction, and Pilot control work.' },
     { group: 'Sections', kind: 'section', label: 'Projects', target: 'projects', meta: 'section', desc: 'Other open-source projects beyond the featured builds.' },
     { group: 'Sections', kind: 'section', label: 'Experience Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, UC Santa Barbara, and LA Metro.' },
   ];

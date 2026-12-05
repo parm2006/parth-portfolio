@@ -28,6 +28,8 @@ export function initMotion() {
   const runway = document.getElementById('featured-runway');
   const pin = runway?.querySelector('.featured-pin');
   const featuredSection = document.getElementById('featured');
+  const wheelCounterEl = document.getElementById('wheel-counter');
+  const wheelProgressFill = document.getElementById('wheel-progress-fill');
   const scenes = [...document.querySelectorAll('.featured-scenes .scene')];
   const pills = [...document.querySelectorAll('.wheel-pill[data-wheel-idx]')];
 
@@ -85,7 +87,13 @@ export function initMotion() {
   };
 
   let wheelActive = false;
+  let wheelInView = true;
+  let wheelDirty = true;
+  let targetP = 0;
+  let smoothP = 0;
   let currentActiveIdx = 0;
+  let isPinDragging = false;
+  let snapTimer = 0;
   let lastScrolledCollapsed = null;
   let hideScrollTimer = 0;
   let scrollbarDragging = false;
@@ -130,16 +138,22 @@ export function initMotion() {
       s.style.visibility = '';
       s.style.zIndex = '';
       s.style.removeProperty('--wheel-dim');
+      s.style.removeProperty('--wheel-focus');
       s.classList.remove('is-wheel-active');
     });
     pills.forEach((p, idx) => p.classList.toggle('is-active', idx === 0));
+    if (wheelCounterEl) wheelCounterEl.textContent = `01 / ${String(scenes.length).padStart(2, '0')}`;
+    if (wheelProgressFill) wheelProgressFill.style.setProperty('--wheel-progress', '0');
   }
 
-  function updateWheel(sy) {
-    if (!wheelActive || !runway || !scenes.length) return;
-
+  function getTargetP(sy) {
+    if (!runway || !scenes.length) return 0;
     const progress = Math.max(0, Math.min(1, (sy - metrics.runwayTop) / metrics.runwayTravel));
-    const p = progress * (scenes.length - 1);
+    return progress * (scenes.length - 1);
+  }
+
+  function renderWheelAt(p, sy) {
+    if (!wheelActive || !runway || !scenes.length) return;
 
     for (let i = 0; i < scenes.length; i++) {
       const scene = scenes[i];
@@ -153,15 +167,20 @@ export function initMotion() {
         continue;
       }
 
-      const dy = delta * 88;
-      const tz = -absD * 220;
-      const rx = Math.max(-44, Math.min(44, -delta * 34));
-      const scale = Math.max(0.84, 1 - absD * 0.11);
+      const theta = delta * 0.72;
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const focus = Math.pow(Math.max(0, cosT), 2.4);
+      const dy = sinT * 96;
+      const tz = (cosT - 1) * 440;
+      const rx = -theta * (180 / Math.PI) * 0.85;
+      const scale = 0.86 + 0.14 * Math.max(0, cosT);
 
       scene.style.visibility = 'visible';
       scene.style.opacity = '1';
       scene.style.transform = `translate3d(0, calc(-50% + ${dy.toFixed(2)}%), ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-      scene.style.setProperty('--wheel-dim', Math.min(0.42, absD * 0.38).toFixed(3));
+      scene.style.setProperty('--wheel-dim', ((1 - Math.max(0, cosT)) * 0.62).toFixed(3));
+      scene.style.setProperty('--wheel-focus', focus.toFixed(3));
       scene.style.zIndex = absD < 0.45 ? '10' : String(Math.max(1, Math.round(8 - absD * 4)));
       scene.classList.toggle('is-wheel-active', absD < 0.45);
     }
@@ -169,14 +188,23 @@ export function initMotion() {
     currentActiveIdx = Math.max(0, Math.min(scenes.length - 1, Math.round(p)));
     pills.forEach((pill, i) => pill.classList.toggle('is-active', i === currentActiveIdx));
 
-    // Continuous frame-by-frame backdrop & accent color interpolation inside Featured runway
+    if (wheelCounterEl) {
+      wheelCounterEl.textContent = `${String(currentActiveIdx + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
+    }
+    if (wheelProgressFill) {
+      const norm = p / Math.max(1, scenes.length - 1);
+      wheelProgressFill.style.setProperty('--wheel-progress', norm.toFixed(4));
+    }
+
+    // Continuous smoothstep backdrop & accent color interpolation inside Featured runway
     const inRunwayView =
       sy >= metrics.runwayTop - metrics.winHeight * 0.35 &&
       sy <= metrics.runwayTop + metrics.runwayHeight - metrics.winHeight * 0.65;
     if (inRunwayView && sceneColors.length) {
       const i0 = Math.max(0, Math.min(sceneColors.length - 1, Math.floor(p)));
       const i1 = Math.max(0, Math.min(sceneColors.length - 1, Math.ceil(p)));
-      const frac = p - i0;
+      const fracRaw = p - i0;
+      const frac = fracRaw * fracRaw * (3 - 2 * fracRaw);
       const bgRgb = lerpRgb(sceneColors[i0].bg, sceneColors[i1].bg, frac);
       const accentRgb = lerpRgb(sceneColors[i0].accent, sceneColors[i1].accent, frac);
       setWheelColors(bgRgb, accentRgb);
@@ -211,8 +239,11 @@ export function initMotion() {
       timelineList.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
     }
 
-    // 4. 3D Featured wheel
-    updateWheel(sy);
+    // 4. Update damped wheel target
+    if (wheelActive) {
+      targetP = getTargetP(sy);
+      wheelDirty = true;
+    }
   }
 
   function scheduleScrollTick() {
@@ -247,8 +278,69 @@ export function initMotion() {
       }
     }
     refreshMetrics();
+    targetP = getTargetP(window.scrollY);
+    smoothP = targetP;
+    wheelDirty = true;
     runScrollTick();
+    if (wheelActive) renderWheelAt(smoothP, window.scrollY);
   }
+
+  function cancelMagneticSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = 0;
+  }
+
+  function scheduleMagneticSnap() {
+    cancelMagneticSnap();
+    if (!wheelActive || isPinDragging || scrollbarDragging || prefersReduced) return;
+    snapTimer = window.setTimeout(() => {
+      snapTimer = 0;
+      if (!wheelActive || isPinDragging || scrollbarDragging || window.__disableWheelSnap) return;
+      const sy = window.scrollY;
+      if (sy <= metrics.runwayTop + 20 || sy >= metrics.runwayTop + metrics.runwayTravel - 20) return;
+      const tp = getTargetP(sy);
+      const nearest = Math.round(tp);
+      const dist = Math.abs(tp - nearest);
+      if (dist > 0.04 && dist < 0.44) {
+        const snapY = getWheelStopY(nearest);
+        if (lenis) {
+          lenis.scrollTo(snapY, { duration: 0.45 });
+        } else {
+          window.scrollTo({ top: snapY, behavior: 'smooth' });
+        }
+      }
+    }, 650);
+  }
+
+  if (runway && 'IntersectionObserver' in window) {
+    const wheelObs = new IntersectionObserver(
+      (entries) => {
+        wheelInView = entries[0]?.isIntersecting ?? true;
+        if (wheelInView) wheelDirty = true;
+      },
+      { rootMargin: '250px 0px' },
+    );
+    wheelObs.observe(runway);
+  }
+
+  let lastWheelTime = gsap.ticker.time;
+  gsap.ticker.add((time) => {
+    const dt = Math.min(0.05, Math.max(0.001, time - lastWheelTime));
+    lastWheelTime = time;
+    if (!wheelActive || !wheelInView || !runway || !scenes.length) return;
+
+    const diff = targetP - smoothP;
+    if (wheelDirty || Math.abs(diff) > 0.00025) {
+      if (Math.abs(diff) < 0.0005) {
+        smoothP = targetP;
+      } else {
+        const alpha = 1 - Math.exp(-11 * dt);
+        smoothP += diff * alpha;
+      }
+      wheelDirty = false;
+      renderWheelAt(smoothP, window.scrollY);
+    }
+  });
 
   window.__getFeaturedScrollTop = (sceneId) => {
     if (!wheelActive) return null;
@@ -301,7 +393,6 @@ export function initMotion() {
 
   // Mouse click-and-drag scrolling on .featured-pin
   if (pin && !prefersReduced) {
-    let pinDragging = false;
     let pinMoved = false;
     let startY = 0;
     let lastY = 0;
@@ -310,9 +401,10 @@ export function initMotion() {
       'a, button, input, textarea, select, label, canvas, svg, .pilot-arena, .wds-map, .conduit-monitors, .ser-form, .nn-controls';
 
     pin.addEventListener('pointerdown', (e) => {
+      cancelMagneticSnap();
       if (!wheelActive || e.button !== 0) return;
       if (e.target instanceof Element && e.target.closest(INTERACTIVE_SEL)) return;
-      pinDragging = true;
+      isPinDragging = true;
       pinMoved = false;
       startY = e.clientY;
       lastY = e.clientY;
@@ -320,7 +412,7 @@ export function initMotion() {
     });
 
     window.addEventListener('pointermove', (e) => {
-      if (!pinDragging) return;
+      if (!isPinDragging) return;
       if (!pinMoved && Math.abs(e.clientY - startY) > 3) {
         pinMoved = true;
         document.body.classList.add('wheel-dragging');
@@ -328,7 +420,7 @@ export function initMotion() {
       if (!pinMoved) return;
       const dy = e.clientY - lastY;
       lastY = e.clientY;
-      const deltaScroll = -dy * 1.45;
+      const deltaScroll = -dy * 1.35;
       dragVel = deltaScroll;
       const minY = metrics.runwayTop;
       const maxY = metrics.runwayTop + metrics.runwayTravel;
@@ -341,18 +433,25 @@ export function initMotion() {
     });
 
     const endPinDrag = () => {
-      if (!pinDragging) return;
-      pinDragging = false;
+      if (!isPinDragging) return;
+      isPinDragging = false;
       document.body.classList.remove('wheel-dragging');
       if (pinMoved && Math.abs(dragVel) > 2) {
         const minY = metrics.runwayTop;
         const maxY = metrics.runwayTop + metrics.runwayTravel;
-        const glideY = Math.max(minY, Math.min(maxY, Math.round(window.scrollY + dragVel * 6)));
+        let glideY = Math.max(minY, Math.min(maxY, Math.round(window.scrollY + dragVel * 6)));
+        const gp = getTargetP(glideY);
+        const nearest = Math.round(gp);
+        if (Math.abs(gp - nearest) < 0.28) {
+          glideY = getWheelStopY(nearest);
+        }
         if (lenis) {
           lenis.scrollTo(glideY, { duration: 0.45 });
         } else {
           window.scrollTo({ top: glideY, behavior: 'smooth' });
         }
+      } else if (pinMoved) {
+        scheduleMagneticSnap();
       }
     };
     window.addEventListener('pointerup', endPinDrag);
@@ -407,11 +506,16 @@ export function initMotion() {
     });
   }
 
+  window.addEventListener('wheel', cancelMagneticSnap, { passive: true });
+  window.addEventListener('touchstart', cancelMagneticSnap, { passive: true });
+  window.addEventListener('keydown', cancelMagneticSnap, { passive: true });
+
   window.addEventListener(
     'scroll',
     () => {
       flashScrollbar();
       scheduleScrollTick();
+      scheduleMagneticSnap();
     },
     { passive: true },
   );
@@ -420,6 +524,7 @@ export function initMotion() {
     lenis.on('scroll', () => {
       flashScrollbar();
       scheduleScrollTick();
+      scheduleMagneticSnap();
     });
   }
 
