@@ -128,6 +128,7 @@ function makePlanetTexture(THREE, kind) {
 export async function mount(el) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tooltip = el.querySelector('#hero-node-tooltip');
+  const cursorTip = el.querySelector('#hero-cursor-tooltip');
   const projects = readProjectsFromDOM();
 
   if (prefersReduced || !projects.length) {
@@ -383,7 +384,19 @@ export async function mount(el) {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-9, -9);
   let pointerInside = false;
+  let pointerStageX = 0;
+  let pointerStageY = 0;
   let hoveredMesh = null;
+
+  function positionCursorTip() {
+    if (!cursorTip) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    const tipW = cursorTip.offsetWidth || 180;
+    const tipH = cursorTip.offsetHeight || 34;
+    const x = Math.max(12, Math.min(rect.width - tipW - 12, pointerStageX + 16));
+    const y = pointerStageY - tipH - 14 >= 12 ? pointerStageY - tipH - 14 : Math.min(rect.height - tipH - 12, pointerStageY + 18);
+    cursorTip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+  }
 
   let isDragging = false;
   let dragMoved = 0;
@@ -399,6 +412,7 @@ export async function mount(el) {
   window.addEventListener(
     'pointermove',
     (e) => {
+      if (hoveredMesh && !hoveredMesh.userData.isSun && !isDragging) return;
       const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
       const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
       camTargetX = nx * 0.85;
@@ -423,10 +437,16 @@ export async function mount(el) {
   renderer.domElement.addEventListener('pointermove', (e) => {
     pointerInside = true;
     const rect = renderer.domElement.getBoundingClientRect();
+    pointerStageX = e.clientX - rect.left;
+    pointerStageY = e.clientY - rect.top;
     pointer.set(
-      ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      -((e.clientY - rect.top) / rect.height) * 2 + 1,
+      (pointerStageX / Math.max(1, rect.width)) * 2 - 1,
+      -(pointerStageY / Math.max(1, rect.height)) * 2 + 1,
     );
+
+    if (hoveredMesh && cursorTip) {
+      positionCursorTip();
+    }
 
     if (isDragging) {
       const dx = e.clientX - lastX;
@@ -455,7 +475,15 @@ export async function mount(el) {
   renderer.domElement.addEventListener('pointercancel', endDrag);
   renderer.domElement.addEventListener('pointerleave', () => {
     pointerInside = false;
-    if (!isDragging) pointer.set(-9, -9);
+    if (!isDragging) {
+      pointer.set(-9, -9);
+      cursorTip?.classList.remove('is-visible');
+      if (hoveredMesh) {
+        hoveredMesh.scale.setScalar(1);
+        hoveredMesh = null;
+      }
+      renderer.domElement.style.cursor = 'grab';
+    }
   });
 
   let isVisible = true;
@@ -495,7 +523,14 @@ export async function mount(el) {
     rafId = requestAnimationFrame(loop);
     clock += 0.016;
 
-    if (!isDragging) {
+    const freezeOnPlanet = Boolean(hoveredMesh && !hoveredMesh.userData.isSun && !isDragging);
+
+    if (freezeOnPlanet) {
+      velY = 0;
+      velX = 0;
+      targetRotY = solarSystem.rotation.y;
+      targetRotX = solarSystem.rotation.x;
+    } else if (!isDragging) {
       targetRotY += velY + 0.0009;
       targetRotX = Math.max(-1.05, Math.min(1.15, targetRotX + velX));
       velY *= 0.92;
@@ -506,24 +541,29 @@ export async function mount(el) {
     const scrollP = Math.max(0, Math.min(1, window.scrollY / heroH));
     const disperse = 1 + scrollP * 0.42;
 
-    camera.position.x += (camTargetX - camera.position.x) * 0.06;
-    camera.position.y += (camTargetY - camera.position.y) * 0.06;
+    if (!freezeOnPlanet) {
+      camera.position.x += (camTargetX - camera.position.x) * 0.06;
+      camera.position.y += (camTargetY - camera.position.y) * 0.06;
+    }
     camera.position.z += (11.2 - scrollP * 2.6 - camera.position.z) * 0.08;
     camera.lookAt(solarSystem.position.x * 0.2, 0, 0);
 
-    solarSystem.rotation.y += (targetRotY - solarSystem.rotation.y) * 0.14;
-    solarSystem.rotation.x += (targetRotX - solarSystem.rotation.x) * 0.14;
-
-    stars.rotation.y += 0.0002;
+    if (!freezeOnPlanet) {
+      solarSystem.rotation.y += (targetRotY - solarSystem.rotation.y) * 0.14;
+      solarSystem.rotation.x += (targetRotX - solarSystem.rotation.x) * 0.14;
+      stars.rotation.y += 0.0002;
+    }
     starMat.opacity = 0.72 + Math.sin(clock * 1.4) * 0.15;
 
-    planetOrbits.forEach((planet) => {
-      const d = planet.userData;
-      d.angle += d.speed;
-      const r = d.orbitRadius * disperse;
-      planet.position.set(Math.cos(d.angle) * r, 0, Math.sin(d.angle) * r);
-      planet.rotation.y += 0.006;
-    });
+    if (!freezeOnPlanet) {
+      planetOrbits.forEach((planet) => {
+        const d = planet.userData;
+        d.angle += d.speed;
+        const r = d.orbitRadius * disperse;
+        planet.position.set(Math.cos(d.angle) * r, 0, Math.sin(d.angle) * r);
+        planet.rotation.y += 0.006;
+      });
+    }
 
     let hit = null;
     if (pointerInside) {
@@ -538,19 +578,38 @@ export async function mount(el) {
       if (hoveredMesh) {
         hoveredMesh.scale.setScalar(hoveredMesh.userData.isSun ? 1.14 : 1.35);
         renderer.domElement.style.cursor = 'pointer';
-        if (tooltip && hoveredMesh.userData.tooltipHtml) {
-          tooltip.innerHTML = hoveredMesh.userData.tooltipHtml;
+        if (cursorTip && hoveredMesh.userData.tooltipHtml) {
+          cursorTip.innerHTML = hoveredMesh.userData.tooltipHtml;
+          cursorTip.classList.add('is-visible');
+          positionCursorTip();
         }
       } else {
         renderer.domElement.style.cursor = isDragging ? 'grabbing' : 'grab';
-        if (tooltip) {
-          tooltip.textContent = 'Drag to orbit · click any planet to jump.';
-        }
+        cursorTip?.classList.remove('is-visible');
       }
     }
 
     renderer.render(scene, camera);
   }
+
+  window.__hero3dDebug = {
+    getAngles: () => planetOrbits.map((p) => p.userData.angle),
+    getHovered: () =>
+      hoveredMesh ? { isSun: !!hoveredMesh.userData.isSun, name: hoveredMesh.userData.proj?.name || '' } : null,
+    projectBody: (which) => {
+      const targetMesh = which === 'sun' ? sunMesh : planetOrbits[Number(which)];
+      if (!targetMesh) return null;
+      solarSystem.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      const v = targetMesh.getWorldPosition(new THREE.Vector3()).project(camera);
+      const rect = renderer.domElement.getBoundingClientRect();
+      return {
+        x: rect.left + (v.x * 0.5 + 0.5) * rect.width,
+        y: rect.top + (-v.y * 0.5 + 0.5) * rect.height,
+        name: targetMesh.userData.proj?.name || '',
+      };
+    },
+  };
 
   loop();
 }

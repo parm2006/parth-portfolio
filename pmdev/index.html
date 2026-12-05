@@ -92,7 +92,8 @@
             <circle cx="855" cy="452" r="8" fill="#5AC8FA" />
           </g>
         </svg>
-        <div class="hero-node-tooltip" id="hero-node-tooltip">Drag anywhere behind text to orbit · click any planet to jump.</div>
+        <div class="hero-node-tooltip" id="hero-node-tooltip">Drag to orbit · click any planet to jump.</div>
+        <div class="hero-cursor-tooltip" id="hero-cursor-tooltip" aria-hidden="true"></div>
       </div>
 
       <div class="wrap hero-content">
@@ -125,7 +126,7 @@
     </section>
 
     <!-- SCROLL-VELOCITY PROJECT MARQUEE -->
-    <div class="project-marquee" aria-label="Project shortcuts">
+    <div class="project-marquee" aria-label="Project shortcuts" data-lenis-prevent-wheel>
       <div class="project-marquee-track" id="project-marquee-track">
         <span class="marquee-name">Parth Mohnot</span><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
@@ -163,7 +164,7 @@
             <button type="button" class="terminal-chip" data-cmd="now">now</button>
             <button type="button" class="terminal-chip" data-cmd="timeline">timeline</button>
           </div>
-          <div class="terminal-log" id="terminal-log" aria-live="polite" data-lenis-prevent>
+          <div class="terminal-log" id="terminal-log" aria-live="polite">
             <div class="term-entry-out">Use SER to search Parth's projects: <code>ser &lt;query&gt;</code>. Type <code>ser help</code> for every command.</div>
           </div>
           <form class="terminal-form" id="terminal-form">

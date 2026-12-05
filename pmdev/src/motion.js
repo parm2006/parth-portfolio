@@ -434,6 +434,68 @@ export function initMotion() {
     };
     window.addEventListener('pointerup', endPinDrag);
     window.addEventListener('pointercancel', endPinDrag);
+
+    // Card-zone vs outer-edge wheel bypass in #featured
+    const featuredScenesEl = runway?.querySelector('.featured-scenes');
+    const featuredIntroEl = runway?.querySelector('.featured-intro');
+    let edgeSkipUntil = 0;
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (!wheelActive || prefersReduced || !runway || !featuredScenesEl || Math.abs(e.deltaY) < 4) return;
+        if (
+          document.body.classList.contains('drawer-open') ||
+          document.getElementById('palette-backdrop')?.classList.contains('is-open') ||
+          document.getElementById('project-drawer-backdrop')?.classList.contains('is-open')
+        ) {
+          return;
+        }
+        const sy = window.scrollY;
+        if (sy < metrics.runwayTop - 40 || sy > metrics.runwayTop + metrics.runwayTravel + 40) return;
+
+        const scenesRect = featuredScenesEl.getBoundingClientRect();
+        const activeRect = scenes[currentActiveIdx]?.getBoundingClientRect() || scenesRect;
+        const introRect = featuredIntroEl?.getBoundingClientRect() || scenesRect;
+        const sideGutter = Math.min(scenesRect.left, window.innerWidth - scenesRect.right);
+        const radX = Math.min(28, Math.max(12, sideGutter * 0.28));
+        const zoneLeft = scenesRect.left - radX;
+        const zoneRight = scenesRect.right + radX;
+        const zoneTop = Math.min(introRect.top, activeRect.top) - 18;
+        const zoneBottom = Math.max(activeRect.bottom, scenesRect.bottom) + 28;
+
+        if (e.clientX >= zoneLeft && e.clientX <= zoneRight && e.clientY >= zoneTop && e.clientY <= zoneBottom) {
+          return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const now = performance.now();
+        if (now < edgeSkipUntil) return;
+        edgeSkipUntil = now + 750;
+
+        let dest = sy;
+        if (e.deltaY > 0) {
+          const nowEl = document.getElementById('now');
+          dest = nowEl
+            ? Math.max(metrics.runwayTop + metrics.runwayHeight - 40, nowEl.getBoundingClientRect().top + sy - 24)
+            : metrics.runwayTop + metrics.runwayHeight;
+        } else {
+          const termEl = document.getElementById('terminal');
+          dest = termEl
+            ? Math.max(0, termEl.getBoundingClientRect().top + sy - 80)
+            : Math.max(0, metrics.runwayTop - window.innerHeight);
+        }
+
+        if (lenis) {
+          lenis.scrollTo(dest, { duration: 0.75 });
+        } else {
+          window.scrollTo({ top: dest, behavior: 'smooth' });
+        }
+      },
+      { passive: false, capture: true },
+    );
   }
 
   // Custom scrollbar drag & track click
@@ -645,7 +707,7 @@ function initMagneticButtons() {
     btn.addEventListener('pointerenter', () => {
       if (fill) {
         gsap.killTweensOf(fill);
-        gsap.fromTo(fill, { top: '100%' }, { top: '-25%', duration: 0.44, ease: 'power3.out' });
+        gsap.fromTo(fill, { top: '100%' }, { top: '-35%', duration: 0.42, ease: 'power3.out' });
       }
     });
 
@@ -659,15 +721,24 @@ function initMagneticButtons() {
       innerY?.(dy * 0.45);
     });
 
-    btn.addEventListener('pointerleave', () => {
+    const resetBtn = () => {
       xTo(0);
       yTo(0);
       innerX?.(0);
       innerY?.(0);
       if (fill) {
-        gsap.to(fill, { top: '-150%', duration: 0.36, ease: 'power2.in' });
+        gsap.killTweensOf(fill);
+        gsap.to(fill, {
+          top: '-220%',
+          duration: 0.34,
+          ease: 'power2.in',
+          onComplete: () => gsap.set(fill, { top: '100%' }),
+        });
       }
-    });
+    };
+
+    btn.addEventListener('pointerleave', resetBtn);
+    btn.addEventListener('pointercancel', resetBtn);
   });
 }
 
@@ -686,7 +757,8 @@ function initProjectMarquee(lenis) {
 
   let x = 0;
   let dir = -1;
-  let paused = false;
+  let hovered = false;
+  let wheelVel = 0;
   let inView = true;
   let prevScrollY = window.scrollY;
   let smoothVel = 0;
@@ -709,19 +781,44 @@ function initProjectMarquee(lenis) {
   if (document.fonts?.ready) document.fonts.ready.then(updateHalf);
 
   band.addEventListener('pointerenter', () => {
-    paused = true;
+    hovered = true;
   });
   band.addEventListener('pointerleave', () => {
-    paused = false;
+    hovered = false;
   });
+
+  band.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const scale = e.deltaMode === 1 ? 28 : e.deltaMode === 2 ? 240 : 1;
+      const impulse = delta * scale;
+      wheelVel = Math.max(-2400, Math.min(2400, wheelVel - impulse * 5.2));
+    },
+    { passive: false },
+  );
 
   let lastTime = gsap.ticker.time;
   gsap.ticker.add((time) => {
     const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
     lastTime = time;
-    if (paused || !inView) return;
+    if (!inView) return;
 
     const currentScrollY = window.scrollY;
+    if (hovered) {
+      x += wheelVel * dt;
+      wheelVel *= Math.exp(-5.5 * dt);
+      if (Math.abs(wheelVel) < 0.8) wheelVel = 0;
+      while (x <= -halfWidth) x += halfWidth;
+      while (x > 0) x -= halfWidth;
+      prevScrollY = currentScrollY;
+      const skew = Math.max(-4.5, Math.min(4.5, wheelVel * 0.0025));
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+      return;
+    }
+
     const rawVel = lenis ? lenis.velocity : (currentScrollY - prevScrollY) * 1.4;
     prevScrollY = currentScrollY;
 
@@ -730,11 +827,13 @@ function initProjectMarquee(lenis) {
 
     smoothVel += (Math.min(72, Math.abs(rawVel) * 0.7) - smoothVel) * Math.min(1, dt * 8);
     const step = dir * (44 * dt + smoothVel * dt * 4.5);
-    x += step;
-    if (x <= -halfWidth) x += halfWidth;
-    else if (x > 0) x -= halfWidth;
+    x += step + wheelVel * dt;
+    wheelVel *= Math.exp(-6 * dt);
+    if (Math.abs(wheelVel) < 0.8) wheelVel = 0;
+    while (x <= -halfWidth) x += halfWidth;
+    while (x > 0) x -= halfWidth;
 
-    const signedVel = Math.max(-4.5, Math.min(4.5, (lenis ? lenis.velocity : (currentScrollY - prevScrollY)) * 0.16));
+    const signedVel = Math.max(-4.5, Math.min(4.5, rawVel * 0.16));
     track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) skewX(${(-signedVel).toFixed(2)}deg)`;
   });
 }

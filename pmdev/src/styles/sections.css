@@ -450,6 +450,32 @@ body.drawer-open .fab-menu {
   max-width: calc(100% - 32px);
 }
 
+.hero-cursor-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(8, 8, 15, 0.92);
+  border: 1px solid rgba(245, 242, 235, 0.24);
+  color: #F5F2EB;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  will-change: transform, opacity;
+}
+
+.hero-cursor-tooltip.is-visible {
+  opacity: 1;
+}
+
 /* SER Terminal Section */
 .terminal-section {
   --section-accent: var(--sky);
@@ -545,8 +571,7 @@ body.drawer-open .fab-menu {
   padding: 18px;
   min-height: 205px;
   max-height: 330px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow-y: hidden;
   font-family: var(--font-mono);
   font-size: 0.86rem;
   line-height: 1.55;
@@ -741,10 +766,11 @@ body.wheel-active .featured-pin {
   display: flex;
   align-items: center;
   overflow: hidden;
-  cursor: grab;
+  cursor: default;
 }
 
-body.wheel-dragging .featured-pin {
+body.wheel-dragging .featured-pin,
+body.wheel-dragging .featured-scenes {
   cursor: grabbing;
 }
 
@@ -757,6 +783,7 @@ body.wheel-active .featured-pin-inner {
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  max-width: min(1240px, calc(100% - 144px));
   height: 100%;
   max-height: 100vh;
   padding-block: clamp(16px, 2.2vh, 28px);
@@ -783,6 +810,7 @@ body.wheel-active .featured-scenes {
   flex: 1;
   min-height: 0;
   display: block;
+  cursor: grab;
 }
 
 body.wheel-active .featured-scenes .scene {
