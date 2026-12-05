@@ -66,6 +66,8 @@ export function initMotion() {
     runwayTop: 0,
     runwayHeight: 1,
     runwayTravel: 1,
+    runwayEnd: 1,
+    termTop: 900,
     timelineTop: 0,
     timelineHeight: 1,
   };
@@ -119,6 +121,14 @@ export function initMotion() {
   }
 
   function updateBackdropForScroll(sy, wheelP = 0) {
+    const cutoffHz =
+      sy < metrics.termTop - metrics.winHeight * 0.35
+        ? 1100
+        : sy <= metrics.runwayEnd - metrics.winHeight * 0.2
+          ? 480
+          : 850;
+    window.__sfx?.setSectionFilter(cutoffHz);
+
     if (wheelActive && sceneColors.length && sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel) {
       const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
       const base = Math.min(sceneColors.length - 1, Math.floor(clampedP));
@@ -199,7 +209,9 @@ export function initMotion() {
     const contactEl = document.getElementById('contact');
 
     const termTop = termEl ? termEl.getBoundingClientRect().top + sy : winH;
-    const nowTop = nowEl ? nowEl.getBoundingClientRect().top + sy : metrics.runwayTop + metrics.runwayHeight;
+    metrics.termTop = termTop;
+    metrics.runwayEnd = metrics.runwayTop + metrics.runwayHeight;
+    const nowTop = nowEl ? nowEl.getBoundingClientRect().top + sy : metrics.runwayEnd;
     const timelineTop = timelineEl ? timelineEl.getBoundingClientRect().top + sy : nowTop + winH;
     const galleryTop = galleryEl ? galleryEl.getBoundingClientRect().top + sy : timelineTop + winH;
     const contactTop = contactEl ? contactEl.getBoundingClientRect().top + sy : galleryTop + winH;

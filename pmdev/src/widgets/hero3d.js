@@ -578,6 +578,7 @@ export async function mount(el) {
       if (hoveredMesh) {
         hoveredMesh.scale.setScalar(hoveredMesh.userData.isSun ? 1.14 : 1.35);
         renderer.domElement.style.cursor = 'pointer';
+        window.__sfx?.playHover();
         if (cursorTip && hoveredMesh.userData.tooltipHtml) {
           cursorTip.innerHTML = hoveredMesh.userData.tooltipHtml;
           cursorTip.classList.add('is-visible');

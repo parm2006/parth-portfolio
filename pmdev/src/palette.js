@@ -339,15 +339,18 @@ export function initCommandPalette() {
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     window.__lenis?.stop();
+    window.__sfx?.playTransition();
     input.value = '';
     render('');
     requestAnimationFrame(() => input.focus());
   }
 
   function close() {
+    if (!backdrop.classList.contains('is-open')) return;
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     window.__lenis?.start();
+    window.__sfx?.playTransition();
   }
 
   openBtn?.addEventListener('click', open);

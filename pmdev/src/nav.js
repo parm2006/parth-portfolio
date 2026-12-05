@@ -108,7 +108,7 @@ export function initNavDrawer() {
     fab.setAttribute('aria-expanded', 'true');
     document.body.classList.add('drawer-open');
     window.__lenis?.stop();
-    window.__sfx?.playTick();
+    window.__sfx?.playTransition();
 
     if (prefersReduced) {
       drawer.style.transform = 'translate3d(0, 0, 0)';
@@ -130,7 +130,7 @@ export function initNavDrawer() {
     fab.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('drawer-open');
-    window.__sfx?.playTick();
+    window.__sfx?.playTransition();
 
     const finish = () => {
       backdrop.classList.remove('is-open');

@@ -162,7 +162,7 @@ export function mount(el) {
     const blocks = top.map((item) => {
       const target = item.proj.featuredId || item.proj.domId;
       const summaryLine = item.proj.short || formatConciseSummary(item.proj.summary);
-      return `<a href="#${target}">${escapeHtml(item.proj.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.proj.category)}</span>\n${escapeHtml(summaryLine)}`;
+      return `<a href="#${escapeHtml(target)}">${escapeHtml(item.proj.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.proj.category)}</span>\n${escapeHtml(summaryLine)}`;
     });
 
     const outputHtml = prefixLine
@@ -284,7 +284,7 @@ export function mount(el) {
 
       case 'ls': {
         const listHtml = projects
-          .map((p) => `<a href="#${p.domId}">${escapeHtml(p.name)}</a> [${escapeHtml(p.category)}]`)
+          .map((p) => `<a href="#${escapeHtml(p.domId)}">${escapeHtml(p.name)}</a> [${escapeHtml(p.category)}]`)
           .join('\n');
         appendLine(listHtml, 'term-entry-out', true);
         break;
@@ -302,7 +302,7 @@ export function mount(el) {
         }
         const target = match.domId;
         scrollToTarget(target);
-        appendLine(`Scrolled to <a href="#${target}">${escapeHtml(match.name)}</a>`, 'term-entry-out', true);
+        appendLine(`Scrolled to <a href="#${escapeHtml(target)}">${escapeHtml(match.name)}</a>`, 'term-entry-out', true);
         break;
       }
 
@@ -327,7 +327,7 @@ export function mount(el) {
       case 'featured': {
         const feat = projects.filter((p) => p.featuredId);
         const html = feat
-          .map((p, i) => `${i + 1}. <a href="#${p.featuredId}">${escapeHtml(p.name)}</a>`)
+          .map((p, i) => `${i + 1}. <a href="#${escapeHtml(p.featuredId)}">${escapeHtml(p.name)}</a>`)
           .join('\n');
         appendLine(html, 'term-entry-out', true);
         break;

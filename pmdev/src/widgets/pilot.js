@@ -156,6 +156,7 @@ export function mount(el) {
   let stream = null;
   let landmarker = null;
   let recognition = null;
+  let speechBlocked = false;
   let rafId = 0;
   let isVisible = true;
   let trackerReady = false;
@@ -241,6 +242,7 @@ export function mount(el) {
   recenterFallbackBtn?.addEventListener('click', recenter);
 
   function startSpeechRecenterOnly() {
+    speechBlocked = false;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       recenterFallbackBtn?.classList.add('is-shown');
@@ -259,11 +261,18 @@ export function mount(el) {
           }
         }
       };
-      recognition.onerror = () => {
+      recognition.onerror = (event) => {
+        if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(event?.error)) {
+          speechBlocked = true;
+          if (recognition) {
+            try { recognition.stop(); } catch { /* ignore */ }
+            recognition = null;
+          }
+        }
         recenterFallbackBtn?.classList.add('is-shown');
       };
       recognition.onend = () => {
-        if (running) {
+        if (running && !speechBlocked && recognition) {
           try { recognition.start(); } catch { /* ignore */ }
         }
       };
@@ -420,7 +429,7 @@ export function mount(el) {
       toggleBtn.disabled = false;
 
       const voiceActive = startSpeechRecenterOnly();
-      setStatus(voiceActive ? 'Tracking live · Say "recenter" to center' : 'Tracking live · Click Recenter if needed');
+      setStatus(voiceActive ? 'Tracking live · Browser speech "recenter" active (or click Recenter)' : 'Tracking live · Click Recenter if needed');
       rafId = requestAnimationFrame(processFrame);
     } catch (err) {
       running = false;
@@ -433,6 +442,7 @@ export function mount(el) {
   function stopDemo() {
     running = false;
     dragging = false;
+    speechBlocked = true;
     dragCard.classList.remove('is-dragging');
     cursorEl.classList.remove('is-drag', 'is-wink');
     if (rafId) {
@@ -443,6 +453,8 @@ export function mount(el) {
       stream.getTracks().forEach((t) => t.stop());
       stream = null;
     }
+    try { video.pause(); } catch { /* ignore */ }
+    video.srcObject = null;
     if (recognition) {
       try { recognition.stop(); } catch { /* ignore */ }
       recognition = null;

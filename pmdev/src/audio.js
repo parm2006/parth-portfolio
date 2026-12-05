@@ -1,38 +1,21 @@
+import { AstroSoundLab } from './sound-engine.js';
+
 /**
- * Opt-in Web Audio tactile micro-SFX engine (starts OFF until user clicks toggle).
+ * Opt-in Web Audio spacey BGM + harmonic-locked SFX engine (starts OFF until user clicks toggle).
  */
 export function initAudio() {
+  const lab = new AstroSoundLab();
   let enabled = false;
-  let ctx = null;
+  let currentFilterHz = 1100;
+  let lastHoverTime = 0;
+  let lastHoverEl = null;
 
-  const ensureCtx = () => {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
+  const safeCall = (fn) => {
+    try {
+      fn();
+    } catch {
+      // Ignore AudioContext blocks in restricted or headless contexts
     }
-    if (ctx && ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
-    }
-    return ctx;
-  };
-
-  const playTone = (startHz, endHz, durationSec, peakGain, type = 'triangle') => {
-    if (!enabled) return;
-    const ac = ensureCtx();
-    if (!ac) return;
-    const now = ac.currentTime;
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(startHz, now);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(40, endHz), now + durationSec);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(peakGain, now + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-    osc.connect(gain);
-    gain.connect(ac.destination);
-    osc.start(now);
-    osc.stop(now + durationSec + 0.01);
   };
 
   const syncButtons = () => {
@@ -49,23 +32,52 @@ export function initAudio() {
 
   const api = {
     isEnabled: () => enabled,
+    isHumPlaying: () => Boolean(lab.activeHumId),
+    getFilterCutoff: () => currentFilterHz,
     toggle() {
       enabled = !enabled;
       if (enabled) {
-        ensureCtx();
-        playTone(620, 880, 0.045, 0.04, 'sine');
+        safeCall(() => {
+          lab.setSectionFilter(currentFilterHz);
+          lab.playHum('nebula-air-fusion');
+          lab.playTick();
+        });
+      } else {
+        safeCall(() => lab.stopHum());
       }
       syncButtons();
       return enabled;
     },
     playTick() {
-      playTone(720, 420, 0.018, 0.045, 'triangle');
+      if (!enabled) return;
+      safeCall(() => lab.playTick());
     },
     playPlanet() {
-      playTone(520, 780, 0.065, 0.055, 'sine');
+      if (!enabled) return;
+      safeCall(() => lab.playPlanet());
     },
     playTerminal() {
-      playTone(980, 640, 0.014, 0.035, 'triangle');
+      if (!enabled) return;
+      safeCall(() => lab.playTerminal());
+    },
+    playHover() {
+      if (!enabled) return;
+      const now = performance.now();
+      if (now - lastHoverTime < 85) return;
+      lastHoverTime = now;
+      safeCall(() => lab.playHover());
+    },
+    playTransition() {
+      if (!enabled) return;
+      safeCall(() => lab.playTransition());
+    },
+    setSectionFilter(hz) {
+      const next = Number(hz);
+      if (!Number.isFinite(next) || next === currentFilterHz) return;
+      currentFilterHz = next;
+      if (enabled) {
+        safeCall(() => lab.setSectionFilter(next));
+      }
     },
   };
 
@@ -76,6 +88,21 @@ export function initAudio() {
     if (btn) {
       api.toggle();
     }
+  });
+
+  document.addEventListener('pointerover', (e) => {
+    if (!enabled || e.pointerType === 'touch') return;
+    const target =
+      e.target instanceof Element
+        ? e.target.closest('.btn-liquid, .wheel-pill, .project-row, .nav-links a, .nav-drawer-links a')
+        : null;
+    if (!target) {
+      lastHoverEl = null;
+      return;
+    }
+    if (target === lastHoverEl) return;
+    lastHoverEl = target;
+    api.playHover();
   });
 
   syncButtons();

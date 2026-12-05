@@ -207,7 +207,7 @@ export function initProjectDrawer() {
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     window.__lenis?.stop();
-    window.__sfx?.playTick();
+    window.__sfx?.playTransition();
   };
 
   const close = () => {
@@ -216,6 +216,7 @@ export function initProjectDrawer() {
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     window.__lenis?.start();
+    window.__sfx?.playTransition();
   };
 
   rows.forEach((row) => {
