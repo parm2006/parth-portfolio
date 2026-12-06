@@ -505,15 +505,15 @@ export async function mount(el) {
     const r0 = 2.40 + beltRand() * 0.16;
     const angle = (i / beltCount) * Math.PI * 2 + (beltRand() - 0.5) * 0.14;
     const y0 = (beltRand() - 0.5) * 0.13;
-    const baseOmega = (0.0029 / Math.pow(r0, 1.5)) * (0.85 + beltRand() * 0.3);
+    const baseOmega = (0.0082 / Math.pow(r0, 1.5)) * (0.85 + beltRand() * 0.3);
     const baseS = 0.55 + beltRand() * 0.9;
     const sx = baseS * (0.8 + beltRand() * 0.5);
     const sy = baseS * (0.6 + beltRand() * 0.55);
     const sz = baseS * (0.8 + beltRand() * 0.5);
     const rotX = beltRand() * Math.PI * 2;
     const rotY = beltRand() * Math.PI * 2;
-    const spinX = (beltRand() - 0.5) * 0.009;
-    const spinY = (beltRand() - 0.5) * 0.009;
+    const spinX = (beltRand() - 0.5) * 0.036;
+    const spinY = (beltRand() - 0.5) * 0.036;
     asteroids.push({
       r0,
       r: r0,
@@ -524,6 +524,7 @@ export async function mount(el) {
       omega: baseOmega,
       vr: 0,
       vy: 0,
+      spinBoost: 0,
       sx,
       sy,
       sz,
@@ -722,6 +723,9 @@ export async function mount(el) {
 
   let clock = 0;
   let lastNow = 0;
+  let hasPrevBeltHit = false;
+  let prevHitX = 0;
+  let prevHitZ = 0;
   function loop() {
     if (!isVisible || document.hidden) {
       rafId = 0;
@@ -796,19 +800,34 @@ export async function mount(el) {
 
     updateBeltColliders();
 
-    const repelRadius = 0.68;
-    const repelRadiusSq = repelRadius * repelRadius;
-    const radialDrag = Math.exp(-4.2 * dt);
+    let handVx = 0;
+    let handVz = 0;
+    if (hasBeltHit) {
+      if (hasPrevBeltHit) {
+        handVx = Math.max(-8, Math.min(8, (localHit.x - prevHitX) / dt));
+        handVz = Math.max(-8, Math.min(8, (localHit.z - prevHitZ) / dt));
+      }
+      prevHitX = localHit.x;
+      prevHitZ = localHit.z;
+      hasPrevBeltHit = true;
+    } else {
+      hasPrevBeltHit = false;
+    }
+
+    const handRadius = 0.34;
+    const handRadiusSq = handRadius * handRadius;
+    const radialDrag = Math.exp(-4.0 * dt);
     const omegaSettle = 1 - Math.exp(-1.1 * dt);
-    const rSettle = 1 - Math.exp(-0.36 * dt);
-    const ySettle = 1 - Math.exp(-0.44 * dt);
+    const rSettle = 1 - Math.exp(-0.34 * dt);
+    const ySettle = 1 - Math.exp(-0.42 * dt);
+    const spinDrag = Math.exp(-2.2 * dt);
     const safeDisperse = Math.max(1, disperse);
 
     for (let i = 0; i < beltCount; i++) {
       const a = asteroids[i];
       const rScaled = a.r * safeDisperse;
-      const cosA = Math.cos(a.angle);
-      const sinA = Math.sin(a.angle);
+      let cosA = Math.cos(a.angle);
+      let sinA = Math.sin(a.angle);
       let ax = cosA * rScaled;
       let az = sinA * rScaled;
 
@@ -816,24 +835,37 @@ export async function mount(el) {
         const dx = ax - localHit.x;
         const dz = az - localHit.z;
         const dSq = dx * dx + dz * dz;
-        if (dSq < repelRadiusSq && dSq > 0.0001) {
+        if (dSq < handRadiusSq) {
           const dist = Math.sqrt(dSq);
-          const factor = (1 - dist / repelRadius) ** 2;
-          const nx = dx / dist;
-          const nz = dz / dist;
-          // Project outward push onto radial & tangential components relative to orbit
-          const radialPush = nx * cosA + nz * sinA;
-          const tangentialPush = nx * -sinA + nz * cosA;
-          a.vr = Math.max(-1.35, Math.min(1.35, a.vr + radialPush * factor * 5.2 * dt));
-          a.omega += (tangentialPush * factor * 0.095 * dt) / Math.max(1.5, a.r);
-          a.vy = Math.max(-0.45, Math.min(0.45, a.vy + (a.y0 >= 0 ? 1 : -1) * factor * 1.6 * dt));
+          const nx = dist > 0.001 ? dx / dist : cosA;
+          const nz = dist > 0.001 ? dz / dist : sinA;
+          const pen = handRadius - dist;
+
+          // Celestial hand contact: push rock directly out toward the hand rim + transfer sweep wake
+          const pushStep = pen * 0.55;
+          ax += nx * pushStep;
+          az += nz * pushStep;
+          a.r = Math.max(1.85, Math.min(2.9, Math.hypot(ax, az) / safeDisperse));
+          a.angle = Math.atan2(az, ax);
+          cosA = Math.cos(a.angle);
+          sinA = Math.sin(a.angle);
+
+          const wakeX = handVx * 0.22 + nx * (0.65 + pen * 1.4);
+          const wakeZ = handVz * 0.22 + nz * (0.65 + pen * 1.4);
+          const radialPush = wakeX * cosA + wakeZ * sinA;
+          const tangentialPush = wakeX * -sinA + wakeZ * cosA;
+          a.vr = Math.max(-1.45, Math.min(1.45, a.vr + radialPush * 0.55));
+          a.omega += (tangentialPush * 0.014) / Math.max(1.5, a.r);
+          a.vy = Math.max(-0.45, Math.min(0.45, a.vy + (a.y0 >= 0 ? 1 : -1) * (0.18 + pen * 0.6)));
+          a.spinBoost = Math.min(0.08, a.spinBoost + 0.03);
         }
       }
 
-      // Non-oscillatory orbital velocity-field return: omega settles to baseOmega, r/y drift asymptotically
+      // Non-oscillatory settling back into orbit once swept past
       a.omega += (a.baseOmega - a.omega) * omegaSettle;
       a.vr *= radialDrag;
       a.vy *= radialDrag;
+      a.spinBoost *= spinDrag;
       a.r += a.vr * dt;
       a.y += a.vy * dt;
       a.r += (a.r0 - a.r) * rSettle;
@@ -843,8 +875,9 @@ export async function mount(el) {
 
       if (!freezeOnPlanet) {
         a.angle += a.omega * (dt * 60);
-        a.rotX += a.spinX;
-        a.rotY += a.spinY;
+        const spinMult = 1 + a.spinBoost * 25;
+        a.rotX += a.spinX * spinMult;
+        a.rotY += a.spinY * spinMult;
       }
 
       let ay = a.y;
