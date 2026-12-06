@@ -617,7 +617,7 @@ export function initMotion() {
     if (wheelActive) renderWheelAt(smoothP, window.scrollY);
   }
 
-  runtime.getFeaturedScrollTop = (sceneId) => {
+  runtime.getFeaturedScrollTop = (sceneId, immediate = false) => {
     if (!wheelActive) return null;
     const idx = scenes.findIndex((s) => s.id === sceneId);
     if (idx < 0) return null;
@@ -625,7 +625,19 @@ export function initMotion() {
       goToMobileCard(idx, { align: false, immediate: true });
       return Math.round(metrics.runwayTop);
     }
-    return getWheelStopY(idx);
+    const y = getWheelStopY(idx);
+    if (immediate) {
+      targetP = idx;
+      smoothP = idx;
+      renderWheelAt(idx, y);
+    }
+    return y;
+  };
+  runtime.syncBackdropImmediate = () => {
+    runScrollTick();
+    if (wheelActive && !isMobileWheel) {
+      renderWheelAt(smoothP, window.scrollY);
+    }
   };
   exposeForWebdriver('__getFeaturedScrollTop', runtime.getFeaturedScrollTop);
 

@@ -3319,3 +3319,121 @@ body.wheel-active .scene-stage {
   color: rgba(245, 242, 235, 0.35);
   user-select: none;
 }
+
+/* Fullscreen Atmospheric Entry Dive Overlay */
+.atmo-dive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  --atmo-tint: #04302E;
+  --atmo-glow: rgba(61, 245, 200, 0.85);
+  --atmo-cloud-1: rgba(225, 246, 255, 0.92);
+  --atmo-cloud-2: rgba(56, 178, 245, 0.78);
+}
+
+.atmo-dive-overlay.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.atmo-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, var(--atmo-glow) 0%, var(--atmo-tint) 60%, #07080E 100%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.atmo-ring-flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%) scale(0.15);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, var(--atmo-glow) 36%, transparent 72%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.atmo-streaks {
+  position: absolute;
+  inset: -25%;
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.16) 0deg 0.8deg,
+    transparent 0.8deg 14deg
+  );
+  mask-image: radial-gradient(circle, transparent 18%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(circle, transparent 18%, #000 58%, transparent 96%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.atmo-clouds {
+  position: absolute;
+  inset: -30%;
+  will-change: opacity;
+}
+
+.atmo-cloud-deck {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.atmo-cloud-deck.is-far {
+  background-image:
+    radial-gradient(ellipse 38% 28% at 22% 28%, var(--atmo-cloud-2), transparent 72%),
+    radial-gradient(ellipse 42% 30% at 76% 32%, var(--atmo-cloud-2), transparent 72%),
+    radial-gradient(ellipse 44% 34% at 48% 72%, var(--atmo-cloud-2), transparent 74%),
+    radial-gradient(ellipse 34% 26% at 18% 74%, var(--atmo-cloud-2), transparent 72%);
+  filter: blur(22px);
+}
+
+.atmo-cloud-deck.is-mid {
+  background-image:
+    radial-gradient(ellipse 36% 24% at 32% 20%, var(--atmo-cloud-1), transparent 70%),
+    radial-gradient(ellipse 40% 26% at 74% 58%, var(--atmo-cloud-1), transparent 70%),
+    radial-gradient(ellipse 34% 25% at 24% 62%, var(--atmo-cloud-1), transparent 70%),
+    radial-gradient(ellipse 48% 30% at 54% 44%, var(--atmo-cloud-2), transparent 72%);
+  filter: blur(18px);
+}
+
+.atmo-cloud-deck.is-near {
+  background-image:
+    radial-gradient(ellipse 34% 24% at 18% 38%, var(--atmo-cloud-1), transparent 68%),
+    radial-gradient(ellipse 36% 24% at 82% 40%, var(--atmo-cloud-1), transparent 68%),
+    radial-gradient(ellipse 42% 28% at 50% 82%, var(--atmo-cloud-1), transparent 68%),
+    radial-gradient(ellipse 40% 26% at 50% 16%, var(--atmo-cloud-1), transparent 68%),
+    radial-gradient(circle at 50% 50%, var(--atmo-cloud-1) 0%, var(--atmo-cloud-2) 48%, transparent 78%);
+  filter: blur(26px);
+}
+
+.atmo-status {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo-dive-overlay {
+    display: none;
+  }
+}

@@ -1,6 +1,69 @@
 import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
 import { runtime, exposeForWebdriver } from '../runtime.js';
 
+const ATMO_THEMES = {
+  pilot: {
+    tint: '#121442',
+    glow: 'rgba(255, 168, 52, 0.92)',
+    cloud1: 'rgba(255, 226, 150, 0.92)',
+    cloud2: 'rgba(255, 118, 42, 0.8)',
+  },
+  clashofclanker: {
+    tint: '#141219',
+    glow: 'rgba(247, 201, 72, 0.82)',
+    cloud1: 'rgba(226, 222, 232, 0.88)',
+    cloud2: 'rgba(164, 156, 174, 0.78)',
+  },
+  'scholarly-search-engine': {
+    tint: '#141219',
+    glow: 'rgba(238, 214, 138, 0.88)',
+    cloud1: 'rgba(255, 240, 198, 0.92)',
+    cloud2: 'rgba(232, 168, 92, 0.82)',
+  },
+  conduit: {
+    tint: '#04302E',
+    glow: 'rgba(61, 245, 200, 0.85)',
+    cloud1: 'rgba(225, 246, 255, 0.92)',
+    cloud2: 'rgba(56, 178, 245, 0.78)',
+  },
+  'terraria-pixel-converter': {
+    tint: '#0D2A12',
+    glow: 'rgba(247, 201, 72, 0.82)',
+    cloud1: 'rgba(255, 204, 178, 0.9)',
+    cloud2: 'rgba(218, 92, 54, 0.8)',
+  },
+  simpleenglishrag: {
+    tint: '#33102B',
+    glow: 'rgba(255, 142, 88, 0.86)',
+    cloud1: 'rgba(248, 224, 196, 0.9)',
+    cloud2: 'rgba(216, 132, 76, 0.82)',
+  },
+  neuralnetworksrust: {
+    tint: '#331606',
+    glow: 'rgba(255, 176, 86, 0.88)',
+    cloud1: 'rgba(250, 234, 192, 0.9)',
+    cloud2: 'rgba(222, 168, 72, 0.8)',
+  },
+  'windirstat-companion': {
+    tint: '#0A1D45',
+    glow: 'rgba(124, 224, 230, 0.88)',
+    cloud1: 'rgba(212, 250, 255, 0.9)',
+    cloud2: 'rgba(92, 188, 228, 0.8)',
+  },
+  freezlit: {
+    tint: '#141219',
+    glow: 'rgba(61, 245, 200, 0.84)',
+    cloud1: 'rgba(190, 222, 255, 0.9)',
+    cloud2: 'rgba(59, 110, 232, 0.82)',
+  },
+  ideaqueue: {
+    tint: '#141219',
+    glow: 'rgba(122, 180, 255, 0.85)',
+    cloud1: 'rgba(238, 230, 220, 0.9)',
+    cloud2: 'rgba(138, 164, 206, 0.78)',
+  },
+};
+
 const PLANET_SPEC = [
   { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
   { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
@@ -360,6 +423,7 @@ export async function mount(el) {
   const sunMesh = new THREE.Mesh(sunGeo, sunMat);
   sunMesh.userData = {
     isSun: true,
+    radius: 0.58,
     proj: pilotProj,
     tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(pilotProj.name)}</strong> · ${escapeHtml(pilotProj.category)}`,
     target: pilotProj.featuredId || 'scene-pilot',
@@ -665,15 +729,212 @@ export async function mount(el) {
     }
   });
 
+  let diveState = null;
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInExpo = (t) => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10));
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function startPlanetDive(mesh) {
+    if (!mesh?.userData?.target || diveState) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const overlay = document.getElementById('atmo-dive-overlay');
+    const washEl = document.getElementById('atmo-wash');
+    const streaksEl = document.getElementById('atmo-streaks');
+    const flashEl = document.getElementById('atmo-ring-flash');
+    const cloudsWrap = document.getElementById('atmo-clouds');
+    const cloudFar = document.getElementById('atmo-cloud-far');
+    const cloudMid = document.getElementById('atmo-cloud-mid');
+    const cloudNear = document.getElementById('atmo-cloud-near');
+    const statusEl = document.getElementById('atmo-status');
+
+    if (
+      prefersReduced ||
+      !overlay ||
+      !washEl ||
+      !streaksEl ||
+      !flashEl ||
+      !cloudsWrap ||
+      !cloudFar ||
+      !cloudMid ||
+      !cloudNear ||
+      !statusEl
+    ) {
+      runtime.sfx?.playPlanet();
+      scrollToTarget(mesh.userData.target);
+      return;
+    }
+
+    cursorTip?.classList.remove('is-visible');
+    if (hoveredMesh) {
+      hoveredMesh.scale.setScalar(1);
+      hoveredMesh = null;
+    }
+    renderer.domElement.style.cursor = 'grab';
+    runtime.sfx?.playPlanet();
+    runtime.lenis?.stop();
+
+    solarSystem.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    const targetWorldPos = mesh.getWorldPosition(new THREE.Vector3());
+    const projVec = targetWorldPos.clone().project(camera);
+    const rect = renderer.domElement.getBoundingClientRect();
+    const screenX = rect.left + (projVec.x * 0.5 + 0.5) * rect.width;
+    const screenY = rect.top + (-projVec.y * 0.5 + 0.5) * rect.height;
+    const vxPct = Math.max(5, Math.min(95, (screenX / Math.max(1, window.innerWidth)) * 100));
+    const vyPct = Math.max(5, Math.min(95, (screenY / Math.max(1, window.innerHeight)) * 100));
+
+    flashEl.style.left = `${vxPct.toFixed(1)}%`;
+    flashEl.style.top = `${vyPct.toFixed(1)}%`;
+
+    const startCamPos = camera.position.clone();
+    const startLookAt = new THREE.Vector3(solarSystem.position.x * 0.2, 0, 0);
+    const dirToCam = startCamPos.clone().sub(targetWorldPos);
+    if (dirToCam.lengthSq() < 1e-6) dirToCam.set(0, 0, 1);
+    const endCamPos = targetWorldPos
+      .clone()
+      .add(dirToCam.normalize().multiplyScalar((mesh.userData.radius || 0.2) * 0.35));
+
+    const proj = mesh.userData.proj || {};
+    const theme = ATMO_THEMES[proj.id] || ATMO_THEMES.conduit;
+    overlay.style.setProperty('--atmo-tint', theme.tint);
+    overlay.style.setProperty('--atmo-glow', theme.glow);
+    overlay.style.setProperty('--atmo-cloud-1', theme.cloud1);
+    overlay.style.setProperty('--atmo-cloud-2', theme.cloud2);
+
+    statusEl.textContent = `Entering ${proj.name || 'planet'} atmosphere...`;
+    cloudsWrap.style.opacity = '1';
+    overlay.classList.add('is-active');
+    overlay.style.opacity = '1';
+
+    diveState = {
+      t0: performance.now(),
+      duration: 1250,
+      switched: false,
+      targetId: mesh.userData.target,
+      startCamPos,
+      endCamPos,
+      startLookAt,
+      targetWorldPos,
+      landedEl: null,
+    };
+
+    const tickDive = (now) => {
+      if (!diveState) return;
+      const p = clamp01((now - diveState.t0) / diveState.duration);
+
+      if (p < 0.52 && !diveState.switched) {
+        const zoomT = clamp01(p / 0.52);
+        camera.position.lerpVectors(diveState.startCamPos, diveState.endCamPos, easeInExpo(zoomT));
+        const lookAtNow = diveState.startLookAt.clone().lerp(diveState.targetWorldPos, easeOutCubic(zoomT));
+        camera.lookAt(lookAtNow);
+        camera.fov = lerp(42, 64, easeInExpo(zoomT));
+        camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
+      }
+
+      const flashIn = clamp01((p - 0.14) / 0.34);
+      const flashOut = clamp01((p - 0.52) / 0.25);
+      flashEl.style.transform = `translate(-50%, -50%) scale(${lerp(0.15, 11, easeInOutCubic(flashIn)).toFixed(2)})`;
+      flashEl.style.opacity = (Math.sin(clamp01((p - 0.14) / 0.5) * Math.PI) * 0.92 * (1 - flashOut)).toFixed(3);
+
+      const zoomTForStreaks = clamp01(p / 0.52);
+      const streakEnv = Math.sin(clamp01((p - 0.06) / 0.48) * Math.PI);
+      streaksEl.style.opacity = (streakEnv * 0.52).toFixed(3);
+      streaksEl.style.transform = `scale(${lerp(0.85, 2.2, zoomTForStreaks).toFixed(3)})`;
+
+      const washOp =
+        p < 0.52
+          ? easeInOutCubic(clamp01((p - 0.28) / 0.24))
+          : 1 - easeOutCubic(clamp01((p - 0.58) / 0.36));
+      washEl.style.opacity = washOp.toFixed(3);
+      statusEl.style.opacity = Math.sin(clamp01((p - 0.18) / 0.6) * Math.PI).toFixed(3);
+
+      const cf = clamp01((p - 0.26) / 0.66);
+      const cm = clamp01((p - 0.32) / 0.64);
+      const cn = clamp01((p - 0.38) / 0.62);
+      cloudFar.style.transform = `scale(${lerp(0.65, 2.2, cf).toFixed(3)}) rotate(${lerp(-4, 6, cf).toFixed(1)}deg)`;
+      cloudFar.style.opacity = (Math.sin(cf * Math.PI) * 0.9).toFixed(3);
+      cloudMid.style.transform = `scale(${lerp(0.55, 2.7, cm).toFixed(3)}) rotate(${lerp(4, -7, cm).toFixed(1)}deg)`;
+      cloudMid.style.opacity = (Math.sin(cm * Math.PI) * 0.95).toFixed(3);
+      cloudNear.style.transform = `scale(${lerp(0.5, 3.3, cn).toFixed(3)})`;
+      cloudNear.style.opacity = (Math.sin(cn * Math.PI) * 0.92).toFixed(3);
+
+      if (p >= 0.52 && !diveState.switched) {
+        diveState.switched = true;
+        scrollToTarget(diveState.targetId, { immediate: true });
+        runtime.syncBackdropImmediate?.();
+        runtime.sfx?.playTransition?.();
+
+        camera.position.set(camTargetX, camTargetY, baseCamZ);
+        camera.fov = 42;
+        camera.updateProjectionMatrix();
+        camera.lookAt(solarSystem.position.x * 0.2, 0, 0);
+        renderer.render(scene, camera);
+
+        runtime.lenis?.start();
+        diveState.landedEl = document.getElementById(diveState.targetId);
+      }
+
+      if (p >= 0.52 && p < 1 && diveState.landedEl) {
+        const emergeT = easeOutCubic(clamp01((p - 0.52) / 0.46));
+        diveState.landedEl.style.filter = `blur(${((1 - emergeT) * 5).toFixed(2)}px)`;
+      }
+
+      if (p >= 1) {
+        if (diveState.landedEl) {
+          diveState.landedEl.style.filter = '';
+        }
+        overlay.classList.remove('is-active');
+        overlay.style.opacity = '';
+        washEl.style.opacity = '';
+        flashEl.style.opacity = '';
+        flashEl.style.transform = '';
+        streaksEl.style.opacity = '';
+        streaksEl.style.transform = '';
+        statusEl.style.opacity = '';
+        cloudFar.style.opacity = '';
+        cloudFar.style.transform = '';
+        cloudMid.style.opacity = '';
+        cloudMid.style.transform = '';
+        cloudNear.style.opacity = '';
+        cloudNear.style.transform = '';
+        diveState = null;
+        if (isVisible && !document.hidden && !rafId) loop();
+        return;
+      }
+
+      requestAnimationFrame(tickDive);
+    };
+
+    requestAnimationFrame(tickDive);
+  }
+
   function endDrag(e) {
     if (!isDragging) return;
     isDragging = false;
     if (e.pointerType !== 'touch') {
       renderer.domElement.releasePointerCapture?.(e.pointerId);
     }
-    if (dragMoved <= 5 && hoveredMesh?.userData?.target) {
-      runtime.sfx?.playPlanet();
-      scrollToTarget(hoveredMesh.userData.target);
+    if (dragMoved <= 5 && !diveState) {
+      let targetMesh = hoveredMesh;
+      if (!targetMesh) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        pointer.set(
+          (sx / Math.max(1, rect.width)) * 2 - 1,
+          -(sy / Math.max(1, rect.height)) * 2 + 1,
+        );
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        targetMesh = hits[0]?.object || null;
+      }
+      if (targetMesh?.userData?.target) {
+        startPlanetDive(targetMesh);
+      }
     }
   }
 
@@ -727,7 +988,7 @@ export async function mount(el) {
   let prevHitX = 0;
   let prevHitZ = 0;
   function loop() {
-    if (!isVisible || document.hidden) {
+    if (!isVisible || document.hidden || diveState) {
       rafId = 0;
       lastNow = 0;
       return;
@@ -943,6 +1204,8 @@ export async function mount(el) {
   }
 
   runtime.hero3dDebug = {
+    isDiving: () => Boolean(diveState),
+    getAtmoThemeCount: () => Object.keys(ATMO_THEMES).length,
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     hasSunTexture: () => !!sunMat.map,
     getBeltStats: () => {

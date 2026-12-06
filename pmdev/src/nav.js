@@ -28,7 +28,7 @@ export function getNavOffset() {
   return (nav ? nav.getBoundingClientRect().height : 68) + 14;
 }
 
-export function scrollToTarget(hashOrId) {
+export function scrollToTarget(hashOrId, { immediate = false } = {}) {
   const cleanId = hashOrId.replace(/^#/, '');
   const target = document.getElementById(cleanId);
   if (!target) return false;
@@ -42,10 +42,13 @@ export function scrollToTarget(hashOrId) {
   if (cleanId === 'top') {
     runtime.resetFeaturedToFirst?.();
     if (lenis) {
-      lenis.scrollTo(0, { duration: 0.9 });
+      lenis.scrollTo(0, immediate ? { immediate: true, force: true } : { duration: 0.9 });
     } else {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: immediate ? 'instant' : prefersReduced ? 'auto' : 'smooth' });
+    }
+    if (immediate) {
+      runtime.syncBackdropImmediate?.();
     }
     if (history.replaceState) {
       history.replaceState(null, '', '#top');
@@ -56,21 +59,26 @@ export function scrollToTarget(hashOrId) {
   }
 
   const offset = getNavOffset();
-  const wheelY = typeof runtime.getFeaturedScrollTop === 'function' ? runtime.getFeaturedScrollTop(cleanId) : null;
+  const wheelY =
+    typeof runtime.getFeaturedScrollTop === 'function' ? runtime.getFeaturedScrollTop(cleanId, immediate) : null;
 
   if (wheelY !== null) {
     if (lenis) {
-      lenis.scrollTo(wheelY, { duration: 0.9 });
+      lenis.scrollTo(wheelY, immediate ? { immediate: true, force: true } : { duration: 0.9 });
     } else {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: wheelY, behavior: prefersReduced ? 'auto' : 'smooth' });
+      window.scrollTo({ top: wheelY, behavior: immediate ? 'instant' : prefersReduced ? 'auto' : 'smooth' });
     }
   } else if (lenis) {
-    lenis.scrollTo(target, { offset: -offset, duration: 1.0 });
+    lenis.scrollTo(target, immediate ? { offset: -offset, immediate: true, force: true } : { offset: -offset, duration: 1.0 });
   } else {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-    window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
+    window.scrollTo({ top, behavior: immediate ? 'instant' : prefersReduced ? 'auto' : 'smooth' });
+  }
+
+  if (immediate) {
+    runtime.syncBackdropImmediate?.();
   }
 
   if (history.replaceState) {
