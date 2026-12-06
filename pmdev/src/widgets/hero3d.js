@@ -559,6 +559,10 @@ export async function mount(el) {
     new THREE.Color('#C7B69E'),
     new THREE.Color('#8B827A'),
   ];
+  const LAUNCH_CHANCE = 0.05;
+  const MAX_LAUNCHED = 14;
+  let launchedCount = 0;
+  let totalLaunched = 0;
   const asteroids = [];
   const beltDummy = new THREE.Object3D();
   let beltSeed = 4242;
@@ -598,6 +602,16 @@ export async function mount(el) {
       rotY,
       spinX,
       spinY,
+      wasInHand: false,
+      launched: false,
+      lx: 0,
+      ly: 0,
+      lz: 0,
+      lvx: 0,
+      lvy: 0,
+      lvz: 0,
+      launchAge: 0,
+      respawnScale: 1,
     });
     beltMesh.setColorAt(i, beltPalette[i % beltPalette.length]);
     beltDummy.position.set(Math.cos(angle) * r0, y0, Math.sin(angle) * r0);
@@ -609,6 +623,35 @@ export async function mount(el) {
   beltMesh.instanceMatrix.needsUpdate = true;
   if (beltMesh.instanceColor) beltMesh.instanceColor.needsUpdate = true;
   solarSystem.add(beltMesh);
+
+  const launchAsteroid = (a, ax, ay, az, nx, nz, hvx, hvz) => {
+    const radialMag = Math.max(0.001, Math.hypot(ax, az));
+    const rx = ax / radialMag;
+    const rz = az / radialMag;
+    let dx = nx * 0.65 + rx * 0.6 + hvx * 0.14;
+    let dz = nz * 0.65 + rz * 0.6 + hvz * 0.14;
+    const dMag = Math.hypot(dx, dz);
+    if (dMag < 0.001) {
+      dx = rx;
+      dz = rz;
+    } else {
+      dx /= dMag;
+      dz /= dMag;
+    }
+    const speed = 3.2 + Math.random() * 2.0;
+    a.launched = true;
+    a.wasInHand = true;
+    a.lx = ax;
+    a.ly = ay;
+    a.lz = az;
+    a.lvx = dx * speed;
+    a.lvy = (Math.random() - 0.5) * 1.45;
+    a.lvz = dz * speed;
+    a.launchAge = 0;
+    a.spinBoost = 0.22;
+    launchedCount += 1;
+    totalLaunched += 1;
+  };
 
   const beltColliders = [
     { x: 0, y: 0, z: 0, safeR: 0.72 * SUN_SCALE, planet: null },
@@ -1107,20 +1150,91 @@ export async function mount(el) {
 
     for (let i = 0; i < beltCount; i++) {
       const a = asteroids[i];
+
+      if (a.launched) {
+        if (!freezeOnPlanet) {
+          a.launchAge += dt;
+          a.lx += a.lvx * dt;
+          a.ly += a.lvy * dt;
+          a.lz += a.lvz * dt;
+          a.rotX += a.spinX * 6.5;
+          a.rotY += a.spinY * 6.5;
+        }
+        for (let c = 0; c < beltColliders.length; c++) {
+          const col = beltColliders[c];
+          const cx = a.lx - col.x;
+          const cy = a.ly - col.y;
+          const cz = a.lz - col.z;
+          const d2 = cx * cx + cy * cy + cz * cz;
+          const minR = col.safeR;
+          if (d2 < minR * minR) {
+            const d = Math.sqrt(d2);
+            const nx = d > 0.0001 ? cx / d : 1;
+            const ny = d > 0.0001 ? cy / d : 0;
+            const nz = d > 0.0001 ? cz / d : 0;
+            const targetD = minR + 0.015;
+            a.lx = col.x + nx * targetD;
+            a.ly = col.y + ny * targetD;
+            a.lz = col.z + nz * targetD;
+            const vn = a.lvx * nx + a.lvy * ny + a.lvz * nz;
+            if (vn < 0) {
+              a.lvx -= 1.6 * vn * nx;
+              a.lvy -= 1.6 * vn * ny;
+              a.lvz -= 1.6 * vn * nz;
+            }
+          }
+        }
+        const outDist = Math.hypot(a.lx, a.ly, a.lz);
+        if (outDist >= 10.5 || a.launchAge >= 4.2) {
+          a.launched = false;
+          launchedCount = Math.max(0, launchedCount - 1);
+          a.r = a.r0;
+          a.y = a.y0;
+          a.vr = 0;
+          a.vy = 0;
+          a.omega = a.baseOmega;
+          a.spinBoost = 0;
+          a.wasInHand = false;
+          a.respawnScale = 0.01;
+          a.angle = (a.angle + Math.PI * (0.6 + Math.random() * 0.8)) % (Math.PI * 2);
+        } else {
+          const flyScale = outDist > 7.5 ? Math.max(0, 1 - (outDist - 7.5) / 3.0) : 1;
+          beltDummy.position.set(a.lx, a.ly, a.lz);
+          beltDummy.rotation.set(a.rotX, a.rotY, 0);
+          beltDummy.scale.set(a.sx * flyScale, a.sy * flyScale, a.sz * flyScale);
+          beltDummy.updateMatrix();
+          beltMesh.setMatrixAt(i, beltDummy.matrix);
+          continue;
+        }
+      }
+
       const rScaled = a.r * safeDisperse;
       let cosA = Math.cos(a.angle);
       let sinA = Math.sin(a.angle);
       let ax = cosA * rScaled;
       let az = sinA * rScaled;
 
+      let inHand = false;
       if (hasBeltHit) {
         const dx = ax - localHit.x;
         const dz = az - localHit.z;
         const dSq = dx * dx + dz * dz;
         if (dSq < handRadiusSq) {
+          inHand = true;
           const dist = Math.sqrt(dSq);
           const nx = dist > 0.001 ? dx / dist : cosA;
           const nz = dist > 0.001 ? dz / dist : sinA;
+
+          if (!a.wasInHand && launchedCount < MAX_LAUNCHED && Math.random() < LAUNCH_CHANCE) {
+            launchAsteroid(a, ax, a.y, az, nx, nz, handVx, handVz);
+            beltDummy.position.set(a.lx, a.ly, a.lz);
+            beltDummy.rotation.set(a.rotX, a.rotY, 0);
+            beltDummy.scale.set(a.sx, a.sy, a.sz);
+            beltDummy.updateMatrix();
+            beltMesh.setMatrixAt(i, beltDummy.matrix);
+            continue;
+          }
+
           const pen = handRadius - dist;
 
           // Celestial hand contact: push rock directly out toward the hand rim + transfer sweep wake
@@ -1141,6 +1255,10 @@ export async function mount(el) {
           a.vy = Math.max(-0.45, Math.min(0.45, a.vy + (a.y0 >= 0 ? 1 : -1) * (0.18 + pen * 0.6)));
           a.spinBoost = Math.min(0.08, a.spinBoost + 0.03);
         }
+      }
+      a.wasInHand = inHand;
+      if (a.respawnScale < 1) {
+        a.respawnScale = Math.min(1, a.respawnScale + dt * 1.4);
       }
 
       // Non-oscillatory settling back into orbit once swept past
@@ -1197,7 +1315,7 @@ export async function mount(el) {
 
       beltDummy.position.set(ax, ay, az);
       beltDummy.rotation.set(a.rotX, a.rotY, 0);
-      beltDummy.scale.set(a.sx, a.sy, a.sz);
+      beltDummy.scale.set(a.sx * a.respawnScale, a.sy * a.respawnScale, a.sz * a.respawnScale);
       beltDummy.updateMatrix();
       beltMesh.setMatrixAt(i, beltDummy.matrix);
     }
@@ -1230,6 +1348,19 @@ export async function mount(el) {
     getSunRadius: () => SUN_RADIUS,
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     hasSunTexture: () => !!sunMat.map,
+    getLaunchConfig: () => ({ chance: LAUNCH_CHANCE, maxConcurrent: MAX_LAUNCHED }),
+    launchAsteroidForTest: (idx = 0) => {
+      const a = asteroids[Math.max(0, Math.min(beltCount - 1, idx))];
+      if (!a || a.launched) return false;
+      const heroH = Math.max(400, el.offsetHeight || 720);
+      const scrollP = Math.max(0, Math.min(1, window.scrollY / heroH));
+      const disperse = 1 + scrollP * 0.42;
+      const cosA = Math.cos(a.angle);
+      const sinA = Math.sin(a.angle);
+      const rScaled = a.r * disperse;
+      launchAsteroid(a, cosA * rScaled, a.y, sinA * rScaled, cosA, sinA, 1.5, 0);
+      return true;
+    },
     getBeltStats: () => {
       updateBeltColliders();
       const heroH = Math.max(400, el.offsetHeight || 720);
@@ -1239,18 +1370,27 @@ export async function mount(el) {
       let minClearance = Infinity;
       for (let i = 0; i < beltCount; i++) {
         const a = asteroids[i];
-        maxDisp = Math.max(maxDisp, Math.hypot(a.r - a.r0, a.y - a.y0));
-        const rScaled = a.r * disperse;
-        const ax = Math.cos(a.angle) * rScaled;
-        const ay = a.y;
-        const az = Math.sin(a.angle) * rScaled;
+        let ax;
+        let ay;
+        let az;
+        if (a.launched) {
+          ax = a.lx;
+          ay = a.ly;
+          az = a.lz;
+        } else {
+          maxDisp = Math.max(maxDisp, Math.hypot(a.r - a.r0, a.y - a.y0));
+          const rScaled = a.r * disperse;
+          ax = Math.cos(a.angle) * rScaled;
+          ay = a.y;
+          az = Math.sin(a.angle) * rScaled;
+        }
         for (let c = 0; c < beltColliders.length; c++) {
           const col = beltColliders[c];
           const clear = Math.hypot(ax - col.x, ay - col.y, az - col.z) - col.safeR;
           if (clear < minClearance) minClearance = clear;
         }
       }
-      return { count: beltCount, maxDisp, minClearance };
+      return { count: beltCount, maxDisp, minClearance, launchedCount, totalLaunched };
     },
     projectAsteroid: (idx = 0) => {
       const a = asteroids[Math.max(0, Math.min(beltCount - 1, idx))];
