@@ -1027,12 +1027,103 @@ function initProjectMarquee(lenis) {
   window.addEventListener('resize', updateHalf);
   if (document.fonts?.ready) document.fonts.ready.then(updateHalf);
 
-  band.addEventListener('pointerenter', () => {
+  band.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
     hovered = true;
   });
-  band.addEventListener('pointerleave', () => {
+  band.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
     hovered = false;
   });
+
+  let dragging = false;
+  let dragLocked = 'idle'; // 'idle' | 'undecided' | 'horiz' | 'vert'
+  let startX = 0;
+  let startY = 0;
+  let lastX = 0;
+  let lastMoveTime = 0;
+  let dragVel = 0;
+  let suppressClickUntil = 0;
+
+  band.addEventListener(
+    'click',
+    (e) => {
+      if (performance.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+
+  band.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) {
+        dragLocked = 'idle';
+        dragging = false;
+        band.classList.remove('is-dragging');
+        return;
+      }
+      const t = e.touches[0];
+      startX = lastX = t.clientX;
+      startY = t.clientY;
+      lastMoveTime = performance.now();
+      dragVel = 0;
+      dragLocked = 'undecided';
+    },
+    { passive: true },
+  );
+
+  band.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length !== 1 || dragLocked === 'idle' || dragLocked === 'vert') return;
+      const t = e.touches[0];
+      const totalDx = t.clientX - startX;
+      const totalDy = t.clientY - startY;
+
+      if (dragLocked === 'undecided' && Math.hypot(totalDx, totalDy) > 6) {
+        if (Math.abs(totalDx) > Math.abs(totalDy) * 1.1) {
+          dragLocked = 'horiz';
+          dragging = true;
+          band.classList.add('is-dragging');
+          lastX = t.clientX;
+          lastMoveTime = performance.now();
+        } else {
+          dragLocked = 'vert';
+          return;
+        }
+      }
+
+      if (dragLocked === 'horiz') {
+        e.preventDefault();
+        const now = performance.now();
+        const dtMs = Math.max(8, now - lastMoveTime);
+        const dx = t.clientX - lastX;
+        x += dx;
+        while (x <= -halfWidth) x += halfWidth;
+        while (x > 0) x -= halfWidth;
+        dragVel = Math.max(-2400, Math.min(2400, (dx / dtMs) * 1000));
+        if (Math.abs(dx) > 0.5) dir = dx > 0 ? 1 : -1;
+        lastX = t.clientX;
+        lastMoveTime = now;
+      }
+    },
+    { passive: false },
+  );
+
+  const endMarqueeTouch = () => {
+    if (dragging) {
+      dragging = false;
+      band.classList.remove('is-dragging');
+      wheelVel = dragVel * 0.9;
+      suppressClickUntil = performance.now() + 260;
+    }
+    dragLocked = 'idle';
+  };
+  band.addEventListener('touchend', endMarqueeTouch, { passive: true });
+  band.addEventListener('touchcancel', endMarqueeTouch, { passive: true });
 
   band.addEventListener(
     'wheel',
@@ -1054,6 +1145,12 @@ function initProjectMarquee(lenis) {
     if (!inView) return;
 
     const currentScrollY = window.scrollY;
+    if (dragging) {
+      prevScrollY = currentScrollY;
+      const skew = Math.max(-4.5, Math.min(4.5, dragVel * 0.002));
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+      return;
+    }
     if (hovered) {
       x += wheelVel * dt;
       wheelVel *= Math.exp(-5.5 * dt);

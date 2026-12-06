@@ -2361,12 +2361,12 @@ body.wheel-active .scene-stage {
     align-items: stretch;
     justify-content: flex-start;
     min-height: auto;
-    padding-block: 24px 18px;
+    padding-block: 8px 24px;
     gap: 10px;
   }
 
   .hero-content {
-    order: 1;
+    order: 2;
     pointer-events: auto;
   }
 
@@ -2377,12 +2377,12 @@ body.wheel-active .scene-stage {
   }
 
   .hero-stage {
-    order: 2;
+    order: 1;
     position: relative;
     inset: auto;
     width: 100%;
-    height: clamp(300px, 44vh, 420px);
-    margin-top: 2px;
+    height: clamp(270px, 40vh, 380px);
+    margin-top: 0;
   }
 
   .hero-node-tooltip {
@@ -2984,6 +2984,13 @@ body.wheel-active .scene-stage {
   padding-block: clamp(18px, 3vw, 36px);
   border-top: 1px solid var(--section-border);
   border-bottom: 1px solid var(--section-border);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.project-marquee.is-dragging {
+  cursor: grabbing;
 }
 
 .project-marquee-track {
