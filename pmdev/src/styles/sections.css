@@ -1601,7 +1601,6 @@ body.wheel-active .scene-stage {
   gap: 20px;
   overflow: hidden;
   isolation: isolate;
-  touch-action: pan-y;
 }
 
 .primitives-card > :not(.primitives-blobs) {
@@ -1634,7 +1633,7 @@ body.wheel-active .scene-stage {
   filter: blur(34px);
   mix-blend-mode: screen;
   will-change: transform;
-  transform: translate3d(var(--blob-x, 0px), var(--blob-y, 0px), 0);
+  transform: translate3d(var(--blob-x, 0px), var(--blob-y, 0px), 0) scale(var(--blob-s, 1));
 }
 
 .primitives-blob::after {
