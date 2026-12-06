@@ -1771,9 +1771,9 @@ body.wheel-active .scene-stage {
   margin: 0;
 }
 
-@keyframes barbed-glide {
-  0%, 100% { transform: translateX(0); opacity: 0.45; }
-  50% { transform: translateX(6px); opacity: 0.92; }
+@keyframes chevron-pulse {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.92; }
 }
 
 .footer-divider-band {
@@ -2331,26 +2331,34 @@ body.wheel-active .scene-stage {
     flex: none;
     min-height: 0;
     display: block;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: 28px;
+    overflow: hidden;
     touch-action: pan-y;
   }
 
   body.wheel-active .featured-scenes .scene {
-    display: none;
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    height: auto;
-    max-height: none;
-    overflow: visible;
+    display: grid;
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
     transform: none;
-    will-change: transform;
+    transform-origin: center top;
+    will-change: transform, opacity;
     contain: layout style;
     grid-template-columns: 1fr;
     align-content: start;
     gap: 10px;
     padding: 16px 14px 24px;
-    pointer-events: none;
+    border: 1px solid rgba(245, 242, 235, 0.22);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+    pointer-events: auto;
+    cursor: pointer;
   }
 
   body.wheel-active .featured-scenes .scene::after {
@@ -2358,11 +2366,17 @@ body.wheel-active .scene-stage {
   }
 
   body.wheel-active .featured-scenes .scene.is-wheel-active {
-    display: grid;
-    pointer-events: auto;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    cursor: default;
     opacity: 1;
     visibility: visible;
-    z-index: 2;
+    z-index: 20;
   }
 
   .scene-copy {
@@ -2501,30 +2515,30 @@ body.wheel-active .scene-stage {
 
   .footer-track-arrows {
     position: absolute;
-    left: 160px;
-    right: 6px;
+    left: 158px;
+    right: 12px;
     top: 50%;
-    transform: translateY(calc(-50% - 16px));
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: space-evenly;
-    color: rgba(245, 242, 235, 0.58);
+    color: rgba(245, 242, 235, 0.56);
     pointer-events: none;
     transition: opacity 0.2s ease;
   }
 
   .footer-track-arrows svg {
-    width: 30px;
-    height: 14px;
-    animation: barbed-glide 1.8s ease-in-out infinite;
+    width: 18px;
+    height: 22px;
+    animation: chevron-pulse 2.2s ease-in-out infinite;
   }
 
   .footer-track-arrows svg:nth-child(2) {
-    animation-delay: 0.18s;
+    animation-delay: 0.25s;
   }
 
   .footer-track-arrows svg:nth-child(3) {
-    animation-delay: 0.36s;
+    animation-delay: 0.5s;
   }
 }
 

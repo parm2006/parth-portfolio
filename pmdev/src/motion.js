@@ -354,6 +354,45 @@ export function initMotion() {
     return progress * (scenes.length - 1);
   }
 
+  function layoutMobileCarousel(dragPx = 0, animate = false) {
+    const n = scenes.length;
+    if (!n) return;
+    const cardW = Math.max(260, scenes[mobileIdx]?.offsetWidth || (window.innerWidth || 390) - 56);
+    const stepPx = cardW * 0.9;
+    const dragFrac = dragPx / Math.max(1, cardW);
+
+    for (let i = 0; i < n; i++) {
+      const scene = scenes[i];
+      let d = i - mobileIdx;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+
+      const rel = d + dragFrac;
+      const absRel = Math.abs(rel);
+      const tx = rel * stepPx;
+      const ty = Math.min(26, absRel * 14);
+      const scale = Math.max(0.78, 1 - absRel * 0.1);
+      const opacity = absRel > 2.35 ? 0 : Math.max(0.28, 1 - absRel * 0.28);
+
+      scene.style.zIndex = String(Math.max(1, Math.round(20 - absRel * 6)));
+      scene.style.visibility = absRel > 2.45 ? 'hidden' : 'visible';
+
+      if (animate && !prefersReduced) {
+        gsap.to(scene, {
+          x: tx,
+          y: ty,
+          scale,
+          opacity,
+          duration: 0.36,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+      } else {
+        gsap.set(scene, { x: tx, y: ty, scale, opacity });
+      }
+    }
+  }
+
   function renderWheelAt(p, sy) {
     if (!wheelActive || !runway || !scenes.length) return;
 
@@ -361,13 +400,10 @@ export function initMotion() {
     if (isMobileWheel) {
       clampedP = mobileIdx;
       scenes.forEach((scene, i) => {
-        scene.style.transform = '';
-        scene.style.opacity = '';
-        scene.style.visibility = '';
-        scene.style.zIndex = '';
         scene.style.removeProperty('--wheel-dim');
         scene.classList.toggle('is-wheel-active', i === mobileIdx);
       });
+      layoutMobileCarousel(0, false);
     } else {
       const base = Math.min(scenes.length - 1, Math.floor(clampedP));
       const frac = clampedP - base;
@@ -494,17 +530,38 @@ export function initMotion() {
     return Math.round(metrics.runwayTop + (clamped / Math.max(1, scenes.length - 1)) * metrics.runwayTravel);
   }
 
-  function goToMobileCard(nextIdx, { direction = 0, align = false, immediate = false } = {}) {
-    if (!scenes.length) return;
-    const clamped = Math.max(0, Math.min(scenes.length - 1, nextIdx));
-    mobileIdx = clamped;
+  function goToMobileCard(nextIdx, { align = false, immediate = false } = {}) {
+    const n = scenes.length;
+    if (!n) return;
+    mobileIdx = ((nextIdx % n) + n) % n;
     targetP = mobileIdx;
     smoothP = mobileIdx;
     lastMobileSwitchAt = performance.now();
 
-    scenes.forEach((s) => gsap.killTweensOf(s));
-    renderWheelAt(mobileIdx, window.scrollY);
+    scenes.forEach((s, i) => {
+      gsap.killTweensOf(s);
+      s.classList.toggle('is-wheel-active', i === mobileIdx);
+    });
+
+    currentActiveIdx = mobileIdx;
+    pills.forEach((pill, i) => pill.classList.toggle('is-active', i === mobileIdx));
+    if (wheelNav && mobileIdx !== lastScrolledPillIdx) {
+      lastScrolledPillIdx = mobileIdx;
+      const activePill = pills[mobileIdx];
+      if (activePill) {
+        const left = Math.max(0, activePill.offsetLeft - (wheelNav.clientWidth - activePill.offsetWidth) / 2);
+        wheelNav.scrollTo({ left, behavior: immediate || prefersReduced ? 'auto' : 'smooth' });
+      }
+    }
+    if (wheelCounterEl) {
+      wheelCounterEl.textContent = `${String(mobileIdx + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    }
+    if (wheelProgressFill) {
+      wheelProgressFill.style.setProperty('--wheel-progress', (mobileIdx / Math.max(1, n - 1)).toFixed(4));
+    }
+
     refreshMetrics();
+    layoutMobileCarousel(0, !immediate);
 
     if (align && runway) {
       const targetY = Math.round(metrics.runwayTop);
@@ -515,16 +572,7 @@ export function initMotion() {
       }
     }
 
-    tweenMobileBackdropTo(mobileIdx, immediate ? 0 : 0.42);
-
-    if (!immediate && !prefersReduced && direction !== 0) {
-      const activeScene = scenes[mobileIdx];
-      gsap.fromTo(
-        activeScene,
-        { x: direction > 0 ? 48 : -48, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' },
-      );
-    }
+    tweenMobileBackdropTo(mobileIdx, immediate ? 0 : 0.4);
   }
 
   runtime.resetFeaturedToFirst = () => {
@@ -554,6 +602,8 @@ export function initMotion() {
     } else {
       mobileColorTween?.kill();
       mobileColorTween = null;
+      scenes.forEach((s) => gsap.killTweensOf(s));
+      gsap.set(scenes, { clearProps: 'transform,opacity,visibility,zIndex' });
       targetP = getTargetP(window.scrollY);
       smoothP = targetP;
     }
@@ -669,7 +719,16 @@ export function initMotion() {
     window.addEventListener('pointerup', endPinDrag);
     window.addEventListener('pointercancel', endPinDrag);
 
-    // Mobile/narrow horizontal left/right card swipe (vertical scroll stays 100% pure native page scroll)
+    // Mobile/narrow horizontal left/right looped coverflow swipe (vertical scroll stays 100% pure native page scroll)
+    scenes.forEach((scene, idx) => {
+      scene.addEventListener('click', (e) => {
+        if (!wheelActive || !isMobileWheel || idx === mobileIdx) return;
+        e.preventDefault();
+        runtime.sfx?.playTick();
+        goToMobileCard(idx, { align: false });
+      });
+    });
+
     if (featuredSection) {
       let swipeLock = 'idle'; // 'idle' | 'undecided' | 'horiz' | 'vert'
       let sStartX = 0;
@@ -706,7 +765,7 @@ export function initMotion() {
               swipeLock = 'horiz';
               mobileColorTween?.kill();
               mobileColorTween = null;
-              gsap.killTweensOf(scenes[mobileIdx]);
+              scenes.forEach((s) => gsap.killTweensOf(s));
             } else {
               swipeLock = 'vert';
               return;
@@ -716,15 +775,10 @@ export function initMotion() {
           if (swipeLock === 'horiz') {
             e.preventDefault();
             sDx = dx;
-            const atLeftEdge = mobileIdx === 0 && dx > 0;
-            const atRightEdge = mobileIdx === scenes.length - 1 && dx < 0;
-            const factor = atLeftEdge || atRightEdge ? 0.16 : 0.48;
-            const activeScene = scenes[mobileIdx];
-            if (activeScene) {
-              activeScene.style.transform = `translate3d(${(dx * factor).toFixed(1)}px, 0, 0)`;
-            }
-            const adjIdx = dx < 0 ? mobileIdx + 1 : mobileIdx - 1;
-            if (adjIdx >= 0 && adjIdx < scenes.length && sceneColors[mobileIdx] && sceneColors[adjIdx]) {
+            layoutMobileCarousel(dx, false);
+            const n = scenes.length;
+            const adjIdx = dx < 0 ? (mobileIdx + 1) % n : (mobileIdx - 1 + n) % n;
+            if (n > 1 && sceneColors[mobileIdx] && sceneColors[adjIdx]) {
               const cur = sceneColors[mobileIdx];
               const adj = sceneColors[adjIdx];
               const blend = Math.min(0.65, Math.abs(dx) / Math.max(240, window.innerWidth || 390));
@@ -749,21 +803,15 @@ export function initMotion() {
       const endHorizontalSwipe = () => {
         if (swipeLock === 'horiz') {
           const now = performance.now();
-          const activeScene = scenes[mobileIdx];
-          if (now - lastMobileSwitchAt > 360 && -sDx >= 42 && mobileIdx < scenes.length - 1) {
+          const n = scenes.length;
+          if (now - lastMobileSwitchAt > 320 && -sDx >= 40) {
             runtime.sfx?.playTick();
-            goToMobileCard(mobileIdx + 1, { direction: 1, align: false });
-          } else if (now - lastMobileSwitchAt > 360 && sDx >= 42 && mobileIdx > 0) {
+            goToMobileCard((mobileIdx + 1) % n, { align: false });
+          } else if (now - lastMobileSwitchAt > 320 && sDx >= 40) {
             runtime.sfx?.playTick();
-            goToMobileCard(mobileIdx - 1, { direction: -1, align: false });
+            goToMobileCard((mobileIdx - 1 + n) % n, { align: false });
           } else {
-            if (activeScene) {
-              if (prefersReduced) {
-                activeScene.style.transform = '';
-              } else {
-                gsap.to(activeScene, { x: 0, duration: 0.24, ease: 'power3.out', clearProps: 'transform' });
-              }
-            }
+            layoutMobileCarousel(0, true);
             tweenMobileBackdropTo(mobileIdx, 0.28);
           }
         }
@@ -1319,6 +1367,7 @@ function initFooterSlider() {
   const defaultHtml = label ? label.innerHTML : '';
 
   let dragging = false;
+  let dragKind = ''; // 'touch' | 'pointer'
   let pointerId = null;
   let startX = 0;
   let maxTravel = 180;
@@ -1327,13 +1376,26 @@ function initFooterSlider() {
   let keyboardOpen = false;
   let resetLabelTimer = 0;
 
+  const openLinkedInFromGesture = () => {
+    const win = window.open(orb.href, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      const a = document.createElement('a');
+      a.href = orb.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.append(a);
+      a.click();
+      a.remove();
+    }
+  };
+
   const setProgress = (dx) => {
     currentDx = Math.max(0, Math.min(maxTravel, dx));
     const progress = maxTravel > 0 ? currentDx / maxTravel : 0;
     gsap.set(orbWrap, { x: currentDx });
     if (ruleFill) ruleFill.style.transform = `scaleX(${progress.toFixed(4)})`;
     if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 1.6));
-    const isReady = progress >= 0.72;
+    const isReady = progress >= 0.6;
     orb.classList.toggle('is-ready', isReady);
     if (isReady && !readyFired) {
       readyFired = true;
@@ -1360,60 +1422,15 @@ function initFooterSlider() {
     if (hint) hint.style.opacity = '1';
   };
 
-  orb.addEventListener('dragstart', (e) => {
-    if (isMobileSlider()) e.preventDefault();
-  });
-  orb.addEventListener('click', (e) => {
-    if (!isMobileSlider()) return;
-    if (keyboardOpen) {
-      keyboardOpen = false;
-      return;
-    }
-    e.preventDefault();
-  });
-  orb.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      keyboardOpen = true;
-    }
-  });
-
-  orb.addEventListener('pointerdown', (e) => {
-    if (!isMobileSlider()) return;
-    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-    e.preventDefault();
-    clearTimeout(resetLabelTimer);
-    gsap.killTweensOf(orbWrap);
-    dragging = true;
-    pointerId = e.pointerId;
-    maxTravel = Math.max(80, band.clientWidth - orb.offsetWidth);
-    startX = e.clientX - currentDx;
-    orb.classList.add('is-dragging');
-    try {
-      orb.setPointerCapture?.(e.pointerId);
-    } catch {
-      // Synthetic PointerEvents do not register an active pointer id for capture.
-    }
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
-    setProgress(e.clientX - startX);
-  });
-
-  const endSlide = (e) => {
-    if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+  const finishDrag = () => {
     dragging = false;
-    try {
-      orb.releasePointerCapture?.(e.pointerId);
-    } catch {
-      // Ignore if pointer capture was not active.
-    }
+    dragKind = '';
     pointerId = null;
     orb.classList.remove('is-dragging');
 
     const progress = maxTravel > 0 ? currentDx / maxTravel : 0;
-    if (progress >= 0.72) {
-      window.open(orb.href, '_blank', 'noopener,noreferrer');
+    if (progress >= 0.6) {
+      openLinkedInFromGesture();
       runtime.sfx?.playPlanet();
       setProgress(maxTravel);
       if (label) label.innerHTML = 'Opened ↗';
@@ -1440,8 +1457,104 @@ function initFooterSlider() {
     }
   };
 
-  window.addEventListener('pointerup', endSlide);
-  window.addEventListener('pointercancel', endSlide);
+  orb.addEventListener('dragstart', (e) => {
+    if (isMobileSlider()) e.preventDefault();
+  });
+  orb.addEventListener('click', (e) => {
+    if (!isMobileSlider()) return;
+    if (keyboardOpen) {
+      keyboardOpen = false;
+      return;
+    }
+    e.preventDefault();
+  });
+  orb.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      keyboardOpen = true;
+    }
+  });
+
+  // Native touch handlers (passive touchstart preserves iOS Safari user activation for window.open on touchend)
+  orb.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!isMobileSlider() || e.touches.length !== 1) return;
+      clearTimeout(resetLabelTimer);
+      gsap.killTweensOf(orbWrap);
+      dragging = true;
+      dragKind = 'touch';
+      maxTravel = Math.max(80, band.clientWidth - orb.offsetWidth);
+      startX = e.touches[0].clientX - currentDx;
+      orb.classList.add('is-dragging');
+    },
+    { passive: true },
+  );
+
+  orb.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!dragging || dragKind !== 'touch' || e.touches.length !== 1) return;
+      e.preventDefault();
+      setProgress(e.touches[0].clientX - startX);
+    },
+    { passive: false },
+  );
+
+  orb.addEventListener(
+    'touchend',
+    () => {
+      if (!dragging || dragKind !== 'touch') return;
+      finishDrag();
+    },
+    { passive: true },
+  );
+
+  orb.addEventListener(
+    'touchcancel',
+    () => {
+      if (!dragging || dragKind !== 'touch') return;
+      finishDrag();
+    },
+    { passive: true },
+  );
+
+  // Mouse/pen fallback in narrow desktop windows (<= 959px)
+  orb.addEventListener('pointerdown', (e) => {
+    if (!isMobileSlider() || e.pointerType === 'touch') return;
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    clearTimeout(resetLabelTimer);
+    gsap.killTweensOf(orbWrap);
+    dragging = true;
+    dragKind = 'pointer';
+    pointerId = e.pointerId;
+    maxTravel = Math.max(80, band.clientWidth - orb.offsetWidth);
+    startX = e.clientX - currentDx;
+    orb.classList.add('is-dragging');
+    try {
+      orb.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Synthetic PointerEvents do not register an active pointer id for capture.
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging || dragKind !== 'pointer' || (pointerId !== null && e.pointerId !== pointerId)) return;
+    setProgress(e.clientX - startX);
+  });
+
+  const endPointerSlide = (e) => {
+    if (!dragging || dragKind !== 'pointer' || (pointerId !== null && e.pointerId !== pointerId)) return;
+    try {
+      orb.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore if pointer capture was not active.
+    }
+    finishDrag();
+  };
+
+  window.addEventListener('pointerup', endPointerSlide);
+  window.addEventListener('pointercancel', endPointerSlide);
   window.addEventListener('resize', () => {
     if (!isMobileSlider() && !dragging) {
       currentDx = 0;
