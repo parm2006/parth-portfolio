@@ -933,7 +933,6 @@ export function initMotion() {
     initProjectMarquee(lenis);
     initGalleryParallax(lenis);
     initPrimitivesBlobs();
-    initFooterCurve();
   }
 
   initActiveNavLinks();
@@ -1692,28 +1691,6 @@ function initFooterSlider() {
       currentDx = 0;
       resetSlider(true);
     }
-  });
-}
-
-function initFooterCurve() {
-  const curves = [...document.querySelectorAll('.footer-curve')];
-  curves.forEach((curve) => {
-    const span = curve.querySelector('span');
-    if (!span) return;
-    gsap.fromTo(
-      span,
-      { scaleY: 1 },
-      {
-        scaleY: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: curve,
-          start: 'top bottom',
-          end: 'bottom 30%',
-          scrub: true,
-        },
-      },
-    );
   });
 }
 

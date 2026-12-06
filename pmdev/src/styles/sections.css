@@ -1810,31 +1810,10 @@ body.wheel-active .scene-stage {
   font-weight: 600;
 }
 
-/* Curved Section Transition & Upgraded Footer CTA */
-.footer-curve {
-  position: relative;
-  width: 100%;
-  height: clamp(76px, 9.5vw, 126px);
-  overflow: hidden;
-  background: #08080D;
-  pointer-events: none;
-}
-
-.footer-curve span {
-  position: absolute;
-  top: 0;
-  left: -25%;
-  width: 150%;
-  height: 190%;
-  border-radius: 0 0 50% 50%;
-  background: #0F0F16;
-  transform-origin: top center;
-  will-change: transform;
-}
-
+/* Footer CTA */
 .site-footer {
   --section-accent: var(--lime);
-  background: #08080D;
+  border-top: 1px solid rgba(245, 242, 235, 0.08);
   padding-block: clamp(44px, 6vw, 84px) clamp(30px, 4vw, 48px);
 }
 
