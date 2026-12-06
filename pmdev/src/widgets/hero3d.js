@@ -11,8 +11,8 @@ const ATMO_THEMES = {
   clashofclanker: {
     tint: '#141219',
     glow: 'rgba(247, 201, 72, 0.82)',
-    cloud1: 'rgba(226, 222, 232, 0.88)',
-    cloud2: 'rgba(164, 156, 174, 0.78)',
+    cloud1: 'rgba(238, 230, 220, 0.9)',
+    cloud2: 'rgba(164, 146, 128, 0.78)',
   },
   'scholarly-search-engine': {
     tint: '#141219',
@@ -59,13 +59,13 @@ const ATMO_THEMES = {
   ideaqueue: {
     tint: '#141219',
     glow: 'rgba(122, 180, 255, 0.85)',
-    cloud1: 'rgba(238, 230, 220, 0.9)',
-    cloud2: 'rgba(138, 164, 206, 0.78)',
+    cloud1: 'rgba(226, 222, 232, 0.88)',
+    cloud2: 'rgba(164, 156, 174, 0.78)',
   },
 };
 
 const PLANET_SPEC = [
-  { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
+  { id: 'ideaqueue', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
   { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
   { id: 'conduit', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
   { id: 'terraria-pixel-converter', planet: 'Mars', radius: 0.11, orbit: 2.16, kind: 'mars', color: '#E26346', speed: 0.0026 },
@@ -73,7 +73,7 @@ const PLANET_SPEC = [
   { id: 'neuralnetworksrust', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
   { id: 'windirstat-companion', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
   { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
-  { id: 'ideaqueue', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
+  { id: 'clashofclanker', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
 ];
 
 function makePlanetTexture(THREE, kind) {
@@ -416,14 +416,16 @@ export async function mount(el) {
     domId: 'project-pilot',
     featuredId: 'scene-pilot',
   };
-  const sunGeo = new THREE.SphereGeometry(0.58, 32, 32);
+  const SUN_SCALE = Math.cbrt(0.9);
+  const SUN_RADIUS = 0.58 * SUN_SCALE;
+  const sunGeo = new THREE.SphereGeometry(SUN_RADIUS, 32, 32);
   const sunTex = makePlanetTexture(THREE, 'sun');
   sunTex.wrapS = THREE.RepeatWrapping;
   const sunMat = new THREE.MeshBasicMaterial({ map: sunTex });
   const sunMesh = new THREE.Mesh(sunGeo, sunMat);
   sunMesh.userData = {
     isSun: true,
-    radius: 0.58,
+    radius: SUN_RADIUS,
     proj: pilotProj,
     tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(pilotProj.name)}</strong> · ${escapeHtml(pilotProj.category)}`,
     target: pilotProj.featuredId || 'scene-pilot',
@@ -446,7 +448,7 @@ export async function mount(el) {
   const glowSprite = new THREE.Sprite(
     new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }),
   );
-  glowSprite.scale.set(3.1, 3.1, 1);
+  glowSprite.scale.set(3.1 * SUN_SCALE, 3.1 * SUN_SCALE, 1);
   sunMesh.add(glowSprite);
 
   // 9 Planets (Mercury -> Pluto) with dotted neutral orbital lines and procedural CanvasTextures
@@ -609,7 +611,7 @@ export async function mount(el) {
   solarSystem.add(beltMesh);
 
   const beltColliders = [
-    { x: 0, y: 0, z: 0, safeR: 0.72, planet: null },
+    { x: 0, y: 0, z: 0, safeR: 0.72 * SUN_SCALE, planet: null },
     ...planetOrbits.map((p) => ({ x: 0, y: 0, z: 0, safeR: p.userData.safeR, planet: p })),
   ];
   const tmpColliderPos = new THREE.Vector3();
@@ -733,7 +735,7 @@ export async function mount(el) {
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const lerp = (a, b, t) => a + (b - a) * t;
-  const easeInExpo = (t) => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10));
+  const easeInOutQuad = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -779,23 +781,37 @@ export async function mount(el) {
     solarSystem.updateMatrixWorld(true);
     camera.updateMatrixWorld(true);
     const targetWorldPos = mesh.getWorldPosition(new THREE.Vector3());
-    const projVec = targetWorldPos.clone().project(camera);
-    const rect = renderer.domElement.getBoundingClientRect();
-    const screenX = rect.left + (projVec.x * 0.5 + 0.5) * rect.width;
-    const screenY = rect.top + (-projVec.y * 0.5 + 0.5) * rect.height;
-    const vxPct = Math.max(5, Math.min(95, (screenX / Math.max(1, window.innerWidth)) * 100));
-    const vyPct = Math.max(5, Math.min(95, (screenY / Math.max(1, window.innerHeight)) * 100));
-
-    flashEl.style.left = `${vxPct.toFixed(1)}%`;
-    flashEl.style.top = `${vyPct.toFixed(1)}%`;
 
     const startCamPos = camera.position.clone();
-    const startLookAt = new THREE.Vector3(solarSystem.position.x * 0.2, 0, 0);
+    const startQuat = camera.quaternion.clone();
     const dirToCam = startCamPos.clone().sub(targetWorldPos);
-    if (dirToCam.lengthSq() < 1e-6) dirToCam.set(0, 0, 1);
-    const endCamPos = targetWorldPos
-      .clone()
-      .add(dirToCam.normalize().multiplyScalar((mesh.userData.radius || 0.2) * 0.35));
+    const startDist = Math.max(0.5, dirToCam.length());
+    if (dirToCam.lengthSq() < 1e-6) {
+      dirToCam.set(0, 0, 1);
+    } else {
+      dirToCam.normalize();
+    }
+
+    const aimCam = camera.clone();
+    aimCam.position.copy(startCamPos);
+    aimCam.lookAt(targetWorldPos);
+    const endQuat = aimCam.quaternion.clone();
+    const endDist = (mesh.userData.radius || 0.14) * 1.35;
+
+    camera.near = 0.01;
+    camera.updateProjectionMatrix();
+
+    const updateFlashOrigin = () => {
+      const projVec = targetWorldPos.clone().project(camera);
+      const rect = renderer.domElement.getBoundingClientRect();
+      const screenX = rect.left + (projVec.x * 0.5 + 0.5) * rect.width;
+      const screenY = rect.top + (-projVec.y * 0.5 + 0.5) * rect.height;
+      const vxPct = Math.max(5, Math.min(95, (screenX / Math.max(1, window.innerWidth)) * 100));
+      const vyPct = Math.max(5, Math.min(95, (screenY / Math.max(1, window.innerHeight)) * 100));
+      flashEl.style.left = `${vxPct.toFixed(1)}%`;
+      flashEl.style.top = `${vyPct.toFixed(1)}%`;
+    };
+    updateFlashOrigin();
 
     const proj = mesh.userData.proj || {};
     const theme = ATMO_THEMES[proj.id] || ATMO_THEMES.conduit;
@@ -814,47 +830,51 @@ export async function mount(el) {
       duration: 1250,
       switched: false,
       targetId: mesh.userData.target,
-      startCamPos,
-      endCamPos,
-      startLookAt,
       targetWorldPos,
+      dirToCam,
+      startDist,
+      endDist,
+      startQuat,
+      endQuat,
       landedEl: null,
     };
 
     const tickDive = (now) => {
       if (!diveState) return;
       const p = clamp01((now - diveState.t0) / diveState.duration);
+      const zoomT = clamp01(p / 0.54);
 
-      if (p < 0.52 && !diveState.switched) {
-        const zoomT = clamp01(p / 0.52);
-        camera.position.lerpVectors(diveState.startCamPos, diveState.endCamPos, easeInExpo(zoomT));
-        const lookAtNow = diveState.startLookAt.clone().lerp(diveState.targetWorldPos, easeOutCubic(zoomT));
-        camera.lookAt(lookAtNow);
-        camera.fov = lerp(42, 64, easeInExpo(zoomT));
+      if (p < 0.54 && !diveState.switched) {
+        const u = easeInOutQuad(zoomT);
+        const dist = diveState.startDist * Math.pow(diveState.endDist / diveState.startDist, u);
+        camera.position.copy(diveState.targetWorldPos).addScaledVector(diveState.dirToCam, dist);
+        const centerT = easeInOutQuad(clamp01(zoomT * 1.25));
+        camera.quaternion.slerpQuaternions(diveState.startQuat, diveState.endQuat, centerT);
+        camera.fov = lerp(42, 36, u);
         camera.updateProjectionMatrix();
         renderer.render(scene, camera);
+        updateFlashOrigin();
       }
 
-      const flashIn = clamp01((p - 0.14) / 0.34);
-      const flashOut = clamp01((p - 0.52) / 0.25);
+      const flashIn = clamp01((p - 0.22) / 0.30);
+      const flashOut = clamp01((p - 0.54) / 0.24);
       flashEl.style.transform = `translate(-50%, -50%) scale(${lerp(0.15, 11, easeInOutCubic(flashIn)).toFixed(2)})`;
-      flashEl.style.opacity = (Math.sin(clamp01((p - 0.14) / 0.5) * Math.PI) * 0.92 * (1 - flashOut)).toFixed(3);
+      flashEl.style.opacity = (Math.sin(clamp01((p - 0.22) / 0.48) * Math.PI) * 0.9 * (1 - flashOut)).toFixed(3);
 
-      const zoomTForStreaks = clamp01(p / 0.52);
-      const streakEnv = Math.sin(clamp01((p - 0.06) / 0.48) * Math.PI);
+      const streakEnv = Math.sin(clamp01((p - 0.10) / 0.46) * Math.PI);
       streaksEl.style.opacity = (streakEnv * 0.52).toFixed(3);
-      streaksEl.style.transform = `scale(${lerp(0.85, 2.2, zoomTForStreaks).toFixed(3)})`;
+      streaksEl.style.transform = `scale(${lerp(0.85, 2.2, zoomT).toFixed(3)})`;
 
       const washOp =
-        p < 0.52
-          ? easeInOutCubic(clamp01((p - 0.28) / 0.24))
+        p < 0.54
+          ? easeInOutCubic(clamp01((p - 0.32) / 0.22))
           : 1 - easeOutCubic(clamp01((p - 0.58) / 0.36));
       washEl.style.opacity = washOp.toFixed(3);
-      statusEl.style.opacity = Math.sin(clamp01((p - 0.18) / 0.6) * Math.PI).toFixed(3);
+      statusEl.style.opacity = Math.sin(clamp01((p - 0.20) / 0.60) * Math.PI).toFixed(3);
 
-      const cf = clamp01((p - 0.26) / 0.66);
-      const cm = clamp01((p - 0.32) / 0.64);
-      const cn = clamp01((p - 0.38) / 0.62);
+      const cf = clamp01((p - 0.30) / 0.64);
+      const cm = clamp01((p - 0.35) / 0.62);
+      const cn = clamp01((p - 0.40) / 0.60);
       cloudFar.style.transform = `scale(${lerp(0.65, 2.2, cf).toFixed(3)}) rotate(${lerp(-4, 6, cf).toFixed(1)}deg)`;
       cloudFar.style.opacity = (Math.sin(cf * Math.PI) * 0.9).toFixed(3);
       cloudMid.style.transform = `scale(${lerp(0.55, 2.7, cm).toFixed(3)}) rotate(${lerp(4, -7, cm).toFixed(1)}deg)`;
@@ -862,24 +882,25 @@ export async function mount(el) {
       cloudNear.style.transform = `scale(${lerp(0.5, 3.3, cn).toFixed(3)})`;
       cloudNear.style.opacity = (Math.sin(cn * Math.PI) * 0.92).toFixed(3);
 
-      if (p >= 0.52 && !diveState.switched) {
+      if (p >= 0.54 && !diveState.switched) {
         diveState.switched = true;
         scrollToTarget(diveState.targetId, { immediate: true });
         runtime.syncBackdropImmediate?.();
         runtime.sfx?.playTransition?.();
 
-        camera.position.set(camTargetX, camTargetY, baseCamZ);
+        camera.near = 0.1;
         camera.fov = 42;
-        camera.updateProjectionMatrix();
+        camera.position.set(camTargetX, camTargetY, baseCamZ);
         camera.lookAt(solarSystem.position.x * 0.2, 0, 0);
+        camera.updateProjectionMatrix();
         renderer.render(scene, camera);
 
         runtime.lenis?.start();
         diveState.landedEl = document.getElementById(diveState.targetId);
       }
 
-      if (p >= 0.52 && p < 1 && diveState.landedEl) {
-        const emergeT = easeOutCubic(clamp01((p - 0.52) / 0.46));
+      if (p >= 0.54 && p < 1 && diveState.landedEl) {
+        const emergeT = easeOutCubic(clamp01((p - 0.54) / 0.44));
         diveState.landedEl.style.filter = `blur(${((1 - emergeT) * 5).toFixed(2)}px)`;
       }
 
@@ -1206,6 +1227,7 @@ export async function mount(el) {
   runtime.hero3dDebug = {
     isDiving: () => Boolean(diveState),
     getAtmoThemeCount: () => Object.keys(ATMO_THEMES).length,
+    getSunRadius: () => SUN_RADIUS,
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     hasSunTexture: () => !!sunMat.map,
     getBeltStats: () => {
