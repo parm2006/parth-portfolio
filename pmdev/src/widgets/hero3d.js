@@ -5,12 +5,12 @@ const PLANET_SPEC = [
   { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
   { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
   { id: 'conduit', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
-  { id: 'terraria-pixel-converter', planet: 'Mars', radius: 0.11, orbit: 2.20, kind: 'mars', color: '#E26346', speed: 0.0026 },
-  { id: 'simpleenglishrag', planet: 'Jupiter', radius: 0.29, orbit: 2.78, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
-  { id: 'neuralnetworksrust', planet: 'Saturn', radius: 0.25, orbit: 3.45, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
-  { id: 'windirstat-companion', planet: 'Uranus', radius: 0.18, orbit: 4.08, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
-  { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.62, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
-  { id: 'ideaqueue', planet: 'Pluto', radius: 0.07, orbit: 5.08, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
+  { id: 'terraria-pixel-converter', planet: 'Mars', radius: 0.11, orbit: 2.16, kind: 'mars', color: '#E26346', speed: 0.0026 },
+  { id: 'simpleenglishrag', planet: 'Jupiter', radius: 0.29, orbit: 2.94, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
+  { id: 'neuralnetworksrust', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
+  { id: 'windirstat-companion', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
+  { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
+  { id: 'ideaqueue', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
 ];
 
 function makePlanetTexture(THREE, kind) {
@@ -436,6 +436,8 @@ export async function mount(el) {
       proj,
       planetName: spec.planet,
       orbitRadius: spec.orbit,
+      radius: spec.radius,
+      safeR: spec.ring === 'prominent' ? spec.radius * 2.25 : spec.radius + 0.11,
       angle: angle0,
       speed: spec.speed,
       tooltipHtml: `<strong style="color:${spec.color}">${escapeHtml(proj.name)}</strong> · ${escapeHtml(proj.category)}`,
@@ -472,7 +474,7 @@ export async function mount(el) {
 
   const pickables = [sunMesh, ...planetMeshes];
 
-  // Asteroid belt between Mars (orbit 2.20) and Jupiter (orbit 2.78) that parts smoothly around pointer
+  // Asteroid belt between Mars (orbit 2.16) and Jupiter (orbit 2.94) with calm gravity recapture & sphere exclusion
   const beltCount = 280;
   const rockGeo = new THREE.DodecahedronGeometry(0.021, 0);
   const rockMat = new THREE.MeshStandardMaterial({
@@ -483,6 +485,7 @@ export async function mount(el) {
   });
   const beltMesh = new THREE.InstancedMesh(rockGeo, rockMat, beltCount);
   beltMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  beltMesh.frustumCulled = false;
 
   const beltPalette = [
     new THREE.Color('#B8ADA0'),
@@ -499,18 +502,18 @@ export async function mount(el) {
   };
 
   for (let i = 0; i < beltCount; i++) {
-    const r0 = 2.35 + beltRand() * 0.26;
+    const r0 = 2.35 + beltRand() * 0.21;
     const angle = (i / beltCount) * Math.PI * 2 + (beltRand() - 0.5) * 0.14;
-    const y0 = (beltRand() - 0.5) * 0.15;
-    const speed = 0.00205 + beltRand() * 0.00035;
+    const y0 = (beltRand() - 0.5) * 0.13;
+    const speed = 0.00085 + beltRand() * 0.00035;
     const baseS = 0.55 + beltRand() * 0.9;
     const sx = baseS * (0.8 + beltRand() * 0.5);
     const sy = baseS * (0.6 + beltRand() * 0.55);
     const sz = baseS * (0.8 + beltRand() * 0.5);
     const rotX = beltRand() * Math.PI * 2;
     const rotY = beltRand() * Math.PI * 2;
-    const spinX = (beltRand() - 0.5) * 0.02;
-    const spinY = (beltRand() - 0.5) * 0.024;
+    const spinX = (beltRand() - 0.5) * 0.009;
+    const spinY = (beltRand() - 0.5) * 0.009;
     asteroids.push({
       r0,
       angle,
@@ -540,6 +543,24 @@ export async function mount(el) {
   beltMesh.instanceMatrix.needsUpdate = true;
   if (beltMesh.instanceColor) beltMesh.instanceColor.needsUpdate = true;
   solarSystem.add(beltMesh);
+
+  const beltColliders = [
+    { x: 0, y: 0, z: 0, safeR: 0.72, planet: null },
+    ...planetOrbits.map((p) => ({ x: 0, y: 0, z: 0, safeR: p.userData.safeR, planet: p })),
+  ];
+  const tmpColliderPos = new THREE.Vector3();
+  const updateBeltColliders = () => {
+    for (let c = 1; c < beltColliders.length; c++) {
+      const col = beltColliders[c];
+      const p = col.planet;
+      p.parent.updateMatrix();
+      tmpColliderPos.copy(p.position).applyMatrix4(p.parent.matrix);
+      col.x = tmpColliderPos.x;
+      col.y = tmpColliderPos.y;
+      col.z = tmpColliderPos.z;
+    }
+  };
+  updateBeltColliders();
 
   const localPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const invSolarMatrix = new THREE.Matrix4();
@@ -769,6 +790,8 @@ export async function mount(el) {
       }
     }
 
+    updateBeltColliders();
+
     for (let i = 0; i < beltCount; i++) {
       const a = asteroids[i];
       if (!freezeOnPlanet) {
@@ -784,31 +807,86 @@ export async function mount(el) {
         const dx = bx + a.ox - localHit.x;
         const dz = bz + a.oz - localHit.z;
         const dist = Math.hypot(dx, dz);
-        if (dist < 0.72) {
-          const push = 1 - dist / 0.72;
+        if (dist < 0.64) {
+          const push = 1 - dist / 0.64;
           const invD = 1 / Math.max(0.05, dist);
-          a.vx += dx * invD * push * 0.048;
-          a.vz += dz * invD * push * 0.048;
-          a.vy += (a.y0 >= 0 ? 1 : -1) * push * 0.012;
+          a.vx += dx * invD * push * 0.014;
+          a.vz += dz * invD * push * 0.014;
+          a.vy += (a.y0 >= 0 ? 1 : -1) * push * 0.004;
+          const vSpd = Math.hypot(a.vx, a.vy, a.vz);
+          if (vSpd > 0.024) {
+            const vCap = 0.024 / vSpd;
+            a.vx *= vCap;
+            a.vy *= vCap;
+            a.vz *= vCap;
+          }
         }
       }
 
-      a.vx = (a.vx - a.ox * 0.018) * 0.9;
-      a.vy = (a.vy - a.oy * 0.022) * 0.88;
-      a.vz = (a.vz - a.oz * 0.018) * 0.9;
+      // Softened inverse-square gravity pull back into orbital slot + subtle swirl
+      const distSq = a.ox * a.ox + a.oy * a.oy + a.oz * a.oz;
+      const dist = Math.sqrt(distSq);
+      if (dist > 0.0005) {
+        const gPull = Math.min(0.00028 / (distSq + 0.16), dist * 0.016);
+        const inv = 1 / dist;
+        a.vx -= a.ox * inv * gPull;
+        a.vy -= a.oy * inv * gPull * 1.15;
+        a.vz -= a.oz * inv * gPull;
+        a.vx += -a.oz * 0.00055;
+        a.vz += a.ox * 0.00055;
+      }
+      const drag = dist < 0.08 ? 0.88 : 0.945;
+      a.vx *= drag;
+      a.vy *= drag * 0.98;
+      a.vz *= drag;
+
       a.ox += a.vx;
       a.oy += a.vy;
       a.oz += a.vz;
 
       const dispMag = Math.hypot(a.ox, a.oy, a.oz);
-      if (dispMag > 0.95) {
-        const cap = 0.95 / dispMag;
+      if (dispMag > 0.58) {
+        const cap = 0.58 / dispMag;
         a.ox *= cap;
         a.oy *= cap;
         a.oz *= cap;
       }
+      a.oy = Math.max(-0.2 - a.y0, Math.min(0.2 - a.y0, a.oy));
 
-      beltDummy.position.set(bx + a.ox, a.y0 + a.oy, bz + a.oz);
+      let ax = bx + a.ox;
+      let ay = a.y0 + a.oy;
+      let az = bz + a.oz;
+
+      // Sphere exclusion so rocks never clip through the Sun, planets, or Saturn's rings
+      for (let c = 0; c < beltColliders.length; c++) {
+        const col = beltColliders[c];
+        const cx = ax - col.x;
+        const cy = ay - col.y;
+        const cz = az - col.z;
+        const d2 = cx * cx + cy * cy + cz * cz;
+        const minR = col.safeR;
+        if (d2 < minR * minR) {
+          const d = Math.sqrt(d2);
+          const nx = d > 0.0001 ? cx / d : 1;
+          const ny = d > 0.0001 ? cy / d : 0;
+          const nz = d > 0.0001 ? cz / d : 0;
+          const targetD = minR + 0.01;
+          ax = col.x + nx * targetD;
+          ay = col.y + ny * targetD;
+          az = col.z + nz * targetD;
+          a.ox = ax - bx;
+          a.oy = ay - a.y0;
+          a.oz = az - bz;
+          const vDotN = a.vx * nx + a.vy * ny + a.vz * nz;
+          if (vDotN < 0) {
+            a.vx -= vDotN * nx;
+            a.vy -= vDotN * ny;
+            a.vz -= vDotN * nz;
+          }
+        }
+      }
+
+      beltDummy.position.set(ax, ay, az);
       beltDummy.rotation.set(a.rotX, a.rotY, 0);
       beltDummy.scale.set(a.sx, a.sy, a.sz);
       beltDummy.updateMatrix();
@@ -840,10 +918,28 @@ export async function mount(el) {
   runtime.hero3dDebug = {
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     hasSunTexture: () => !!sunMat.map,
-    getBeltStats: () => ({
-      count: beltCount,
-      maxDisp: asteroids.reduce((m, a) => Math.max(m, Math.hypot(a.ox, a.oy, a.oz)), 0),
-    }),
+    getBeltStats: () => {
+      updateBeltColliders();
+      const heroH = Math.max(400, el.offsetHeight || 720);
+      const scrollP = Math.max(0, Math.min(1, window.scrollY / heroH));
+      const disperse = 1 + scrollP * 0.42;
+      let maxDisp = 0;
+      let minClearance = Infinity;
+      for (let i = 0; i < beltCount; i++) {
+        const a = asteroids[i];
+        maxDisp = Math.max(maxDisp, Math.hypot(a.ox, a.oy, a.oz));
+        const r = a.r0 * disperse;
+        const ax = Math.cos(a.angle) * r + a.ox;
+        const ay = a.y0 + a.oy;
+        const az = Math.sin(a.angle) * r + a.oz;
+        for (let c = 0; c < beltColliders.length; c++) {
+          const col = beltColliders[c];
+          const clear = Math.hypot(ax - col.x, ay - col.y, az - col.z) - col.safeR;
+          if (clear < minClearance) minClearance = clear;
+        }
+      }
+      return { count: beltCount, maxDisp, minClearance };
+    },
     projectAsteroid: (idx = 0) => {
       const a = asteroids[Math.max(0, Math.min(beltCount - 1, idx))];
       if (!a) return null;
