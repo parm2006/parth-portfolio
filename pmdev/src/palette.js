@@ -334,7 +334,25 @@ export function initCommandPalette() {
     renderPreview(activeItems[selectedIdx]);
   }
 
+  const dialog = backdrop.querySelector('.palette-dialog');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sMode = 'idle'; // 'idle' | 'undecided' | 'swipe' | 'vertical'
+  let sStartX = 0;
+  let sStartY = 0;
+  let sDx = 0;
+  let clearSwipeTimer = 0;
+
+  const resetSwipeStyle = () => {
+    clearTimeout(clearSwipeTimer);
+    if (!dialog) return;
+    dialog.style.transform = '';
+    dialog.style.transition = '';
+  };
+
   function open() {
+    resetSwipeStyle();
+    sMode = 'idle';
+    sDx = 0;
     lastPointerX = null;
     lastPointerY = null;
     backdrop.classList.add('is-open');
@@ -348,10 +366,84 @@ export function initCommandPalette() {
 
   function close() {
     if (!backdrop.classList.contains('is-open')) return;
+    sMode = 'idle';
+    sDx = 0;
+    resetSwipeStyle();
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     runtime.lenis?.start();
     runtime.sfx?.playTransition();
+  }
+
+  if (dialog) {
+    dialog.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!backdrop.classList.contains('is-open') || e.touches.length !== 1) return;
+        clearTimeout(clearSwipeTimer);
+        sStartX = e.touches[0].clientX;
+        sStartY = e.touches[0].clientY;
+        sMode = 'undecided';
+        sDx = 0;
+      },
+      { passive: true },
+    );
+
+    dialog.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!backdrop.classList.contains('is-open') || e.touches.length !== 1 || sMode === 'idle' || sMode === 'vertical') return;
+        const t = e.touches[0];
+        const dx = t.clientX - sStartX;
+        const dy = t.clientY - sStartY;
+
+        if (sMode === 'undecided' && Math.hypot(dx, dy) > 10) {
+          if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            sMode = 'swipe';
+          } else {
+            sMode = 'vertical';
+            return;
+          }
+        }
+
+        if (sMode === 'swipe') {
+          e.preventDefault();
+          sDx = Math.max(0, dx);
+          dialog.style.transition = 'none';
+          dialog.style.transform = `translate3d(${sDx}px, 0, 0)`;
+        }
+      },
+      { passive: false },
+    );
+
+    const endSwipe = () => {
+      if (sMode !== 'swipe') {
+        sMode = 'idle';
+        sDx = 0;
+        return;
+      }
+      const threshold = Math.min(76, (dialog.offsetWidth || 360) * 0.22);
+      const dx = sDx;
+      sMode = 'idle';
+      sDx = 0;
+
+      if (dx >= threshold) {
+        if (prefersReduced) {
+          close();
+        } else {
+          dialog.style.transition = 'transform 0.2s cubic-bezier(0.32, 0, 0.2, 1)';
+          dialog.style.transform = 'translate3d(100%, 0, 0)';
+          clearSwipeTimer = window.setTimeout(close, 200);
+        }
+      } else {
+        dialog.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        dialog.style.transform = 'translate3d(0, 0, 0)';
+        clearSwipeTimer = window.setTimeout(resetSwipeStyle, 230);
+      }
+    };
+
+    dialog.addEventListener('touchend', endSwipe, { passive: true });
+    dialog.addEventListener('touchcancel', endSwipe, { passive: true });
   }
 
   openBtn?.addEventListener('click', open);

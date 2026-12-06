@@ -240,13 +240,13 @@
                 Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs.
               </p>
               <p class="scene-tech">
-                Hardware scan-code injection + 1:1 cursor projection, DXGI capture → H.264 MFT → AES-256-GCM UDP → Direct3D 11 rendering, Chrome tab handoff, and TLS/RSA pairing.
+                Hardware scan-code injection + 1:1 cursor projection, DXGI capture → H.264 encode → AES-encrypted UDP stream → GPU decode &amp; frame render, Chrome tab handoff, and TLS pairing.
               </p>
               <div class="scene-chips">
-                <span class="chip">DXGI + H.264 MFT</span>
-                <span class="chip">AES-256-GCM UDP</span>
-                <span class="chip">Direct3D 11</span>
-                <span class="chip">TLS/RSA Pairing</span>
+                <span class="chip">DXGI + H.264</span>
+                <span class="chip">AES UDP Stream</span>
+                <span class="chip">GPU Decode</span>
+                <span class="chip">TLS Pairing</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

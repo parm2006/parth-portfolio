@@ -99,10 +99,16 @@ export function initNavDrawer() {
   const INITIAL_PATH = 'M100 0 L100 1000 L100 1000 Q-100 500 100 0 Z';
   const FLAT_PATH = 'M100 0 L100 1000 L100 1000 Q100 500 100 0 Z';
   let isOpen = false;
+  let sMode = 'idle'; // 'idle' | 'undecided' | 'swipe' | 'vertical'
+  let sStartX = 0;
+  let sStartY = 0;
+  let sDx = 0;
 
   const open = () => {
     if (isOpen) return;
     isOpen = true;
+    sMode = 'idle';
+    sDx = 0;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     fab.classList.add('is-open');
@@ -116,7 +122,7 @@ export function initNavDrawer() {
       if (curvePath) curvePath.setAttribute('d', FLAT_PATH);
     } else {
       gsap.killTweensOf(drawer);
-      gsap.fromTo(drawer, { xPercent: 100 }, { xPercent: 0, duration: 0.65, ease: 'power3.out' });
+      gsap.fromTo(drawer, { xPercent: 100, x: 0 }, { xPercent: 0, x: 0, duration: 0.65, ease: 'power3.out' });
       if (curvePath) {
         gsap.killTweensOf(curvePath);
         curvePath.setAttribute('d', INITIAL_PATH);
@@ -128,6 +134,8 @@ export function initNavDrawer() {
   const close = () => {
     if (!isOpen) return;
     isOpen = false;
+    sMode = 'idle';
+    sDx = 0;
     fab.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('drawer-open');
@@ -151,12 +159,75 @@ export function initNavDrawer() {
       }
       gsap.to(drawer, {
         xPercent: 100,
+        x: 0,
         duration: 0.46,
         ease: 'power3.in',
         onComplete: finish,
       });
     }
   };
+
+  drawer.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!isOpen || e.touches.length !== 1) return;
+      sStartX = e.touches[0].clientX;
+      sStartY = e.touches[0].clientY;
+      sMode = 'undecided';
+      sDx = 0;
+    },
+    { passive: true },
+  );
+
+  drawer.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!isOpen || e.touches.length !== 1 || sMode === 'idle' || sMode === 'vertical') return;
+      const t = e.touches[0];
+      const dx = t.clientX - sStartX;
+      const dy = t.clientY - sStartY;
+
+      if (sMode === 'undecided' && Math.hypot(dx, dy) > 10) {
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          sMode = 'swipe';
+        } else {
+          sMode = 'vertical';
+          return;
+        }
+      }
+
+      if (sMode === 'swipe') {
+        e.preventDefault();
+        sDx = Math.max(0, dx);
+        gsap.killTweensOf(drawer);
+        gsap.set(drawer, { x: sDx, xPercent: 0 });
+      }
+    },
+    { passive: false },
+  );
+
+  const endSwipe = () => {
+    if (sMode !== 'swipe') {
+      sMode = 'idle';
+      sDx = 0;
+      return;
+    }
+    const threshold = Math.min(76, (drawer.offsetWidth || 360) * 0.22);
+    const dx = sDx;
+    sMode = 'idle';
+    sDx = 0;
+
+    if (dx >= threshold) {
+      close();
+    } else if (prefersReduced) {
+      drawer.style.transform = 'translate3d(0, 0, 0)';
+    } else {
+      gsap.to(drawer, { x: 0, duration: 0.22, ease: 'power3.out' });
+    }
+  };
+
+  drawer.addEventListener('touchend', endSwipe, { passive: true });
+  drawer.addEventListener('touchcancel', endSwipe, { passive: true });
 
   fab.addEventListener('click', () => {
     if (isOpen) close();

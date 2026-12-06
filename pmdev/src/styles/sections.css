@@ -425,6 +425,11 @@ body.drawer-open .fab-menu {
   inset: 0;
   width: 100%;
   height: 100%;
+  touch-action: none;
+}
+
+.hero-stage canvas {
+  touch-action: none;
 }
 
 .hero-stage-fallback {

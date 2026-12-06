@@ -133,11 +133,11 @@ export function mount(el) {
 
     <div class="conduit-pipe" aria-label="Hardware video pipeline stages">
       <div class="conduit-stage is-lit">1. DXGI Capture</div>
-      <div class="conduit-stage">2. H.264 MFT</div>
-      <div class="conduit-stage">3. AES-256-GCM</div>
+      <div class="conduit-stage">2. H.264 Encode</div>
+      <div class="conduit-stage">3. AES Encrypt</div>
       <div class="conduit-stage">4. UDP Stream</div>
-      <div class="conduit-stage">5. HW Decode</div>
-      <div class="conduit-stage">6. Direct3D 11</div>
+      <div class="conduit-stage">5. GPU Decode</div>
+      <div class="conduit-stage">6. Frame Render</div>
     </div>
 
     <div class="conduit-clip">

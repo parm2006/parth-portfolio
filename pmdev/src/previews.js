@@ -164,9 +164,24 @@ export function initProjectDrawer() {
   const slides = [...document.querySelectorAll('#project-hover-strip .hover-slide')];
   if (!backdrop || !drawer || !rows.length) return;
 
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let isOpen = false;
+  let sMode = 'idle'; // 'idle' | 'undecided' | 'swipe' | 'vertical'
+  let sStartX = 0;
+  let sStartY = 0;
+  let sDx = 0;
+  let clearSwipeTimer = 0;
+
+  const resetSwipeStyle = () => {
+    clearTimeout(clearSwipeTimer);
+    drawer.style.transform = '';
+    drawer.style.transition = '';
+  };
 
   const openForRow = (row) => {
+    resetSwipeStyle();
+    sMode = 'idle';
+    sDx = 0;
     const name = row.dataset.name || row.querySelector('h3')?.textContent?.trim() || '';
     const category = row.dataset.category || '';
     const color = row.dataset.color || '#2541FF';
@@ -214,11 +229,83 @@ export function initProjectDrawer() {
   const close = () => {
     if (!isOpen) return;
     isOpen = false;
+    sMode = 'idle';
+    sDx = 0;
+    resetSwipeStyle();
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     runtime.lenis?.start();
     runtime.sfx?.playTransition();
   };
+
+  drawer.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!isOpen || e.touches.length !== 1) return;
+      clearTimeout(clearSwipeTimer);
+      sStartX = e.touches[0].clientX;
+      sStartY = e.touches[0].clientY;
+      sMode = 'undecided';
+      sDx = 0;
+    },
+    { passive: true },
+  );
+
+  drawer.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!isOpen || e.touches.length !== 1 || sMode === 'idle' || sMode === 'vertical') return;
+      const t = e.touches[0];
+      const dx = t.clientX - sStartX;
+      const dy = t.clientY - sStartY;
+
+      if (sMode === 'undecided' && Math.hypot(dx, dy) > 10) {
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          sMode = 'swipe';
+        } else {
+          sMode = 'vertical';
+          return;
+        }
+      }
+
+      if (sMode === 'swipe') {
+        e.preventDefault();
+        sDx = Math.max(0, dx);
+        drawer.style.transition = 'none';
+        drawer.style.transform = `translate3d(${sDx}px, 0, 0)`;
+      }
+    },
+    { passive: false },
+  );
+
+  const endSwipe = () => {
+    if (sMode !== 'swipe') {
+      sMode = 'idle';
+      sDx = 0;
+      return;
+    }
+    const threshold = Math.min(76, (drawer.offsetWidth || 360) * 0.22);
+    const dx = sDx;
+    sMode = 'idle';
+    sDx = 0;
+
+    if (dx >= threshold) {
+      if (prefersReduced) {
+        close();
+      } else {
+        drawer.style.transition = 'transform 0.2s cubic-bezier(0.32, 0, 0.2, 1)';
+        drawer.style.transform = 'translate3d(100%, 0, 0)';
+        clearSwipeTimer = window.setTimeout(close, 200);
+      }
+    } else {
+      drawer.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+      drawer.style.transform = 'translate3d(0, 0, 0)';
+      clearSwipeTimer = window.setTimeout(resetSwipeStyle, 230);
+    }
+  };
+
+  drawer.addEventListener('touchend', endSwipe, { passive: true });
+  drawer.addEventListener('touchcancel', endSwipe, { passive: true });
 
   rows.forEach((row) => {
     row.addEventListener('click', (e) => {

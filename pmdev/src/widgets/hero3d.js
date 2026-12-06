@@ -423,6 +423,85 @@ export async function mount(el) {
     { passive: true },
   );
 
+  let tMode = 'idle'; // 'idle' | 'undecided' | 'orbit' | 'scroll'
+  let tStartX = 0;
+  let tStartY = 0;
+  let tPrevX = 0;
+  let tPrevY = 0;
+  let tScrollVel = 0;
+
+  function scrollPageBy(deltaY) {
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const nextY = Math.max(0, Math.min(maxY, window.scrollY + deltaY));
+    if (runtime.lenis) runtime.lenis.scrollTo(nextY, { immediate: true });
+    else window.scrollTo(0, nextY);
+  }
+
+  renderer.domElement.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        tStartX = tPrevX = t.clientX;
+        tStartY = tPrevY = t.clientY;
+        tMode = 'undecided';
+        tScrollVel = 0;
+      } else {
+        tMode = 'idle';
+      }
+    },
+    { passive: true },
+  );
+
+  renderer.domElement.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length !== 1 || tMode === 'idle') return;
+      e.preventDefault();
+      const t = e.touches[0];
+      const totalDx = t.clientX - tStartX;
+      const totalDy = t.clientY - tStartY;
+      const dy = t.clientY - tPrevY;
+      const dist = Math.hypot(totalDx, totalDy);
+
+      if (tMode === 'undecided') {
+        if (Math.abs(totalDy) >= 42 && Math.abs(totalDy) >= Math.abs(totalDx) * 3.0) {
+          tMode = 'scroll';
+          isDragging = false;
+          velX = 0;
+          velY = 0;
+          tScrollVel = -dy;
+          scrollPageBy(-totalDy);
+        } else if (Math.abs(totalDx) >= 8 || (dist >= 12 && Math.abs(totalDy) < Math.abs(totalDx) * 2.6)) {
+          tMode = 'orbit';
+          lastX = t.clientX;
+          lastY = t.clientY;
+        }
+      } else if (tMode === 'scroll') {
+        tScrollVel = -dy;
+        scrollPageBy(-dy);
+      }
+
+      tPrevX = t.clientX;
+      tPrevY = t.clientY;
+    },
+    { passive: false },
+  );
+
+  function endTouch() {
+    if (tMode === 'scroll' && Math.abs(tScrollVel) > 2) {
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = Math.max(0, Math.min(maxY, window.scrollY + tScrollVel * 8));
+      if (runtime.lenis) runtime.lenis.scrollTo(targetY, { duration: 0.45 });
+      else window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+    tMode = 'idle';
+    tScrollVel = 0;
+  }
+
+  renderer.domElement.addEventListener('touchend', endTouch, { passive: true });
+  renderer.domElement.addEventListener('touchcancel', endTouch, { passive: true });
+
   renderer.domElement.addEventListener('pointerenter', () => {
     pointerInside = true;
   });
@@ -433,7 +512,16 @@ export async function mount(el) {
     dragMoved = 0;
     lastX = e.clientX;
     lastY = e.clientY;
-    renderer.domElement.setPointerCapture?.(e.pointerId);
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointerStageX = e.clientX - rect.left;
+    pointerStageY = e.clientY - rect.top;
+    pointer.set(
+      (pointerStageX / Math.max(1, rect.width)) * 2 - 1,
+      -(pointerStageY / Math.max(1, rect.height)) * 2 + 1,
+    );
+    if (e.pointerType !== 'touch') {
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+    }
   });
 
   renderer.domElement.addEventListener('pointermove', (e) => {
@@ -450,7 +538,7 @@ export async function mount(el) {
       positionCursorTip();
     }
 
-    if (isDragging) {
+    if (isDragging && (e.pointerType !== 'touch' || tMode === 'orbit')) {
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       dragMoved += Math.hypot(dx, dy);
@@ -466,8 +554,10 @@ export async function mount(el) {
   function endDrag(e) {
     if (!isDragging) return;
     isDragging = false;
-    renderer.domElement.releasePointerCapture?.(e.pointerId);
-    if (dragMoved <= 5 && hoveredMesh?.userData?.target) {
+    if (e.pointerType !== 'touch') {
+      renderer.domElement.releasePointerCapture?.(e.pointerId);
+    }
+    if (tMode !== 'scroll' && dragMoved <= 5 && hoveredMesh?.userData?.target) {
       runtime.sfx?.playPlanet();
       scrollToTarget(hoveredMesh.userData.target);
     }
