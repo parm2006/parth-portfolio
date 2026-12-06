@@ -443,7 +443,7 @@ body.drawer-open .fab-menu {
 .hero-node-tooltip {
   position: absolute;
   right: clamp(16px, 3vw, 44px);
-  bottom: 20px;
+  top: 20px;
   padding: 8px 13px;
   border-radius: 10px;
   background: rgba(8, 8, 15, 0.86);
@@ -2626,6 +2626,7 @@ body.wheel-active .scene-stage {
   .hero-node-tooltip {
     left: 16px;
     right: 16px;
+    top: auto;
     bottom: 6px;
     text-align: center;
     font-size: 0.7rem;
