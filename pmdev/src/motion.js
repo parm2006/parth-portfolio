@@ -80,8 +80,6 @@ export function initMotion() {
   let mobileIdx = 0;
   let lastScrolledPillIdx = -1;
   let lastMobileSwitchAt = 0;
-  let prevMobileSy = window.scrollY;
-  let wasInsideFeatured = false;
   let targetP = 0;
   let smoothP = 0;
   let currentActiveIdx = 0;
@@ -139,10 +137,16 @@ export function initMotion() {
     runtime.sfx?.setSectionFilter(cutoffHz);
 
     if (wheelActive && sceneColors.length) {
-      const inFeaturedBand = isMobileWheel
-        ? sy >= metrics.runwayTop - 4 && sy <= metrics.runwayTop + Math.max(0, metrics.runwayHeight - metrics.winHeight) + 24
-        : sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel;
-      if (inFeaturedBand) {
+      if (isMobileWheel) {
+        if (sy >= metrics.runwayTop - 4 && sy <= metrics.runwayTop + Math.max(0, metrics.runwayHeight - metrics.winHeight) + 24) {
+          applyInterpolatedTheme(
+            `rgb(${mobileBgRgb[0]}, ${mobileBgRgb[1]}, ${mobileBgRgb[2]})`,
+            `rgb(${mobileAccentRgb[0]}, ${mobileAccentRgb[1]}, ${mobileAccentRgb[2]})`,
+            0,
+          );
+          return;
+        }
+      } else if (sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel) {
         const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
         const base = Math.min(sceneColors.length - 1, Math.floor(clampedP));
         const next = Math.min(sceneColors.length - 1, Math.ceil(clampedP));
@@ -188,6 +192,57 @@ export function initMotion() {
     bg: hexToRgb(s.dataset.bg || '#121442'),
     accent: hexToRgb(s.dataset.accent || '#C6F432'),
   }));
+
+  let mobileBgRgb = sceneColors[0] ? [...sceneColors[0].bg] : [18, 20, 66];
+  let mobileAccentRgb = sceneColors[0] ? [...sceneColors[0].accent] : [198, 244, 50];
+  let mobileColorTween = null;
+
+  function setMobileBackdropImmediate(bg, accent) {
+    mobileBgRgb = [...bg];
+    mobileAccentRgb = [...accent];
+    const sy = window.scrollY;
+    if (wheelActive && isMobileWheel && sy >= metrics.runwayTop - 4 && sy <= metrics.runwayTop + Math.max(0, metrics.runwayHeight - metrics.winHeight) + 24) {
+      applyInterpolatedTheme(`rgb(${mobileBgRgb[0]}, ${mobileBgRgb[1]}, ${mobileBgRgb[2]})`, `rgb(${mobileAccentRgb[0]}, ${mobileAccentRgb[1]}, ${mobileAccentRgb[2]})`, 0);
+    }
+  }
+
+  function tweenMobileBackdropTo(idx, duration = 0.42) {
+    const toColor = sceneColors[idx] || sceneColors[0];
+    if (!toColor) return;
+    mobileColorTween?.kill();
+    mobileColorTween = null;
+    if (prefersReduced || duration <= 0) {
+      setMobileBackdropImmediate(toColor.bg, toColor.accent);
+      return;
+    }
+    const fromBg = [...mobileBgRgb];
+    const fromAccent = [...mobileAccentRgb];
+    const state = { t: 0 };
+    mobileColorTween = gsap.to(state, {
+      t: 1,
+      duration,
+      ease: 'power2.out',
+      onUpdate: () => {
+        const p = state.t;
+        setMobileBackdropImmediate(
+          [
+            Math.round(fromBg[0] + (toColor.bg[0] - fromBg[0]) * p),
+            Math.round(fromBg[1] + (toColor.bg[1] - fromBg[1]) * p),
+            Math.round(fromBg[2] + (toColor.bg[2] - fromBg[2]) * p),
+          ],
+          [
+            Math.round(fromAccent[0] + (toColor.accent[0] - fromAccent[0]) * p),
+            Math.round(fromAccent[1] + (toColor.accent[1] - fromAccent[1]) * p),
+            Math.round(fromAccent[2] + (toColor.accent[2] - fromAccent[2]) * p),
+          ],
+        );
+      },
+      onComplete: () => {
+        mobileColorTween = null;
+        setMobileBackdropImmediate(toColor.bg, toColor.accent);
+      },
+    });
+  }
 
   function refreshMetrics() {
     const sy = window.scrollY;
@@ -265,15 +320,13 @@ export function initMotion() {
       startLightY = Math.max(stops[stops.length - 1].y, lastRect.bottom + sy - winH * 0.65);
     }
 
-    const endLightY = Math.max(startLightY + 120, nowTop - winH * 0.12);
-    const startDarkY = Math.max(endLightY + 60, timelineTop - winH * 0.72);
-    const endDarkY = Math.max(startDarkY + 120, timelineTop - winH * 0.08);
-    const galY = Math.max(endDarkY + 60, galleryTop - winH * 0.45);
+    const endNowY = Math.max(startLightY + 120, nowTop - winH * 0.12);
+    const timeY = Math.max(endNowY + 120, timelineTop - winH * 0.12);
+    const galY = Math.max(timeY + 60, galleryTop - winH * 0.45);
     const conY = Math.max(galY + 60, contactTop - winH * 0.45);
 
-    stops.push({ y: endLightY, bg: hexToRgb('#EAE9E4'), accent: hexToRgb('#2541FF'), light: 1 });
-    stops.push({ y: startDarkY, bg: hexToRgb('#EAE9E4'), accent: hexToRgb('#2541FF'), light: 1 });
-    stops.push({ y: endDarkY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
+    stops.push({ y: endNowY, bg: hexToRgb('#141219'), accent: hexToRgb('#5AC8FA'), light: 0 });
+    stops.push({ y: timeY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
     stops.push({ y: galY, bg: hexToRgb('#0F0F16'), accent: hexToRgb('#C6F432'), light: 0 });
     stops.push({ y: conY, bg: hexToRgb('#08080D'), accent: hexToRgb('#C6F432'), light: 0 });
 
@@ -400,23 +453,6 @@ export function initMotion() {
     // 4. Update momentum target for silky Featured scrubbing & continuous page backdrop morph
     if (wheelActive && !isMobileWheel) {
       targetP = getTargetP(sy);
-    } else if (wheelActive && isMobileWheel && featuredSection && scenes.length > 1) {
-      const rect = featuredSection.getBoundingClientRect();
-      const vh = window.innerHeight || metrics.winHeight || 844;
-      const now = performance.now();
-      const canCatch = now > (runtime.suppressFeaturedCatchUntil || 0) && now - lastMobileSwitchAt > 650;
-      if (canCatch && wasInsideFeatured) {
-        if (sy > prevMobileSy && mobileIdx < scenes.length - 1 && rect.bottom < vh - 56) {
-          goToMobileCard(mobileIdx + 1, { direction: 1, align: true });
-          return;
-        }
-        if (sy < prevMobileSy && mobileIdx > 0 && rect.top > 56) {
-          goToMobileCard(mobileIdx - 1, { direction: -1, align: true });
-          return;
-        }
-      }
-      wasInsideFeatured = rect.top <= vh * 0.25 && rect.bottom >= vh * 0.75;
-      prevMobileSy = sy;
     }
     updateBackdropForScroll(sy, smoothP);
   }
@@ -458,7 +494,7 @@ export function initMotion() {
     return Math.round(metrics.runwayTop + (clamped / Math.max(1, scenes.length - 1)) * metrics.runwayTravel);
   }
 
-  function goToMobileCard(nextIdx, { direction = 0, align = true, immediate = false } = {}) {
+  function goToMobileCard(nextIdx, { direction = 0, align = false, immediate = false } = {}) {
     if (!scenes.length) return;
     const clamped = Math.max(0, Math.min(scenes.length - 1, nextIdx));
     mobileIdx = clamped;
@@ -466,31 +502,29 @@ export function initMotion() {
     smoothP = mobileIdx;
     lastMobileSwitchAt = performance.now();
 
+    scenes.forEach((s) => gsap.killTweensOf(s));
     renderWheelAt(mobileIdx, window.scrollY);
     refreshMetrics();
 
     if (align && runway) {
       const targetY = Math.round(metrics.runwayTop);
       if (lenis) {
-        lenis.scrollTo(targetY, { immediate: true });
+        lenis.scrollTo(targetY, { duration: immediate ? 0 : 0.35, immediate });
       } else {
-        window.scrollTo(0, targetY);
+        window.scrollTo({ top: targetY, behavior: immediate || prefersReduced ? 'auto' : 'smooth' });
       }
-      prevMobileSy = window.scrollY;
-      wasInsideFeatured = true;
     }
+
+    tweenMobileBackdropTo(mobileIdx, immediate ? 0 : 0.42);
 
     if (!immediate && !prefersReduced && direction !== 0) {
       const activeScene = scenes[mobileIdx];
-      gsap.killTweensOf(activeScene);
       gsap.fromTo(
         activeScene,
-        { y: direction > 0 ? 44 : -44, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out', clearProps: 'transform,opacity' },
+        { x: direction > 0 ? 48 : -48, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' },
       );
     }
-
-    updateBackdropForScroll(window.scrollY, mobileIdx);
   }
 
   runtime.resetFeaturedToFirst = () => {
@@ -515,7 +549,11 @@ export function initMotion() {
       mobileIdx = Math.max(0, Math.min(scenes.length - 1, mobileIdx));
       targetP = mobileIdx;
       smoothP = mobileIdx;
+      const curColor = sceneColors[mobileIdx] || sceneColors[0];
+      if (curColor) setMobileBackdropImmediate(curColor.bg, curColor.accent);
     } else {
+      mobileColorTween?.kill();
+      mobileColorTween = null;
       targetP = getTargetP(window.scrollY);
       smoothP = targetP;
     }
@@ -631,31 +669,25 @@ export function initMotion() {
     window.addEventListener('pointerup', endPinDrag);
     window.addEventListener('pointercancel', endPinDrag);
 
-    // Mobile/narrow discrete boundary-aware card swipe + scroll-past single-card controller
+    // Mobile/narrow horizontal left/right card swipe (vertical scroll stays 100% pure native page scroll)
     if (featuredSection) {
-      let tLock = 'idle'; // 'idle' | 'undecided' | 'native' | 'card-next' | 'card-prev'
-      let tStartX = 0;
-      let tStartY = 0;
-      let tDy = 0;
-      let tStartedAtTop = false;
-      let tStartedAtBottom = false;
+      let swipeLock = 'idle'; // 'idle' | 'undecided' | 'horiz' | 'vert'
+      let sStartX = 0;
+      let sStartY = 0;
+      let sDx = 0;
 
       featuredSection.addEventListener(
         'touchstart',
         (e) => {
           if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
           if (e.target instanceof Element && e.target.closest('.featured-wheel-nav, .conduit-monitors, input, textarea, select')) {
-            tLock = 'idle';
+            swipeLock = 'idle';
             return;
           }
-          const rect = featuredSection.getBoundingClientRect();
-          const vh = window.innerHeight || metrics.winHeight || 844;
-          tStartedAtBottom = rect.bottom <= vh + 24 && rect.top <= 40;
-          tStartedAtTop = rect.top >= -24 && rect.bottom >= vh - 40;
-          tStartX = e.touches[0].clientX;
-          tStartY = e.touches[0].clientY;
-          tDy = 0;
-          tLock = 'undecided';
+          sStartX = e.touches[0].clientX;
+          sStartY = e.touches[0].clientY;
+          sDx = 0;
+          swipeLock = 'undecided';
         },
         { passive: true },
       );
@@ -664,82 +696,83 @@ export function initMotion() {
         'touchmove',
         (e) => {
           if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
-          if (tLock === 'idle' || tLock === 'native') return;
+          if (swipeLock === 'idle' || swipeLock === 'vert') return;
           const t = e.touches[0];
-          const dx = t.clientX - tStartX;
-          const dy = t.clientY - tStartY;
+          const dx = t.clientX - sStartX;
+          const dy = t.clientY - sStartY;
 
-          if (tLock === 'undecided' && Math.hypot(dx, dy) > 8) {
-            if (Math.abs(dx) >= Math.abs(dy)) {
-              tLock = 'native';
-              return;
-            }
-            if (dy < 0 && tStartedAtBottom && mobileIdx < scenes.length - 1) {
-              tLock = 'card-next';
-            } else if (dy > 0 && tStartedAtTop && mobileIdx > 0) {
-              tLock = 'card-prev';
+          if (swipeLock === 'undecided' && Math.hypot(dx, dy) > 10) {
+            if (Math.abs(dx) > Math.abs(dy) * 1.25) {
+              swipeLock = 'horiz';
+              mobileColorTween?.kill();
+              mobileColorTween = null;
+              gsap.killTweensOf(scenes[mobileIdx]);
             } else {
-              tLock = 'native';
+              swipeLock = 'vert';
               return;
             }
           }
 
-          if (tLock === 'card-next' || tLock === 'card-prev') {
+          if (swipeLock === 'horiz') {
             e.preventDefault();
-            tDy = dy;
+            sDx = dx;
+            const atLeftEdge = mobileIdx === 0 && dx > 0;
+            const atRightEdge = mobileIdx === scenes.length - 1 && dx < 0;
+            const factor = atLeftEdge || atRightEdge ? 0.16 : 0.48;
+            const activeScene = scenes[mobileIdx];
+            if (activeScene) {
+              activeScene.style.transform = `translate3d(${(dx * factor).toFixed(1)}px, 0, 0)`;
+            }
+            const adjIdx = dx < 0 ? mobileIdx + 1 : mobileIdx - 1;
+            if (adjIdx >= 0 && adjIdx < scenes.length && sceneColors[mobileIdx] && sceneColors[adjIdx]) {
+              const cur = sceneColors[mobileIdx];
+              const adj = sceneColors[adjIdx];
+              const blend = Math.min(0.65, Math.abs(dx) / Math.max(240, window.innerWidth || 390));
+              setMobileBackdropImmediate(
+                [
+                  Math.round(cur.bg[0] + (adj.bg[0] - cur.bg[0]) * blend),
+                  Math.round(cur.bg[1] + (adj.bg[1] - cur.bg[1]) * blend),
+                  Math.round(cur.bg[2] + (adj.bg[2] - cur.bg[2]) * blend),
+                ],
+                [
+                  Math.round(cur.accent[0] + (adj.accent[0] - cur.accent[0]) * blend),
+                  Math.round(cur.accent[1] + (adj.accent[1] - cur.accent[1]) * blend),
+                  Math.round(cur.accent[2] + (adj.accent[2] - cur.accent[2]) * blend),
+                ],
+              );
+            }
           }
         },
         { passive: false },
       );
 
-      const endMobileTouch = () => {
-        const now = performance.now();
-        if (now - lastMobileSwitchAt > 520) {
-          if (tLock === 'card-next' && -tDy >= 34 && mobileIdx < scenes.length - 1) {
+      const endHorizontalSwipe = () => {
+        if (swipeLock === 'horiz') {
+          const now = performance.now();
+          const activeScene = scenes[mobileIdx];
+          if (now - lastMobileSwitchAt > 360 && -sDx >= 42 && mobileIdx < scenes.length - 1) {
             runtime.sfx?.playTick();
-            goToMobileCard(mobileIdx + 1, { direction: 1, align: true });
-          } else if (tLock === 'card-prev' && tDy >= 34 && mobileIdx > 0) {
+            goToMobileCard(mobileIdx + 1, { direction: 1, align: false });
+          } else if (now - lastMobileSwitchAt > 360 && sDx >= 42 && mobileIdx > 0) {
             runtime.sfx?.playTick();
-            goToMobileCard(mobileIdx - 1, { direction: -1, align: true });
+            goToMobileCard(mobileIdx - 1, { direction: -1, align: false });
+          } else {
+            if (activeScene) {
+              if (prefersReduced) {
+                activeScene.style.transform = '';
+              } else {
+                gsap.to(activeScene, { x: 0, duration: 0.24, ease: 'power3.out', clearProps: 'transform' });
+              }
+            }
+            tweenMobileBackdropTo(mobileIdx, 0.28);
           }
         }
-        tLock = 'idle';
-        tDy = 0;
+        swipeLock = 'idle';
+        sDx = 0;
       };
 
-      featuredSection.addEventListener('touchend', endMobileTouch, { passive: true });
-      featuredSection.addEventListener('touchcancel', endMobileTouch, { passive: true });
-
-      let lastMobileWheelAt = 0;
-      featuredSection.addEventListener(
-        'wheel',
-        (e) => {
-          if (!wheelActive || !isMobileWheel) return;
-          if (e.target instanceof Element && e.target.closest('.featured-wheel-nav')) return;
-          const rect = featuredSection.getBoundingClientRect();
-          const vh = window.innerHeight || metrics.winHeight || 844;
-          const atBottom = rect.bottom <= vh + 24 && rect.top <= 40;
-          const atTop = rect.top >= -24 && rect.bottom >= vh - 40;
-          const now = performance.now();
-
-          if (e.deltaY > 12 && atBottom && mobileIdx < scenes.length - 1) {
-            e.preventDefault();
-            if (now - lastMobileWheelAt > 500) {
-              lastMobileWheelAt = now;
-              runtime.sfx?.playTick();
-              goToMobileCard(mobileIdx + 1, { direction: 1, align: true });
-            }
-          } else if (e.deltaY < -12 && atTop && mobileIdx > 0) {
-            e.preventDefault();
-            if (now - lastMobileWheelAt > 500) {
-              lastMobileWheelAt = now;
-              runtime.sfx?.playTick();
-              goToMobileCard(mobileIdx - 1, { direction: -1, align: true });
-            }
-          }
-        },
-        { passive: false },
-      );
+      featuredSection.addEventListener('touchend', endHorizontalSwipe, { passive: true });
+      featuredSection.addEventListener('touchcancel', endHorizontalSwipe, { passive: true });
     }
   }
 
@@ -833,6 +866,7 @@ export function initMotion() {
     initMagneticButtons();
     initProjectMarquee(lenis);
     initGalleryParallax();
+    initPrimitivesBlobs();
     initFooterCurve();
   }
 
@@ -1204,6 +1238,73 @@ function initGalleryParallax() {
   });
 }
 
+function initPrimitivesBlobs() {
+  const card = document.querySelector('.primitives-card');
+  const orange = card?.querySelector('.primitives-blob.is-orange');
+  const blue = card?.querySelector('.primitives-blob.is-blue');
+  const amber = card?.querySelector('.primitives-blob.is-amber');
+  if (!card || !orange || !blue || !amber) return;
+
+  const setX = (el, val) => el.style.setProperty('--blob-x', `${val.toFixed(1)}px`);
+  const setY = (el, val) => el.style.setProperty('--blob-y', `${val.toFixed(1)}px`);
+  const state = { ox: 0, oy: 0, bx: 0, by: 0, ax: 0, ay: 0 };
+
+  const apply = () => {
+    setX(orange, state.ox);
+    setY(orange, state.oy);
+    setX(blue, state.bx);
+    setY(blue, state.by);
+    setX(amber, state.ax);
+    setY(amber, state.ay);
+  };
+
+  let activeTween = null;
+  const moveToClient = (clientX, clientY) => {
+    const r = card.getBoundingClientRect();
+    const nx = Math.max(-0.5, Math.min(0.5, (clientX - r.left) / Math.max(1, r.width) - 0.5));
+    const ny = Math.max(-0.5, Math.min(0.5, (clientY - r.top) / Math.max(1, r.height) - 0.5));
+    activeTween?.kill();
+    activeTween = gsap.to(state, {
+      ox: nx * 64,
+      oy: ny * 54,
+      bx: -nx * 72,
+      by: -ny * 58,
+      ax: ny * 46,
+      ay: -nx * 46,
+      duration: 0.65,
+      ease: 'power2.out',
+      onUpdate: apply,
+    });
+  };
+
+  const resetBlobs = () => {
+    activeTween?.kill();
+    activeTween = gsap.to(state, {
+      ox: 0,
+      oy: 0,
+      bx: 0,
+      by: 0,
+      ax: 0,
+      ay: 0,
+      duration: 0.9,
+      ease: 'power3.out',
+      onUpdate: apply,
+    });
+  };
+
+  card.addEventListener('pointermove', (e) => moveToClient(e.clientX, e.clientY), { passive: true });
+  card.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length === 1) moveToClient(e.touches[0].clientX, e.touches[0].clientY);
+    },
+    { passive: true },
+  );
+  card.addEventListener('pointerleave', resetBlobs, { passive: true });
+  card.addEventListener('touchend', resetBlobs, { passive: true });
+  card.addEventListener('touchcancel', resetBlobs, { passive: true });
+}
+
 function initFooterSlider() {
   const band = document.getElementById('footer-slider-band');
   const orbWrap = document.getElementById('footer-cta-wrap');
@@ -1212,6 +1313,7 @@ function initFooterSlider() {
   const hint = document.getElementById('footer-slide-hint');
   if (!band || !orbWrap || !orb) return;
 
+  const isMobileSlider = () => window.innerWidth <= 959;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const label = orb.querySelector('.btn-liquid-label');
   const defaultHtml = label ? label.innerHTML : '';
@@ -1258,8 +1360,11 @@ function initFooterSlider() {
     if (hint) hint.style.opacity = '1';
   };
 
-  orb.addEventListener('dragstart', (e) => e.preventDefault());
+  orb.addEventListener('dragstart', (e) => {
+    if (isMobileSlider()) e.preventDefault();
+  });
   orb.addEventListener('click', (e) => {
+    if (!isMobileSlider()) return;
     if (keyboardOpen) {
       keyboardOpen = false;
       return;
@@ -1273,6 +1378,7 @@ function initFooterSlider() {
   });
 
   orb.addEventListener('pointerdown', (e) => {
+    if (!isMobileSlider()) return;
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
     e.preventDefault();
     clearTimeout(resetLabelTimer);
@@ -1310,7 +1416,7 @@ function initFooterSlider() {
       window.open(orb.href, '_blank', 'noopener,noreferrer');
       runtime.sfx?.playPlanet();
       setProgress(maxTravel);
-      if (label) label.innerHTML = 'Opened ↗<span class="footer-cta-sub">LinkedIn</span>';
+      if (label) label.innerHTML = 'Opened ↗';
       resetLabelTimer = window.setTimeout(() => {
         if (label) label.innerHTML = defaultHtml;
         currentDx = 0;
@@ -1336,6 +1442,12 @@ function initFooterSlider() {
 
   window.addEventListener('pointerup', endSlide);
   window.addEventListener('pointercancel', endSlide);
+  window.addEventListener('resize', () => {
+    if (!isMobileSlider() && !dragging) {
+      currentDx = 0;
+      resetSlider(true);
+    }
+  });
 }
 
 function initFooterCurve() {
