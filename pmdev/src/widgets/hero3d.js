@@ -6,7 +6,7 @@ const PLANET_SPEC = [
   { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
   { id: 'conduit', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
   { id: 'terraria-pixel-converter', planet: 'Mars', radius: 0.11, orbit: 2.16, kind: 'mars', color: '#E26346', speed: 0.0026 },
-  { id: 'simpleenglishrag', planet: 'Jupiter', radius: 0.29, orbit: 2.94, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
+  { id: 'simpleenglishrag', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
   { id: 'neuralnetworksrust', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
   { id: 'windirstat-companion', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
   { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
@@ -437,7 +437,7 @@ export async function mount(el) {
       planetName: spec.planet,
       orbitRadius: spec.orbit,
       radius: spec.radius,
-      safeR: spec.ring === 'prominent' ? spec.radius * 2.25 : spec.radius + 0.11,
+      safeR: spec.ring === 'prominent' ? spec.radius * 2.25 : spec.radius + 0.07,
       angle: angle0,
       speed: spec.speed,
       tooltipHtml: `<strong style="color:${spec.color}">${escapeHtml(proj.name)}</strong> · ${escapeHtml(proj.category)}`,
@@ -502,10 +502,10 @@ export async function mount(el) {
   };
 
   for (let i = 0; i < beltCount; i++) {
-    const r0 = 2.35 + beltRand() * 0.21;
+    const r0 = 2.40 + beltRand() * 0.16;
     const angle = (i / beltCount) * Math.PI * 2 + (beltRand() - 0.5) * 0.14;
     const y0 = (beltRand() - 0.5) * 0.13;
-    const speed = 0.00085 + beltRand() * 0.00035;
+    const baseOmega = (0.0029 / Math.pow(r0, 1.5)) * (0.85 + beltRand() * 0.3);
     const baseS = 0.55 + beltRand() * 0.9;
     const sx = baseS * (0.8 + beltRand() * 0.5);
     const sy = baseS * (0.6 + beltRand() * 0.55);
@@ -516,9 +516,14 @@ export async function mount(el) {
     const spinY = (beltRand() - 0.5) * 0.009;
     asteroids.push({
       r0,
+      r: r0,
       angle,
       y0,
-      speed,
+      y: y0,
+      baseOmega,
+      omega: baseOmega,
+      vr: 0,
+      vy: 0,
       sx,
       sy,
       sz,
@@ -526,12 +531,6 @@ export async function mount(el) {
       rotY,
       spinX,
       spinY,
-      ox: 0,
-      oy: 0,
-      oz: 0,
-      vx: 0,
-      vy: 0,
-      vz: 0,
     });
     beltMesh.setColorAt(i, beltPalette[i % beltPalette.length]);
     beltDummy.position.set(Math.cos(angle) * r0, y0, Math.sin(angle) * r0);
@@ -722,13 +721,18 @@ export async function mount(el) {
   resizeObserver.observe(el);
 
   let clock = 0;
+  let lastNow = 0;
   function loop() {
     if (!isVisible || document.hidden) {
       rafId = 0;
+      lastNow = 0;
       return;
     }
     rafId = requestAnimationFrame(loop);
-    clock += 0.016;
+    const now = performance.now();
+    const dt = lastNow ? Math.min(0.05, Math.max(0.004, (now - lastNow) / 1000)) : 0.016;
+    lastNow = now;
+    clock += dt;
 
     const freezeOnPlanet = Boolean(hoveredMesh && !hoveredMesh.userData.isSun && !isDragging);
 
@@ -792,72 +796,63 @@ export async function mount(el) {
 
     updateBeltColliders();
 
+    const repelRadius = 0.68;
+    const repelRadiusSq = repelRadius * repelRadius;
+    const radialDrag = Math.exp(-4.2 * dt);
+    const omegaSettle = 1 - Math.exp(-1.1 * dt);
+    const rSettle = 1 - Math.exp(-0.36 * dt);
+    const ySettle = 1 - Math.exp(-0.44 * dt);
+    const safeDisperse = Math.max(1, disperse);
+
     for (let i = 0; i < beltCount; i++) {
       const a = asteroids[i];
-      if (!freezeOnPlanet) {
-        a.angle += a.speed;
-        a.rotX += a.spinX;
-        a.rotY += a.spinY;
-      }
-      const r = a.r0 * disperse;
-      const bx = Math.cos(a.angle) * r;
-      const bz = Math.sin(a.angle) * r;
+      const rScaled = a.r * safeDisperse;
+      const cosA = Math.cos(a.angle);
+      const sinA = Math.sin(a.angle);
+      let ax = cosA * rScaled;
+      let az = sinA * rScaled;
 
       if (hasBeltHit) {
-        const dx = bx + a.ox - localHit.x;
-        const dz = bz + a.oz - localHit.z;
-        const dist = Math.hypot(dx, dz);
-        if (dist < 0.64) {
-          const push = 1 - dist / 0.64;
-          const invD = 1 / Math.max(0.05, dist);
-          a.vx += dx * invD * push * 0.014;
-          a.vz += dz * invD * push * 0.014;
-          a.vy += (a.y0 >= 0 ? 1 : -1) * push * 0.004;
-          const vSpd = Math.hypot(a.vx, a.vy, a.vz);
-          if (vSpd > 0.024) {
-            const vCap = 0.024 / vSpd;
-            a.vx *= vCap;
-            a.vy *= vCap;
-            a.vz *= vCap;
-          }
+        const dx = ax - localHit.x;
+        const dz = az - localHit.z;
+        const dSq = dx * dx + dz * dz;
+        if (dSq < repelRadiusSq && dSq > 0.0001) {
+          const dist = Math.sqrt(dSq);
+          const factor = (1 - dist / repelRadius) ** 2;
+          const nx = dx / dist;
+          const nz = dz / dist;
+          // Project outward push onto radial & tangential components relative to orbit
+          const radialPush = nx * cosA + nz * sinA;
+          const tangentialPush = nx * -sinA + nz * cosA;
+          a.vr = Math.max(-1.35, Math.min(1.35, a.vr + radialPush * factor * 5.2 * dt));
+          a.omega += (tangentialPush * factor * 0.095 * dt) / Math.max(1.5, a.r);
+          a.vy = Math.max(-0.45, Math.min(0.45, a.vy + (a.y0 >= 0 ? 1 : -1) * factor * 1.6 * dt));
         }
       }
 
-      // Softened inverse-square gravity pull back into orbital slot + subtle swirl
-      const distSq = a.ox * a.ox + a.oy * a.oy + a.oz * a.oz;
-      const dist = Math.sqrt(distSq);
-      if (dist > 0.0005) {
-        const gPull = Math.min(0.00028 / (distSq + 0.16), dist * 0.016);
-        const inv = 1 / dist;
-        a.vx -= a.ox * inv * gPull;
-        a.vy -= a.oy * inv * gPull * 1.15;
-        a.vz -= a.oz * inv * gPull;
-        a.vx += -a.oz * 0.00055;
-        a.vz += a.ox * 0.00055;
+      // Non-oscillatory orbital velocity-field return: omega settles to baseOmega, r/y drift asymptotically
+      a.omega += (a.baseOmega - a.omega) * omegaSettle;
+      a.vr *= radialDrag;
+      a.vy *= radialDrag;
+      a.r += a.vr * dt;
+      a.y += a.vy * dt;
+      a.r += (a.r0 - a.r) * rSettle;
+      a.y += (a.y0 - a.y) * ySettle;
+      a.r = Math.max(1.95, Math.min(2.82, a.r));
+      a.y = Math.max(-0.2, Math.min(0.2, a.y));
+
+      if (!freezeOnPlanet) {
+        a.angle += a.omega * (dt * 60);
+        a.rotX += a.spinX;
+        a.rotY += a.spinY;
       }
-      const drag = dist < 0.08 ? 0.88 : 0.945;
-      a.vx *= drag;
-      a.vy *= drag * 0.98;
-      a.vz *= drag;
 
-      a.ox += a.vx;
-      a.oy += a.vy;
-      a.oz += a.vz;
-
-      const dispMag = Math.hypot(a.ox, a.oy, a.oz);
-      if (dispMag > 0.58) {
-        const cap = 0.58 / dispMag;
-        a.ox *= cap;
-        a.oy *= cap;
-        a.oz *= cap;
-      }
-      a.oy = Math.max(-0.2 - a.y0, Math.min(0.2 - a.y0, a.oy));
-
-      let ax = bx + a.ox;
-      let ay = a.y0 + a.oy;
-      let az = bz + a.oz;
+      let ay = a.y;
+      ax = Math.cos(a.angle) * a.r * safeDisperse;
+      az = Math.sin(a.angle) * a.r * safeDisperse;
 
       // Sphere exclusion so rocks never clip through the Sun, planets, or Saturn's rings
+      let collided = false;
       for (let c = 0; c < beltColliders.length; c++) {
         const col = beltColliders[c];
         const cx = ax - col.x;
@@ -866,6 +861,7 @@ export async function mount(el) {
         const d2 = cx * cx + cy * cy + cz * cz;
         const minR = col.safeR;
         if (d2 < minR * minR) {
+          collided = true;
           const d = Math.sqrt(d2);
           const nx = d > 0.0001 ? cx / d : 1;
           const ny = d > 0.0001 ? cy / d : 0;
@@ -874,16 +870,14 @@ export async function mount(el) {
           ax = col.x + nx * targetD;
           ay = col.y + ny * targetD;
           az = col.z + nz * targetD;
-          a.ox = ax - bx;
-          a.oy = ay - a.y0;
-          a.oz = az - bz;
-          const vDotN = a.vx * nx + a.vy * ny + a.vz * nz;
-          if (vDotN < 0) {
-            a.vx -= vDotN * nx;
-            a.vy -= vDotN * ny;
-            a.vz -= vDotN * nz;
-          }
+          if (ny * a.vy < 0) a.vy = 0;
         }
+      }
+      if (collided) {
+        a.r = Math.max(1.85, Math.min(2.9, Math.hypot(ax, az) / safeDisperse));
+        a.angle = Math.atan2(az, ax);
+        a.y = Math.max(-0.2, Math.min(0.2, ay));
+        a.vr = 0;
       }
 
       beltDummy.position.set(ax, ay, az);
@@ -927,11 +921,11 @@ export async function mount(el) {
       let minClearance = Infinity;
       for (let i = 0; i < beltCount; i++) {
         const a = asteroids[i];
-        maxDisp = Math.max(maxDisp, Math.hypot(a.ox, a.oy, a.oz));
-        const r = a.r0 * disperse;
-        const ax = Math.cos(a.angle) * r + a.ox;
-        const ay = a.y0 + a.oy;
-        const az = Math.sin(a.angle) * r + a.oz;
+        maxDisp = Math.max(maxDisp, Math.hypot(a.r - a.r0, a.y - a.y0));
+        const rScaled = a.r * disperse;
+        const ax = Math.cos(a.angle) * rScaled;
+        const ay = a.y;
+        const az = Math.sin(a.angle) * rScaled;
         for (let c = 0; c < beltColliders.length; c++) {
           const col = beltColliders[c];
           const clear = Math.hypot(ax - col.x, ay - col.y, az - col.z) - col.safeR;
@@ -948,11 +942,11 @@ export async function mount(el) {
       const heroH = Math.max(400, el.offsetHeight || 720);
       const scrollP = Math.max(0, Math.min(1, window.scrollY / heroH));
       const disperse = 1 + scrollP * 0.42;
-      const r = a.r0 * disperse;
+      const rScaled = a.r * disperse;
       const worldPos = new THREE.Vector3(
-        Math.cos(a.angle) * r + a.ox,
-        a.y0 + a.oy,
-        Math.sin(a.angle) * r + a.oz,
+        Math.cos(a.angle) * rScaled,
+        a.y,
+        Math.sin(a.angle) * rScaled,
       ).applyMatrix4(solarSystem.matrixWorld);
       const v = worldPos.project(camera);
       const rect = renderer.domElement.getBoundingClientRect();
