@@ -45,8 +45,22 @@ export function mount(el) {
   const log = el.querySelector('#terminal-log');
   const form = el.querySelector('#terminal-form');
   const input = el.querySelector('#terminal-input');
+  const wrap = el.querySelector('#terminal-input-wrap');
+  const mirror = el.querySelector('#terminal-input-mirror');
+  const mirrorBefore = mirror?.querySelector('.terminal-mirror-before');
+  const mirrorAfter = mirror?.querySelector('.terminal-mirror-after');
   const chips = [...el.querySelectorAll('.terminal-chip[data-cmd]')];
   if (!log || !form || !input) return;
+
+  function syncBlockCursor() {
+    if (!wrap || !mirror || !mirrorBefore || !mirrorAfter) return;
+    const val = input.value || '';
+    const pos = typeof input.selectionStart === 'number' ? input.selectionStart : val.length;
+    mirrorBefore.textContent = val.slice(0, pos);
+    mirrorAfter.textContent = val.slice(pos);
+    wrap.classList.toggle('has-value', val.length > 0);
+    mirror.style.transform = `translate3d(${-input.scrollLeft}px, 0, 0)`;
+  }
 
   const projects = readProjectsFromDOM();
   const serProj = projects.find((p) => p.id === 'simpleenglishrag');
@@ -381,7 +395,20 @@ export function mount(el) {
     userInteracted = true;
     const val = input.value;
     input.value = '';
+    syncBlockCursor();
     runCommand(val);
+  });
+
+  input.addEventListener('focus', () => {
+    wrap?.classList.add('is-focused');
+    syncBlockCursor();
+  });
+  input.addEventListener('blur', () => {
+    wrap?.classList.remove('is-focused');
+    syncBlockCursor();
+  });
+  ['input', 'keyup', 'click', 'select', 'scroll'].forEach((evt) => {
+    input.addEventListener(evt, syncBlockCursor, { passive: true });
   });
 
   input.addEventListener('keydown', (e) => {
@@ -392,6 +419,7 @@ export function mount(el) {
         historyIdx -= 1;
         input.value = history[historyIdx] || '';
       }
+      syncBlockCursor();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (historyIdx < history.length - 1) {
@@ -401,6 +429,7 @@ export function mount(el) {
         historyIdx = history.length;
         input.value = '';
       }
+      syncBlockCursor();
     } else if (e.key === 'Tab') {
       e.preventDefault();
       const lower = input.value.toLowerCase();
@@ -417,6 +446,7 @@ export function mount(el) {
         const hit = commands.find((c) => c.startsWith(q));
         if (hit) input.value = hit + (hit === 'open' || hit === 'ser' ? ' ' : '');
       }
+      syncBlockCursor();
     }
   });
 
@@ -425,9 +455,12 @@ export function mount(el) {
       userInteracted = true;
       const cmd = chip.dataset.cmd;
       input.value = '';
+      syncBlockCursor();
       runCommand(cmd);
     });
   });
+
+  syncBlockCursor();
 
   runtime.serRun = (cmd) => {
     userInteracted = true;

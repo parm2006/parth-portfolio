@@ -342,6 +342,7 @@ export function initMotion() {
       s.style.removeProperty('--wheel-dim');
       s.style.removeProperty('--wheel-focus');
       s.classList.remove('is-wheel-active');
+      delete s.dataset.peekSide;
     });
     pills.forEach((p, idx) => p.classList.toggle('is-active', idx === 0));
     if (wheelCounterEl) wheelCounterEl.textContent = `01 / ${String(scenes.length).padStart(2, '0')}`;
@@ -369,6 +370,11 @@ export function initMotion() {
 
       const rel = d + dragFrac;
       const absRel = Math.abs(rel);
+      if (i === mobileIdx) {
+        delete scene.dataset.peekSide;
+      } else {
+        scene.dataset.peekSide = rel < 0 ? 'left' : 'right';
+      }
       const tx = rel * stepPx;
       const ty = Math.min(26, absRel * 14);
       const scale = Math.max(0.78, 1 - absRel * 0.1);

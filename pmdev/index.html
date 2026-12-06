@@ -169,7 +169,12 @@
           </div>
           <form class="terminal-form" id="terminal-form">
             <label for="terminal-input" class="terminal-prompt">ser@parth:~$</label>
-            <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: ser help" aria-label="SER command input">
+            <div class="terminal-input-wrap" id="terminal-input-wrap">
+              <div class="terminal-input-mirror" id="terminal-input-mirror" aria-hidden="true">
+                <span class="terminal-mirror-before"></span><span class="terminal-block-cursor"></span><span class="terminal-mirror-after"></span>
+              </div>
+              <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="try: ser help" aria-label="SER command input">
+            </div>
             <button type="submit" class="terminal-run-btn">Run ↵</button>
           </form>
         </div>
