@@ -913,7 +913,7 @@ export function initMotion() {
     initSplitHeadlines();
     initMagneticButtons();
     initProjectMarquee(lenis);
-    initGalleryParallax();
+    initGalleryParallax(lenis);
     initPrimitivesBlobs();
     initFooterCurve();
   }
@@ -1264,25 +1264,66 @@ function initProjectMarquee(lenis) {
   });
 }
 
-function initGalleryParallax() {
+function initGalleryParallax(lenis) {
+  const section = document.querySelector('.gallery-section');
   const rows = [...document.querySelectorAll('.gallery-row[data-gallery-dir]')];
-  if (!rows.length) return;
-  rows.forEach((row) => {
-    const dir = Number(row.dataset.galleryDir || 1);
-    gsap.fromTo(
+  if (!section || !rows.length) return;
+
+  const states = rows.map((row) => {
+    const dir = Number(row.dataset.galleryDir || 1) >= 0 ? 1 : -1;
+    const originals = [...row.children];
+    originals.forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.galleryClone = '1';
+      row.append(clone);
+    });
+    const halfWidth = Math.max(1, row.scrollWidth / 2);
+    return {
       row,
-      { x: -dir * 72 },
-      {
-        x: dir * 72,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.gallery-section',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
+      dir,
+      halfWidth,
+      x: dir < 0 ? 0 : -halfWidth * 0.5,
+    };
+  });
+
+  const updateWidths = () => {
+    states.forEach((s) => {
+      s.halfWidth = Math.max(1, s.row.scrollWidth / 2);
+    });
+  };
+  window.addEventListener('resize', updateWidths);
+  if (document.fonts?.ready) document.fonts.ready.then(updateWidths);
+
+  let inView = true;
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
       },
+      { threshold: 0.01 },
     );
+    obs.observe(section);
+  }
+
+  let prevScrollY = window.scrollY;
+  let lastTime = gsap.ticker.time;
+  gsap.ticker.add((time) => {
+    const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
+    lastTime = time;
+    if (!inView) return;
+
+    const sy = window.scrollY;
+    const rawVel = lenis ? Math.abs(lenis.velocity) : Math.abs(sy - prevScrollY) * 1.4;
+    prevScrollY = sy;
+    const boost = Math.min(180, rawVel * 3.5);
+
+    states.forEach((s) => {
+      s.x += s.dir * (36 + boost) * dt;
+      while (s.x <= -s.halfWidth) s.x += s.halfWidth;
+      while (s.x > 0) s.x -= s.halfWidth;
+      s.row.style.transform = `translate3d(${s.x.toFixed(2)}px, 0, 0)`;
+    });
   });
 }
 
@@ -1313,13 +1354,13 @@ function initPrimitivesBlobs() {
     const ny = Math.max(-0.5, Math.min(0.5, (clientY - r.top) / Math.max(1, r.height) - 0.5));
     activeTween?.kill();
     activeTween = gsap.to(state, {
-      ox: nx * 64,
-      oy: ny * 54,
-      bx: -nx * 72,
-      by: -ny * 58,
-      ax: ny * 46,
-      ay: -nx * 46,
-      duration: 0.65,
+      ox: nx * Math.max(120, r.width * 0.78),
+      oy: ny * Math.max(100, r.height * 0.78),
+      bx: -nx * Math.max(130, r.width * 0.82),
+      by: -ny * Math.max(110, r.height * 0.82),
+      ax: ny * 90,
+      ay: -nx * 90,
+      duration: 0.32,
       ease: 'power2.out',
       onUpdate: apply,
     });
@@ -1341,6 +1382,13 @@ function initPrimitivesBlobs() {
   };
 
   card.addEventListener('pointermove', (e) => moveToClient(e.clientX, e.clientY), { passive: true });
+  card.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 1) moveToClient(e.touches[0].clientX, e.touches[0].clientY);
+    },
+    { passive: true },
+  );
   card.addEventListener(
     'touchmove',
     (e) => {
@@ -1379,13 +1427,7 @@ function initFooterSlider() {
   const openLinkedInFromGesture = () => {
     const win = window.open(orb.href, '_blank', 'noopener,noreferrer');
     if (!win) {
-      const a = document.createElement('a');
-      a.href = orb.href;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.append(a);
-      a.click();
-      a.remove();
+      window.location.assign(orb.href);
     }
   };
 
@@ -1395,7 +1437,7 @@ function initFooterSlider() {
     gsap.set(orbWrap, { x: currentDx });
     if (ruleFill) ruleFill.style.transform = `scaleX(${progress.toFixed(4)})`;
     if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 1.6));
-    const isReady = progress >= 0.6;
+    const isReady = progress >= 0.48;
     orb.classList.toggle('is-ready', isReady);
     if (isReady && !readyFired) {
       readyFired = true;
@@ -1429,7 +1471,7 @@ function initFooterSlider() {
     orb.classList.remove('is-dragging');
 
     const progress = maxTravel > 0 ? currentDx / maxTravel : 0;
-    if (progress >= 0.6) {
+    if (progress >= 0.48) {
       openLinkedInFromGesture();
       runtime.sfx?.playPlanet();
       setProgress(maxTravel);
