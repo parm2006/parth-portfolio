@@ -404,7 +404,7 @@ export function initMotion() {
   }
 
   function syncWheelMode() {
-    const shouldWheel = !prefersReduced && window.innerWidth >= 1024 && !!runway && scenes.length > 0;
+    const shouldWheel = !prefersReduced && !!runway && scenes.length > 0;
     if (shouldWheel !== wheelActive) {
       wheelActive = shouldWheel;
       document.body.classList.toggle('wheel-active', wheelActive);

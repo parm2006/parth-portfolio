@@ -167,7 +167,8 @@ export async function mount(el) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 160);
-  camera.position.set(0, 3.4, 11.2);
+  let baseCamZ = width >= 960 ? 11.2 : 13.8;
+  camera.position.set(0, 3.4, baseCamZ);
   camera.lookAt(0, 0, 0);
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -509,6 +510,7 @@ export async function mount(el) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    baseCamZ = w >= 960 ? 11.2 : 13.8;
     const offsetX = w >= 960 ? 2.85 : 0;
     solarSystem.position.x = offsetX;
     nebSprite.position.x = offsetX;
@@ -546,7 +548,7 @@ export async function mount(el) {
       camera.position.x += (camTargetX - camera.position.x) * 0.06;
       camera.position.y += (camTargetY - camera.position.y) * 0.06;
     }
-    camera.position.z += (11.2 - scrollP * 2.6 - camera.position.z) * 0.08;
+    camera.position.z += (baseCamZ - scrollP * 2.6 - camera.position.z) * 0.08;
     camera.lookAt(solarSystem.position.x * 0.2, 0, 0);
 
     if (!freezeOnPlanet) {
