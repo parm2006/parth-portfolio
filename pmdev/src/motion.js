@@ -1329,76 +1329,246 @@ function initGalleryParallax(lenis) {
 
 function initPrimitivesBlobs() {
   const card = document.querySelector('.primitives-card');
+  const blobsWrap = card?.querySelector('.primitives-blobs');
   const orange = card?.querySelector('.primitives-blob.is-orange');
   const blue = card?.querySelector('.primitives-blob.is-blue');
   const amber = card?.querySelector('.primitives-blob.is-amber');
-  if (!card || !orange || !blue || !amber) return;
+  if (!card || !blobsWrap || !orange || !blue || !amber) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const setX = (el, val) => el.style.setProperty('--blob-x', `${val.toFixed(1)}px`);
-  const setY = (el, val) => el.style.setProperty('--blob-y', `${val.toFixed(1)}px`);
-  const state = { ox: 0, oy: 0, bx: 0, by: 0, ax: 0, ay: 0 };
+  blobsWrap.classList.add('is-blobs-2d');
 
-  const apply = () => {
-    setX(orange, state.ox);
-    setY(orange, state.oy);
-    setX(blue, state.bx);
-    setY(blue, state.by);
-    setX(amber, state.ax);
-    setY(amber, state.ay);
+  let w = Math.max(240, card.clientWidth);
+  let h = Math.max(300, card.clientHeight);
+  const margin = 16;
+
+  const blobs = [
+    { el: orange, r: 140, x: w * 0.78, y: h * 0.22, vx: 20, vy: 14, baseSpeed: 24 },
+    { el: blue, r: 150, x: w * 0.24, y: h * 0.78, vx: -18, vy: -16, baseSpeed: 24 },
+    { el: amber, r: 110, x: w * 0.5, y: h * 0.5, vx: 15, vy: -19, baseSpeed: 22 },
+  ];
+
+  const renderBlobs = () => {
+    for (const b of blobs) {
+      b.el.style.setProperty('--blob-x', `${(b.x - b.r).toFixed(1)}px`);
+      b.el.style.setProperty('--blob-y', `${(b.y - b.r).toFixed(1)}px`);
+    }
+  };
+  renderBlobs();
+
+  const updateBounds = () => {
+    const nw = Math.max(240, card.clientWidth);
+    const nh = Math.max(300, card.clientHeight);
+    if (nw === w && nh === h) return;
+    const sx = nw / w;
+    const sy = nh / h;
+    w = nw;
+    h = nh;
+    for (const b of blobs) {
+      b.x = Math.max(margin, Math.min(w - margin, b.x * sx));
+      b.y = Math.max(margin, Math.min(h - margin, b.y * sy));
+    }
+    renderBlobs();
   };
 
-  let activeTween = null;
-  const moveToClient = (clientX, clientY) => {
-    const r = card.getBoundingClientRect();
-    const nx = Math.max(-0.5, Math.min(0.5, (clientX - r.left) / Math.max(1, r.width) - 0.5));
-    const ny = Math.max(-0.5, Math.min(0.5, (clientY - r.top) / Math.max(1, r.height) - 0.5));
-    activeTween?.kill();
-    activeTween = gsap.to(state, {
-      ox: nx * Math.max(120, r.width * 0.78),
-      oy: ny * Math.max(100, r.height * 0.78),
-      bx: -nx * Math.max(130, r.width * 0.82),
-      by: -ny * Math.max(110, r.height * 0.82),
-      ax: ny * 90,
-      ay: -nx * 90,
-      duration: 0.32,
-      ease: 'power2.out',
-      onUpdate: apply,
-    });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(updateBounds);
+    ro.observe(card);
+  }
+  window.addEventListener('resize', updateBounds);
+
+  let hasLast = false;
+  let lastPx = 0;
+  let lastPy = 0;
+  let activeIdx = -1;
+
+  const toLocal = (clientX, clientY) => {
+    const rect = card.getBoundingClientRect();
+    return {
+      px: clientX - rect.left,
+      py: clientY - rect.top,
+    };
   };
 
-  const resetBlobs = () => {
-    activeTween?.kill();
-    activeTween = gsap.to(state, {
-      ox: 0,
-      oy: 0,
-      bx: 0,
-      by: 0,
-      ax: 0,
-      ay: 0,
-      duration: 0.9,
-      ease: 'power3.out',
-      onUpdate: apply,
-    });
+  const nearestBlobIndex = (px, py) => {
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < blobs.length; i++) {
+      const d = Math.hypot(blobs[i].x - px, blobs[i].y - py);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
   };
 
-  card.addEventListener('pointermove', (e) => moveToClient(e.clientX, e.clientY), { passive: true });
+  const clampVal = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  const startDrag = (clientX, clientY) => {
+    const { px, py } = toLocal(clientX, clientY);
+    lastPx = px;
+    lastPy = py;
+    hasLast = true;
+    activeIdx = nearestBlobIndex(px, py);
+  };
+
+  const pushDrag = (clientX, clientY) => {
+    const { px, py } = toLocal(clientX, clientY);
+    if (!hasLast) {
+      lastPx = px;
+      lastPy = py;
+      hasLast = true;
+      activeIdx = nearestBlobIndex(px, py);
+      return;
+    }
+
+    const dx = clampVal(px - lastPx, -90, 90);
+    const dy = clampVal(py - lastPy, -90, 90);
+    lastPx = px;
+    lastPy = py;
+    if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return;
+
+    const nearestIdx = activeIdx >= 0 ? activeIdx : nearestBlobIndex(px, py);
+    const influenceR = Math.max(150, Math.min(w, h) * 0.55);
+
+    for (let i = 0; i < blobs.length; i++) {
+      const b = blobs[i];
+      const dist = Math.hypot(b.x - px, b.y - py);
+      const wG = Math.exp(-(dist * dist) / (2 * influenceR * influenceR));
+      const weight = i === nearestIdx ? Math.max(0.8, wG) : Math.max(0.18, wG * 0.75);
+
+      b.x = clampVal(b.x + dx * weight * 1.15, margin, w - margin);
+      b.y = clampVal(b.y + dy * weight * 1.15, margin, h - margin);
+      b.vx += dx * weight * 4.5;
+      b.vy += dy * weight * 4.5;
+      const spd = Math.hypot(b.vx, b.vy);
+      if (spd > 340) {
+        const s = 340 / spd;
+        b.vx *= s;
+        b.vy *= s;
+      }
+    }
+    renderBlobs();
+  };
+
+  const clearDrag = () => {
+    hasLast = false;
+    activeIdx = -1;
+  };
+
+  card.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.pointerType !== 'touch') startDrag(e.clientX, e.clientY);
+    },
+    { passive: true },
+  );
+  card.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'touch') pushDrag(e.clientX, e.clientY);
+    },
+    { passive: true },
+  );
+  card.addEventListener('pointerup', clearDrag, { passive: true });
+  card.addEventListener('pointerleave', clearDrag, { passive: true });
+  card.addEventListener('pointercancel', clearDrag, { passive: true });
+
   card.addEventListener(
     'touchstart',
     (e) => {
-      if (e.touches.length === 1) moveToClient(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
     },
     { passive: true },
   );
   card.addEventListener(
     'touchmove',
     (e) => {
-      if (e.touches.length === 1) moveToClient(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches.length === 1) pushDrag(e.touches[0].clientX, e.touches[0].clientY);
     },
     { passive: true },
   );
-  card.addEventListener('pointerleave', resetBlobs, { passive: true });
-  card.addEventListener('touchend', resetBlobs, { passive: true });
-  card.addEventListener('touchcancel', resetBlobs, { passive: true });
+  card.addEventListener('touchend', clearDrag, { passive: true });
+  card.addEventListener('touchcancel', clearDrag, { passive: true });
+
+  let inView = true;
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.01 },
+    );
+    obs.observe(card);
+  }
+
+  let lastTime = gsap.ticker.time;
+  gsap.ticker.add((time) => {
+    const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
+    lastTime = time;
+    if (!inView) return;
+
+    for (const b of blobs) {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+
+      if (b.x < margin) {
+        b.x = margin;
+        b.vx = Math.abs(b.vx);
+      } else if (b.x > w - margin) {
+        b.x = w - margin;
+        b.vx = -Math.abs(b.vx);
+      }
+      if (b.y < margin) {
+        b.y = margin;
+        b.vy = Math.abs(b.vy);
+      } else if (b.y > h - margin) {
+        b.y = h - margin;
+        b.vy = -Math.abs(b.vy);
+      }
+    }
+
+    // Light pairwise repulsion so blobs stay fluidly distinct
+    for (let i = 0; i < blobs.length; i++) {
+      for (let j = i + 1; j < blobs.length; j++) {
+        const a = blobs[i];
+        const b = blobs[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0.1 && dist < 110) {
+          const push = ((110 - dist) / 110) * 18 * dt;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          a.vx -= nx * push;
+          a.vy -= ny * push;
+          b.vx += nx * push;
+          b.vy += ny * push;
+        }
+      }
+    }
+
+    for (const b of blobs) {
+      const spd = Math.hypot(b.vx, b.vy);
+      if (spd > b.baseSpeed) {
+        const damped = Math.max(b.baseSpeed, spd * Math.exp(-2.8 * dt));
+        const s = damped / spd;
+        b.vx *= s;
+        b.vy *= s;
+      } else if (spd > 0.01 && spd < b.baseSpeed * 0.6) {
+        const boosted = Math.min(b.baseSpeed, spd + b.baseSpeed * 0.8 * dt);
+        const s = boosted / spd;
+        b.vx *= s;
+        b.vy *= s;
+      } else if (spd <= 0.01) {
+        b.vx = b.baseSpeed * 0.7;
+        b.vy = b.baseSpeed * 0.7;
+      }
+    }
+
+    renderBlobs();
+  });
 }
 
 function initFooterSlider() {
@@ -1425,10 +1595,23 @@ function initFooterSlider() {
   let resetLabelTimer = 0;
 
   const openLinkedInFromGesture = () => {
-    const win = window.open(orb.href, '_blank', 'noopener,noreferrer');
-    if (!win) {
-      window.location.assign(orb.href);
+    const win = window.open(orb.href, '_blank');
+    if (win) {
+      try {
+        win.opener = null;
+      } catch {
+        // Cross-origin opener assignment may throw in some browsers.
+      }
+      return;
     }
+    const a = document.createElement('a');
+    a.href = orb.href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   };
 
   const setProgress = (dx) => {

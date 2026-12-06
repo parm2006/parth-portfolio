@@ -1538,6 +1538,17 @@ body.wheel-active .scene-stage {
   overflow: hidden;
 }
 
+.primitives-blobs.is-blobs-2d .primitives-blob {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+}
+
+.primitives-blobs.is-blobs-2d .primitives-blob::after {
+  animation: none;
+}
+
 .primitives-blob {
   position: absolute;
   border-radius: 50%;
@@ -2363,35 +2374,13 @@ body.wheel-active .scene-stage {
   body.wheel-active .featured-scenes .scene:not(.is-wheel-active)::before {
     content: "";
     position: absolute;
-    inset: 18px 14px 20px;
-    border-radius: 12px;
+    inset: 16px 14px 18px;
+    border-radius: 14px;
     pointer-events: none;
     z-index: 1;
     background-repeat: no-repeat;
-    background-image:
-      linear-gradient(rgba(245, 242, 235, 0.14), rgba(245, 242, 235, 0.14)),
-      linear-gradient(rgba(245, 242, 235, 0.18), rgba(245, 242, 235, 0.18)),
-      linear-gradient(rgba(245, 242, 235, 0.12), rgba(245, 242, 235, 0.12)),
-      linear-gradient(rgba(245, 242, 235, 0.1), rgba(245, 242, 235, 0.1)),
-      linear-gradient(rgba(245, 242, 235, 0.16), rgba(245, 242, 235, 0.16)),
-      linear-gradient(rgba(245, 242, 235, 0.12), rgba(245, 242, 235, 0.12)),
-      linear-gradient(180deg, rgba(245, 242, 235, 0.1) 0%, rgba(245, 242, 235, 0.04) 100%);
-    background-size:
-      48% 11px,
-      62% 24px,
-      92% 13px,
-      78% 13px,
-      96px 34px,
-      110px 34px,
-      100% 60%;
-    background-position:
-      0 2px,
-      0 24px,
-      0 62px,
-      0 82px,
-      0 112px,
-      106px 112px,
-      0 164px;
+    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 440' preserveAspectRatio='xMidYMin slice' fill='none'%3E%3Ccircle cx='12' cy='14' r='4' fill='rgba(245,242,235,0.28)'/%3E%3Crect x='22' y='8' width='112' height='12' rx='6' fill='rgba(245,242,235,0.16)'/%3E%3Crect x='272' y='8' width='40' height='12' rx='6' fill='rgba(245,242,235,0.1)'/%3E%3Crect x='8' y='32' width='196' height='22' rx='8' fill='rgba(245,242,235,0.22)'/%3E%3Cline x1='8' y1='64' x2='312' y2='64' stroke='rgba(245,242,235,0.12)' stroke-width='1'/%3E%3Cpath d='M8 80 Q28 76 48 80 T88 80 T128 80 T168 80 T208 80 T248 80 T292 80' stroke='rgba(245,242,235,0.24)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M8 94 Q28 98 48 94 T88 94 T128 94 T168 94 T208 94 T256 94' stroke='rgba(245,242,235,0.19)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M8 108 Q26 104 44 108 T80 108 T116 108 T152 108 T194 108' stroke='rgba(245,242,235,0.16)' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='8' y='122' width='92' height='22' rx='11' fill='rgba(245,242,235,0.18)'/%3E%3Crect x='108' y='122' width='104' height='22' rx='11' stroke='rgba(245,242,235,0.22)' stroke-width='1.5'/%3E%3Crect x='8' y='154' width='304' height='272' rx='14' fill='rgba(245,242,235,0.06)' stroke='rgba(245,242,235,0.18)' stroke-width='1.2'/%3E%3Crect x='8' y='154' width='304' height='28' rx='14' fill='rgba(245,242,235,0.05)'/%3E%3Ccircle cx='24' cy='168' r='3.2' fill='rgba(245,242,235,0.26)'/%3E%3Ccircle cx='35' cy='168' r='3.2' fill='rgba(245,242,235,0.18)'/%3E%3Ccircle cx='46' cy='168' r='3.2' fill='rgba(245,242,235,0.18)'/%3E%3Crect x='232' y='162' width='66' height='12' rx='6' fill='rgba(245,242,235,0.13)'/%3E%3Cline x1='22' y1='212' x2='298' y2='212' stroke='rgba(245,242,235,0.08)' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cline x1='22' y1='244' x2='298' y2='244' stroke='rgba(245,242,235,0.08)' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cline x1='22' y1='276' x2='298' y2='276' stroke='rgba(245,242,235,0.08)' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cpath d='M24 274 C66 232 94 218 134 246 C172 272 204 202 246 218 C268 226 282 210 296 198' stroke='rgba(245,242,235,0.28)' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='98' cy='230' r='4.5' fill='rgba(245,242,235,0.34)'/%3E%3Ccircle cx='186' cy='232' r='4.5' fill='rgba(245,242,235,0.34)'/%3E%3Ccircle cx='252' cy='218' r='4.5' fill='rgba(245,242,235,0.34)'/%3E%3Crect x='22' y='300' width='132' height='74' rx='10' fill='rgba(245,242,235,0.05)' stroke='rgba(245,242,235,0.14)' stroke-width='1'/%3E%3Crect x='34' y='314' width='64' height='8' rx='4' fill='rgba(245,242,235,0.18)'/%3E%3Cpath d='M34 336 Q52 332 70 336 T106 336 T136 336' stroke='rgba(245,242,235,0.2)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M34 352 Q52 356 70 352 T116 352' stroke='rgba(245,242,235,0.16)' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='166' y='300' width='132' height='74' rx='10' fill='rgba(245,242,235,0.05)' stroke='rgba(245,242,235,0.14)' stroke-width='1'/%3E%3Crect x='178' y='314' width='58' height='8' rx='4' fill='rgba(245,242,235,0.18)'/%3E%3Cpath d='M178 336 Q196 332 214 336 T250 336 T282 336' stroke='rgba(245,242,235,0.2)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M178 352 Q196 356 214 352 T262 352' stroke='rgba(245,242,235,0.16)' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='22' y='390' width='64' height='18' rx='9' fill='rgba(245,242,235,0.13)'/%3E%3Crect x='94' y='390' width='76' height='18' rx='9' fill='rgba(245,242,235,0.13)'/%3E%3Crect x='178' y='390' width='68' height='18' rx='9' fill='rgba(245,242,235,0.13)'/%3E%3C/svg%3E");
   }
 
   body.wheel-active .featured-scenes .scene:not(.is-wheel-active)::after {
@@ -2400,9 +2389,9 @@ body.wheel-active .scene-stage {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(110deg, transparent 22%, rgba(245, 242, 235, 0.12) 45%, transparent 68%);
+    background: linear-gradient(110deg, transparent 22%, rgba(245, 242, 235, 0.08) 45%, transparent 68%);
     background-size: 220% 100%;
-    animation: skeleton-shimmer 1.6s linear infinite;
+    animation: skeleton-shimmer 2.1s linear infinite;
     pointer-events: none;
     z-index: 3;
   }

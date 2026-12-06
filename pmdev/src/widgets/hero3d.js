@@ -4,7 +4,7 @@ import { runtime, exposeForWebdriver } from '../runtime.js';
 const PLANET_SPEC = [
   { id: 'clashofclanker', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
   { id: 'scholarly-search-engine', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
-  { id: 'pilot', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
+  { id: 'conduit', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
   { id: 'terraria-pixel-converter', planet: 'Mars', radius: 0.11, orbit: 2.20, kind: 'mars', color: '#E26346', speed: 0.0026 },
   { id: 'simpleenglishrag', planet: 'Jupiter', radius: 0.29, orbit: 2.78, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
   { id: 'neuralnetworksrust', planet: 'Saturn', radius: 0.25, orbit: 3.45, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
@@ -15,11 +15,90 @@ const PLANET_SPEC = [
 
 function makePlanetTexture(THREE, kind) {
   const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 64;
+  const isSun = kind === 'sun';
+  const w = isSun ? 256 : 128;
+  const h = isSun ? 128 : 64;
+  c.width = w;
+  c.height = h;
   const ctx = c.getContext('2d');
 
   switch (kind) {
+    case 'sun': {
+      // Polar-to-equatorial photosphere gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#D9540E');
+      bg.addColorStop(0.22, '#F48B1F');
+      bg.addColorStop(0.5, '#FFBC38');
+      bg.addColorStop(0.78, '#F48B1F');
+      bg.addColorStop(1, '#D9540E');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      let seed = 1337;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const drawWrappedEllipse = (cx, cy, rx, ry, rot, color) => {
+        ctx.fillStyle = color;
+        for (const ox of [-w, 0, w]) {
+          ctx.beginPath();
+          ctx.ellipse(cx + ox, cy, rx, ry, rot, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      // Convective plasma cells
+      for (let i = 0; i < 55; i++) {
+        const cx = rand() * w;
+        const cy = 8 + rand() * (h - 16);
+        const rx = 8 + rand() * 14;
+        const ry = 4 + rand() * 8;
+        const rot = rand() * Math.PI;
+        const col = i % 2 === 0 ? 'rgba(206, 62, 12, 0.34)' : 'rgba(232, 92, 18, 0.38)';
+        drawWrappedEllipse(cx, cy, rx, ry, rot, col);
+      }
+
+      // Bright photosphere granules
+      for (let i = 0; i < 65; i++) {
+        const cx = rand() * w;
+        const cy = 6 + rand() * (h - 12);
+        const rx = 3.5 + rand() * 7;
+        const ry = 2.5 + rand() * 5;
+        const rot = rand() * Math.PI;
+        const col = i % 3 === 0 ? 'rgba(255, 246, 186, 0.58)' : 'rgba(255, 226, 108, 0.55)';
+        drawWrappedEllipse(cx, cy, rx, ry, rot, col);
+      }
+
+      // Flowing magnetic plasma filaments across the sphere
+      for (let i = 0; i < 6; i++) {
+        const y0 = 18 + ((i * 17) % (h - 36));
+        const amp = (i % 2 === 0 ? 1 : -1) * (8 + (i % 3) * 4);
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 245, 196, 0.42)' : 'rgba(210, 58, 12, 0.36)';
+        ctx.lineWidth = 2.2 + (i % 2) * 0.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, y0);
+        ctx.quadraticCurveTo(w * 0.25, y0 + amp, w * 0.5, y0);
+        ctx.quadraticCurveTo(w * 0.75, y0 - amp, w, y0);
+        ctx.stroke();
+      }
+
+      // Subtle active-region sunspot clusters with bright faculae halos, penumbra & umbra
+      [
+        [52, 44, 4.2],
+        [136, 78, 4.8],
+        [204, 48, 3.8],
+        [232, 82, 4.0],
+      ].forEach(([sx, sy, sr], idx) => {
+        drawWrappedEllipse(sx, sy, sr * 2.2, sr * 1.5, 0.2, 'rgba(255, 248, 200, 0.52)');
+        drawWrappedEllipse(sx, sy, sr * 1.25, sr * 0.85, -0.15, 'rgba(184, 54, 10, 0.72)');
+        drawWrappedEllipse(sx, sy, sr * 0.58, sr * 0.42, 0.1, 'rgba(104, 24, 5, 0.78)');
+        drawWrappedEllipse(sx + sr * 1.25, sy + (idx % 2 === 0 ? 2.5 : -2.5), sr * 0.34, sr * 0.26, 0, 'rgba(128, 32, 6, 0.7)');
+      });
+      break;
+    }
     case 'earth': {
       ctx.fillStyle = '#1E5BB8';
       ctx.fillRect(0, 0, 128, 64);
@@ -266,16 +345,24 @@ export async function mount(el) {
   rimLight.position.set(-5, 4, -5);
   scene.add(ambient, sunLight, rimLight);
 
-  // Central Sun = Conduit
-  const conduitProj = projectMap.get('conduit') || { id: 'conduit', name: 'Conduit', category: 'Systems', domId: 'project-conduit', featuredId: 'scene-conduit' };
+  // Central Sun = Pilot
+  const pilotProj = projectMap.get('pilot') || {
+    id: 'pilot',
+    name: 'Pilot',
+    category: 'AI & Accessibility',
+    domId: 'project-pilot',
+    featuredId: 'scene-pilot',
+  };
   const sunGeo = new THREE.SphereGeometry(0.58, 32, 32);
-  const sunMat = new THREE.MeshBasicMaterial({ color: 0xffc857 });
+  const sunTex = makePlanetTexture(THREE, 'sun');
+  sunTex.wrapS = THREE.RepeatWrapping;
+  const sunMat = new THREE.MeshBasicMaterial({ map: sunTex });
   const sunMesh = new THREE.Mesh(sunGeo, sunMat);
   sunMesh.userData = {
     isSun: true,
-    proj: conduitProj,
-    tooltipHtml: `<strong style="color:#FFC857">Conduit</strong> · Systems`,
-    target: 'scene-conduit',
+    proj: pilotProj,
+    tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(pilotProj.name)}</strong> · ${escapeHtml(pilotProj.category)}`,
+    target: pilotProj.featuredId || 'scene-pilot',
   };
   solarSystem.add(sunMesh);
 
@@ -284,9 +371,11 @@ export async function mount(el) {
   glowCanvas.height = 128;
   const gctx = glowCanvas.getContext('2d');
   const grad = gctx.createRadialGradient(64, 64, 6, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(255, 232, 160, 0.95)');
-  grad.addColorStop(0.35, 'rgba(255, 136, 62, 0.45)');
-  grad.addColorStop(1, 'rgba(255, 90, 54, 0)');
+  grad.addColorStop(0, 'rgba(255, 200, 88, 0.14)');
+  grad.addColorStop(0.26, 'rgba(255, 184, 72, 0.22)');
+  grad.addColorStop(0.38, 'rgba(255, 148, 50, 0.54)');
+  grad.addColorStop(0.62, 'rgba(255, 86, 36, 0.22)');
+  grad.addColorStop(1, 'rgba(255, 70, 28, 0)');
   gctx.fillStyle = grad;
   gctx.fillRect(0, 0, 128, 128);
   const glowTex = new THREE.CanvasTexture(glowCanvas);
@@ -579,6 +668,7 @@ export async function mount(el) {
     starMat.opacity = 0.72 + Math.sin(clock * 1.4) * 0.15;
 
     if (!freezeOnPlanet) {
+      sunMesh.rotation.y += 0.0022;
       planetOrbits.forEach((planet) => {
         const d = planet.userData;
         d.angle += d.speed;
@@ -618,6 +708,7 @@ export async function mount(el) {
 
   runtime.hero3dDebug = {
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
+    hasSunTexture: () => !!sunMat.map,
     getHovered: () =>
       hoveredMesh ? { isSun: !!hoveredMesh.userData.isSun, name: hoveredMesh.userData.proj?.name || '' } : null,
     projectBody: (which) => {
