@@ -1487,11 +1487,20 @@ function initFooterSlider() {
   let maxTravel = 180;
   let currentDx = 0;
   let readyFired = false;
-  let keyboardOpen = false;
+  let suppressClick = false;
+  let suppressTimer = 0;
   let resetLabelTimer = 0;
 
+  // Slide release: try a new tab (works on Android Chrome / desktop). iOS Safari blocks new tabs
+  // after a drag gesture (window.open returns null), so fall back to opening LinkedIn in this tab.
+  // A plain tap on the orb is a real click, so it opens a new tab natively on every browser.
   const openLinkedInFromGesture = () => {
-    const win = window.open(orb.href, '_blank');
+    let win = null;
+    try {
+      win = window.open(orb.href, '_blank');
+    } catch {
+      win = null;
+    }
     if (win) {
       try {
         win.opener = null;
@@ -1500,14 +1509,15 @@ function initFooterSlider() {
       }
       return;
     }
-    const a = document.createElement('a');
-    a.href = orb.href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    window.location.assign(orb.href);
+  };
+
+  const armClickSuppression = () => {
+    suppressClick = true;
+    clearTimeout(suppressTimer);
+    suppressTimer = window.setTimeout(() => {
+      suppressClick = false;
+    }, 450);
   };
 
   const setProgress = (dx) => {
@@ -1561,21 +1571,15 @@ function initFooterSlider() {
         resetSlider(false);
       }, 900);
     } else if (currentDx < 10) {
+      // Treated as a tap: let the native <a target="_blank"> click open a new tab.
       currentDx = 0;
-      if (prefersReduced) {
-        resetSlider(true);
-      } else {
-        gsap.to(orbWrap, {
-          x: 26,
-          duration: 0.16,
-          ease: 'power2.out',
-          onComplete: () => resetSlider(false),
-        });
-      }
+      resetSlider(true);
+      return;
     } else {
       currentDx = 0;
       resetSlider(false);
     }
+    armClickSuppression();
   };
 
   orb.addEventListener('dragstart', (e) => {
@@ -1583,15 +1587,10 @@ function initFooterSlider() {
   });
   orb.addEventListener('click', (e) => {
     if (!isMobileSlider()) return;
-    if (keyboardOpen) {
-      keyboardOpen = false;
-      return;
-    }
-    e.preventDefault();
-  });
-  orb.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      keyboardOpen = true;
+    // Only block the click synthesized right after a slide; taps and keyboard open normally.
+    if (suppressClick) {
+      e.preventDefault();
+      suppressClick = false;
     }
   });
 
