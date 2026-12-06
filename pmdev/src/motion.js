@@ -36,6 +36,7 @@ export function initMotion() {
   const featuredSection = document.getElementById('featured');
   const wheelCounterEl = document.getElementById('wheel-counter');
   const wheelProgressFill = document.getElementById('wheel-progress-fill');
+  const wheelNav = document.querySelector('.featured-wheel-nav');
   const scenes = [...document.querySelectorAll('.featured-scenes .scene')];
   const pills = [...document.querySelectorAll('.wheel-pill[data-wheel-idx]')];
 
@@ -75,6 +76,9 @@ export function initMotion() {
   };
 
   let wheelActive = false;
+  let isMobileWheel = window.innerWidth <= 1023;
+  let mobileIdx = 0;
+  let lastScrolledPillIdx = -1;
   let targetP = 0;
   let smoothP = 0;
   let currentActiveIdx = 0;
@@ -131,15 +135,20 @@ export function initMotion() {
           : 850;
     runtime.sfx?.setSectionFilter(cutoffHz);
 
-    if (wheelActive && sceneColors.length && sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel) {
-      const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
-      const base = Math.min(sceneColors.length - 1, Math.floor(clampedP));
-      const next = Math.min(sceneColors.length - 1, Math.ceil(clampedP));
-      const eased = smoothstep(clampedP - base);
-      const bgRgb = lerpRgb(sceneColors[base].bg, sceneColors[next].bg, eased);
-      const accentRgb = lerpRgb(sceneColors[base].accent, sceneColors[next].accent, eased);
-      applyInterpolatedTheme(bgRgb, accentRgb, 0);
-      return;
+    if (wheelActive && sceneColors.length) {
+      const inFeaturedBand = isMobileWheel
+        ? sy >= metrics.runwayTop - 4 && sy <= metrics.runwayTop + metrics.runwayHeight * 0.25
+        : sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel;
+      if (inFeaturedBand) {
+        const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
+        const base = Math.min(sceneColors.length - 1, Math.floor(clampedP));
+        const next = Math.min(sceneColors.length - 1, Math.ceil(clampedP));
+        const eased = smoothstep(clampedP - base);
+        const bgRgb = lerpRgb(sceneColors[base].bg, sceneColors[next].bg, eased);
+        const accentRgb = lerpRgb(sceneColors[base].accent, sceneColors[next].accent, eased);
+        applyInterpolatedTheme(bgRgb, accentRgb, 0);
+        return;
+      }
     }
 
     if (!bgStops.length) return;
@@ -224,7 +233,11 @@ export function initMotion() {
     ];
 
     let startLightY = metrics.runwayTop + metrics.runwayTravel;
-    if (wheelActive && runway && sceneColors.length) {
+    if (wheelActive && isMobileWheel && runway && sceneColors.length) {
+      const activeColor = sceneColors[mobileIdx] || sceneColors[0];
+      stops.push({ y: metrics.runwayTop, bg: activeColor.bg, accent: activeColor.accent, light: 0 });
+      startLightY = metrics.runwayTop + metrics.runwayHeight * 0.25;
+    } else if (wheelActive && runway && sceneColors.length) {
       stops.push({ y: metrics.runwayTop, bg: sceneColors[0].bg, accent: sceneColors[0].accent, light: 0 });
       stops.push({
         y: metrics.runwayTop + metrics.runwayTravel,
@@ -322,6 +335,14 @@ export function initMotion() {
 
     currentActiveIdx = Math.max(0, Math.min(scenes.length - 1, Math.round(clampedP)));
     pills.forEach((pill, i) => pill.classList.toggle('is-active', i === currentActiveIdx));
+    if (isMobileWheel && wheelNav && currentActiveIdx !== lastScrolledPillIdx) {
+      lastScrolledPillIdx = currentActiveIdx;
+      const activePill = pills[currentActiveIdx];
+      if (activePill) {
+        const left = Math.max(0, activePill.offsetLeft - (wheelNav.clientWidth - activePill.offsetWidth) / 2);
+        wheelNav.scrollTo({ left, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    }
 
     if (wheelCounterEl) {
       wheelCounterEl.textContent = `${String(currentActiveIdx + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
@@ -360,7 +381,7 @@ export function initMotion() {
     }
 
     // 4. Update momentum target for silky Featured scrubbing & continuous page backdrop morph
-    if (wheelActive) {
+    if (wheelActive && !isMobileWheel) {
       targetP = getTargetP(sy);
     }
     updateBackdropForScroll(sy, smoothP);
@@ -403,7 +424,31 @@ export function initMotion() {
     return Math.round(metrics.runwayTop + (clamped / Math.max(1, scenes.length - 1)) * metrics.runwayTravel);
   }
 
+  function goToMobileCard(nextIdx, { align = true, immediate = false } = {}) {
+    if (!scenes.length) return;
+    const clamped = Math.max(0, Math.min(scenes.length - 1, nextIdx));
+    const changed = clamped !== mobileIdx;
+    mobileIdx = clamped;
+    targetP = mobileIdx;
+    if (changed) {
+      scenes[mobileIdx].scrollTop = 0;
+      refreshMetrics();
+    }
+    if (immediate) {
+      smoothP = targetP;
+      renderWheelAt(smoothP, window.scrollY);
+    }
+    if (align && runway && Math.abs(window.scrollY - metrics.runwayTop) > 10) {
+      if (lenis) {
+        lenis.scrollTo(metrics.runwayTop, { duration: 0.32 });
+      } else {
+        window.scrollTo({ top: metrics.runwayTop, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    }
+  }
+
   function syncWheelMode() {
+    isMobileWheel = window.innerWidth <= 1023;
     const shouldWheel = !prefersReduced && !!runway && scenes.length > 0;
     if (shouldWheel !== wheelActive) {
       wheelActive = shouldWheel;
@@ -412,9 +457,16 @@ export function initMotion() {
         clearWheelSceneStyles();
       }
     }
+    if (!isMobileWheel) lastScrolledPillIdx = -1;
     refreshMetrics();
-    targetP = getTargetP(window.scrollY);
-    smoothP = targetP;
+    if (isMobileWheel) {
+      mobileIdx = Math.max(0, Math.min(scenes.length - 1, mobileIdx));
+      targetP = mobileIdx;
+      smoothP = mobileIdx;
+    } else {
+      targetP = getTargetP(window.scrollY);
+      smoothP = targetP;
+    }
     runScrollTick();
     if (wheelActive) renderWheelAt(smoothP, window.scrollY);
   }
@@ -422,7 +474,12 @@ export function initMotion() {
   runtime.getFeaturedScrollTop = (sceneId) => {
     if (!wheelActive) return null;
     const idx = scenes.findIndex((s) => s.id === sceneId);
-    return idx >= 0 ? getWheelStopY(idx) : null;
+    if (idx < 0) return null;
+    if (isMobileWheel) {
+      goToMobileCard(idx, { align: false, immediate: true });
+      return Math.round(metrics.runwayTop);
+    }
+    return getWheelStopY(idx);
   };
   exposeForWebdriver('__getFeaturedScrollTop', runtime.getFeaturedScrollTop);
 
@@ -434,6 +491,10 @@ export function initMotion() {
     pill.addEventListener('click', () => {
       runtime.sfx?.playTick();
       const idx = Number(pill.dataset.wheelIdx || 0);
+      if (isMobileWheel) {
+        goToMobileCard(idx, { align: true });
+        return;
+      }
       const y = getWheelStopY(idx);
       if (lenis) {
         lenis.scrollTo(y, { duration: 0.9 });
@@ -443,7 +504,7 @@ export function initMotion() {
     });
   });
 
-  // Mouse click-and-drag scrolling on .featured-pin
+  // Mouse click-and-drag scrolling on .featured-pin (desktop only)
   if (pin && !prefersReduced) {
     let pinMoved = false;
     let startY = 0;
@@ -453,7 +514,7 @@ export function initMotion() {
       'a, button, input, textarea, select, label, canvas, svg, .pilot-arena, .wds-map, .conduit-monitors, .ser-form, .nn-controls';
 
     pin.addEventListener('pointerdown', (e) => {
-      if (!wheelActive || e.button !== 0) return;
+      if (!wheelActive || isMobileWheel || e.pointerType === 'touch' || e.button !== 0) return;
       if (e.target instanceof Element && e.target.closest(INTERACTIVE_SEL)) return;
       isPinDragging = true;
       pinMoved = false;
@@ -516,6 +577,129 @@ export function initMotion() {
     };
     window.addEventListener('pointerup', endPinDrag);
     window.addEventListener('pointercancel', endPinDrag);
+
+    // Mobile/narrow discrete card swipe + scroll-to-bottom-first controller
+    let tLock = 'idle'; // 'idle' | 'undecided' | 'horizontal' | 'inner-scroll' | 'card-next' | 'card-prev' | 'page-exit'
+    let tStartX = 0;
+    let tStartY = 0;
+    let tDy = 0;
+    let tStartedAtTop = true;
+    let tStartedAtBottom = true;
+
+    pin.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
+        if (e.target instanceof Element && e.target.closest('.featured-wheel-nav, .conduit-monitors, input, textarea, select')) {
+          tLock = 'idle';
+          return;
+        }
+        const t = e.touches[0];
+        const activeScene = scenes[mobileIdx];
+        const canScroll = activeScene && activeScene.scrollHeight > activeScene.clientHeight + 4;
+        tStartedAtTop = !canScroll || activeScene.scrollTop <= 4;
+        tStartedAtBottom = !canScroll || activeScene.scrollTop + activeScene.clientHeight >= activeScene.scrollHeight - 6;
+        tStartX = t.clientX;
+        tStartY = t.clientY;
+        tDy = 0;
+        tLock = 'undecided';
+      },
+      { passive: true },
+    );
+
+    pin.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
+        if (tLock === 'idle' || tLock === 'horizontal' || tLock === 'inner-scroll' || tLock === 'page-exit') return;
+        const t = e.touches[0];
+        const dx = t.clientX - tStartX;
+        const dy = t.clientY - tStartY;
+
+        if (tLock === 'undecided' && Math.hypot(dx, dy) > 8) {
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            tLock = 'horizontal';
+            return;
+          }
+          if (dy < 0) {
+            if (!tStartedAtBottom) {
+              tLock = 'inner-scroll';
+              return;
+            }
+            if (mobileIdx < scenes.length - 1) {
+              tLock = 'card-next';
+            } else {
+              tLock = 'page-exit';
+              return;
+            }
+          } else {
+            if (!tStartedAtTop) {
+              tLock = 'inner-scroll';
+              return;
+            }
+            if (mobileIdx > 0) {
+              tLock = 'card-prev';
+            } else {
+              tLock = 'page-exit';
+              return;
+            }
+          }
+        }
+
+        if (tLock === 'card-next' || tLock === 'card-prev') {
+          e.preventDefault();
+          tDy = dy;
+        }
+      },
+      { passive: false },
+    );
+
+    const endMobileTouch = () => {
+      if (tLock === 'card-next' && -tDy >= 36) {
+        runtime.sfx?.playTick();
+        goToMobileCard(mobileIdx + 1, { align: true });
+      } else if (tLock === 'card-prev' && tDy >= 36) {
+        runtime.sfx?.playTick();
+        goToMobileCard(mobileIdx - 1, { align: true });
+      }
+      tLock = 'idle';
+      tDy = 0;
+    };
+
+    pin.addEventListener('touchend', endMobileTouch, { passive: true });
+    pin.addEventListener('touchcancel', endMobileTouch, { passive: true });
+
+    let lastMobileWheelAt = 0;
+    pin.addEventListener(
+      'wheel',
+      (e) => {
+        if (!wheelActive || !isMobileWheel) return;
+        if (e.target instanceof Element && e.target.closest('.featured-wheel-nav')) return;
+        const activeScene = scenes[mobileIdx];
+        if (!activeScene) return;
+        const canScroll = activeScene.scrollHeight > activeScene.clientHeight + 4;
+        const atTop = !canScroll || activeScene.scrollTop <= 4;
+        const atBottom = !canScroll || activeScene.scrollTop + activeScene.clientHeight >= activeScene.scrollHeight - 6;
+        const now = performance.now();
+
+        if (e.deltaY > 12 && atBottom && mobileIdx < scenes.length - 1) {
+          e.preventDefault();
+          if (now - lastMobileWheelAt > 460) {
+            lastMobileWheelAt = now;
+            runtime.sfx?.playTick();
+            goToMobileCard(mobileIdx + 1, { align: true });
+          }
+        } else if (e.deltaY < -12 && atTop && mobileIdx > 0) {
+          e.preventDefault();
+          if (now - lastMobileWheelAt > 460) {
+            lastMobileWheelAt = now;
+            runtime.sfx?.playTick();
+            goToMobileCard(mobileIdx - 1, { align: true });
+          }
+        }
+      },
+      { passive: false },
+    );
   }
 
   // Custom scrollbar drag & track click
