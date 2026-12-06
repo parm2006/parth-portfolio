@@ -11,6 +11,7 @@ const SER_COMMAND_DOCS = [
   { cmd: 'ser <question> [--hybrid] [--rerank]', desc: 'Ask/search using SER retrieval over project index', web: true },
   { cmd: 'ser ask <question> | /ask', desc: 'Project index retrieval (local Ollama RAG on desktop)', web: true },
   { cmd: 'ser search <query> | /search', desc: 'Keyword BM25 search over indexed items', web: true },
+  { cmd: 'ser projects | /projects', desc: 'List all indexed projects with short descriptions', web: true },
   { cmd: 'ser stats | /stats', desc: 'Show indexed document & BM25 vocabulary metrics', web: true },
   { cmd: 'ser help | --help | -h | /help', desc: 'Show this SER command table', web: true },
   { cmd: '/exit, /quit', desc: 'Exit REPL (stays open in web terminal)', web: true },
@@ -80,6 +81,7 @@ export function mount(el) {
     'contact',
     'clear',
     'ser help',
+    'ser projects',
     'ser search',
     'ser ask',
     'ser stats',
@@ -212,6 +214,21 @@ export function mount(el) {
       return;
     }
 
+    if (firstNorm === 'projects') {
+      const blocks = projects.map((p, idx) => {
+        const target = p.featuredId || p.domId;
+        const summaryLine = p.short || formatConciseSummary(p.summary);
+        const num = String(idx + 1).padStart(2, '0');
+        return `<span class="term-entry-note">${num}.</span> <a href="#${escapeHtml(target)}">${escapeHtml(p.name)}</a> <span class="term-entry-note">· ${escapeHtml(p.category)}</span>\n${escapeHtml(summaryLine)}`;
+      });
+      appendLine(
+        `<span class="term-entry-note">SER project index (${projects.length} projects):</span>\n${blocks.join('\n')}`,
+        'term-entry-out',
+        true,
+      );
+      return;
+    }
+
     if (firstNorm === 'stats') {
       const featCount = projects.filter((p) => p.featuredId).length;
       const otherCount = projects.length - featCount;
@@ -284,6 +301,7 @@ export function mount(el) {
           [
             'Commands:',
             '  ls              list projects',
+            '  ser projects    list all projects with descriptions',
             '  open <name>     scroll to a project (e.g. open conduit)',
             '  ser <query>     search Parth\'s projects with SER',
             '  ser help        list all SER CLI commands (web & desktop)',
@@ -372,6 +390,7 @@ export function mount(el) {
         break;
 
       case '/help':
+      case '/projects':
       case '/stats':
       case '/ask':
       case '/search':

@@ -100,7 +100,7 @@
         <div class="hero-copy-col">
           <p class="hero-kicker">UCSB CS + Applied Math · ArchLab Researcher</p>
           <h1 class="hero-title" id="hero-title" data-split>
-            Parth Mohnot building <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
+            Parth Mohnot building <span class="accent-coral">AI systems</span> and practical tools for problems I run into.
           </h1>
           <div class="hero-actions">
             <a class="btn btn-primary btn-magnetic btn-liquid" href="#featured">
@@ -159,6 +159,7 @@
             <button type="button" class="terminal-chip" data-cmd="ser help">ser help</button>
             <button type="button" class="terminal-chip" data-cmd="help">help</button>
             <button type="button" class="terminal-chip" data-cmd="ls">ls</button>
+            <button type="button" class="terminal-chip" data-cmd="ser projects">ser projects</button>
             <button type="button" class="terminal-chip" data-cmd="open conduit">open conduit</button>
             <button type="button" class="terminal-chip" data-cmd="ser rust autograd">ser rust autograd</button>
             <button type="button" class="terminal-chip" data-cmd="now">now</button>
@@ -211,10 +212,10 @@
               <span class="scene-num">01 / ACCESSIBILITY · VISION · VOICE</span>
               <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
               <p class="scene-summary">
-                Hands-free Windows desktop control via webcam eye-gaze tracking, blink gestures, and local voice commands.
+                Control a Windows PC hands-free with webcam eye-gaze tracking, blink gestures, and local voice commands.
               </p>
               <p class="scene-tech">
-                Pairs head/eye tracking, intentional left-eye click and sustained right-eye drag, Whisper dictation, palm mute, E-stop hotkeys, and a one-click Windows installer.
+                Combines head and eye tracking, left-eye wink clicks, right-eye hold to drag, local Whisper dictation, palm mute, and E-stop hotkeys, packaged as a Windows installer.
               </p>
               <div class="scene-chips">
                 <span class="chip">Head &amp; Gaze Tracking</span>
@@ -245,7 +246,7 @@
                 Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs.
               </p>
               <p class="scene-tech">
-                Hardware scan-code injection + 1:1 cursor projection, DXGI capture → H.264 encode → AES-encrypted UDP stream → GPU decode &amp; frame render, Chrome tab handoff, and TLS pairing.
+                Uses hardware scan-code input and 1:1 cursor mapping, a DXGI → H.264 → AES-encrypted UDP → GPU decode video pipeline, Chrome tab handoff, and TLS pairing.
               </p>
               <div class="scene-chips">
                 <span class="chip">DXGI + H.264</span>
@@ -273,10 +274,10 @@
               <span class="scene-num">03 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
               <h3 class="scene-title" id="scene-ser-title">SimpleEnglishRag</h3>
               <p class="scene-summary">
-                Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks with automatic English Wikipedia fallback.
+                Local-first RAG tool and CLI/MCP server over 476k+ Simple English Wikipedia chunks, with fallback to regular English Wikipedia.
               </p>
               <p class="scene-tech">
-                FastEmbed ONNX dense + BM25 sparse retrieval fused via RRF and cross-encoder reranking, INT8 Qdrant storage, multi-format ingestion, and citation guardrails. Try it above: type <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
+                Runs FastEmbed ONNX dense search + BM25 sparse search merged with RRF and a cross-encoder reranker, stores vectors as INT8 in Qdrant, and skips answers when confidence is too low. Try <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
               </p>
               <div class="scene-chips">
                 <span class="chip">FastEmbed ONNX</span>
@@ -303,10 +304,10 @@
               <span class="scene-num">04 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
               <h3 class="scene-title" id="scene-terraria-title">Terraria Pixel Art Converter</h3>
               <p class="scene-summary">
-                Turns pixel art into a Terraria block and wall preview plus an in-game material list.
+                Turns pixel art into a Terraria block and wall preview with a material list you can farm in-game.
               </p>
               <p class="scene-tech">
-                Reconstructs the source pixel grid, cleans cell colors with consensus logic, and matches blocks and walls by CIE Lab perceptual color distance.
+                Rebuilds the source pixel grid, cleans noisy cells by consensus, and matches Terraria blocks and walls using CIE Lab color distance.
               </p>
               <div class="scene-chips">
                 <span class="chip">CIE Lab ΔE</span>
@@ -334,10 +335,10 @@
               <span class="scene-num">05 / DEEP LEARNING · RUST · AUTOGRAD</span>
               <h3 class="scene-title" id="scene-nnrust-title">NeuralNetworksRust</h3>
               <p class="scene-summary">
-                Pure-Rust deep-learning framework built from scratch using only the standard library.
+                Deep-learning framework written from scratch in Rust using only the standard library.
               </p>
               <p class="scene-tech">
-                Dynamic reverse-mode autograd, strided broadcasting tensors, Linear/Conv2d/MaxPool2d/ReLU/Softmax, SGD/Adam/AdamW, <code>.bin</code> checkpoints, and PyTorch gradient checks.
+                Includes reverse-mode autograd, strided broadcasting tensors, Linear/Conv2d/MaxPool2d/ReLU/Softmax layers, SGD/Adam/AdamW, <code>.bin</code> checkpoints, and gradient checks against PyTorch.
               </p>
               <div class="scene-chips">
                 <span class="chip">Rust std-only</span>
@@ -364,10 +365,10 @@
               <span class="scene-num">06 / LOCAL LLM · C++23 / MFC · C# / .NET 10</span>
               <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
               <p class="scene-summary">
-                Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion.
+                WinDirStat fork that pairs native disk scans with a local Ollama helper to explain what's taking up space.
               </p>
               <p class="scene-tech">
-                Bridges C++23/MFC scan metadata over versioned JSON to an isolated C#/.NET 10 WPF assistant, keeping nondeterministic model text separate from deterministic safety rules.
+                Sends C++23/MFC scan data as versioned JSON to a separate C#/.NET 10 WPF app so model guesses never touch the deterministic cleanup rules.
               </p>
               <div class="scene-chips">
                 <span class="chip">C++23 / MFC</span>
@@ -403,7 +404,7 @@
         <div class="now-split">
           <div class="now-lead">
             <span class="now-eyebrow">CURRENT FOCUS · 2026</span>
-            <p class="now-statement">Memory-conscious ML research, hands-free desktop interfaces, and mentoring student builders.</p>
+            <p class="now-statement">Right now I'm splitting my time between ML research at UCSB, teaching kids to code, and iterating on Pilot.</p>
           </div>
 
           <div class="now-rows">
@@ -413,7 +414,7 @@
                 <span class="now-tag">Mar 2026 — Present</span>
               </div>
               <p>
-                Undergraduate researcher working on memory-conscious, zeroth-order optimization in PyTorch and Hugging Face, including an on-device zeroth-order training manuscript currently under peer review.
+                Working on zeroth-order optimization in PyTorch and Hugging Face to adapt language and speech models with less memory. We have a paper on on-device zeroth-order training under review.
               </p>
               <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab people page ↗</a>
             </article>
@@ -424,18 +425,18 @@
                 <span class="now-tag">May 2026 — Present</span>
               </div>
               <p>
-                Coding instructor teaching Python and Scratch, helping students turn ideas into working projects and debug them along the way.
+                Teaching Python and Scratch, helping students build their own project ideas and work through bugs when things break.
               </p>
               <a href="#timeline">Experience timeline ↓</a>
             </article>
 
             <article class="now-row">
               <div class="now-row-head">
-                <h3>Pilot — Hands-Free Control</h3>
+                <h3>Pilot (Hands-Free Control)</h3>
                 <span class="now-tag">Next Up · Demo</span>
               </div>
               <p>
-                Refining eye-gaze tracking, blink clicks, and sustained right-eye drag, alongside a lightweight local demo version for Windows and Mac.
+                Still tightening up eye-gaze tracking, blink clicks, and right-eye drag, plus a lightweight local demo that runs on Windows and Mac.
               </p>
               <a href="#scene-pilot">Try the in-browser Pilot demo ↑</a>
             </article>
@@ -449,12 +450,12 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title" id="projects-heading" data-split>More Projects</h2>
-          <span class="section-sub-hint">Hover to preview UI · click any row for full architecture</span>
+          <span class="section-sub-hint">Hover to preview · click a row for more details</span>
         </div>
 
         <div class="projects-grid">
           <!-- 7. Freezlit -->
-          <article class="project-card project-row" id="project-freezlit" tabindex="0" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="0" data-short="Free offline-first Windows and Mac study app with flashcards, spaced review, and zero telemetry." data-detail="Free offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero telemetry or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#3DF5C8">
+          <article class="project-card project-row" id="project-freezlit" tabindex="0" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="0" data-short="Free offline-first study app for Windows and Mac with flashcards, spaced review, and no account or tracking." data-detail="Offline-first study app for Windows and Mac that keeps your decks, images, and SQLite progress local with no accounts or tracking. Comes with Flashcards, SM-2 spaced review, Learn mode, Write &amp; Spell, practice Tests, six study games, cloze/image-occlusion cards, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#3DF5C8">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">01</span>
@@ -463,7 +464,7 @@
                 </div>
                 <h3>Freezlit</h3>
               </div>
-              <p class="project-summary">Free offline-first Windows and Mac study app with flashcards, spaced review, and zero telemetry.</p>
+              <p class="project-summary">Free offline-first study app for Windows and Mac with flashcards, spaced review, and no account or tracking.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -478,7 +479,7 @@
           </article>
 
           <!-- 8. IdeaQueue -->
-          <article class="project-card project-row" id="project-ideaqueue" tabindex="0" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web Apps" data-color="#7AB4FF" data-preview-idx="1" data-short="Spiral-notebook priority queue for ideas, backed by React, Supabase Postgres, and Google OAuth." data-detail="Spiral-notebook priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration." style="--card-color:#7AB4FF">
+          <article class="project-card project-row" id="project-ideaqueue" tabindex="0" data-project="ideaqueue" data-name="IdeaQueue" data-category="Web Apps" data-color="#7AB4FF" data-preview-idx="1" data-short="Spiral-notebook priority queue for quick ideas, built with React, Supabase Postgres, and Google OAuth." data-detail="Spiral-notebook priority queue built with React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Syncs a browser binary heap with Postgres priority aging so older ideas surface over time, and supports typing, dictation, an iPhone Shortcut outbox, and OAuth/MCP access." style="--card-color:#7AB4FF">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">02</span>
@@ -487,7 +488,7 @@
                 </div>
                 <h3>IdeaQueue</h3>
               </div>
-              <p class="project-summary">Spiral-notebook priority queue for ideas, backed by React, Supabase Postgres, and Google OAuth.</p>
+              <p class="project-summary">Spiral-notebook priority queue for quick ideas, built with React, Supabase Postgres, and Google OAuth.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -503,7 +504,7 @@
           </article>
 
           <!-- 9. Scholarly Search Engine -->
-          <article class="project-card project-row" id="project-scholarly-search-engine" tabindex="0" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF6E4A" data-preview-idx="2" data-short="Academic paper search prototype spotlighting contributions from women and underrepresented researchers." data-detail="Academic paper search prototype built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion, spotlighting contributions from women and underrepresented researchers." style="--card-color:#FF6E4A">
+          <article class="project-card project-row" id="project-scholarly-search-engine" tabindex="0" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF6E4A" data-preview-idx="2" data-short="Paper search tool built to surface research from women and underrepresented authors." data-detail="Academic paper search prototype using FastAPI, SQLAlchemy, PostgreSQL, and React/TypeScript, pulling papers and metadata from arXiv, Crossref, and OpenAlex to highlight work by women and underrepresented researchers." style="--card-color:#FF6E4A">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">03</span>
@@ -517,7 +518,7 @@
                 </div>
                 <h3>Scholarly Search Engine</h3>
               </div>
-              <p class="project-summary">Academic paper search prototype spotlighting contributions from women and underrepresented researchers.</p>
+              <p class="project-summary">Paper search tool built to surface research from women and underrepresented authors.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -531,7 +532,7 @@
           </article>
 
           <!-- 10. Clash of Clanker -->
-          <article class="project-card project-row" id="project-clashofclanker" tabindex="0" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#F7C948" data-preview-idx="3" data-short="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC free." data-detail="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC available for other tasks. AutoHotkey v2 coordinates ADB input and framebuffer capture, OCR reads loot and game state, and Python template matching identifies suggested upgrades." style="--card-color:#F7C948">
+          <article class="project-card project-row" id="project-clashofclanker" tabindex="0" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#F7C948" data-preview-idx="3" data-short="Runs Clash of Clans battles, loot collection, and upgrades in the background while leaving your PC free." data-detail="Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC usable for other work. Uses AutoHotkey v2 with ADB input and framebuffer capture, OCR for reading loot and game state, and Python template matching to pick upgrades." style="--card-color:#F7C948">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">04</span>
@@ -545,7 +546,7 @@
                 </div>
                 <h3>Clash of Clanker</h3>
               </div>
-              <p class="project-summary">Automates Clash of Clans battles, resource collection, and upgrades while keeping your PC free.</p>
+              <p class="project-summary">Runs Clash of Clans battles, loot collection, and upgrades in the background while leaving your PC free.</p>
             </div>
             <div class="project-row-meta">
               <div class="project-row-meta-top">
@@ -560,9 +561,9 @@
         </div>
 
         <template id="featured-project-data">
-          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C6F432" data-featured="scene-pilot" data-short="Hands-free Windows desktop control via webcam eye-gaze tracking, blink gestures, and local voice commands." style="--card-color:#C6F432">
+          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C6F432" data-featured="scene-pilot" data-short="Control a Windows PC hands-free with webcam eye-gaze tracking, blink gestures, and local voice commands." style="--card-color:#C6F432">
             <h3>Pilot</h3>
-            <p class="project-summary">Hands-free Windows desktop control combining webcam eye-gaze pointer tracking, intentional blink gestures (click, double-click, sustained right-eye drag), local voice commands, Whisper dictation, palm-gesture voice muting, emergency-stop shortcuts, an optional Windows Speech wake listener, and a Windows installer.</p>
+            <p class="project-summary">Hands-free Windows desktop control combining webcam eye-gaze pointer tracking, left-eye wink clicks, right-eye hold to drag, local voice commands, Whisper dictation, palm mute, E-stop hotkeys, and a Windows installer.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
@@ -571,41 +572,41 @@
 
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" data-short="Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs." style="--card-color:#3DF5C8">
             <h3>Conduit</h3>
-            <p class="project-summary">Windows wireless KVM sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, Chrome tab/window handoff, clipboard sync, on-paste file relay, TLS/RSA pairing, and SHA-256-verified updates.</p>
+            <p class="project-summary">Windows wireless KVM sharing mouse and keyboard with hardware scan-code injection and 1:1 cursor projection, visual multi-monitor layout, Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11, Chrome tab handoff, clipboard sync, on-paste file relay, TLS pairing, and SHA-256-verified updates.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="SimpleEnglishRag" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks." style="--card-color:#FF5A36">
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="SimpleEnglishRag" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Local-first RAG tool and CLI/MCP server over 476k+ Simple English Wikipedia chunks, with fallback to regular English Wikipedia." style="--card-color:#FF5A36">
             <h3>SimpleEnglishRag</h3>
-            <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with fallback to main English Wikipedia, FastEmbed ONNX dense + BM25 sparse retrieval, RRF fusion, cross-encoder re-ranking, multi-format ingestion, Qdrant INT8 storage with auto-wake, and confidence-threshold citation guardrails.</p>
+            <p class="project-summary">Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks with fallback to regular English Wikipedia, FastEmbed ONNX dense + BM25 sparse search, RRF fusion, cross-encoder reranking, multi-format ingestion, INT8 Qdrant storage, and low-confidence citation guardrails.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games &amp; Creativity" data-color="#F7C948" data-featured="scene-terraria" data-short="Turns pixel art into a Terraria block and wall preview plus an in-game material list." style="--card-color:#F7C948">
+          <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games &amp; Creativity" data-color="#F7C948" data-featured="scene-terraria" data-short="Turns pixel art into a Terraria block and wall preview with a material list you can farm in-game." style="--card-color:#F7C948">
             <h3>Terraria Pixel Art Converter</h3>
-            <p class="project-summary">Converts pixel art images into Terraria block and wall previews and material lists via grid reconstruction, consensus color cleaning, palette quantization, and CIE Lab perceptual color matching.</p>
+            <p class="project-summary">Converts pixel art into a Terraria block and wall preview plus a farmable material list via grid reconstruction, consensus pixel cleanup, palette quantization, and CIE Lab color matching.</p>
             <div class="project-card-links">
               <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
               <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="NeuralNetworksRust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="Pure-Rust deep-learning framework built from scratch using only the standard library." style="--card-color:#FF7A3D">
+          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="NeuralNetworksRust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="Deep-learning framework written from scratch in Rust using only the standard library." style="--card-color:#FF7A3D">
             <h3>NeuralNetworksRust</h3>
-            <p class="project-summary">Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary .bin checkpoints, and finite-difference gradient verification against PyTorch.</p>
+            <p class="project-summary">Deep-learning framework built from scratch in Rust using only the standard library, with reverse-mode autograd, strided broadcasting tensors, Linear/Conv2d/MaxPool2d/ReLU/Softmax layers, SGD/Adam/AdamW, binary .bin checkpoints, and PyTorch gradient checks.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion." style="--card-color:#7CA8FF">
+          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="WinDirStat fork that pairs native disk scans with a local Ollama helper to explain what's taking up space." style="--card-color:#7CA8FF">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls.</p>
+            <p class="project-summary">WinDirStat fork that sends C++23/MFC disk scan metadata over versioned JSON to a separate C#/.NET 10 WPF Ollama assistant, keeping model explanations separate from deterministic safety and cleanup rules.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -638,7 +639,7 @@
                     <p class="timeline-role">Undergraduate researcher</p>
                   </div>
                 </div>
-                <p class="timeline-detail">Researching memory-conscious, zeroth-order methods for adapting language and speech models.</p>
+                <p class="timeline-detail">Working on zeroth-order methods for adapting language and speech models with less memory.</p>
               </div>
             </li>
 
@@ -655,7 +656,7 @@
                     <p class="timeline-role">Coding instructor</p>
                   </div>
                 </div>
-                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
+                <p class="timeline-detail">Teaching Python and Scratch, helping students turn their ideas into working projects and debug along the way.</p>
               </div>
             </li>
 
@@ -672,7 +673,7 @@
                     <p class="timeline-role">Computer science + applied mathematics</p>
                   </div>
                 </div>
-                <p class="timeline-detail">Studying the foundations behind the systems I build, from algorithms to applied math.</p>
+                <p class="timeline-detail">Taking CS and applied math classes covering algorithms, systems, linear algebra, and numerical methods.</p>
               </div>
             </li>
 
@@ -689,7 +690,7 @@
                     <p class="timeline-role">Project intern</p>
                   </div>
                 </div>
-                <p class="timeline-detail">Made station-design visualizations in AutoCAD and SketchUp, then used rider survey responses to inform the work.</p>
+                <p class="timeline-detail">Built station-design visuals in AutoCAD and SketchUp and adjusted them based on rider survey feedback.</p>
               </div>
             </li>
           </ol>
@@ -859,7 +860,7 @@
     <div class="wrap footer-inner">
       <div class="footer-head">
         <span class="footer-monogram" aria-hidden="true">PM</span>
-        <h2 class="footer-headline" data-split>Let's build<br>something real.</h2>
+        <h2 class="footer-headline" data-split>Let's build<br>something together.</h2>
       </div>
 
       <div class="footer-divider-band" id="footer-slider-band">

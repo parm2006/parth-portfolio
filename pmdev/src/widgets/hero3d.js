@@ -472,6 +472,80 @@ export async function mount(el) {
 
   const pickables = [sunMesh, ...planetMeshes];
 
+  // Asteroid belt between Mars (orbit 2.20) and Jupiter (orbit 2.78) that parts smoothly around pointer
+  const beltCount = 280;
+  const rockGeo = new THREE.DodecahedronGeometry(0.021, 0);
+  const rockMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.9,
+    metalness: 0.08,
+    flatShading: true,
+  });
+  const beltMesh = new THREE.InstancedMesh(rockGeo, rockMat, beltCount);
+  beltMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+  const beltPalette = [
+    new THREE.Color('#B8ADA0'),
+    new THREE.Color('#9C9186'),
+    new THREE.Color('#C7B69E'),
+    new THREE.Color('#8B827A'),
+  ];
+  const asteroids = [];
+  const beltDummy = new THREE.Object3D();
+  let beltSeed = 4242;
+  const beltRand = () => {
+    beltSeed = (beltSeed * 16807) % 2147483647;
+    return (beltSeed - 1) / 2147483646;
+  };
+
+  for (let i = 0; i < beltCount; i++) {
+    const r0 = 2.35 + beltRand() * 0.26;
+    const angle = (i / beltCount) * Math.PI * 2 + (beltRand() - 0.5) * 0.14;
+    const y0 = (beltRand() - 0.5) * 0.15;
+    const speed = 0.00205 + beltRand() * 0.00035;
+    const baseS = 0.55 + beltRand() * 0.9;
+    const sx = baseS * (0.8 + beltRand() * 0.5);
+    const sy = baseS * (0.6 + beltRand() * 0.55);
+    const sz = baseS * (0.8 + beltRand() * 0.5);
+    const rotX = beltRand() * Math.PI * 2;
+    const rotY = beltRand() * Math.PI * 2;
+    const spinX = (beltRand() - 0.5) * 0.02;
+    const spinY = (beltRand() - 0.5) * 0.024;
+    asteroids.push({
+      r0,
+      angle,
+      y0,
+      speed,
+      sx,
+      sy,
+      sz,
+      rotX,
+      rotY,
+      spinX,
+      spinY,
+      ox: 0,
+      oy: 0,
+      oz: 0,
+      vx: 0,
+      vy: 0,
+      vz: 0,
+    });
+    beltMesh.setColorAt(i, beltPalette[i % beltPalette.length]);
+    beltDummy.position.set(Math.cos(angle) * r0, y0, Math.sin(angle) * r0);
+    beltDummy.rotation.set(rotX, rotY, 0);
+    beltDummy.scale.set(sx, sy, sz);
+    beltDummy.updateMatrix();
+    beltMesh.setMatrixAt(i, beltDummy.matrix);
+  }
+  beltMesh.instanceMatrix.needsUpdate = true;
+  if (beltMesh.instanceColor) beltMesh.instanceColor.needsUpdate = true;
+  solarSystem.add(beltMesh);
+
+  const localPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const invSolarMatrix = new THREE.Matrix4();
+  const localRay = new THREE.Ray();
+  const localHit = new THREE.Vector3();
+
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-9, -9);
   let pointerInside = false;
@@ -679,11 +753,68 @@ export async function mount(el) {
     }
 
     let hit = null;
+    let hasBeltHit = false;
     if (pointerInside) {
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(pickables, false);
       hit = hits[0]?.object || null;
+
+      if (!isDragging) {
+        solarSystem.updateMatrixWorld();
+        invSolarMatrix.copy(solarSystem.matrixWorld).invert();
+        localRay.copy(raycaster.ray).applyMatrix4(invSolarMatrix);
+        if (localRay.intersectPlane(localPlane, localHit)) {
+          hasBeltHit = true;
+        }
+      }
     }
+
+    for (let i = 0; i < beltCount; i++) {
+      const a = asteroids[i];
+      if (!freezeOnPlanet) {
+        a.angle += a.speed;
+        a.rotX += a.spinX;
+        a.rotY += a.spinY;
+      }
+      const r = a.r0 * disperse;
+      const bx = Math.cos(a.angle) * r;
+      const bz = Math.sin(a.angle) * r;
+
+      if (hasBeltHit) {
+        const dx = bx + a.ox - localHit.x;
+        const dz = bz + a.oz - localHit.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.72) {
+          const push = 1 - dist / 0.72;
+          const invD = 1 / Math.max(0.05, dist);
+          a.vx += dx * invD * push * 0.048;
+          a.vz += dz * invD * push * 0.048;
+          a.vy += (a.y0 >= 0 ? 1 : -1) * push * 0.012;
+        }
+      }
+
+      a.vx = (a.vx - a.ox * 0.018) * 0.9;
+      a.vy = (a.vy - a.oy * 0.022) * 0.88;
+      a.vz = (a.vz - a.oz * 0.018) * 0.9;
+      a.ox += a.vx;
+      a.oy += a.vy;
+      a.oz += a.vz;
+
+      const dispMag = Math.hypot(a.ox, a.oy, a.oz);
+      if (dispMag > 0.95) {
+        const cap = 0.95 / dispMag;
+        a.ox *= cap;
+        a.oy *= cap;
+        a.oz *= cap;
+      }
+
+      beltDummy.position.set(bx + a.ox, a.y0 + a.oy, bz + a.oz);
+      beltDummy.rotation.set(a.rotX, a.rotY, 0);
+      beltDummy.scale.set(a.sx, a.sy, a.sz);
+      beltDummy.updateMatrix();
+      beltMesh.setMatrixAt(i, beltDummy.matrix);
+    }
+    beltMesh.instanceMatrix.needsUpdate = true;
 
     if (hit !== hoveredMesh) {
       if (hoveredMesh) hoveredMesh.scale.setScalar(1);
@@ -709,6 +840,31 @@ export async function mount(el) {
   runtime.hero3dDebug = {
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     hasSunTexture: () => !!sunMat.map,
+    getBeltStats: () => ({
+      count: beltCount,
+      maxDisp: asteroids.reduce((m, a) => Math.max(m, Math.hypot(a.ox, a.oy, a.oz)), 0),
+    }),
+    projectAsteroid: (idx = 0) => {
+      const a = asteroids[Math.max(0, Math.min(beltCount - 1, idx))];
+      if (!a) return null;
+      solarSystem.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      const heroH = Math.max(400, el.offsetHeight || 720);
+      const scrollP = Math.max(0, Math.min(1, window.scrollY / heroH));
+      const disperse = 1 + scrollP * 0.42;
+      const r = a.r0 * disperse;
+      const worldPos = new THREE.Vector3(
+        Math.cos(a.angle) * r + a.ox,
+        a.y0 + a.oy,
+        Math.sin(a.angle) * r + a.oz,
+      ).applyMatrix4(solarSystem.matrixWorld);
+      const v = worldPos.project(camera);
+      const rect = renderer.domElement.getBoundingClientRect();
+      return {
+        x: rect.left + (v.x * 0.5 + 0.5) * rect.width,
+        y: rect.top + (-v.y * 0.5 + 0.5) * rect.height,
+      };
+    },
     getHovered: () =>
       hoveredMesh ? { isSun: !!hoveredMesh.userData.isSun, name: hoveredMesh.userData.proj?.name || '' } : null,
     projectBody: (which) => {
