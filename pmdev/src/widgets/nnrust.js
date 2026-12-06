@@ -80,11 +80,11 @@ export function mount(el) {
     </style>
 
     <div class="nn-sliders">
-      <label class="nn-slider"><span>w = <strong data-val="w">1.50</strong></span><input type="range" min="-2" max="2" step="0.05" value="1.5" data-param="w"></label>
+      <label class="nn-slider"><span>w = <strong data-val="w">0.60</strong></span><input type="range" min="-2" max="2" step="0.05" value="0.6" data-param="w"></label>
       <label class="nn-slider"><span>x = <strong data-val="x">1.20</strong></span><input type="range" min="-2" max="2" step="0.05" value="1.2" data-param="x"></label>
       <label class="nn-slider"><span>b = <strong data-val="b">-0.30</strong></span><input type="range" min="-2" max="2" step="0.05" value="-0.3" data-param="b"></label>
-      <label class="nn-slider"><span>t = <strong data-val="t">2.40</strong></span><input type="range" min="-1" max="4" step="0.05" value="2.4" data-param="t"></label>
-      <label class="nn-slider"><span>lr = <strong data-val="lr">0.10</strong></span><input type="range" min="0.01" max="0.4" step="0.01" value="0.1" data-param="lr"></label>
+      <label class="nn-slider"><span>t = <strong data-val="t">0.85</strong></span><input type="range" min="0" max="1" step="0.05" value="0.85" data-param="t"></label>
+      <label class="nn-slider"><span>lr = <strong data-val="lr">0.50</strong></span><input type="range" min="0.05" max="1.5" step="0.05" value="0.5" data-param="lr"></label>
     </div>
 
     <div class="nn-graph">
@@ -126,9 +126,9 @@ export function mount(el) {
 
         <g class="nn-node" transform="translate(358,86)">
           <rect width="136" height="78" rx="10"/>
-          <text class="nn-op-label" x="14" y="23">y = relu(z)</text>
-          <text x="14" y="46" data-node="y">1.50</text>
-          <text class="nn-grad-text" x="14" y="67" data-grad="dy">∂y: -1.80</text>
+          <text class="nn-op-label" x="14" y="23">y = sigmoid(z)</text>
+          <text x="14" y="46" data-node="y">0.60</text>
+          <text class="nn-grad-text" x="14" y="67" data-grad="dy">∂y: -0.49</text>
         </g>
 
         <g class="nn-node is-active" transform="translate(526,86)">
@@ -157,15 +157,16 @@ export function mount(el) {
   if (noteEl) noteEl.before(root);
   else el.append(root);
 
-  const state = { w: 1.5, x: 1.2, b: -0.3, t: 2.4, lr: 0.1, steps: 0 };
+  const DEFAULT_STATE = { w: 0.6, x: 1.2, b: -0.3, t: 0.85, lr: 0.5, steps: 0 };
+  const state = { ...DEFAULT_STATE };
 
   function compute() {
     const z = state.w * state.x + state.b;
-    const y = Math.max(0, z);
+    const y = 1 / (1 + Math.exp(-z));
     const diff = y - state.t;
     const loss = diff * diff;
     const dy = 2 * diff;
-    const dz = z > 0 ? dy : 0;
+    const dz = dy * y * (1 - y);
     const dw = state.x * dz;
     const dx = state.w * dz;
     const db = dz;
@@ -217,7 +218,7 @@ export function mount(el) {
     render(true);
   });
   root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
-    Object.assign(state, { w: 1.5, x: 1.2, b: -0.3, t: 2.4, lr: 0.1, steps: 0 });
+    Object.assign(state, DEFAULT_STATE);
     render(false);
   });
 
