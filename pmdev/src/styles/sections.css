@@ -1684,9 +1684,10 @@ body.wheel-active .scene-stage {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   padding-block: 44px;
-  padding-right: clamp(8px, 6vw, 84px);
+  padding-right: 0;
+  user-select: none;
 }
 
 .footer-rule {
@@ -1694,8 +1695,34 @@ body.wheel-active .scene-stage {
   left: 0;
   right: 0;
   top: 50%;
-  height: 1px;
+  height: 2px;
+  transform: translateY(-50%);
   background: rgba(245, 242, 235, 0.16);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.footer-rule-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px rgba(198, 244, 50, 0.55);
+}
+
+.footer-slide-hint {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(calc(-50% - 18px));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 235, 0.62);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
 .footer-cta-wrap {
@@ -1718,13 +1745,36 @@ body.wheel-active .scene-stage {
   text-align: center;
   text-decoration: none;
   flex: none;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
   box-shadow: 0 20px 50px rgba(198, 244, 50, 0.22);
-  transition: scale 0.28s var(--ease-spring), filter 0.2s ease;
+  transition: scale 0.28s var(--ease-spring), filter 0.2s ease, box-shadow 0.2s ease;
 }
 
 .footer-cta:hover {
   scale: 1.06;
   filter: brightness(1.06);
+}
+
+.footer-cta.is-dragging {
+  cursor: grabbing;
+  scale: 1.04;
+}
+
+.footer-cta.is-ready {
+  box-shadow: 0 0 36px rgba(198, 244, 50, 0.55);
+}
+
+.footer-cta-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0.76;
+  margin-top: 3px;
 }
 
 .footer-links {
@@ -1783,6 +1833,11 @@ body.wheel-active .scene-stage {
   .footer-divider-band {
     justify-content: flex-start;
     padding-block: 24px;
+  }
+  .footer-slide-hint {
+    font-size: 0.64rem;
+    max-width: calc(100% - 154px);
+    text-align: right;
   }
 }
 
@@ -2100,25 +2155,35 @@ body.wheel-active .scene-stage {
   }
 
   body.wheel-active .featured-runway {
-    height: 100vh;
-    height: 100svh;
+    height: auto;
   }
 
   body.wheel-active .featured-pin {
-    height: 100vh;
-    height: 100svh;
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 100svh;
+    display: block;
+    overflow: visible;
+    overflow-x: clip;
+    cursor: default;
   }
 
   body.wheel-active .featured-pin-inner {
-    padding-block: 10px 12px;
-    gap: 8px;
-    max-height: 100vh;
-    max-height: 100svh;
+    height: auto;
+    max-height: none;
+    padding-block: 0 28px;
+    gap: 10px;
   }
 
   body.wheel-active .featured-intro {
-    padding-right: 0;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin-inline: 0;
+    padding: 10px 0 8px;
     gap: 6px;
+    background: linear-gradient(to bottom, var(--page-bg, #121442) 84%, transparent);
   }
 
   body.wheel-active .featured-intro .section-title {
@@ -2179,20 +2244,42 @@ body.wheel-active .scene-stage {
     width: 72px;
   }
 
+  body.wheel-active .featured-scenes {
+    position: relative;
+    flex: none;
+    min-height: 0;
+    display: block;
+  }
+
   body.wheel-active .featured-scenes .scene {
+    display: none;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    transform: none;
+    will-change: auto;
+    contain: layout style;
     grid-template-columns: 1fr;
     align-content: start;
     gap: 10px;
-    padding: 14px 14px 24px;
-    max-height: 100%;
-    height: 100%;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
+    padding: 16px 14px 24px;
+    pointer-events: none;
+  }
+
+  body.wheel-active .featured-scenes .scene::after {
+    display: none;
   }
 
   body.wheel-active .featured-scenes .scene.is-wheel-active {
+    display: grid;
     pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
   }
 
   .scene-copy {

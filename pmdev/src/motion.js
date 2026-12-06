@@ -79,6 +79,9 @@ export function initMotion() {
   let isMobileWheel = window.innerWidth <= 1023;
   let mobileIdx = 0;
   let lastScrolledPillIdx = -1;
+  let lastMobileSwitchAt = 0;
+  let prevMobileSy = window.scrollY;
+  let wasInsideFeatured = false;
   let targetP = 0;
   let smoothP = 0;
   let currentActiveIdx = 0;
@@ -137,7 +140,7 @@ export function initMotion() {
 
     if (wheelActive && sceneColors.length) {
       const inFeaturedBand = isMobileWheel
-        ? sy >= metrics.runwayTop - 4 && sy <= metrics.runwayTop + metrics.runwayHeight * 0.25
+        ? sy >= metrics.runwayTop - 4 && sy <= metrics.runwayTop + Math.max(0, metrics.runwayHeight - metrics.winHeight) + 24
         : sy >= metrics.runwayTop && sy <= metrics.runwayTop + metrics.runwayTravel;
       if (inFeaturedBand) {
         const clampedP = Math.max(0, Math.min(sceneColors.length - 1, wheelP));
@@ -235,8 +238,10 @@ export function initMotion() {
     let startLightY = metrics.runwayTop + metrics.runwayTravel;
     if (wheelActive && isMobileWheel && runway && sceneColors.length) {
       const activeColor = sceneColors[mobileIdx] || sceneColors[0];
+      const mobileEndY = Math.max(metrics.runwayTop + 1, metrics.runwayTop + metrics.runwayHeight - winH);
       stops.push({ y: metrics.runwayTop, bg: activeColor.bg, accent: activeColor.accent, light: 0 });
-      startLightY = metrics.runwayTop + metrics.runwayHeight * 0.25;
+      stops.push({ y: mobileEndY, bg: activeColor.bg, accent: activeColor.accent, light: 0 });
+      startLightY = mobileEndY;
     } else if (wheelActive && runway && sceneColors.length) {
       stops.push({ y: metrics.runwayTop, bg: sceneColors[0].bg, accent: sceneColors[0].accent, light: 0 });
       stops.push({
@@ -299,37 +304,49 @@ export function initMotion() {
   function renderWheelAt(p, sy) {
     if (!wheelActive || !runway || !scenes.length) return;
 
-    const clampedP = Math.max(0, Math.min(scenes.length - 1, p));
-    const base = Math.min(scenes.length - 1, Math.floor(clampedP));
-    const frac = clampedP - base;
-    const eased = frac * frac * (3 - 2 * frac);
+    let clampedP = Math.max(0, Math.min(scenes.length - 1, p));
+    if (isMobileWheel) {
+      clampedP = mobileIdx;
+      scenes.forEach((scene, i) => {
+        scene.style.transform = '';
+        scene.style.opacity = '';
+        scene.style.visibility = '';
+        scene.style.zIndex = '';
+        scene.style.removeProperty('--wheel-dim');
+        scene.classList.toggle('is-wheel-active', i === mobileIdx);
+      });
+    } else {
+      const base = Math.min(scenes.length - 1, Math.floor(clampedP));
+      const frac = clampedP - base;
+      const eased = frac * frac * (3 - 2 * frac);
 
-    for (let i = 0; i < scenes.length; i++) {
-      const scene = scenes[i];
-      if (i === base) {
-        const scale = 1 - eased * 0.075;
-        const yOffsetPx = -eased * 28;
-        const isActive = frac < 0.5;
-        scene.style.visibility = 'visible';
-        scene.style.opacity = '1';
-        scene.style.zIndex = '5';
-        scene.style.transform = `translate3d(0, calc(-50% + ${yOffsetPx.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
-        scene.style.setProperty('--wheel-dim', (eased * 0.52).toFixed(3));
-        scene.classList.toggle('is-wheel-active', isActive);
-      } else if (i === base + 1 && frac > 0.004) {
-        const enterVh = (1 - eased) * 108;
-        const scale = 0.96 + eased * 0.04;
-        const isActive = frac >= 0.5;
-        scene.style.visibility = 'visible';
-        scene.style.opacity = '1';
-        scene.style.zIndex = '10';
-        scene.style.transform = `translate3d(0, calc(-50% + ${enterVh.toFixed(2)}vh), 0) scale(${scale.toFixed(4)})`;
-        scene.style.setProperty('--wheel-dim', '0');
-        scene.classList.toggle('is-wheel-active', isActive);
-      } else {
-        scene.style.visibility = 'hidden';
-        scene.style.zIndex = '0';
-        scene.classList.remove('is-wheel-active');
+      for (let i = 0; i < scenes.length; i++) {
+        const scene = scenes[i];
+        if (i === base) {
+          const scale = 1 - eased * 0.075;
+          const yOffsetPx = -eased * 28;
+          const isActive = frac < 0.5;
+          scene.style.visibility = 'visible';
+          scene.style.opacity = '1';
+          scene.style.zIndex = '5';
+          scene.style.transform = `translate3d(0, calc(-50% + ${yOffsetPx.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
+          scene.style.setProperty('--wheel-dim', (eased * 0.52).toFixed(3));
+          scene.classList.toggle('is-wheel-active', isActive);
+        } else if (i === base + 1 && frac > 0.004) {
+          const enterVh = (1 - eased) * 108;
+          const scale = 0.96 + eased * 0.04;
+          const isActive = frac >= 0.5;
+          scene.style.visibility = 'visible';
+          scene.style.opacity = '1';
+          scene.style.zIndex = '10';
+          scene.style.transform = `translate3d(0, calc(-50% + ${enterVh.toFixed(2)}vh), 0) scale(${scale.toFixed(4)})`;
+          scene.style.setProperty('--wheel-dim', '0');
+          scene.classList.toggle('is-wheel-active', isActive);
+        } else {
+          scene.style.visibility = 'hidden';
+          scene.style.zIndex = '0';
+          scene.classList.remove('is-wheel-active');
+        }
       }
     }
 
@@ -383,6 +400,23 @@ export function initMotion() {
     // 4. Update momentum target for silky Featured scrubbing & continuous page backdrop morph
     if (wheelActive && !isMobileWheel) {
       targetP = getTargetP(sy);
+    } else if (wheelActive && isMobileWheel && featuredSection && scenes.length > 1) {
+      const rect = featuredSection.getBoundingClientRect();
+      const vh = window.innerHeight || metrics.winHeight || 844;
+      const now = performance.now();
+      const canCatch = now > (runtime.suppressFeaturedCatchUntil || 0) && now - lastMobileSwitchAt > 650;
+      if (canCatch && wasInsideFeatured) {
+        if (sy > prevMobileSy && mobileIdx < scenes.length - 1 && rect.bottom < vh - 56) {
+          goToMobileCard(mobileIdx + 1, { direction: 1, align: true });
+          return;
+        }
+        if (sy < prevMobileSy && mobileIdx > 0 && rect.top > 56) {
+          goToMobileCard(mobileIdx - 1, { direction: -1, align: true });
+          return;
+        }
+      }
+      wasInsideFeatured = rect.top <= vh * 0.25 && rect.bottom >= vh * 0.75;
+      prevMobileSy = sy;
     }
     updateBackdropForScroll(sy, smoothP);
   }
@@ -424,28 +458,46 @@ export function initMotion() {
     return Math.round(metrics.runwayTop + (clamped / Math.max(1, scenes.length - 1)) * metrics.runwayTravel);
   }
 
-  function goToMobileCard(nextIdx, { align = true, immediate = false } = {}) {
+  function goToMobileCard(nextIdx, { direction = 0, align = true, immediate = false } = {}) {
     if (!scenes.length) return;
     const clamped = Math.max(0, Math.min(scenes.length - 1, nextIdx));
-    const changed = clamped !== mobileIdx;
     mobileIdx = clamped;
     targetP = mobileIdx;
-    if (changed) {
-      scenes[mobileIdx].scrollTop = 0;
-      refreshMetrics();
-    }
-    if (immediate) {
-      smoothP = targetP;
-      renderWheelAt(smoothP, window.scrollY);
-    }
-    if (align && runway && Math.abs(window.scrollY - metrics.runwayTop) > 10) {
+    smoothP = mobileIdx;
+    lastMobileSwitchAt = performance.now();
+
+    renderWheelAt(mobileIdx, window.scrollY);
+    refreshMetrics();
+
+    if (align && runway) {
+      const targetY = Math.round(metrics.runwayTop);
       if (lenis) {
-        lenis.scrollTo(metrics.runwayTop, { duration: 0.32 });
+        lenis.scrollTo(targetY, { immediate: true });
       } else {
-        window.scrollTo({ top: metrics.runwayTop, behavior: prefersReduced ? 'auto' : 'smooth' });
+        window.scrollTo(0, targetY);
       }
+      prevMobileSy = window.scrollY;
+      wasInsideFeatured = true;
     }
+
+    if (!immediate && !prefersReduced && direction !== 0) {
+      const activeScene = scenes[mobileIdx];
+      gsap.killTweensOf(activeScene);
+      gsap.fromTo(
+        activeScene,
+        { y: direction > 0 ? 44 : -44, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out', clearProps: 'transform,opacity' },
+      );
+    }
+
+    updateBackdropForScroll(window.scrollY, mobileIdx);
   }
+
+  runtime.resetFeaturedToFirst = () => {
+    if (isMobileWheel) {
+      goToMobileCard(0, { align: false, immediate: true });
+    }
+  };
 
   function syncWheelMode() {
     isMobileWheel = window.innerWidth <= 1023;
@@ -492,7 +544,8 @@ export function initMotion() {
       runtime.sfx?.playTick();
       const idx = Number(pill.dataset.wheelIdx || 0);
       if (isMobileWheel) {
-        goToMobileCard(idx, { align: true });
+        const dir = idx > mobileIdx ? 1 : idx < mobileIdx ? -1 : 0;
+        goToMobileCard(idx, { direction: dir, align: true });
         return;
       }
       const y = getWheelStopY(idx);
@@ -578,128 +631,116 @@ export function initMotion() {
     window.addEventListener('pointerup', endPinDrag);
     window.addEventListener('pointercancel', endPinDrag);
 
-    // Mobile/narrow discrete card swipe + scroll-to-bottom-first controller
-    let tLock = 'idle'; // 'idle' | 'undecided' | 'horizontal' | 'inner-scroll' | 'card-next' | 'card-prev' | 'page-exit'
-    let tStartX = 0;
-    let tStartY = 0;
-    let tDy = 0;
-    let tStartedAtTop = true;
-    let tStartedAtBottom = true;
+    // Mobile/narrow discrete boundary-aware card swipe + scroll-past single-card controller
+    if (featuredSection) {
+      let tLock = 'idle'; // 'idle' | 'undecided' | 'native' | 'card-next' | 'card-prev'
+      let tStartX = 0;
+      let tStartY = 0;
+      let tDy = 0;
+      let tStartedAtTop = false;
+      let tStartedAtBottom = false;
 
-    pin.addEventListener(
-      'touchstart',
-      (e) => {
-        if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
-        if (e.target instanceof Element && e.target.closest('.featured-wheel-nav, .conduit-monitors, input, textarea, select')) {
-          tLock = 'idle';
-          return;
-        }
-        const t = e.touches[0];
-        const activeScene = scenes[mobileIdx];
-        const canScroll = activeScene && activeScene.scrollHeight > activeScene.clientHeight + 4;
-        tStartedAtTop = !canScroll || activeScene.scrollTop <= 4;
-        tStartedAtBottom = !canScroll || activeScene.scrollTop + activeScene.clientHeight >= activeScene.scrollHeight - 6;
-        tStartX = t.clientX;
-        tStartY = t.clientY;
-        tDy = 0;
-        tLock = 'undecided';
-      },
-      { passive: true },
-    );
-
-    pin.addEventListener(
-      'touchmove',
-      (e) => {
-        if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
-        if (tLock === 'idle' || tLock === 'horizontal' || tLock === 'inner-scroll' || tLock === 'page-exit') return;
-        const t = e.touches[0];
-        const dx = t.clientX - tStartX;
-        const dy = t.clientY - tStartY;
-
-        if (tLock === 'undecided' && Math.hypot(dx, dy) > 8) {
-          if (Math.abs(dx) >= Math.abs(dy)) {
-            tLock = 'horizontal';
+      featuredSection.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
+          if (e.target instanceof Element && e.target.closest('.featured-wheel-nav, .conduit-monitors, input, textarea, select')) {
+            tLock = 'idle';
             return;
           }
-          if (dy < 0) {
-            if (!tStartedAtBottom) {
-              tLock = 'inner-scroll';
+          const rect = featuredSection.getBoundingClientRect();
+          const vh = window.innerHeight || metrics.winHeight || 844;
+          tStartedAtBottom = rect.bottom <= vh + 24 && rect.top <= 40;
+          tStartedAtTop = rect.top >= -24 && rect.bottom >= vh - 40;
+          tStartX = e.touches[0].clientX;
+          tStartY = e.touches[0].clientY;
+          tDy = 0;
+          tLock = 'undecided';
+        },
+        { passive: true },
+      );
+
+      featuredSection.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!wheelActive || !isMobileWheel || e.touches.length !== 1) return;
+          if (tLock === 'idle' || tLock === 'native') return;
+          const t = e.touches[0];
+          const dx = t.clientX - tStartX;
+          const dy = t.clientY - tStartY;
+
+          if (tLock === 'undecided' && Math.hypot(dx, dy) > 8) {
+            if (Math.abs(dx) >= Math.abs(dy)) {
+              tLock = 'native';
               return;
             }
-            if (mobileIdx < scenes.length - 1) {
+            if (dy < 0 && tStartedAtBottom && mobileIdx < scenes.length - 1) {
               tLock = 'card-next';
-            } else {
-              tLock = 'page-exit';
-              return;
-            }
-          } else {
-            if (!tStartedAtTop) {
-              tLock = 'inner-scroll';
-              return;
-            }
-            if (mobileIdx > 0) {
+            } else if (dy > 0 && tStartedAtTop && mobileIdx > 0) {
               tLock = 'card-prev';
             } else {
-              tLock = 'page-exit';
+              tLock = 'native';
               return;
             }
           }
-        }
 
-        if (tLock === 'card-next' || tLock === 'card-prev') {
-          e.preventDefault();
-          tDy = dy;
-        }
-      },
-      { passive: false },
-    );
+          if (tLock === 'card-next' || tLock === 'card-prev') {
+            e.preventDefault();
+            tDy = dy;
+          }
+        },
+        { passive: false },
+      );
 
-    const endMobileTouch = () => {
-      if (tLock === 'card-next' && -tDy >= 36) {
-        runtime.sfx?.playTick();
-        goToMobileCard(mobileIdx + 1, { align: true });
-      } else if (tLock === 'card-prev' && tDy >= 36) {
-        runtime.sfx?.playTick();
-        goToMobileCard(mobileIdx - 1, { align: true });
-      }
-      tLock = 'idle';
-      tDy = 0;
-    };
-
-    pin.addEventListener('touchend', endMobileTouch, { passive: true });
-    pin.addEventListener('touchcancel', endMobileTouch, { passive: true });
-
-    let lastMobileWheelAt = 0;
-    pin.addEventListener(
-      'wheel',
-      (e) => {
-        if (!wheelActive || !isMobileWheel) return;
-        if (e.target instanceof Element && e.target.closest('.featured-wheel-nav')) return;
-        const activeScene = scenes[mobileIdx];
-        if (!activeScene) return;
-        const canScroll = activeScene.scrollHeight > activeScene.clientHeight + 4;
-        const atTop = !canScroll || activeScene.scrollTop <= 4;
-        const atBottom = !canScroll || activeScene.scrollTop + activeScene.clientHeight >= activeScene.scrollHeight - 6;
+      const endMobileTouch = () => {
         const now = performance.now();
-
-        if (e.deltaY > 12 && atBottom && mobileIdx < scenes.length - 1) {
-          e.preventDefault();
-          if (now - lastMobileWheelAt > 460) {
-            lastMobileWheelAt = now;
+        if (now - lastMobileSwitchAt > 520) {
+          if (tLock === 'card-next' && -tDy >= 34 && mobileIdx < scenes.length - 1) {
             runtime.sfx?.playTick();
-            goToMobileCard(mobileIdx + 1, { align: true });
-          }
-        } else if (e.deltaY < -12 && atTop && mobileIdx > 0) {
-          e.preventDefault();
-          if (now - lastMobileWheelAt > 460) {
-            lastMobileWheelAt = now;
+            goToMobileCard(mobileIdx + 1, { direction: 1, align: true });
+          } else if (tLock === 'card-prev' && tDy >= 34 && mobileIdx > 0) {
             runtime.sfx?.playTick();
-            goToMobileCard(mobileIdx - 1, { align: true });
+            goToMobileCard(mobileIdx - 1, { direction: -1, align: true });
           }
         }
-      },
-      { passive: false },
-    );
+        tLock = 'idle';
+        tDy = 0;
+      };
+
+      featuredSection.addEventListener('touchend', endMobileTouch, { passive: true });
+      featuredSection.addEventListener('touchcancel', endMobileTouch, { passive: true });
+
+      let lastMobileWheelAt = 0;
+      featuredSection.addEventListener(
+        'wheel',
+        (e) => {
+          if (!wheelActive || !isMobileWheel) return;
+          if (e.target instanceof Element && e.target.closest('.featured-wheel-nav')) return;
+          const rect = featuredSection.getBoundingClientRect();
+          const vh = window.innerHeight || metrics.winHeight || 844;
+          const atBottom = rect.bottom <= vh + 24 && rect.top <= 40;
+          const atTop = rect.top >= -24 && rect.bottom >= vh - 40;
+          const now = performance.now();
+
+          if (e.deltaY > 12 && atBottom && mobileIdx < scenes.length - 1) {
+            e.preventDefault();
+            if (now - lastMobileWheelAt > 500) {
+              lastMobileWheelAt = now;
+              runtime.sfx?.playTick();
+              goToMobileCard(mobileIdx + 1, { direction: 1, align: true });
+            }
+          } else if (e.deltaY < -12 && atTop && mobileIdx > 0) {
+            e.preventDefault();
+            if (now - lastMobileWheelAt > 500) {
+              lastMobileWheelAt = now;
+              runtime.sfx?.playTick();
+              goToMobileCard(mobileIdx - 1, { direction: -1, align: true });
+            }
+          }
+        },
+        { passive: false },
+      );
+    }
   }
 
   // Custom scrollbar drag & track click
@@ -784,6 +825,8 @@ export function initMotion() {
     });
     ro.observe(document.documentElement);
   }
+
+  initFooterSlider();
 
   if (!prefersReduced) {
     initSplitHeadlines();
@@ -1064,6 +1107,140 @@ function initGalleryParallax() {
   });
 }
 
+function initFooterSlider() {
+  const band = document.getElementById('footer-slider-band');
+  const orbWrap = document.getElementById('footer-cta-wrap');
+  const orb = document.getElementById('footer-cta-orb');
+  const ruleFill = document.getElementById('footer-rule-fill');
+  const hint = document.getElementById('footer-slide-hint');
+  if (!band || !orbWrap || !orb) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = orb.querySelector('.btn-liquid-label');
+  const defaultHtml = label ? label.innerHTML : '';
+
+  let dragging = false;
+  let pointerId = null;
+  let startX = 0;
+  let maxTravel = 180;
+  let currentDx = 0;
+  let readyFired = false;
+  let keyboardOpen = false;
+  let resetLabelTimer = 0;
+
+  const setProgress = (dx) => {
+    currentDx = Math.max(0, Math.min(maxTravel, dx));
+    const progress = maxTravel > 0 ? currentDx / maxTravel : 0;
+    gsap.set(orbWrap, { x: currentDx });
+    if (ruleFill) ruleFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 1.6));
+    const isReady = progress >= 0.72;
+    orb.classList.toggle('is-ready', isReady);
+    if (isReady && !readyFired) {
+      readyFired = true;
+      runtime.sfx?.playTick();
+    } else if (!isReady) {
+      readyFired = false;
+    }
+    return progress;
+  };
+
+  const resetSlider = (immediate = false) => {
+    readyFired = false;
+    orb.classList.remove('is-dragging', 'is-ready');
+    if (immediate || prefersReduced) {
+      gsap.set(orbWrap, { x: 0 });
+      if (ruleFill) ruleFill.style.transform = 'scaleX(0)';
+      if (hint) hint.style.opacity = '1';
+      return;
+    }
+    gsap.to(orbWrap, { x: 0, duration: 0.45, ease: 'elastic.out(1, 0.55)' });
+    if (ruleFill) {
+      gsap.to(ruleFill, { scaleX: 0, duration: 0.3, ease: 'power2.out' });
+    }
+    if (hint) hint.style.opacity = '1';
+  };
+
+  orb.addEventListener('dragstart', (e) => e.preventDefault());
+  orb.addEventListener('click', (e) => {
+    if (keyboardOpen) {
+      keyboardOpen = false;
+      return;
+    }
+    e.preventDefault();
+  });
+  orb.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      keyboardOpen = true;
+    }
+  });
+
+  orb.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    clearTimeout(resetLabelTimer);
+    gsap.killTweensOf(orbWrap);
+    dragging = true;
+    pointerId = e.pointerId;
+    maxTravel = Math.max(80, band.clientWidth - orb.offsetWidth);
+    startX = e.clientX - currentDx;
+    orb.classList.add('is-dragging');
+    try {
+      orb.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Synthetic PointerEvents do not register an active pointer id for capture.
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+    setProgress(e.clientX - startX);
+  });
+
+  const endSlide = (e) => {
+    if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+    dragging = false;
+    try {
+      orb.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore if pointer capture was not active.
+    }
+    pointerId = null;
+    orb.classList.remove('is-dragging');
+
+    const progress = maxTravel > 0 ? currentDx / maxTravel : 0;
+    if (progress >= 0.72) {
+      window.open(orb.href, '_blank', 'noopener,noreferrer');
+      runtime.sfx?.playPlanet();
+      setProgress(maxTravel);
+      if (label) label.innerHTML = 'Opened ↗<span class="footer-cta-sub">LinkedIn</span>';
+      resetLabelTimer = window.setTimeout(() => {
+        if (label) label.innerHTML = defaultHtml;
+        currentDx = 0;
+        resetSlider(false);
+      }, 900);
+    } else if (currentDx < 10) {
+      currentDx = 0;
+      if (prefersReduced) {
+        resetSlider(true);
+      } else {
+        gsap.to(orbWrap, {
+          x: 26,
+          duration: 0.16,
+          ease: 'power2.out',
+          onComplete: () => resetSlider(false),
+        });
+      }
+    } else {
+      currentDx = 0;
+      resetSlider(false);
+    }
+  };
+
+  window.addEventListener('pointerup', endSlide);
+  window.addEventListener('pointercancel', endSlide);
+}
+
 function initFooterCurve() {
   const curves = [...document.querySelectorAll('.footer-curve')];
   curves.forEach((curve) => {
@@ -1084,25 +1261,6 @@ function initFooterCurve() {
       },
     );
   });
-
-  const footer = document.querySelector('.site-footer');
-  const orbWrap = document.querySelector('.footer-cta-wrap');
-  if (footer && orbWrap) {
-    gsap.fromTo(
-      orbWrap,
-      { x: -100 },
-      {
-        x: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: footer,
-          start: 'top 90%',
-          end: 'top 25%',
-          scrub: true,
-        },
-      },
-    );
-  }
 }
 
 function initActiveNavLinks() {

@@ -37,8 +37,25 @@ export function scrollToTarget(hashOrId) {
     runtime.completeHeadings();
   }
 
-  const offset = getNavOffset();
   const lenis = runtime.lenis;
+  runtime.suppressFeaturedCatchUntil = performance.now() + 1800;
+  if (cleanId === 'top') {
+    runtime.resetFeaturedToFirst?.();
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 0.9 });
+    } else {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+    if (history.replaceState) {
+      history.replaceState(null, '', '#top');
+    } else {
+      location.hash = '#top';
+    }
+    return true;
+  }
+
+  const offset = getNavOffset();
   const wheelY = typeof runtime.getFeaturedScrollTop === 'function' ? runtime.getFeaturedScrollTop(cleanId) : null;
 
   if (wheelY !== null) {
