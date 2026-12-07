@@ -70,7 +70,7 @@
             <h3>Pilot</h3>
             <span class="brief-tag">Python · MediaPipe · Whisper</span>
           </div>
-          <p>Hands-free Windows desktop control via webcam eye-gaze tracking, blink/wink click and sustained right-eye drag, local Whisper dictation, palm-gesture mute, E-stop hotkeys, and a Windows installer.</p>
+          <p>Hands-free Windows desktop control via webcam eye-gaze tracking with adaptive 1-Euro + bubble smoothing (-88.5% RMS error, -99.6% jitter vs. unsmoothed baseline at 83.6 µs/frame), frame-7 wink clicks, right-eye drag, local Whisper dictation, palm-gesture mute, and a Windows installer.</p>
           <div class="brief-links">
             <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Release ↗</a>
@@ -82,7 +82,7 @@
             <h3>Conduit</h3>
             <span class="brief-tag">Python · C++ · DXGI · TLS</span>
           </div>
-          <p>Open-source Windows wireless KVM (v7.3.1) with 60 FPS DXGI Desktop Duplication, hardware H.264 MFT video over AES-256-GCM UDP, Direct3D 11 rendering, TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s).</p>
+          <p>Open-source Windows wireless KVM (v7.3.1) with 60 FPS DXGI + H.264 MFT video (~12× faster local decoder startup: 791 ms → 65 ms) over 1.19 GiB/s AES-256-GCM UDP, 3.3 µs cursor projection, TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s LAN).</p>
           <div class="brief-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release ↗</a>
@@ -94,7 +94,7 @@
             <h3>Neural Networks in Rust</h3>
             <span class="brief-tag">Rust std-only · Autograd</span>
           </div>
-          <p>Pure-Rust deep-learning framework using only the standard library (no C/C++ or BLAS runtimes), implementing reverse-mode autograd, strided broadcasting tensors, Linear/Conv2d/MaxPool2d layers, SGD/Adam/AdamW, and PyTorch gradient parity checks.</p>
+          <p>Pure-Rust deep-learning framework (std + rand only, zero C/C++ or BLAS) implementing reverse-mode autograd, strided broadcasting tensors, Flatten/Linear/ReLU/Sigmoid/Softmax layers, SGD/AdamW, and 152/152 passing finite-difference tests—reaching 96.69% MNIST test accuracy while running 3.87× faster single-sample inference than NumPy and 97× faster training steps than pure Python.</p>
           <div class="brief-links">
             <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
@@ -105,7 +105,7 @@
             <h3>Simple English RAG</h3>
             <span class="brief-tag">Python · Qdrant · ONNX · MCP</span>
           </div>
-          <p>Local-first RAG engine &amp; CLI/MCP server indexing 476k+ Simple English Wikipedia chunks via an O(1) streaming XML parser, sub-120ms FastEmbed ONNX + BM25 RRF search (+6.2% recall), INT8 quantization, and ≥0.40 citation guardrails.</p>
+          <p>Local-first RAG engine &amp; CLI/MCP server indexing 476k+ Wikipedia chunks with 48.9 ms p50 FastEmbed ONNX + BM25 RRF retrieval (+6.2% recall), 4× INT8 RAM reduction, 10.9× faster PDF ingestion (4.77 pages/s, 0.873 F1), and ≥0.40 citation guardrails.</p>
           <div class="brief-links">
             <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
@@ -116,7 +116,7 @@
             <h3>WinDirStat AI Companion</h3>
             <span class="brief-tag">C++23 / MFC · C# / .NET 10</span>
           </div>
-          <p>Unofficial WinDirStat fork streaming native scan metadata across versioned JSON IPC to an isolated WPF Ollama assistant, strictly isolating LLM guidance from deterministic NTFS safety/cleanup checks.</p>
+          <p>Unofficial WinDirStat fork streaming bounded metadata across a 2.0 ms v1 JSON IPC boundary (20-child cap, 1 MiB guard) to an isolated .NET 10 WPF Ollama assistant, paired with a 372k paths/s deterministic safety classifier separating LLM guidance from NTFS deletion controls.</p>
           <div class="brief-links">
             <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>

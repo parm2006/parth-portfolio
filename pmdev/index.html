@@ -200,13 +200,13 @@
                 Hands-free Windows desktop control via webcam eye-gaze tracking, blink gestures, and local voice commands.
               </p>
               <p class="scene-tech">
-                Combines head and eye tracking, left-eye wink click and double-click, right-eye hold to drag, local Whisper voice dictation, palm-gesture voice muting, an optional Windows Speech wake listener, E-stop hotkeys, and a Windows installer.
+                Combines 9-point Ridge calibration and adaptive 1-Euro + dynamic bubble smoothing (88.5% lower dwell RMS error and 99.6% less frame jitter than unsmoothed MediaPipe gaze at 83.6 µs/frame), frame-7 left-eye wink clicks, sustained right-eye drag, local offline Whisper dictation, palm-gesture voice muting, E-stop hotkeys, and a Windows installer.
               </p>
               <div class="scene-chips">
-                <span class="chip">Head &amp; Gaze Tracking</span>
-                <span class="chip">Wink Click &amp; Drag</span>
-                <span class="chip">Whisper Voice</span>
-                <span class="chip">Python</span>
+                <span class="chip">-99.6% Jitter</span>
+                <span class="chip">-88.5% RMS Error</span>
+                <span class="chip">Frame-7 Wink</span>
+                <span class="chip">Local Whisper</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -231,13 +231,13 @@
                 Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs.
               </p>
               <p class="scene-tech">
-                Released v7.3.1 with hardware scan-code input, 1:1 cursor mapping, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP and Direct3D 11 rendering, TLS/RSA pairing, SHA-256-verified updates, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s).
+                Released v7.3.1 with hardware scan-code input, 3.3 µs 1:1 cursor mapping, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video (~12× faster local first-frame decoder startup via VT_UI4 fix: 791 ms → 65 ms) over 1.19 GiB/s AES-256-GCM UDP framing (5.0 µs/packet) and Direct3D 11 rendering, TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s LAN; 983 MiB/s loopback floor).
               </p>
               <div class="scene-chips">
-                <span class="chip">DXGI 60 FPS</span>
-                <span class="chip">AES-256-GCM UDP</span>
+                <span class="chip">60 FPS DXGI</span>
+                <span class="chip">~12× Faster Decode</span>
+                <span class="chip">1.19 GiB/s AES-GCM</span>
                 <span class="chip">~5.5 MiB/s Relay</span>
-                <span class="chip">TLS/RSA Pairing</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -262,13 +262,13 @@
                 Pure-Rust deep-learning framework built from scratch using only the standard library.
               </p>
               <p class="scene-tech">
-                Dynamic reverse-mode autograd, strided multidimensional broadcasting tensors with zero external C/C++ or BLAS runtimes, Linear/Conv2d/MaxPool2d/ReLU/Softmax layers, SGD/Adam/AdamW optimizers, binary <code>.bin</code> checkpoints, and finite-difference gradient checks against PyTorch reference models.
+                Dynamic reverse-mode autograd and strided multidimensional broadcasting tensors using only std + rand (zero C/C++ or BLAS), implementing Flatten, Linear, ReLU, Sigmoid, and Softmax layers with SGD/AdamW optimizers and binary <code>.bin</code> checkpoints. Verified across 152/152 Rust tests (finite-diff tol ≤ 1e-3), reaching 96.69% MNIST test accuracy (9,669/10,000) while running 89× faster inference (32.5 µs, 3.87× vs NumPy) and 97× faster batch-64 steps than pure Python.
               </p>
               <div class="scene-chips">
-                <span class="chip">Rust std-only</span>
-                <span class="chip">Reverse Autograd</span>
-                <span class="chip">Strided Tensors</span>
-                <span class="chip">PyTorch Parity</span>
+                <span class="chip">96.69% MNIST</span>
+                <span class="chip">97× vs Pure Python</span>
+                <span class="chip">3.87× vs NumPy (b=1)</span>
+                <span class="chip">152/152 Tests</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -292,13 +292,13 @@
                 Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks with automatic English Wikipedia fallback.
               </p>
               <p class="scene-tech">
-                Sub-120ms hybrid search pairing FastEmbed ONNX dense embeddings and BM25 sparse retrieval via RRF (+6.2% recall), O(1) streaming XML ingestion, INT8 Qdrant storage with auto-wake, cross-encoder reranking, and a ≥0.40 confidence citation guardrail. Try it above: type <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
+                48.9 ms p50 hybrid search pairing FastEmbed ONNX dense embeddings and BM25 sparse retrieval via RRF (+6.2% recall), 4× vector RAM reduction via INT8 quantization (1,536 B → 384 B/vec), 10.9× faster local PDF ingestion (4.77 vs 0.44 pages/s; 0.873 vs 0.824 F1 across 325 pages), O(1) streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail. Try it above: type <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
               </p>
               <div class="scene-chips">
-                <span class="chip">Sub-120ms Hybrid</span>
+                <span class="chip">10.9× PDF Speedup</span>
+                <span class="chip">4× RAM Saved (INT8)</span>
+                <span class="chip">48.9 ms Hybrid</span>
                 <span class="chip">+6.2% Recall (RRF)</span>
-                <span class="chip">Qdrant INT8</span>
-                <span class="chip">≥0.40 Guardrail</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -322,13 +322,13 @@
                 Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion.
               </p>
               <p class="scene-tech">
-                Bridges C++23/MFC scan metadata over versioned JSON to an isolated C#/.NET 10 WPF assistant, keeping nondeterministic model explanations separate from deterministic cleanup and temp-file safety controls.
+                Bridges C++23/MFC scan metadata across a bounded v1 JSON IPC contract (20-child cap, 1 MiB guard—2.0 ms p50 read/validate/unlink instead of full-tree serialization) to an isolated C#/.NET 10 WPF Ollama assistant, paired with a 372k paths/s deterministic safety classifier separating LLM explanations from NTFS deletion controls.
               </p>
               <div class="scene-chips">
-                <span class="chip">C++23 / MFC</span>
-                <span class="chip">C# / .NET 10</span>
+                <span class="chip">2.0 ms JSON IPC</span>
+                <span class="chip">372k paths/s Guard</span>
+                <span class="chip">C++23 / .NET 10</span>
                 <span class="chip">Ollama Local</span>
-                <span class="chip">Safety Boundary</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -557,7 +557,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C6F432" data-featured="scene-pilot" data-short="Hands-free Windows desktop control via webcam eye-gaze tracking, blink gestures, and local voice commands." style="--card-color:#C6F432">
             <h3>Pilot</h3>
-            <p class="project-summary">Hands-free Windows desktop control combining webcam eye-gaze pointer tracking, intentional blink gestures (click, double-click, sustained right-eye drag), local voice commands, Whisper dictation, palm-gesture voice muting, emergency-stop shortcuts, an optional Windows Speech wake listener, and a Windows installer.</p>
+            <p class="project-summary">Hands-free Windows desktop control via webcam eye-gaze tracking with adaptive 1-Euro + dynamic bubble smoothing (-88.5% dwell RMS error and -99.6% jitter vs. unsmoothed MediaPipe gaze at 83.6 µs/frame), 9-point Ridge calibration, frame-7 wink clicks and right-eye drag, local offline Whisper dictation, palm-gesture voice muting, emergency-stop hotkeys, and a Windows installer.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
@@ -566,7 +566,7 @@
 
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" data-short="Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs." style="--card-color:#3DF5C8">
             <h3>Conduit</h3>
-            <p class="project-summary">Windows wireless KVM (v7.3.1) sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, Chrome tab/window handoff, clipboard sync, a 256 KiB sliding-window file relay (~5.5 MiB/s), TLS/RSA pairing, and SHA-256-verified updates.</p>
+            <p class="project-summary">Windows wireless KVM (v7.3.1) sharing mouse/keyboard (hardware scan-code injection and 3.3 µs 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video (~12× faster local decoder startup: 791 ms → 65 ms) over 1.19 GiB/s AES-256-GCM UDP + Direct3D 11, Chrome tab handoff, 256 KiB sliding-window file relay (~5.5 MiB/s LAN), and TLS/RSA pairing.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
@@ -575,7 +575,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="Pure-Rust deep-learning framework built from scratch using only the standard library." style="--card-color:#FF7A3D">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary .bin checkpoints, and finite-difference gradient verification against PyTorch.</p>
+            <p class="project-summary">Pure-Rust deep-learning framework built from scratch (std + rand only, zero C/C++ or BLAS), featuring dynamic reverse-mode autograd, strided broadcasting tensors, Flatten/Linear/ReLU/Sigmoid/Softmax modules, SGD/AdamW optimizers, binary .bin checkpoints, 152/152 passing finite-difference tests, 96.69% MNIST test accuracy, 89× faster single-sample inference (3.87× vs NumPy), and 97× faster batch-64 steps than pure Python.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -583,7 +583,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks." style="--card-color:#FF5A36">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with fallback to main English Wikipedia, O(1) streaming XML ingestion, sub-120ms FastEmbed ONNX dense + BM25 sparse retrieval with RRF fusion (+6.2% recall), cross-encoder re-ranking, Qdrant INT8 storage with auto-wake, and confidence-threshold (>= 0.40) citation guardrails.</p>
+            <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks (with English fallback), featuring 48.9 ms p50 FastEmbed ONNX dense + BM25 RRF retrieval (+6.2% recall), 4× Qdrant INT8 RAM reduction, 10.9× faster local PDF ingestion (4.77 pages/s, 0.873 F1), O(1) streaming XML chunking (143k chunks/s), and ≥0.40 citation guardrails.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -591,7 +591,7 @@
 
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion." style="--card-color:#7CA8FF">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls.</p>
+            <p class="project-summary">Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a bounded 2.0 ms v1 JSON IPC boundary (20-child cap, 1 MiB guard) to an isolated C#/.NET 10 WPF Ollama assistant, paired with a 372k paths/s deterministic safety classifier keeping LLM explanations separate from NTFS deletion controls.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
