@@ -286,7 +286,9 @@ export async function mount(el) {
   const cursorTip = el.querySelector('#hero-cursor-tooltip');
   const projects = readProjectsFromDOM();
 
+  const fallbackSvgEl = el.querySelector('.hero-stage-fallback');
   if (prefersReduced || !projects.length) {
+    if (fallbackSvgEl) fallbackSvgEl.style.opacity = '1';
     if (tooltip) {
       tooltip.textContent = 'Scroll down or open Search (Ctrl K) to jump to any build.';
     }
@@ -313,6 +315,7 @@ export async function mount(el) {
     });
   } catch {
     container.remove();
+    if (fallbackSvgEl) fallbackSvgEl.style.opacity = '1';
     if (tooltip) {
       tooltip.textContent = 'Scroll down or open Search (Ctrl K) to jump to any build.';
     }
@@ -673,8 +676,20 @@ export async function mount(el) {
     ...planetOrbits.map((p) => ({ x: 0, y: 0, z: 0, safeR: p.userData.safeR, planet: p })),
   ];
 
-  // F-Lydian Gravitational Sonar: pool of 6 GLSL volumetric shockwave rings + 2 reusable HUD spec tags
-  const sonarGeo = new THREE.RingGeometry(0.955, 1.0, 96);
+  // Fiery Red Solar Flare CME: pool of 4 turbulent plasma waves + 140 coronal ember particles + 9 non-overwriting HUD labels
+  const FLARE_TAG_DURATION = {
+    conduit: 2.75,
+    neuralnetworksrust: 2.75,
+    simpleenglishrag: 2.75,
+    'windirstat-companion': 2.75,
+    'terraria-pixel-converter': 2.6,
+    freezlit: 2.0,
+    ideaqueue: 2.0,
+    'scholarly-search-engine': 2.0,
+    clashofclanker: 0.85,
+  };
+
+  const sonarGeo = new THREE.RingGeometry(0.76, 1.0, 128, 1);
   const sonarVert = `
     varying vec2 vPos;
     void main() {
@@ -683,21 +698,32 @@ export async function mount(el) {
     }
   `;
   const sonarFrag = `
-    uniform vec3 uColor;
+    uniform float uTime;
     uniform float uOpacity;
     varying vec2 vPos;
     void main() {
       float r = length(vPos);
-      float edge = smoothstep(0.955, 0.992, r) * (1.0 - smoothstep(0.994, 1.0, r));
-      float core = exp(-pow((1.0 - r) * 52.0, 2.0));
-      float alpha = (edge * 0.65 + core * 0.85) * uOpacity;
-      gl_FragColor = vec4(uColor * (1.0 + core * 0.45), alpha);
+      float a = atan(vPos.y, vPos.x);
+      float turb = 0.032 * sin(a * 7.0 + uTime * 3.8)
+                 + 0.022 * cos(a * 13.0 - uTime * 5.2)
+                 + 0.015 * sin(a * 23.0 + uTime * 8.1);
+      float front = 0.945 + turb;
+      float band = smoothstep(0.76, front - 0.015, r) * (1.0 - smoothstep(front - 0.005, 1.0, r));
+      float wisps = 0.65 + 0.35 * sin(a * 9.0 - uTime * 4.5);
+      float ridge = exp(-pow((r - front) * 30.0, 2.0));
+      vec3 deepRed = vec3(0.82, 0.08, 0.07);
+      vec3 flareOrange = vec3(1.0, 0.34, 0.09);
+      vec3 coreGold = vec3(1.0, 0.78, 0.34);
+      vec3 col = mix(deepRed, flareOrange, smoothstep(0.78, 0.94, r));
+      col = mix(col, coreGold, ridge * 0.75);
+      float alpha = (band * 0.58 * wisps + ridge * 0.88) * uOpacity;
+      gl_FragColor = vec4(col, alpha);
     }
   `;
-  const sonarPool = Array.from({ length: 6 }, () => {
+  const sonarPool = Array.from({ length: 4 }, () => {
     const mat = new THREE.ShaderMaterial({
       uniforms: {
-        uColor: { value: new THREE.Color('#5AC8FA') },
+        uTime: { value: 0 },
         uOpacity: { value: 0 },
       },
       vertexShader: sonarVert,
@@ -716,50 +742,118 @@ export async function mount(el) {
       mat,
       active: false,
       r: SUN_RADIUS,
-      maxR: 5.65,
-      speed: 2.35,
+      maxR: 5.75,
+      speed: 2.05,
       hitMask: 0,
-      peakAlpha: 0.65,
+      peakAlpha: 0.92,
     };
   });
+
+  // Radial coronal particle burst synchronized with each fiery red flare
+  const CME_SPARK_COUNT = 140;
+  const cmePos = new Float32Array(CME_SPARK_COUNT * 3);
+  const cmeCol = new Float32Array(CME_SPARK_COUNT * 3);
+  const cmeSparks = Array.from({ length: CME_SPARK_COUNT }, (_, idx) => {
+    const c = idx % 3 === 0 ? new THREE.Color('#FF2A1F') : idx % 3 === 1 ? new THREE.Color('#FF6422') : new THREE.Color('#FFC054');
+    cmeCol[idx * 3] = c.r;
+    cmeCol[idx * 3 + 1] = c.g;
+    cmeCol[idx * 3 + 2] = c.b;
+    return { active: false, vx: 0, vy: 0, vz: 0, age: 0, life: 1.8 };
+  });
+  const cmeGeo = new THREE.BufferGeometry();
+  cmeGeo.setAttribute('position', new THREE.BufferAttribute(cmePos, 3));
+  cmeGeo.setAttribute('color', new THREE.BufferAttribute(cmeCol, 3));
+  const cmeMat = new THREE.PointsMaterial({
+    size: 0.14,
+    map: starMat.map,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const cmePoints = new THREE.Points(cmeGeo, cmeMat);
+  cmePoints.visible = false;
+  cmePoints.frustumCulled = false;
+  solarSystem.add(cmePoints);
+
   let sonarPoolCursor = 0;
   let totalSonarPings = 0;
+  let pingSetsSinceFlare = 0;
+  let nextFlareThreshold = 3 + Math.floor(Math.random() * 3); // Trigger every 3-5 radar ping sets
+  let sunFlarePulse = 0;
 
   const sonarHud = document.createElement('div');
   sonarHud.className = 'hero-sonar-hud';
   sonarHud.setAttribute('aria-hidden', 'true');
-  const sonarTags = Array.from({ length: 2 }, () => {
+  // Dedicated slot per planet (never overwrites or swaps mid-read)
+  const sonarTags = planetOrbits.map((planet) => {
     const span = document.createElement('span');
     span.className = 'hero-sonar-tag';
+    const pid = planet.userData.proj?.id || '';
+    span.textContent = SONAR_TAGS[pid] || `[${(planet.userData.proj?.name || 'BUILD').toUpperCase()}]`;
+    span.style.borderColor = '#FF5424';
     sonarHud.append(span);
-    return { el: span, planet: null, age: 99, maxAge: 1.15 };
+    return {
+      el: span,
+      planet,
+      age: 99,
+      maxAge: FLARE_TAG_DURATION[pid] ?? 2.2,
+      sx: 0,
+      sy: 0,
+      yBias: 0,
+    };
   });
-  let sonarTagCursor = 0;
   el.append(sonarHud);
 
   const tmpSonarVec = new THREE.Vector3();
-  const spawnSonarRing = (detail = {}) => {
-    if (diveState || !isVisible) return;
-    const freq = Number(detail.freqHz) || 349.23;
-    const dist = Math.max(0, Math.min(1, Number(detail.distance ?? 0.35)));
+  const spawnSolarFlare = (force = false) => {
+    if (diveState || (!isVisible && !force)) return;
     const ring = sonarPool[sonarPoolCursor];
     sonarPoolCursor = (sonarPoolCursor + 1) % sonarPool.length;
     totalSonarPings += 1;
 
-    // Higher F-Lydian notes glow warm lime/gold; lower notes glow orbital cyan
-    const colorHex = freq >= 370 ? '#C6F432' : freq >= 325 ? '#FFC857' : '#5AC8FA';
-    ring.mat.uniforms.uColor.value.set(colorHex);
     ring.active = true;
     ring.r = SUN_RADIUS * 1.05;
-    ring.maxR = 5.55;
-    ring.speed = detail.isDouble ? 2.65 : 2.25;
+    ring.maxR = 5.75;
+    ring.speed = 2.05;
     ring.hitMask = 0;
-    ring.peakAlpha = Math.max(0.32, 0.72 - dist * 0.28);
+    ring.peakAlpha = 0.92;
     ring.mesh.scale.setScalar(ring.r);
     ring.mesh.visible = true;
+
+    sunFlarePulse = 1.0;
+
+    // Emit fiery coronal plasma embers outward from the solar surface
+    cmePoints.visible = true;
+    for (let i = 0; i < CME_SPARK_COUNT; i++) {
+      const sp = cmeSparks[i];
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.9 + Math.random() * 1.85;
+      const r0 = SUN_RADIUS * (0.95 + Math.random() * 0.2);
+      cmePos[i * 3] = Math.cos(ang) * r0;
+      cmePos[i * 3 + 1] = (Math.random() - 0.5) * 0.14;
+      cmePos[i * 3 + 2] = Math.sin(ang) * r0;
+      sp.vx = Math.cos(ang) * spd;
+      sp.vy = (Math.random() - 0.5) * 0.28;
+      sp.vz = Math.sin(ang) * spd;
+      sp.age = 0;
+      sp.life = 1.55 + Math.random() * 0.9;
+      sp.active = true;
+    }
+    cmeGeo.attributes.position.needsUpdate = true;
   };
+
   window.addEventListener('astro:radar-ping', (e) => {
-    spawnSonarRing(e.detail || {});
+    if (diveState || !isVisible) return;
+    const detail = e.detail || {};
+    if (detail.isDouble) return; // Double pings belong to the same set
+    pingSetsSinceFlare += 1;
+    if (pingSetsSinceFlare >= nextFlareThreshold) {
+      pingSetsSinceFlare = 0;
+      nextFlareThreshold = 3 + Math.floor(Math.random() * 3);
+      spawnSolarFlare(false);
+    }
   });
   const tmpColliderPos = new THREE.Vector3();
   const updateBeltColliders = () => {
@@ -1218,13 +1312,51 @@ export async function mount(el) {
       });
     }
 
-    // Update F-Lydian volumetric sonar rings, planet specular flares, and HUD spec tags
+    // Update Fiery Red Solar Flare CME wave, coronal sparks, Sun corona pulse, and non-swapping HUD tags
     const stageW = renderer.domElement.clientWidth || width;
     const stageH = renderer.domElement.clientHeight || height;
-    const minTagX = stageW >= 960 ? Math.min(stageW * 0.41, 450) : 56;
+    const minTagX = stageW >= 960 ? Math.min(stageW * 0.42, 460) : 56;
+
+    if (sunFlarePulse > 0) {
+      sunFlarePulse = Math.max(0, sunFlarePulse - dt * 1.15);
+      const s = 3.1 * SUN_SCALE * (1 + sunFlarePulse * 0.28);
+      glowSprite.scale.set(s, s, 1);
+      glowSprite.material.color.setRGB(1.0, 1.0 - sunFlarePulse * 0.62, 1.0 - sunFlarePulse * 0.82);
+    } else {
+      glowSprite.scale.set(3.1 * SUN_SCALE, 3.1 * SUN_SCALE, 1);
+      glowSprite.material.color.setRGB(1, 1, 1);
+    }
+
+    if (cmePoints.visible) {
+      let anySpark = false;
+      let maxLifeAlpha = 0;
+      for (let i = 0; i < CME_SPARK_COUNT; i++) {
+        const sp = cmeSparks[i];
+        if (!sp.active) continue;
+        sp.age += dt;
+        if (sp.age >= sp.life) {
+          sp.active = false;
+          cmePos[i * 3] = 0;
+          cmePos[i * 3 + 1] = -999;
+          cmePos[i * 3 + 2] = 0;
+          continue;
+        }
+        anySpark = true;
+        cmePos[i * 3] += sp.vx * dt;
+        cmePos[i * 3 + 1] += sp.vy * dt;
+        cmePos[i * 3 + 2] += sp.vz * dt;
+        const remain = 1 - sp.age / sp.life;
+        if (remain > maxLifeAlpha) maxLifeAlpha = remain;
+      }
+      cmeGeo.attributes.position.needsUpdate = true;
+      cmeMat.opacity = maxLifeAlpha * 0.88;
+      if (!anySpark) cmePoints.visible = false;
+    }
+
     sonarPool.forEach((ring) => {
       if (!ring.active) return;
       ring.r += ring.speed * dt;
+      ring.mat.uniforms.uTime.value = clock;
       if (ring.r >= ring.maxR * safeDisperse) {
         ring.active = false;
         ring.mesh.visible = false;
@@ -1232,8 +1364,8 @@ export async function mount(el) {
         return;
       }
       const prog = (ring.r - SUN_RADIUS) / Math.max(0.1, ring.maxR * safeDisperse - SUN_RADIUS);
-      const fadeIn = Math.min(1, prog * 8);
-      const fadeOut = Math.pow(Math.max(0, 1 - prog), 1.35);
+      const fadeIn = Math.min(1, prog * 7.0);
+      const fadeOut = Math.pow(Math.max(0, 1 - prog), 1.25);
       ring.mat.uniforms.uOpacity.value = ring.peakAlpha * fadeIn * fadeOut;
       ring.mesh.scale.setScalar(ring.r);
 
@@ -1250,14 +1382,28 @@ export async function mount(el) {
             p.getWorldPosition(tmpSonarVec).project(camera);
             const sx = (tmpSonarVec.x * 0.5 + 0.5) * stageW;
             const sy = (-tmpSonarVec.y * 0.5 + 0.5) * stageH;
-            if (sx > minTagX && sx < stageW - 76 && sy > 64 && sy < stageH - 58) {
-              const slot = sonarTags[sonarTagCursor];
-              sonarTagCursor = (sonarTagCursor + 1) % sonarTags.length;
-              const pid = p.userData.proj?.id || '';
-              slot.el.textContent = SONAR_TAGS[pid] || `[${(p.userData.proj?.name || 'BUILD').toUpperCase()}]`;
-              slot.el.style.borderColor = p.userData.accentColor || '#5AC8FA';
-              slot.planet = p;
-              slot.age = 0;
+            if (sx > minTagX && sx < stageW - 86 && sy > 68 && sy < stageH - 58) {
+              const slot = sonarTags[pIdx];
+              if (slot && slot.age >= slot.maxAge) {
+                let yBias = 0;
+                const conflicts = (bias) =>
+                  sonarTags.some(
+                    (o, oi) =>
+                      oi !== pIdx &&
+                      o.age < o.maxAge &&
+                      Math.abs(sx - o.sx) < 174 &&
+                      Math.abs(sy + bias - (o.sy + o.yBias)) < 32,
+                  );
+                if (conflicts(0)) {
+                  if (!conflicts(-30)) yBias = -30;
+                  else if (!conflicts(30)) yBias = 30;
+                  else if (!conflicts(-60)) yBias = -60;
+                }
+                slot.sx = sx;
+                slot.sy = sy;
+                slot.yBias = yBias;
+                slot.age = 0;
+              }
             }
           }
         }
@@ -1267,35 +1413,37 @@ export async function mount(el) {
     planetOrbits.forEach((planet) => {
       const d = planet.userData;
       if (d.sonarFlare > 0) {
-        d.sonarFlare = Math.max(0, d.sonarFlare - dt * 2.2);
+        d.sonarFlare = Math.max(0, d.sonarFlare - dt * 1.9);
       }
       if (planet.material) {
-        planet.material.emissiveIntensity = d.baseEmissive + d.sonarFlare * 0.95;
+        planet.material.emissiveIntensity = d.baseEmissive + d.sonarFlare * 1.05;
       }
     });
 
     sonarTags.forEach((slot) => {
-      if (!slot.planet || slot.age >= slot.maxAge || hoveredMesh || diveState) {
+      if (slot.age >= slot.maxAge || hoveredMesh || diveState) {
         slot.el.style.opacity = '0';
         return;
       }
       slot.age += dt;
       if (slot.age >= slot.maxAge) {
         slot.el.style.opacity = '0';
-        slot.planet = null;
         return;
       }
       slot.planet.getWorldPosition(tmpSonarVec).project(camera);
       const sx = (tmpSonarVec.x * 0.5 + 0.5) * stageW;
       const sy = (-tmpSonarVec.y * 0.5 + 0.5) * stageH;
-      const inBounds = sx > minTagX && sx < stageW - 72 && sy > 52 && sy < stageH - 44;
+      slot.sx = sx;
+      slot.sy = sy;
+      const inBounds = sx > minTagX && sx < stageW - 76 && sy > 52 && sy < stageH - 44;
       if (!inBounds) {
         slot.el.style.opacity = '0';
         return;
       }
       const pNorm = slot.age / slot.maxAge;
-      const alpha = pNorm < 0.14 ? pNorm / 0.14 : Math.max(0, 1 - (pNorm - 0.55) / 0.45);
-      slot.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -145%)`;
+      const fadeEnd = Math.min(0.82, 1 - 0.38 / Math.max(0.6, slot.maxAge));
+      const alpha = pNorm < 0.12 ? pNorm / 0.12 : pNorm > fadeEnd ? Math.max(0, 1 - (pNorm - fadeEnd) / (1 - fadeEnd)) : 1;
+      slot.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${(sy + slot.yBias).toFixed(1)}px, 0) translate(-50%, -145%)`;
       slot.el.style.opacity = alpha.toFixed(2);
     });
 
@@ -1541,8 +1689,8 @@ export async function mount(el) {
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
     hasSunTexture: () => !!sunMat.map,
     getLaunchConfig: () => ({ chance: LAUNCH_CHANCE, maxConcurrent: MAX_LAUNCHED }),
-    triggerSonarForTest: (freqHz = 392.0) => {
-      spawnSonarRing({ freqHz, distance: 0.2, isDouble: false });
+    triggerSonarForTest: () => {
+      spawnSolarFlare(true);
       return true;
     },
     getSonarStats: () => ({
@@ -1550,6 +1698,7 @@ export async function mount(el) {
       totalPings: totalSonarPings,
       maxFlare: planetOrbits.reduce((m, p) => Math.max(m, p.userData.sonarFlare || 0), 0),
       visibleTags: sonarTags.filter((t) => Number(t.el.style.opacity || 0) > 0.1).length,
+      nextFlareThreshold,
     }),
     launchAsteroidForTest: (idx = 0) => {
       const a = asteroids[Math.max(0, Math.min(beltCount - 1, idx))];
