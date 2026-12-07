@@ -75,6 +75,7 @@ export function mount(el) {
     'ls',
     'open',
     'whoami',
+    'research',
     'now',
     'timeline',
     'featured',
@@ -306,7 +307,7 @@ export function mount(el) {
             '  ser <query>     search Parth\'s projects with SER',
             '  ser help        list all SER CLI commands (web & desktop)',
             '  featured        list featured interactive builds',
-            '  now             current research & teaching',
+            '  research | now  UCSB ArchLab research spotlight',
             '  timeline        experience timeline',
             '  whoami          about Parth',
             '  contact         GitHub & LinkedIn links',
@@ -345,16 +346,17 @@ export function mount(el) {
         );
         break;
 
+      case 'research':
       case 'now':
-        scrollToTarget('now');
+        scrollToTarget('research');
         appendLine(
-          '• UCSB ArchLab (Mar 2026–present): zeroth-order optimization in PyTorch & Hugging Face (manuscript under peer review).\n• The Coder School (May 2026–present): teaching Python and Scratch.\n• Pilot — Hands-Free Control: refining head/eye tracking and sustained right-eye drag.',
+          '• UCSB ArchLab (Mar 2026–present): Top-K MeZO zeroth-order optimization on Llama & Whisper-Tiny (manuscript under peer review; 65.6% SST-2 accuracy at 95.2% sparsity, 2,703 LibriSpeech utterances).',
         );
         break;
 
       case 'timeline':
         scrollToTarget('timeline');
-        appendLine('UCSB ArchLab · The Coder School · UC Santa Barbara · LA Metro.');
+        appendLine('UCSB ArchLab · The Coder School · UC Santa Barbara.');
         break;
 
       case 'featured': {

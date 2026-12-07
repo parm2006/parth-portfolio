@@ -278,9 +278,14 @@ export function initNavDrawer() {
     }, prefersReduced ? 10 : 220);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) {
-      close();
-    }
-  });
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        close();
+      }
+    },
+    true,
+  );
 }

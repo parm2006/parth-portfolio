@@ -272,7 +272,8 @@ export function initMotion() {
 
     const winH = metrics.winHeight;
     const termEl = document.getElementById('terminal');
-    const nowEl = document.getElementById('now');
+    const researchEl = document.getElementById('research') || document.getElementById('now');
+    const projectsEl = document.getElementById('projects');
     const timelineEl = document.getElementById('timeline');
     const galleryEl = document.getElementById('gallery');
     const contactEl = document.getElementById('contact');
@@ -280,8 +281,9 @@ export function initMotion() {
     const termTop = termEl ? termEl.getBoundingClientRect().top + sy : winH;
     metrics.termTop = termTop;
     metrics.runwayEnd = metrics.runwayTop + metrics.runwayHeight;
-    const nowTop = nowEl ? nowEl.getBoundingClientRect().top + sy : metrics.runwayEnd;
-    const timelineTop = timelineEl ? timelineEl.getBoundingClientRect().top + sy : nowTop + winH;
+    const researchTop = researchEl ? researchEl.getBoundingClientRect().top + sy : metrics.runwayEnd;
+    const projectsTop = projectsEl ? projectsEl.getBoundingClientRect().top + sy : researchTop + winH * 0.85;
+    const timelineTop = timelineEl ? timelineEl.getBoundingClientRect().top + sy : projectsTop + winH;
     const galleryTop = galleryEl ? galleryEl.getBoundingClientRect().top + sy : timelineTop + winH;
     const contactTop = contactEl ? contactEl.getBoundingClientRect().top + sy : galleryTop + winH;
 
@@ -320,12 +322,16 @@ export function initMotion() {
       startLightY = Math.max(stops[stops.length - 1].y, lastRect.bottom + sy - winH * 0.65);
     }
 
-    const endNowY = Math.max(startLightY + 120, nowTop - winH * 0.12);
-    const timeY = Math.max(endNowY + 120, timelineTop - winH * 0.12);
+    const resY = Math.max(startLightY + 80, researchTop - winH * 0.12);
+    const resHoldY = Math.max(resY + 20, Math.round(researchTop + Math.max(120, (projectsTop - researchTop) * 0.52)));
+    const projY = Math.max(resHoldY + 60, projectsTop - winH * 0.08);
+    const timeY = Math.max(projY + 120, timelineTop - winH * 0.15);
     const galY = Math.max(timeY + 60, galleryTop - winH * 0.45);
     const conY = Math.max(galY + 60, contactTop - winH * 0.45);
 
-    stops.push({ y: endNowY, bg: hexToRgb('#141219'), accent: hexToRgb('#5AC8FA'), light: 0 });
+    stops.push({ y: resY, bg: hexToRgb('#F4F2EC'), accent: hexToRgb('#2541FF'), light: 1 });
+    stops.push({ y: resHoldY, bg: hexToRgb('#F4F2EC'), accent: hexToRgb('#2541FF'), light: 1 });
+    stops.push({ y: projY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
     stops.push({ y: timeY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
     stops.push({ y: galY, bg: hexToRgb('#0F0F16'), accent: hexToRgb('#C6F432'), light: 0 });
     stops.push({ y: conY, bg: hexToRgb('#08080D'), accent: hexToRgb('#C6F432'), light: 0 });
@@ -1502,24 +1508,8 @@ function initFooterSlider() {
   let suppressTimer = 0;
   let resetLabelTimer = 0;
 
-  // Slide release: try a new tab (works on Android Chrome / desktop). iOS Safari blocks new tabs
-  // after a drag gesture (window.open returns null), so fall back to opening LinkedIn in this tab.
-  // A plain tap on the orb is a real click, so it opens a new tab natively on every browser.
-  const openLinkedInFromGesture = () => {
-    let win = null;
-    try {
-      win = window.open(orb.href, '_blank');
-    } catch {
-      win = null;
-    }
-    if (win) {
-      try {
-        win.opener = null;
-      } catch {
-        // Cross-origin opener assignment may throw in some browsers.
-      }
-      return;
-    }
+  // Slide release or tap: open the OS / phone default mail client with blank To: field.
+  const openMailFromGesture = () => {
     window.location.assign(orb.href);
   };
 
@@ -1572,17 +1562,17 @@ function initFooterSlider() {
 
     const progress = maxTravel > 0 ? currentDx / maxTravel : 0;
     if (progress >= 0.48) {
-      openLinkedInFromGesture();
+      openMailFromGesture();
       runtime.sfx?.playPlanet();
       setProgress(maxTravel);
-      if (label) label.innerHTML = 'Opened ↗';
+      if (label) label.innerHTML = 'Opening Mail…';
       resetLabelTimer = window.setTimeout(() => {
         if (label) label.innerHTML = defaultHtml;
         currentDx = 0;
         resetSlider(false);
       }, 900);
     } else if (currentDx < 10) {
-      // Treated as a tap: let the native <a target="_blank"> click open a new tab.
+      // Treated as a tap: let the native <a href="mailto:..."> click open default mail app.
       currentDx = 0;
       resetSlider(true);
       return;

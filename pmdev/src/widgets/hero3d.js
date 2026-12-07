@@ -1043,6 +1043,7 @@ export async function mount(el) {
     const offsetX = w >= 960 ? 2.85 : 0;
     solarSystem.position.x = offsetX;
     nebSprite.position.x = offsetX;
+    if (!diveState) renderer.render(scene, camera);
   });
   resizeObserver.observe(el);
 
@@ -1431,6 +1432,7 @@ export async function mount(el) {
   };
   exposeForWebdriver('__hero3dDebug', runtime.hero3dDebug);
 
+  renderer.render(scene, camera);
   loop();
 }
 

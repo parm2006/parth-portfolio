@@ -70,15 +70,16 @@ export function initCommandPalette() {
   if (openKbd) openKbd.textContent = isMac ? '⌘↵' : 'Ctrl+↵';
 
   const sections = [
-    { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with Conduit as the sun and 9 project planets.' },
+    { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with Pilot as the sun and 9 project planets.' },
     { group: 'Sections', kind: 'section', label: 'SER Site Search', target: 'terminal', meta: 'section', desc: 'Search Parth\'s projects directly using SER keyword commands (type ser help for all commands).' },
-    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers including Pilot, Conduit, SER, and Terraria.' },
-    { group: 'Sections', kind: 'section', label: 'Working With', target: 'now', meta: 'section', desc: 'Current UCSB ArchLab research, coding instruction, and Pilot control work.' },
+    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers led by Pilot, Conduit, Neural Networks in Rust, and Simple English RAG.' },
+    { group: 'Sections', kind: 'section', label: 'UCSB ArchLab Research', target: 'research', meta: 'section', desc: 'Memory-efficient zeroth-order optimization on edge language and speech models (manuscript under peer review).' },
     { group: 'Sections', kind: 'section', label: 'Projects', target: 'projects', meta: 'section', desc: 'Other open-source projects beyond the featured builds.' },
-    { group: 'Sections', kind: 'section', label: 'Experience Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, UC Santa Barbara, and LA Metro.' },
+    { group: 'Sections', kind: 'section', label: 'Experience Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, and UC Santa Barbara.' },
   ];
 
   const externalLinks = [
+    { group: 'Links', kind: 'link', label: 'Clean Summary / Brief', url: '/brief', meta: 'brief', desc: 'Fast single-page Swiss light-mode overview without 3D animations.' },
     { group: 'Links', kind: 'link', label: 'Open GitHub profile ↗', url: 'https://github.com/parm2006', meta: 'github.com', desc: 'Browse all public repositories and releases by Parth Mohnot.' },
     { group: 'Links', kind: 'link', label: 'Open LinkedIn ↗', url: 'https://www.linkedin.com/in/parthmohnot/', meta: 'linkedin.com', desc: 'View Parth Mohnot\'s LinkedIn profile and background.' },
     { group: 'Links', kind: 'link', label: 'Portfolio Repository ↗', url: 'https://github.com/parm2006/parth-portfolio', meta: 'github.com', desc: 'Source repository and project index for parthmohnot.dev.' },

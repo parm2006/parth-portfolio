@@ -12,21 +12,6 @@
   <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
   <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
 
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-mark">
-        <span class="preloader-dot"></span>
-        <span>PARTH MOHNOT</span>
-      </div>
-      <div class="preloader-counter" id="preloader-counter">000</div>
-      <div class="preloader-bar"><span class="preloader-bar-fill" id="preloader-bar-fill"></span></div>
-      <div class="preloader-sub">Loading 3D solar system, 3D field, SER search &amp; interactive demos…</div>
-    </div>
-    <svg class="preloader-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path id="preloader-curve-path" d="M0 0 L1440 0 L1440 0 Q720 120 0 0 Z"/>
-    </svg>
-  </div>
-
   <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="nav-brand" href="#top" aria-label="Parth Mohnot — Code by Parth">
@@ -39,16 +24,17 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#terminal">SER</a>
         <a href="#featured">Featured</a>
-        <a href="#now">Now</a>
+        <a href="#research">Research</a>
         <a href="#projects">Projects</a>
-        <a href="#timeline">Timeline</a>
+        <a href="#timeline">Experience</a>
+        <a href="/brief">Brief</a>
         <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
       <div class="nav-right">
-        <button type="button" class="sound-toggle" id="sound-toggle" data-sound-toggle aria-pressed="false" aria-label="Toggle subtle UI sound effects">
+        <button type="button" class="sound-toggle is-on" id="sound-toggle" data-sound-toggle aria-pressed="true" aria-label="Toggle subtle UI sound effects">
           <span class="sound-toggle-dot" aria-hidden="true"></span>
-          <span class="sound-toggle-label">SOUND OFF</span>
+          <span class="sound-toggle-label">SOUND ON</span>
         </button>
         <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
@@ -98,7 +84,7 @@
 
       <div class="wrap hero-content">
         <div class="hero-copy-col">
-          <p class="hero-kicker">UCSB CS + Applied Math · ArchLab Researcher</p>
+          <p class="hero-kicker">UCSB CS + Applied Math '28 · 3.96 GPA · ArchLab Researcher</p>
           <h1 class="hero-title" id="hero-title" data-split>
             Parth Mohnot building <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
           </h1>
@@ -111,7 +97,7 @@
             <a class="btn btn-magnetic" href="#terminal">Search with SER</a>
           </div>
           <div class="hero-location-pill">
-            <span>Located in <br>Santa Barbara</span>
+            <span>Located in Santa Barbara</span>
             <span class="hero-globe-wrap" aria-hidden="true">
               <svg class="hero-globe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
                 <circle cx="12" cy="12" r="9"/>
@@ -129,16 +115,15 @@
     <div class="project-marquee" aria-label="Project shortcuts" data-lenis-prevent-wheel>
       <div class="project-marquee-track" id="project-marquee-track">
         <span class="marquee-name">Parth Mohnot</span><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-pilot">Pilot</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-ser">SimpleEnglishRag</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-terraria">Terraria Pixel Art Converter</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-nnrust">NeuralNetworksRust</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-nnrust">Neural Networks in Rust</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-ser">Simple English RAG</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-windirstat">WinDirStat AI Companion</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-terraria">Terraria Pixel Art Converter</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-freezlit">Freezlit</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-ideaqueue">IdeaQueue</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-scholarly-search-engine">Scholarly Search Engine</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#project-clashofclanker">Clash of Clanker</a><span class="marquee-sep" aria-hidden="true">✦</span>
       </div>
     </div>
 
@@ -193,10 +178,10 @@
                 <div class="featured-wheel-nav" role="tablist" aria-label="Featured builds wheel">
                   <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Pilot</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="1">02 Conduit</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="2">03 SER</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="3">04 Terraria</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="4">05 NNRust</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 WinDirStat</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="2">03 NNRust</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="3">04 SER</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="4">05 WinDirStat</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 Terraria</button>
                 </div>
                 <div class="featured-wheel-meta">
                   <span class="wheel-counter" id="wheel-counter">01 / 06</span>
@@ -246,13 +231,13 @@
                 Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs.
               </p>
               <p class="scene-tech">
-                Uses hardware scan-code input and 1:1 cursor mapping with a visual multi-monitor layout and Remote Mode, captures the desktop at 60 FPS with hardware video compression over encrypted UDP and GPU rendering, plus Chrome tab handoff, clipboard and on-paste file sync, encrypted device pairing, and hash-verified updates.
+                Released v7.3.1 with hardware scan-code input, 1:1 cursor mapping, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP and Direct3D 11 rendering, TLS/RSA pairing, SHA-256-verified updates, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s).
               </p>
               <div class="scene-chips">
-                <span class="chip">DXGI + H.264</span>
-                <span class="chip">AES UDP Stream</span>
-                <span class="chip">GPU Decode</span>
-                <span class="chip">TLS Pairing</span>
+                <span class="chip">DXGI 60 FPS</span>
+                <span class="chip">AES-256-GCM UDP</span>
+                <span class="chip">~5.5 MiB/s Relay</span>
+                <span class="chip">TLS/RSA Pairing</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -268,22 +253,52 @@
             </div>
           </article>
 
-          <!-- 03 SIMPLEENGLISHRAG -->
+          <!-- 03 NEURAL NETWORKS IN RUST -->
+          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#331606" data-fg="#F5F2EB" data-accent="#FF7A3D" aria-labelledby="scene-nnrust-title">
+            <div class="scene-copy">
+              <span class="scene-num">03 / DEEP LEARNING · RUST · AUTOGRAD</span>
+              <h3 class="scene-title" id="scene-nnrust-title">Neural Networks in Rust</h3>
+              <p class="scene-summary">
+                Pure-Rust deep-learning framework built from scratch using only the standard library.
+              </p>
+              <p class="scene-tech">
+                Dynamic reverse-mode autograd, strided multidimensional broadcasting tensors with zero external C/C++ or BLAS runtimes, Linear/Conv2d/MaxPool2d/ReLU/Softmax layers, SGD/Adam/AdamW optimizers, binary <code>.bin</code> checkpoints, and finite-difference gradient checks against PyTorch reference models.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">Rust std-only</span>
+                <span class="chip">Reverse Autograd</span>
+                <span class="chip">Strided Tensors</span>
+                <span class="chip">PyTorch Parity</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="nnrust" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">LIVE AUTOGRAD GRAPH</span>
+                <span class="widget-disclaimer">Single-neuron JS graph</span>
+              </div>
+              <p class="w-note">Adjust parameters, run Backward for partial derivatives, and Step SGD to lower loss.</p>
+            </div>
+          </article>
+
+          <!-- 04 SIMPLE ENGLISH RAG -->
           <article class="scene scene-ser" id="scene-ser" data-bg="#33102B" data-fg="#F5F2EB" data-accent="#FF5A36" aria-labelledby="scene-ser-title">
             <div class="scene-copy">
-              <span class="scene-num">03 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
-              <h3 class="scene-title" id="scene-ser-title">SimpleEnglishRag</h3>
+              <span class="scene-num">04 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
+              <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
               <p class="scene-summary">
                 Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks with automatic English Wikipedia fallback.
               </p>
               <p class="scene-tech">
-                Combines local ONNX semantic search with BM25 keyword search, merges rankings with reciprocal rank fusion and cross-encoder reranking, stores compressed 8-bit vectors in Qdrant with auto-wake, supports multi-format ingestion, and skips answers below a confidence threshold. Try it above: type <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
+                Sub-120ms hybrid search pairing FastEmbed ONNX dense embeddings and BM25 sparse retrieval via RRF (+6.2% recall), O(1) streaming XML ingestion, INT8 Qdrant storage with auto-wake, cross-encoder reranking, and a ≥0.40 confidence citation guardrail. Try it above: type <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
               </p>
               <div class="scene-chips">
-                <span class="chip">FastEmbed ONNX</span>
-                <span class="chip">BM25 + RRF</span>
+                <span class="chip">Sub-120ms Hybrid</span>
+                <span class="chip">+6.2% Recall (RRF)</span>
                 <span class="chip">Qdrant INT8</span>
-                <span class="chip">MCP Server</span>
+                <span class="chip">≥0.40 Guardrail</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -298,10 +313,40 @@
             </div>
           </article>
 
-          <!-- 04 TERRARIA PIXEL ART CONVERTER -->
+          <!-- 05 WINDIRSTAT AI COMPANION -->
+          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0A1D45" data-fg="#F5F2EB" data-accent="#7CA8FF" aria-labelledby="scene-windirstat-title">
+            <div class="scene-copy">
+              <span class="scene-num">05 / LOCAL LLM · C++23 / MFC · C# / .NET 10</span>
+              <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
+              <p class="scene-summary">
+                Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion.
+              </p>
+              <p class="scene-tech">
+                Bridges C++23/MFC scan metadata over versioned JSON to an isolated C#/.NET 10 WPF assistant, keeping nondeterministic model explanations separate from deterministic cleanup and temp-file safety controls.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">C++23 / MFC</span>
+                <span class="chip">C# / .NET 10</span>
+                <span class="chip">Ollama Local</span>
+                <span class="chip">Safety Boundary</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="windirstat" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">TREEMAP &amp; SAFETY BOUNDARY</span>
+                <span class="widget-disclaimer">Simulated disk map</span>
+              </div>
+              <p class="w-note">Click any block to compare deterministic rule checks with sample local LLM notes.</p>
+            </div>
+          </article>
+
+          <!-- 06 TERRARIA PIXEL ART CONVERTER -->
           <article class="scene scene-terraria" id="scene-terraria" data-bg="#0D2A12" data-fg="#F5F2EB" data-accent="#F7C948" aria-labelledby="scene-terraria-title">
             <div class="scene-copy">
-              <span class="scene-num">04 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
+              <span class="scene-num">06 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
               <h3 class="scene-title" id="scene-terraria-title">Terraria Pixel Art Converter</h3>
               <p class="scene-summary">
                 Turns pixel art into a Terraria block and wall preview plus an in-game material list.
@@ -328,117 +373,66 @@
               <p class="w-note">Runs completely client-side (no file upload) and compresses your image to a 16×16 preview grid using a simplified 16-block CIE Lab palette.</p>
             </div>
           </article>
-
-          <!-- 05 NEURALNETWORKSRUST -->
-          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#331606" data-fg="#F5F2EB" data-accent="#FF7A3D" aria-labelledby="scene-nnrust-title">
-            <div class="scene-copy">
-              <span class="scene-num">05 / DEEP LEARNING · RUST · AUTOGRAD</span>
-              <h3 class="scene-title" id="scene-nnrust-title">NeuralNetworksRust</h3>
-              <p class="scene-summary">
-                Pure-Rust deep-learning framework built from scratch using only the standard library.
-              </p>
-              <p class="scene-tech">
-                Dynamic reverse-mode autograd, strided multidimensional broadcasting tensors, Linear/Conv2d/MaxPool2d/ReLU/Softmax layers, SGD/Adam/AdamW optimizers, binary <code>.bin</code> checkpoints, and finite-difference gradient checks against PyTorch.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">Rust std-only</span>
-                <span class="chip">Reverse Autograd</span>
-                <span class="chip">Strided Tensors</span>
-                <span class="chip">Grad-Checked</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="nnrust" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">LIVE AUTOGRAD GRAPH</span>
-                <span class="widget-disclaimer">Single-neuron JS graph</span>
-              </div>
-              <p class="w-note">Adjust parameters, run Backward for partial derivatives, and Step SGD to lower loss.</p>
-            </div>
-          </article>
-
-          <!-- 06 WINDIRSTAT AI COMPANION -->
-          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0A1D45" data-fg="#F5F2EB" data-accent="#7CA8FF" aria-labelledby="scene-windirstat-title">
-            <div class="scene-copy">
-              <span class="scene-num">06 / LOCAL LLM · C++23 / MFC · C# / .NET 10</span>
-              <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
-              <p class="scene-summary">
-                Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion.
-              </p>
-              <p class="scene-tech">
-                Bridges C++23/MFC scan metadata over versioned JSON to an isolated C#/.NET 10 WPF assistant, keeping nondeterministic model explanations separate from deterministic cleanup and temp-file safety controls.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">C++23 / MFC</span>
-                <span class="chip">C# / .NET 10</span>
-                <span class="chip">Ollama Local</span>
-                <span class="chip">Safety Boundary</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="windirstat" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">TREEMAP &amp; SAFETY BOUNDARY</span>
-                <span class="widget-disclaimer">Simulated disk map</span>
-              </div>
-              <p class="w-note">Click any block to compare deterministic rule checks with sample local LLM notes.</p>
-            </div>
-          </article>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WORKING WITH (Dark Obsidian Chapter · Asymmetric Editorial Split) -->
-    <section class="now-section" id="now" data-bg="#141219" data-fg="#F5F2EB" data-accent="#5AC8FA" aria-labelledby="now-heading">
+    <!-- UCSB ARCHLAB RESEARCH (Swiss-Editorial Light Chapter) -->
+    <section class="research-section" id="research" data-bg="#F4F2EC" data-fg="#14151A" data-accent="#2541FF" aria-labelledby="research-heading">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title" id="now-heading" data-split>Working With</h2>
+          <h2 class="section-title" id="research-heading" data-split>Research</h2>
         </div>
 
-        <div class="now-split">
-          <div class="now-lead">
-            <span class="now-eyebrow">CURRENT FOCUS · 2026</span>
-            <p class="now-statement">Memory-conscious ML research, hands-free desktop interfaces, and mentoring student builders.</p>
+        <div class="research-split">
+          <div class="research-lead">
+            <span class="research-eyebrow">UCSB ARCHLAB · MAR 2026 — PRESENT</span>
+            <p class="research-statement">Memory-efficient, zeroth-order optimization for edge-device language and speech models.</p>
+            <p class="research-sub">Extending Top-K MeZO to Llama and Whisper-Tiny using paired clean and perturbed forward passes—eliminating backpropagation activation memory, with an edge-device training manuscript currently under peer review.</p>
+            <div class="research-metrics" aria-label="Measured research results">
+              <div class="research-stat">
+                <strong>65.6% / 95.2%</strong>
+                <span>SST-2 accuracy at measured activation sparsity (12 Llama-3.2-1B Top-K MeZO runs)</span>
+              </div>
+              <div class="research-stat">
+                <strong>2,703 utterances</strong>
+                <span>LibriSpeech Whisper-Tiny evaluation with CPU/GPU deterministic replay &amp; FP16 guards</span>
+              </div>
+            </div>
+            <a class="research-link" href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">UCSB ArchLab people page ↗</a>
           </div>
 
-          <div class="now-rows">
-            <article class="now-row">
-              <div class="now-row-head">
-                <h3>UCSB ArchLab Research</h3>
-                <span class="now-tag">Mar 2026 — Present</span>
+          <div class="research-rows">
+            <article class="research-row">
+              <div class="research-row-head">
+                <h3>Paired Forward Perturbation Engine</h3>
+                <span class="research-tag">PyTorch · Hugging Face</span>
               </div>
               <p>
-                Undergraduate researcher working on memory-efficient, zeroth-order optimization with PyTorch and Hugging Face, including an edge-device zeroth-order training manuscript currently under peer review.
+                Implemented reusable projected-gradient estimation and deterministic CPU/GPU perturbation replay, guarding finite-difference updates against invalid gradients, FP16 overflow, missing activations, and tensor-rank failures.
               </p>
-              <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab people page ↗</a>
             </article>
 
-            <article class="now-row">
-              <div class="now-row-head">
-                <h3>Teaching at The Coder School</h3>
-                <span class="now-tag">May 2026 — Present</span>
+            <article class="research-row">
+              <div class="research-row-head">
+                <h3>Edge-Device Memory Wall Evaluation</h3>
+                <span class="research-tag">Manuscript Under Peer Review</span>
               </div>
               <p>
-                Coding instructor teaching Python and Scratch, helping students turn ideas into working projects and debug them along the way.
+                Built reproducible evaluation harnesses tracking accuracy, activation sparsity, throughput, and word error rate across language and speech workloads without storing backward-pass activation graphs.
               </p>
-              <a href="#timeline">Experience timeline ↓</a>
             </article>
 
-            <article class="now-row">
-              <div class="now-row-head">
-                <h3>Pilot — Hands-Free Control</h3>
-                <span class="now-tag">Next Up · Demo</span>
+            <article class="research-row">
+              <div class="research-row-head">
+                <h3>From Rust Internals to ML Systems</h3>
+                <span class="research-tag">3.96/4.00 GPA · UCSB CS + Applied Math</span>
               </div>
               <p>
-                Refining eye-gaze tracking, blink clicks, and sustained right-eye drag, alongside a lightweight local demo version for Windows and Mac.
+                Connecting finite-difference numerical checks and zero-dependency tensor strides in <a href="#scene-nnrust">Neural Networks in Rust</a> directly to large-scale memory-constrained fine-tuning.
               </p>
-              <a href="#scene-pilot">Try the in-browser Pilot demo ↑</a>
             </article>
           </div>
         </div>
@@ -572,18 +566,34 @@
 
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" data-short="Windows wireless KVM sharing mouse, keyboard, clipboard, files, and 60 FPS video across nearby PCs." style="--card-color:#3DF5C8">
             <h3>Conduit</h3>
-            <p class="project-summary">Windows wireless KVM sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, Chrome tab/window handoff, clipboard sync, on-paste file relay, TLS/RSA pairing, and SHA-256-verified updates.</p>
+            <p class="project-summary">Windows wireless KVM (v7.3.1) sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, Chrome tab/window handoff, clipboard sync, a 256 KiB sliding-window file relay (~5.5 MiB/s), TLS/RSA pairing, and SHA-256-verified updates.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="SimpleEnglishRag" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks." style="--card-color:#FF5A36">
-            <h3>SimpleEnglishRag</h3>
-            <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with fallback to main English Wikipedia, FastEmbed ONNX dense + BM25 sparse retrieval, RRF fusion, cross-encoder re-ranking, multi-format ingestion, Qdrant INT8 storage with auto-wake, and confidence-threshold citation guardrails.</p>
+          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="Pure-Rust deep-learning framework built from scratch using only the standard library." style="--card-color:#FF7A3D">
+            <h3>Neural Networks in Rust</h3>
+            <p class="project-summary">Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary .bin checkpoints, and finite-difference gradient verification against PyTorch.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks." style="--card-color:#FF5A36">
+            <h3>Simple English RAG</h3>
+            <p class="project-summary">Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with fallback to main English Wikipedia, O(1) streaming XML ingestion, sub-120ms FastEmbed ONNX dense + BM25 sparse retrieval with RRF fusion (+6.2% recall), cross-encoder re-ranking, Qdrant INT8 storage with auto-wake, and confidence-threshold (>= 0.40) citation guardrails.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion." style="--card-color:#7CA8FF">
+            <h3>WinDirStat AI Companion</h3>
+            <p class="project-summary">Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
@@ -593,22 +603,6 @@
             <div class="project-card-links">
               <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
               <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="NeuralNetworksRust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="Pure-Rust deep-learning framework built from scratch using only the standard library." style="--card-color:#FF7A3D">
-            <h3>NeuralNetworksRust</h3>
-            <p class="project-summary">Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary .bin checkpoints, and finite-difference gradient verification against PyTorch.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="Unofficial WinDirStat fork pairing native disk scans with a local Ollama companion." style="--card-color:#7CA8FF">
-            <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
         </template>
@@ -670,27 +664,10 @@
                   <div>
                     <time class="timeline-date" datetime="2024-09">2024–2028 (expected)</time>
                     <h3 class="timeline-place">UC Santa Barbara</h3>
-                    <p class="timeline-role">Computer science + applied mathematics</p>
+                    <p class="timeline-role">B.S. Computer Science + Applied Mathematics · 3.96/4.00 GPA</p>
                   </div>
                 </div>
-                <p class="timeline-detail">Studying the foundations behind the systems I build, from algorithms to applied math.</p>
-              </div>
-            </li>
-
-            <li class="timeline-item">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="metro">
-                    <img src="/assets/orgs/la-metro.svg" alt="LA Metro logo" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2023-06">Jun–Aug 2023</time>
-                    <h3 class="timeline-place">LA Metro</h3>
-                    <p class="timeline-role">Project intern</p>
-                  </div>
-                </div>
-                <p class="timeline-detail">Made station-design visualizations in AutoCAD and SketchUp, then used rider survey responses to inform the work.</p>
+                <p class="timeline-detail">Dean's Honors (Fall 2024–Spring 2026); studying systems, algorithms, and applied math foundations.</p>
               </div>
             </li>
           </ol>
@@ -749,7 +726,11 @@
     </section>
 
     <!-- TWO-ROW COUNTER-SCROLLING ENGINEERING GALLERY ("Sliding Images") -->
-    <section class="gallery-section" id="gallery" data-bg="#0F0F16" data-fg="#F5F2EB" data-accent="#C6F432" aria-label="Engineering visual showcase">
+    <section class="gallery-section" id="gallery" data-bg="#0F0F16" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="gallery-heading">
+      <div class="wrap gallery-head">
+        <span class="gallery-eyebrow">VISUAL SNAPSHOTS</span>
+        <h2 class="section-title" id="gallery-heading" data-split>Selected Interfaces &amp; Curves</h2>
+      </div>
       <div class="gallery-row" data-gallery-dir="1">
         <figure class="gallery-card">
           <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
@@ -871,7 +852,7 @@
           <svg viewBox="0 0 18 22" fill="none"><path d="M3 3 L13 11 L3 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
         <div class="footer-cta-wrap" id="footer-cta-wrap">
-          <a class="footer-cta btn-liquid" id="footer-cta-orb" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Get in touch on LinkedIn">
+          <a class="footer-cta btn-liquid" id="footer-cta-orb" href="mailto:?subject=Reaching%20out%20from%20parthmohnot.dev" draggable="false" aria-label="Open default mail app to get in touch">
             <span class="btn-liquid-fill" aria-hidden="true"></span>
             <span class="btn-liquid-label">Get in touch<span class="footer-cta-desk-arrow" aria-hidden="true"> ↗</span></span>
           </a>
@@ -920,8 +901,8 @@
           <text x="18" y="57" fill="#243C33" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="600">Algorithms</text>
           <text x="18" y="79" fill="#5D6D64" font-family="Segoe UI, sans-serif" font-size="9.5">Cell Biology</text>
           <text x="18" y="99" fill="#5D6D64" font-family="Segoe UI, sans-serif" font-size="9.5">Spanish IV</text>
-          <rect x="10" y="196" width="78" height="24" rx="6" fill="#236349"/>
-          <text x="49" y="211" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="9" font-weight="600">+ New deck</text>
+          <rect x="10" y="118" width="78" height="24" rx="6" fill="#236349"/>
+          <text x="49" y="133" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="9" font-weight="600">+ New deck</text>
           <!-- Mode tabs along top of study pane -->
           <rect x="114" y="14" width="58" height="20" rx="5" fill="#243C33"/>
           <text x="143" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="600">Flashcards</text>
@@ -1079,9 +1060,10 @@
         <nav class="nav-drawer-links" aria-label="Drawer links">
           <a href="#terminal"><span>01</span>SER Terminal</a>
           <a href="#featured"><span>02</span>Featured Builds</a>
-          <a href="#now"><span>03</span>Working With</a>
+          <a href="#research"><span>03</span>ArchLab Research</a>
           <a href="#projects"><span>04</span>More Projects</a>
           <a href="#timeline"><span>05</span>Experience &amp; Stack</a>
+          <a href="/brief"><span>06</span>Clean Brief ↗</a>
         </nav>
 
         <div class="nav-drawer-foot">
@@ -1090,9 +1072,9 @@
             <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo ↗</a>
           </div>
-          <button type="button" class="sound-toggle" id="drawer-sound-toggle" data-sound-toggle aria-pressed="false">
+          <button type="button" class="sound-toggle is-on" id="drawer-sound-toggle" data-sound-toggle aria-pressed="true">
             <span class="sound-toggle-dot" aria-hidden="true"></span>
-            <span class="sound-toggle-label">SOUND OFF</span>
+            <span class="sound-toggle-label">SOUND ON</span>
           </button>
         </div>
       </div>

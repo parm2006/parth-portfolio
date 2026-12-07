@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parth Mohnot — Clean technical summary: UCSB ArchLab research, AI systems, native tooling, experience, and skills.">
+  <meta name="theme-color" content="#F4F2EC">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Parth Mohnot — Technical Brief</title>
+</head>
+<body>
+  <header class="brief-nav">
+    <div class="brief-wrap brief-nav-inner">
+      <a class="brief-back" href="/">← Full Interactive Site</a>
+      <nav class="brief-nav-links" aria-label="Brief sections">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="brief-wrap brief-main">
+    <section class="brief-hero">
+      <span class="brief-eyebrow">SANTA BARBARA, CA · UCSB CS + APPLIED MATH '28 · 3.96/4.00 GPA</span>
+      <h1>Parth Mohnot</h1>
+      <p class="brief-lead">
+        Undergraduate researcher at UCSB ArchLab and systems/ML builder working across zeroth-order optimization, pure-Rust deep learning, hardware-accelerated networking, and local retrieval.
+      </p>
+      <div class="brief-actions">
+        <a class="brief-btn is-primary" href="mailto:?subject=Reaching%20out%20from%20parthmohnot.dev">Open Mail App ↗</a>
+        <a class="brief-btn" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="brief-btn" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <section class="brief-sec" id="research">
+      <div class="brief-sec-head">
+        <h2>Research</h2>
+        <span>UCSB ARCHLAB · MAR 2026 — PRESENT</span>
+      </div>
+      <div class="brief-card">
+        <div class="brief-card-head">
+          <h3>Zeroth-Order Optimization for Edge Language &amp; Speech Models</h3>
+          <span class="brief-tag">Manuscript Under Peer Review</span>
+        </div>
+        <p>
+          Extended Top-K MeZO to Llama and Whisper-Tiny using paired clean and perturbed forward evaluations without backpropagation, with deterministic CPU/GPU perturbation replay and guards against invalid gradients, FP16 overflow, and tensor-rank failures.
+        </p>
+        <p>
+          <strong>Measured results:</strong> 65.6% SST-2 accuracy at 95.2% measured activation sparsity across 12 Llama-3.2-1B runs; reproducible evaluation harness across 2,703 LibriSpeech utterances tracking accuracy, sparsity, throughput, and WER.
+        </p>
+        <div class="brief-links">
+          <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab people page ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief-sec" id="projects">
+      <div class="brief-sec-head">
+        <h2>Selected Projects</h2>
+        <span>6 FEATURED + 4 MORE</span>
+      </div>
+      <div class="brief-grid">
+        <article class="brief-card">
+          <div class="brief-card-head">
+            <h3>Pilot</h3>
+            <span class="brief-tag">Python · MediaPipe · Whisper</span>
+          </div>
+          <p>Hands-free Windows desktop control via webcam eye-gaze tracking, blink/wink click and sustained right-eye drag, local Whisper dictation, palm-gesture mute, E-stop hotkeys, and a Windows installer.</p>
+          <div class="brief-links">
+            <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Release ↗</a>
+          </div>
+        </article>
+
+        <article class="brief-card">
+          <div class="brief-card-head">
+            <h3>Conduit</h3>
+            <span class="brief-tag">Python · C++ · DXGI · TLS</span>
+          </div>
+          <p>Open-source Windows wireless KVM (v7.3.1) with 60 FPS DXGI Desktop Duplication, hardware H.264 MFT video over AES-256-GCM UDP, Direct3D 11 rendering, TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s).</p>
+          <div class="brief-links">
+            <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release ↗</a>
+          </div>
+        </article>
+
+        <article class="brief-card">
+          <div class="brief-card-head">
+            <h3>Neural Networks in Rust</h3>
+            <span class="brief-tag">Rust std-only · Autograd</span>
+          </div>
+          <p>Pure-Rust deep-learning framework using only the standard library (no C/C++ or BLAS runtimes), implementing reverse-mode autograd, strided broadcasting tensors, Linear/Conv2d/MaxPool2d layers, SGD/Adam/AdamW, and PyTorch gradient parity checks.</p>
+          <div class="brief-links">
+            <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="brief-card">
+          <div class="brief-card-head">
+            <h3>Simple English RAG</h3>
+            <span class="brief-tag">Python · Qdrant · ONNX · MCP</span>
+          </div>
+          <p>Local-first RAG engine &amp; CLI/MCP server indexing 476k+ Simple English Wikipedia chunks via an O(1) streaming XML parser, sub-120ms FastEmbed ONNX + BM25 RRF search (+6.2% recall), INT8 quantization, and ≥0.40 citation guardrails.</p>
+          <div class="brief-links">
+            <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="brief-card">
+          <div class="brief-card-head">
+            <h3>WinDirStat AI Companion</h3>
+            <span class="brief-tag">C++23 / MFC · C# / .NET 10</span>
+          </div>
+          <p>Unofficial WinDirStat fork streaming native scan metadata across versioned JSON IPC to an isolated WPF Ollama assistant, strictly isolating LLM guidance from deterministic NTFS safety/cleanup checks.</p>
+          <div class="brief-links">
+            <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="brief-card">
+          <div class="brief-card-head">
+            <h3>Terraria Pixel Art Converter</h3>
+            <span class="brief-tag">Python · CIE Lab ΔE · Web</span>
+          </div>
+          <p>Reconstructs source pixel grids, denoises cells with consensus logic, and quantizes pixel art into Terraria blocks/walls with perceptual CIE Lab color matching plus an in-game material list.</p>
+          <div class="brief-links">
+            <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
+            <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="brief-list">
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>Freezlit</h3>
+            <span class="brief-tag">Desktop App · TypeScript · SQLite</span>
+          </div>
+          <p>Offline-first flashcard &amp; SM-2 spaced repetition workspace with zero-flash theme persistence. <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+        </div>
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>IdeaQueue</h3>
+            <span class="brief-tag">React 19 · TypeScript · Supabase Postgres</span>
+          </div>
+          <p>Spiral-notebook priority queue syncing a browser binary heap with indexed Postgres aging &amp; RLS. <a href="https://ideaqueue.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a> · <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+        </div>
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>Scholarly Search Engine</h3>
+            <span class="brief-tag">Python · FastAPI · Next.js</span>
+          </div>
+          <p>Unified paper search indexing arXiv, OpenAlex, and Crossref with 28-signal TF-IDF/metadata scoring and verifiable author annotations. <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+        </div>
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>Clash of Clanker</h3>
+            <span class="brief-tag">AutoHotkey v2 · ADB · Python OCR</span>
+          </div>
+          <p>Background Android automation using ADB framebuffer capture, OCR loot parsing, and template matching without taking over mouse/keyboard focus. <a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief-sec" id="experience">
+      <div class="brief-sec-head">
+        <h2>Experience &amp; Education</h2>
+        <span>2024 — PRESENT</span>
+      </div>
+      <div class="brief-list">
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>UCSB ArchLab — Undergraduate Researcher</h3>
+            <span class="brief-tag">Mar 2026 – Present</span>
+          </div>
+          <p>Zeroth-order optimization (Top-K MeZO) in PyTorch &amp; Hugging Face for memory-constrained language and speech adaptation.</p>
+        </div>
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>The Coder School — Coding Instructor</h3>
+            <span class="brief-tag">May 2026 – Present</span>
+          </div>
+          <p>Teaching Python and Scratch weekly to students ages 8–14, guiding project builds and live debugging.</p>
+        </div>
+        <div class="brief-row">
+          <div class="brief-card-head">
+            <h3>UC Santa Barbara — B.S. Computer Science &amp; Applied Mathematics</h3>
+            <span class="brief-tag">2024 – 2028 (Expected) · 3.96 GPA</span>
+          </div>
+          <p>Dean's Honors (Fall 2024–Spring 2026); coursework spanning systems, computer architecture, algorithms, and applied math.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief-sec" id="skills">
+      <div class="brief-sec-head">
+        <h2>Technical Skills</h2>
+        <span>LANGUAGES · ML · SYSTEMS</span>
+      </div>
+      <div class="brief-list">
+        <div class="brief-row">
+          <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++23, C# (.NET 10), TypeScript, SQL, PyTorch, Hugging Face Transformers, CUDA, MediaPipe, FastEmbed ONNX</p>
+        </div>
+        <div class="brief-row">
+          <p><strong>Systems &amp; Web:</strong> DXGI / Direct3D 11, H.264 MFT, AES-256-GCM UDP, TCP/TLS, Qdrant / BM25 + RRF, FastAPI, React, PostgreSQL, SQLite, Docker, Git</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/brief.js"></script>
+</body>
+</html>

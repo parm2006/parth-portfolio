@@ -2,11 +2,11 @@ import { AstroSoundLab } from './sound-engine.js';
 import { runtime, exposeForWebdriver } from './runtime.js';
 
 /**
- * Opt-in Web Audio spacey BGM + harmonic-locked SFX engine (starts OFF until user clicks toggle).
+ * Web Audio spacey BGM + harmonic-locked SFX engine (ON by default while tab active; auto-unlocks on first gesture).
  */
 export function initAudio() {
   const lab = new AstroSoundLab();
-  let enabled = false;
+  let enabled = true;
   let currentFilterHz = 1100;
   let lastHoverTime = 0;
   let lastHoverEl = null;
@@ -17,6 +17,17 @@ export function initAudio() {
     } catch {
       // Ignore AudioContext blocks in restricted or headless contexts
     }
+  };
+
+  const ensureHumStarted = (fromGesture = false) => {
+    if (!enabled || document.hidden || (!fromGesture && !document.hasFocus())) return;
+    if (!lab.activeHumId) {
+      safeCall(() => {
+        lab.setSectionFilter(currentFilterHz);
+        lab.playHum('nebula-air-fusion');
+      });
+    }
+    safeCall(() => lab.resumeIfSuspended());
   };
 
   const syncButtons = () => {
@@ -51,14 +62,17 @@ export function initAudio() {
     },
     playTick() {
       if (!enabled) return;
+      ensureHumStarted(true);
       safeCall(() => lab.playTick());
     },
     playPlanet() {
       if (!enabled) return;
+      ensureHumStarted(true);
       safeCall(() => lab.playPlanet());
     },
     playTerminal() {
       if (!enabled) return;
+      ensureHumStarted(true);
       safeCall(() => lab.playTerminal());
     },
     playHover() {
@@ -70,6 +84,7 @@ export function initAudio() {
     },
     playTransition() {
       if (!enabled) return;
+      ensureHumStarted(true);
       safeCall(() => lab.playTransition());
     },
     setSectionFilter(hz) {
@@ -84,6 +99,23 @@ export function initAudio() {
 
   runtime.sfx = api;
   exposeForWebdriver('__sfx', api);
+
+  const onFirstGesture = (e) => {
+    if (e.target instanceof Element && e.target.closest('[data-sound-toggle]')) return;
+    ensureHumStarted(true);
+  };
+  window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+  window.addEventListener('touchstart', onFirstGesture, { passive: true });
+  window.addEventListener('keydown', onFirstGesture, { passive: true });
+  window.addEventListener('click', onFirstGesture, { passive: true });
+
+  const onTabActive = () => {
+    if (enabled && !document.hidden && document.hasFocus()) {
+      ensureHumStarted(false);
+    }
+  };
+  window.addEventListener('focus', onTabActive);
+  document.addEventListener('visibilitychange', onTabActive);
 
   document.addEventListener('click', (e) => {
     const btn = e.target instanceof Element ? e.target.closest('[data-sound-toggle]') : null;
@@ -108,5 +140,6 @@ export function initAudio() {
   });
 
   syncButtons();
+  ensureHumStarted(false);
   return api;
 }

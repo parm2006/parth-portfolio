@@ -190,22 +190,31 @@ export class AstroSoundLab {
     }
 
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  }
+
+  resumeIfSuspended() {
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
   }
 
   _attachVisibilityListener() {
     if (this.onVisibilityChange) return;
     this.onVisibilityChange = () => {
       if (!this.tabAutoMute || !this.ctx || !this.humMasterGain) return;
-      if (document.hidden) {
-        this._applyTabMute(true, 'Browser tab hidden -> auto-muted');
+      if (document.hidden || !document.hasFocus()) {
+        this._applyTabMute(true, 'Browser tab unfocused -> auto-muted');
       } else {
-        this._applyTabMute(false, 'Browser tab visible -> smoothly restored');
+        this.resumeIfSuspended();
+        this._applyTabMute(false, 'Browser tab active -> smoothly restored');
       }
     };
     document.addEventListener('visibilitychange', this.onVisibilityChange);
+    window.addEventListener('blur', this.onVisibilityChange);
+    window.addEventListener('focus', this.onVisibilityChange);
   }
 
   _applyTabMute(muted, reason) {

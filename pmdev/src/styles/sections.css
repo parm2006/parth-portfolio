@@ -129,6 +129,12 @@ body.drawer-open .fab-menu {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
+body.is-light-chapter .fab-menu {
+  background: #14151A;
+  color: #F4F2EC;
+  border-color: rgba(20, 21, 26, 0.28);
+}
+
 .nav-inner {
   height: 100%;
   display: flex;
@@ -384,6 +390,7 @@ body.drawer-open .fab-menu {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
   pointer-events: auto;
 }
 
@@ -1065,55 +1072,111 @@ body.wheel-active .scene-stage {
   transition: color 0.22s ease;
 }
 
-/* Working With (Dark Obsidian Chapter · Asymmetric Editorial Split) */
-.now-section {
+/* UCSB ArchLab Research (Swiss-Editorial Light Chapter) */
+.research-section {
   --section-accent: var(--page-accent-blue);
   --section-border: var(--page-border);
-  --section-surface: rgba(255, 255, 255, 0.04);
+  --section-surface: rgba(20, 21, 26, 0.045);
   --section-ink: var(--page-ink);
-  padding-block: clamp(48px, 6.5vw, 84px);
+  padding-block: clamp(56px, 7.5vw, 96px);
   color: var(--page-ink);
 }
 
-.now-split {
+.research-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   gap: clamp(28px, 4.5vw, 64px);
   align-items: start;
 }
 
-.now-lead {
+.research-lead {
   position: sticky;
   top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.now-eyebrow {
+.research-eyebrow {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--page-accent-blue);
-  margin-bottom: 12px;
 }
 
-.now-statement {
+.research-statement {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.24;
+  font-weight: 750;
+  line-height: 1.22;
   letter-spacing: -0.03em;
   color: var(--page-ink);
 }
 
-.now-rows {
+.research-sub {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 0.96rem;
+  line-height: 1.56;
+  max-width: 52ch;
+}
+
+.research-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.research-stat {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--page-border);
+  background: rgba(255, 255, 255, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body:not(.is-light-chapter) .research-stat {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.research-stat strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--page-ink);
+}
+
+.research-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--page-muted);
+}
+
+.research-link {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--page-accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 4px;
+}
+
+.research-rows {
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--page-border);
 }
 
-.now-row {
+.research-row {
   padding-block: 24px;
   border-bottom: 1px solid var(--page-border);
   display: flex;
@@ -1121,25 +1184,25 @@ body.wheel-active .scene-stage {
   gap: 10px;
 }
 
-.now-row-head {
+.research-row-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding-right: 72px;
+  padding-right: 64px;
 }
 
-.now-row h3 {
+.research-row h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   margin: 0;
   color: var(--page-ink);
 }
 
-.now-tag {
+.research-tag {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -1147,7 +1210,7 @@ body.wheel-active .scene-stage {
   letter-spacing: 0.04em;
 }
 
-.now-row p {
+.research-row p {
   margin: 0;
   color: var(--page-muted);
   font-size: 0.96rem;
@@ -1155,13 +1218,27 @@ body.wheel-active .scene-stage {
   max-width: 64ch;
 }
 
-.now-row a {
-  align-self: flex-start;
-  font-weight: 700;
-  font-size: 0.9rem;
+.research-row p a {
   color: var(--page-accent-blue);
+  font-weight: 650;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .research-split {
+    grid-template-columns: 1fr;
+  }
+
+  .research-lead {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .research-metrics {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Projects Index (Dark Obsidian Chapter · Crisp 1-Line Editorial Rows) */
@@ -1766,6 +1843,21 @@ body.wheel-active .scene-stage {
   display: flex;
   flex-direction: column;
   gap: 22px;
+}
+
+.gallery-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.gallery-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--lime);
 }
 
 .gallery-row {
@@ -2669,7 +2761,13 @@ body.wheel-active .scene-stage {
     display: none;
   }
 
-  .nav-inner {
+  body.is-light-chapter .fab-menu {
+  background: #14151A;
+  color: #F4F2EC;
+  border-color: rgba(20, 21, 26, 0.28);
+}
+
+.nav-inner {
     padding-right: 64px;
     gap: 8px;
   }
@@ -3054,15 +3152,28 @@ body.wheel-active .scene-stage {
     font-size: 0.7rem;
   }
 
+  .projects-section {
+    scroll-margin-top: 76px;
+  }
+
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-inline: 0 68px;
+  }
+
   .scene-stage .pilot-drag-card {
-    width: 132px;
-    padding: 8px 10px;
-    font-size: 0.68rem;
+    right: 12px !important;
+    top: 14px !important;
+    width: 138px;
+    padding: 7px 9px;
+    font-size: 0.66rem;
   }
 
   .scene-stage .pilot-target {
-    padding: 7px 10px;
-    font-size: 0.72rem;
+    left: 12px !important;
+    padding: 6px 9px;
+    font-size: 0.68rem;
   }
 
   .term-help-grid {
@@ -3079,94 +3190,6 @@ body.wheel-active .scene-stage {
   .nav-drawer-inner { padding: 20px 18px; gap: 16px; }
   .nav-drawer-links a { font-size: 1.35rem; gap: 12px; padding: 9px 4px; }
   .nav-drawer-foot { gap: 10px; }
-}
-
-/* Branded Preloader Curtain */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  background: radial-gradient(circle at 50% 42%, rgba(90, 200, 250, 0.08), transparent 55%), #06060B;
-  color: #F5F2EB;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
-}
-
-.preloader.is-leaving {
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-.preloader-curve {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  width: 100%;
-  height: 120px;
-  fill: #06060B;
-  pointer-events: none;
-}
-
-.preloader-inner {
-  width: min(380px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.preloader-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #C8C4D8;
-}
-
-.preloader-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 12px var(--lime);
-}
-
-.preloader-counter {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 7vw, 4.4rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.preloader-bar {
-  width: 100%;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(245, 242, 235, 0.12);
-  overflow: hidden;
-}
-
-.preloader-bar-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--lime), var(--sky), var(--coral));
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.18s ease-out;
-}
-
-.preloader-sub {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #9E9AB0;
 }
 
 /* Shimmer Skeleton Loading State */
@@ -3205,8 +3228,7 @@ body.wheel-active .scene-stage {
   .project-row-meta,
   .site-nav,
   .fab-menu,
-  .btn-liquid-fill,
-  .preloader {
+  .btn-liquid-fill {
     transition: none;
   }
   .project-hover-preview,
