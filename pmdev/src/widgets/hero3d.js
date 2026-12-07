@@ -65,15 +65,15 @@ const ATMO_THEMES = {
 };
 
 const SONAR_TAGS = {
-  conduit: '[CONDUIT // 60FPS // 1.19 GiB/s]',
-  neuralnetworksrust: '[NNRUST // 96.69% // 97x PY]',
-  simpleenglishrag: '[SER // 48.9ms // 4x INT8]',
-  'windirstat-companion': '[WINDIRSTAT // 2.0ms IPC]',
-  'terraria-pixel-converter': '[TERRARIA // CIE LAB]',
-  freezlit: '[FREEZLIT // SQLITE SM-2]',
-  ideaqueue: '[IDEAQUEUE // BIN-HEAP]',
-  'scholarly-search-engine': '[SCHOLARLY // 28-SIGNAL]',
-  clashofclanker: '[COC // ADB + OCR]',
+  conduit: 'Conduit',
+  neuralnetworksrust: 'NeuralNetworksRust',
+  simpleenglishrag: 'SimpleEnglishRag',
+  'windirstat-companion': 'WinDirStat AI',
+  'terraria-pixel-converter': 'Terraria Pixel Art',
+  freezlit: 'FreezLit',
+  ideaqueue: 'IdeaQueue',
+  'scholarly-search-engine': 'Scholarly',
+  clashofclanker: 'Clash of Clanker',
 };
 
 const PLANET_SPEC = [
@@ -678,15 +678,15 @@ export async function mount(el) {
 
   // Fiery Red Solar Flare CME: pool of 4 turbulent plasma waves + 140 coronal ember particles + 9 non-overwriting HUD labels
   const FLARE_TAG_DURATION = {
-    conduit: 2.75,
-    neuralnetworksrust: 2.75,
-    simpleenglishrag: 2.75,
-    'windirstat-companion': 2.75,
-    'terraria-pixel-converter': 2.6,
-    freezlit: 2.0,
-    ideaqueue: 2.0,
-    'scholarly-search-engine': 2.0,
-    clashofclanker: 0.85,
+    conduit: 4.4,
+    neuralnetworksrust: 4.4,
+    simpleenglishrag: 4.4,
+    'windirstat-companion': 4.4,
+    'terraria-pixel-converter': 4.4,
+    freezlit: 3.4,
+    ideaqueue: 3.4,
+    'scholarly-search-engine': 3.4,
+    clashofclanker: 1.5,
   };
 
   const sonarGeo = new THREE.RingGeometry(0.76, 1.0, 128, 1);
@@ -743,7 +743,7 @@ export async function mount(el) {
       active: false,
       r: SUN_RADIUS,
       maxR: 5.75,
-      speed: 2.05,
+      speed: 1.05,
       hitMask: 0,
       peakAlpha: 0.92,
     };
@@ -791,7 +791,7 @@ export async function mount(el) {
     const span = document.createElement('span');
     span.className = 'hero-sonar-tag';
     const pid = planet.userData.proj?.id || '';
-    span.textContent = SONAR_TAGS[pid] || `[${(planet.userData.proj?.name || 'BUILD').toUpperCase()}]`;
+    span.textContent = SONAR_TAGS[pid] || planet.userData.proj?.name || 'Project';
     span.style.borderColor = '#FF5424';
     sonarHud.append(span);
     return {
@@ -816,7 +816,7 @@ export async function mount(el) {
     ring.active = true;
     ring.r = SUN_RADIUS * 1.05;
     ring.maxR = 5.75;
-    ring.speed = 2.05;
+    ring.speed = 1.05;
     ring.hitMask = 0;
     ring.peakAlpha = 0.92;
     ring.mesh.scale.setScalar(ring.r);
@@ -829,7 +829,7 @@ export async function mount(el) {
     for (let i = 0; i < CME_SPARK_COUNT; i++) {
       const sp = cmeSparks[i];
       const ang = Math.random() * Math.PI * 2;
-      const spd = 1.9 + Math.random() * 1.85;
+      const spd = 0.95 + Math.random() * 0.95;
       const r0 = SUN_RADIUS * (0.95 + Math.random() * 0.2);
       cmePos[i * 3] = Math.cos(ang) * r0;
       cmePos[i * 3 + 1] = (Math.random() - 0.5) * 0.14;
@@ -838,7 +838,7 @@ export async function mount(el) {
       sp.vy = (Math.random() - 0.5) * 0.28;
       sp.vz = Math.sin(ang) * spd;
       sp.age = 0;
-      sp.life = 1.55 + Math.random() * 0.9;
+      sp.life = 2.8 + Math.random() * 1.5;
       sp.active = true;
     }
     cmeGeo.attributes.position.needsUpdate = true;
@@ -1391,13 +1391,13 @@ export async function mount(el) {
                     (o, oi) =>
                       oi !== pIdx &&
                       o.age < o.maxAge &&
-                      Math.abs(sx - o.sx) < 174 &&
-                      Math.abs(sy + bias - (o.sy + o.yBias)) < 32,
+                      Math.abs(sx - o.sx) < 165 &&
+                      Math.abs(sy + bias - (o.sy + o.yBias)) < 38,
                   );
                 if (conflicts(0)) {
-                  if (!conflicts(-30)) yBias = -30;
-                  else if (!conflicts(30)) yBias = 30;
-                  else if (!conflicts(-60)) yBias = -60;
+                  if (!conflicts(-38)) yBias = -38;
+                  else if (!conflicts(38)) yBias = 38;
+                  else if (!conflicts(-76)) yBias = -76;
                 }
                 slot.sx = sx;
                 slot.sy = sy;
@@ -1413,7 +1413,7 @@ export async function mount(el) {
     planetOrbits.forEach((planet) => {
       const d = planet.userData;
       if (d.sonarFlare > 0) {
-        d.sonarFlare = Math.max(0, d.sonarFlare - dt * 1.9);
+        d.sonarFlare = Math.max(0, d.sonarFlare - dt * 0.95);
       }
       if (planet.material) {
         planet.material.emissiveIntensity = d.baseEmissive + d.sonarFlare * 1.05;
@@ -1441,8 +1441,8 @@ export async function mount(el) {
         return;
       }
       const pNorm = slot.age / slot.maxAge;
-      const fadeEnd = Math.min(0.82, 1 - 0.38 / Math.max(0.6, slot.maxAge));
-      const alpha = pNorm < 0.12 ? pNorm / 0.12 : pNorm > fadeEnd ? Math.max(0, 1 - (pNorm - fadeEnd) / (1 - fadeEnd)) : 1;
+      const fadeEnd = Math.min(0.86, 1 - 0.55 / Math.max(0.8, slot.maxAge));
+      const alpha = pNorm < 0.08 ? pNorm / 0.08 : pNorm > fadeEnd ? Math.max(0, 1 - (pNorm - fadeEnd) / (1 - fadeEnd)) : 1;
       slot.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${(sy + slot.yBias).toFixed(1)}px, 0) translate(-50%, -145%)`;
       slot.el.style.opacity = alpha.toFixed(2);
     });

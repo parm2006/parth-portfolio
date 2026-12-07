@@ -502,25 +502,27 @@ body.is-light-chapter .fab-menu {
   position: absolute;
   left: 0;
   top: 0;
-  padding: 4px 9px;
-  border-radius: 7px;
-  background: rgba(14, 8, 10, 0.88);
-  border: 1px solid rgba(255, 84, 36, 0.58);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(14, 9, 11, 0.9);
+  border: 1px solid rgba(255, 92, 42, 0.62);
   color: #F5F2EB;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display, var(--font-sans, system-ui, sans-serif));
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 68, 28, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   will-change: transform, opacity;
 }
 
 @media (max-width: 640px) {
   .hero-sonar-tag {
-    font-size: 0.58rem;
-    padding: 3px 6px;
+    font-size: 0.72rem;
+    padding: 4px 10px;
   }
 }
 
