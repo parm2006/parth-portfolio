@@ -57,8 +57,17 @@ export class AstroSoundLab {
     this.isTabMuted = false;
 
     this.noteCursor = 0;
+    this.orbitPanBias = 0;
+    this.orbitDoppler = 0;
     this.onVisibilityChange = null;
     this.onStateCallback = null;
+  }
+
+  setSpatialOrbit(panBias = 0, doppler = 0) {
+    const pb = Number(panBias);
+    const dp = Number(doppler);
+    if (Number.isFinite(pb)) this.orbitPanBias = Math.max(-0.55, Math.min(0.55, pb));
+    if (Number.isFinite(dp)) this.orbitDoppler = Math.max(-0.035, Math.min(0.035, dp));
   }
 
   setStateListener(cb) {
@@ -377,10 +386,12 @@ export class AstroSoundLab {
     nodes.push(airSrc, hp, bp, airGain, lfo, lfoGain);
   }
 
-  _triggerRadarPing(ctx, freq, { distance = 0.5, pan = 0, warmthMix = 0.25, baseDuration = 0.24 } = {}) {
+  _triggerRadarPing(ctx, freq, { distance = 0.5, pan = 0, warmthMix = 0.25, baseDuration = 0.24, isDouble = false } = {}) {
     if (!this.ctx || !this.activeHumId) return;
     const now = ctx.currentTime;
     const d = Math.min(1, Math.max(0, distance));
+    const finalPan = Math.max(-0.92, Math.min(0.92, pan + (this.orbitPanBias || 0)));
+    const shiftedFreq = freq * (1 + (this.orbitDoppler || 0));
 
     // Closer/louder pings have less reverb; distant/quieter pings have more reverb (+8% louder overall)
     const dryPeak = (0.175 - d * 0.10) * 1.08; // 0.189 (close/loud) -> 0.081 (far/quiet)
@@ -391,11 +402,11 @@ export class AstroSoundLab {
 
     const osc = ctx.createOscillator();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.setValueAtTime(shiftedFreq, now);
 
     const warmth = ctx.createOscillator();
     warmth.type = 'triangle';
-    warmth.frequency.setValueAtTime(freq, now);
+    warmth.frequency.setValueAtTime(shiftedFreq, now);
     const warmTrim = ctx.createGain();
     warmTrim.gain.value = warmthMix;
 
@@ -411,7 +422,7 @@ export class AstroSoundLab {
     vGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     const panner = ctx.createStereoPanner();
-    panner.pan.setValueAtTime(pan, now);
+    panner.pan.setValueAtTime(finalPan, now);
 
     osc.connect(vFilter);
     warmth.connect(warmTrim);
@@ -433,13 +444,21 @@ export class AstroSoundLab {
       const dSend = ctx.createGain();
       dSend.gain.setValueAtTime(delayAmount, now);
       panner.connect(dSend);
-      dSend.connect(pan < 0 ? this.delayL : this.delayR);
+      dSend.connect(finalPan < 0 ? this.delayL : this.delayR);
     }
 
     osc.start(now);
     warmth.start(now);
     osc.stop(now + duration + 0.05);
     warmth.stop(now + duration + 0.05);
+
+    if (!this.isTabMuted && !document.hidden && ctx.state === 'running') {
+      window.dispatchEvent(
+        new CustomEvent('astro:radar-ping', {
+          detail: { freqHz: shiftedFreq, distance: d, pan: finalPan, isDouble: Boolean(isDouble) },
+        }),
+      );
+    }
   }
 
   _triggerWarmSwell(ctx, freqs, { duration = 6.2, peak = 0.08 } = {}) {
@@ -524,7 +543,7 @@ export class AstroSoundLab {
         const revPct = Math.round((0.10 + distance * 0.44) * 100);
         const distLabel = distance < 0.35 ? 'close' : distance > 0.7 ? 'far' : 'mid';
 
-        this._triggerRadarPing(ctx, f1, { distance, pan });
+        this._triggerRadarPing(ctx, f1, { distance, pan, isDouble: false });
 
         if (isDouble) {
           const gapMs = 158 + Math.random() * 80; // 66% of 240-360ms -> 158-238ms
@@ -538,6 +557,7 @@ export class AstroSoundLab {
             this._triggerRadarPing(ctx, f2, {
               distance: d2,
               pan: Math.max(-0.8, Math.min(0.8, pan + (Math.random() - 0.5) * 0.3)),
+              isDouble: true,
             });
           }, gapMs);
           timers.push(tDouble);

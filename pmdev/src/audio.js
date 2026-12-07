@@ -95,6 +95,10 @@ export function initAudio() {
         safeCall(() => lab.setSectionFilter(next));
       }
     },
+    setSpatialOrbit(panBias, doppler) {
+      if (!enabled) return;
+      safeCall(() => lab.setSpatialOrbit(panBias, doppler));
+    },
   };
 
   runtime.sfx = api;

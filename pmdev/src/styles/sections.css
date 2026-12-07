@@ -488,6 +488,39 @@ body.is-light-chapter .fab-menu {
   opacity: 1;
 }
 
+.hero-sonar-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-sonar-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(8, 10, 18, 0.8);
+  border: 1px solid rgba(90, 200, 250, 0.45);
+  color: #F5F2EB;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .hero-sonar-tag {
+    font-size: 0.58rem;
+    padding: 3px 6px;
+  }
+}
+
 /* SER Terminal Section */
 .terminal-section {
   --section-accent: var(--sky);
