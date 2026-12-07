@@ -329,8 +329,8 @@ export function initMotion() {
     const galY = Math.max(timeY + 60, galleryTop - winH * 0.45);
     const conY = Math.max(galY + 60, contactTop - winH * 0.45);
 
-    stops.push({ y: resY, bg: hexToRgb('#F4F2EC'), accent: hexToRgb('#2541FF'), light: 1 });
-    stops.push({ y: resHoldY, bg: hexToRgb('#F4F2EC'), accent: hexToRgb('#2541FF'), light: 1 });
+    stops.push({ y: resY, bg: hexToRgb('#0E111B'), accent: hexToRgb('#7AB4FF'), light: 0 });
+    stops.push({ y: resHoldY, bg: hexToRgb('#0E111B'), accent: hexToRgb('#7AB4FF'), light: 0 });
     stops.push({ y: projY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
     stops.push({ y: timeY, bg: hexToRgb('#141219'), accent: hexToRgb('#FF5A36'), light: 0 });
     stops.push({ y: galY, bg: hexToRgb('#0F0F16'), accent: hexToRgb('#C6F432'), light: 0 });
