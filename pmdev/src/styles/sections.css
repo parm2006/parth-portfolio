@@ -1916,7 +1916,7 @@ body.wheel-active .scene-stage {
 
 .gallery-row {
   display: flex;
-  gap: 20px;
+  gap: max(20px, 2.4vw);
   width: max-content;
   margin-inline: 0;
   will-change: transform;
@@ -1924,7 +1924,7 @@ body.wheel-active .scene-stage {
 
 .gallery-card {
   position: relative;
-  width: clamp(240px, 23vw, 310px);
+  width: max(290px, 47vw);
   aspect-ratio: 310 / 196;
   border-radius: 14px;
   overflow: hidden;
@@ -3240,6 +3240,14 @@ body.wheel-active .scene-stage {
     left: 12px !important;
     padding: 6px 9px;
     font-size: 0.68rem;
+  }
+
+  .gallery-row {
+    gap: 16px;
+  }
+
+  .gallery-card {
+    width: 280px;
   }
 
   .term-help-grid {
