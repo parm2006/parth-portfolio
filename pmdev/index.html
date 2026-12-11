@@ -137,17 +137,16 @@
             <span class="terminal-badge">SER · local index</span>
           </div>
           <div class="terminal-chips" aria-label="Quick SER commands">
-            <button type="button" class="terminal-chip" data-cmd="ser help">ser help</button>
-            <button type="button" class="terminal-chip" data-cmd="help">help</button>
-            <button type="button" class="terminal-chip" data-cmd="ls">ls</button>
+            <button type="button" class="terminal-chip" data-cmd="ser bench">ser bench</button>
+            <button type="button" class="terminal-chip" data-cmd="ser search rust autograd">ser search rust autograd</button>
+            <button type="button" class="terminal-chip" data-cmd="ser ask wireless kvm">ser ask wireless kvm</button>
+            <button type="button" class="terminal-chip" data-cmd="ser stats">ser stats</button>
             <button type="button" class="terminal-chip" data-cmd="ser projects">ser projects</button>
-            <button type="button" class="terminal-chip" data-cmd="open conduit">open conduit</button>
-            <button type="button" class="terminal-chip" data-cmd="ser rust autograd">ser rust autograd</button>
-            <button type="button" class="terminal-chip" data-cmd="now">now</button>
-            <button type="button" class="terminal-chip" data-cmd="timeline">timeline</button>
+            <button type="button" class="terminal-chip" data-cmd="ser research">ser research</button>
+            <button type="button" class="terminal-chip" data-cmd="ser help">ser help</button>
           </div>
           <div class="terminal-log" id="terminal-log" aria-live="polite">
-            <div class="term-entry-out">Use SER to search Parth's projects: <code>ser &lt;query&gt;</code>. Type <code>ser help</code> for every command.</div>
+            <div class="term-entry-out">SER retrieval &amp; benchmark harness: run <code>ser bench</code> for verified metrics or <code>ser &lt;query&gt;</code> for BM25 project search.</div>
           </div>
           <form class="terminal-form" id="terminal-form">
             <label for="terminal-input" class="terminal-prompt">ser@parth:~$</label>

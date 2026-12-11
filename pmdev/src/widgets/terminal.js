@@ -9,10 +9,12 @@ const STOPWORDS = new Set([
 
 const SER_COMMAND_DOCS = [
   { cmd: 'ser <question> [--hybrid] [--rerank]', desc: 'Ask/search using SER retrieval over project index', web: true },
+  { cmd: 'ser bench | /bench', desc: 'Print verified system & ML benchmark table', web: true },
   { cmd: 'ser ask <question> | /ask', desc: 'Project index retrieval (local Ollama RAG on desktop)', web: true },
   { cmd: 'ser search <query> | /search', desc: 'Keyword BM25 search over indexed items', web: true },
   { cmd: 'ser projects | /projects', desc: 'List all indexed projects with short descriptions', web: true },
-  { cmd: 'ser stats | /stats', desc: 'Show indexed document & BM25 vocabulary metrics', web: true },
+  { cmd: 'ser research | /research', desc: 'UCSB ArchLab Top-K MeZO telemetry & summary', web: true },
+  { cmd: 'ser stats | /stats', desc: 'Show live BM25 index & 476k-chunk SER telemetry', web: true },
   { cmd: 'ser help | --help | -h | /help', desc: 'Show this SER command table', web: true },
   { cmd: '/exit, /quit', desc: 'Exit REPL (stays open in web terminal)', web: true },
   { cmd: 'ser add <target> | /add', desc: 'Ingest file, folder, PDF, URL, or Wikipedia title', web: false },
@@ -74,18 +76,20 @@ export function mount(el) {
     'help',
     'ls',
     'open',
+    'bench',
     'whoami',
     'research',
-    'now',
     'timeline',
     'featured',
     'contact',
     'clear',
     'ser help',
+    'ser bench',
     'ser projects',
     'ser search',
     'ser ask',
     'ser stats',
+    'ser research',
     'ser',
   ];
 
@@ -132,6 +136,7 @@ export function mount(el) {
   }
 
   function runSerSearch(query, prefixLine = '') {
+    const t0 = performance.now();
     const qTokens = tokenize(query);
     if (!qTokens.length) {
       appendLine('Usage: ser <keywords> — example: ser rust autograd. Type "ser help" for all commands.');
@@ -172,7 +177,7 @@ export function mount(el) {
       .sort((a, b) => b.score - a.score);
 
     if (!scored.length) {
-      appendLine(`No matching project found for "${query}". Try "ls" to list all projects or "ser help" for commands.`);
+      appendLine(`No matching project found for "${query}". Try "ser bench", "ser projects", or "ser help".`);
       return;
     }
 
@@ -183,10 +188,34 @@ export function mount(el) {
       return `<a href="#${escapeHtml(target)}">${escapeHtml(item.proj.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.proj.category)}</span>\n${escapeHtml(summaryLine)}`;
     });
 
+    const elapsedMs = Math.max(0.01, performance.now() - t0).toFixed(2);
+    const telemetryLine = `<span class="term-entry-note">BM25 index · ${docs.length} docs · ${vocab.size} terms · ${elapsedMs} ms</span>`;
+    const body = `${blocks.join('\n')}\n${telemetryLine}`;
     const outputHtml = prefixLine
-      ? `<span class="term-entry-note">${escapeHtml(prefixLine)}</span>\n${blocks.join('\n')}`
-      : blocks.join('\n');
+      ? `<span class="term-entry-note">${escapeHtml(prefixLine)}</span>\n${body}`
+      : body;
     appendLine(outputHtml, 'term-entry-out', true);
+  }
+
+  function printBenchmarks() {
+    const rows = [
+      ['Pilot', '83.6 µs/frame smoothing · -88.5% dwell RMS error · -99.6% jitter'],
+      ['Conduit', '60 FPS DXGI+MFT (791 → 65 ms startup) · 1.19 GiB/s AES-GCM · 3.3 µs cursor'],
+      ['NN-Rust', '96.69% MNIST accuracy · 3.87× faster vs NumPy · 152/152 finite-diff tests'],
+      ['SER', '476k+ chunks · 48.9 ms p50 ONNX+BM25 RRF (+6.2% recall) · 4× INT8 RAM'],
+      ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s safety classifier'],
+      ['UCSB ArchLab', '65.6% SST-2 @ 95.2% activation sparsity · 2,703 LibriSpeech utterances'],
+    ]
+      .map(
+        ([name, metric]) =>
+          `<span class="term-help-cmd">${escapeHtml(name)}</span><span class="term-help-desc">${escapeHtml(metric)}</span>`,
+      )
+      .join('');
+    appendLine(
+      `Verified benchmarks (measured hardware & suite runs):<div class="term-help-grid">${rows}</div>`,
+      'term-entry-out',
+      true,
+    );
   }
 
   function printSerHelp() {
@@ -230,11 +259,24 @@ export function mount(el) {
       return;
     }
 
+    if (firstNorm === 'bench' || firstNorm === 'benchmarks') {
+      printBenchmarks();
+      return;
+    }
+
+    if (firstNorm === 'research') {
+      scrollToTarget('research');
+      appendLine(
+        '• UCSB ArchLab (Mar 2026–present): Top-K MeZO zeroth-order optimization on Llama & Whisper-Tiny (manuscript under peer review; 65.6% SST-2 accuracy at 95.2% sparsity, 2,703 LibriSpeech utterances).',
+      );
+      return;
+    }
+
     if (firstNorm === 'stats') {
       const featCount = projects.filter((p) => p.featuredId).length;
       const otherCount = projects.length - featCount;
       appendLine(
-        `SER website index: ${projects.length} projects indexed (${featCount} featured builds, ${otherCount} more projects) · ${vocab.size} unique BM25 terms.`,
+        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) · ${vocab.size} unique BM25 terms.\nSER production engine: 476k+ Wikipedia chunks · 48.9 ms p50 ONNX+BM25 RRF (+6.2% recall) · 4× Qdrant INT8 RAM reduction.`,
       );
       return;
     }
@@ -301,19 +343,26 @@ export function mount(el) {
         appendLine(
           [
             'Commands:',
-            '  ls              list projects',
+            '  ser bench       verified benchmarks across all builds & research',
+            '  ser <query>     search Parth\'s projects with BM25 retrieval',
+            '  ser stats       live BM25 index & 476k-chunk SER telemetry',
             '  ser projects    list all projects with descriptions',
-            '  open <name>     scroll to a project (e.g. open conduit)',
-            '  ser <query>     search Parth\'s projects with SER',
+            '  ser research    UCSB ArchLab Top-K MeZO telemetry',
             '  ser help        list all SER CLI commands (web & desktop)',
+            '  open <name>     scroll to a project (e.g. open conduit)',
+            '  ls              list projects',
             '  featured        list featured interactive builds',
-            '  research | now  UCSB ArchLab research spotlight',
             '  timeline        experience timeline',
             '  whoami          about Parth',
             '  contact         GitHub & LinkedIn links',
             '  clear           clear output',
           ].join('\n'),
         );
+        break;
+      case 'bench':
+      case 'benchmarks':
+      case '/bench':
+        printBenchmarks();
         break;
 
       case 'ls': {
@@ -347,6 +396,7 @@ export function mount(el) {
         break;
 
       case 'research':
+      case '/research':
       case 'now':
         scrollToTarget('research');
         appendLine(
