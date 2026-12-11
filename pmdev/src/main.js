@@ -23,6 +23,7 @@ const widgetLoaders = {
   nnrust: () => import('./widgets/nnrust.js'),
   windirstat: () => import('./widgets/windirstat.js'),
   terraria: () => import('./widgets/terraria.js'),
+  archlab: () => import('./widgets/archlab.js'),
 };
 
 function scheduleIdle(cb, timeout = 2000) {

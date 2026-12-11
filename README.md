@@ -1,41 +1,41 @@
-# Project Portfolio
+# Parth Mohnot — Portfolio & Engineering Showcase
 
-Software and ML projects by Parth Mohnot, spanning machine learning frameworks, local-first RAG and desktop AI tools, accessibility software, low-latency networking, and full-stack web apps.
+Interactive engineering portfolio hosted at **[parthmohnot.dev](https://parthmohnot.dev)** ([Resume view](https://parthmohnot.dev/resume)).
 
-**Research:** Undergraduate researcher at UCSB ArchLab working on zeroth-order ML optimization and reproducible evaluation in PyTorch and Hugging Face (including an on-device zeroth-order training manuscript currently under peer review).
-
----
-
-## Featured Projects
-
-| Name | Focus | What it is |
-| :--- | :--- | :--- |
-| [**Pilot**](https://github.com/parm2006/Pilot) | Accessibility, Computer Vision, Local Voice AI | Hands-free Windows desktop control combining webcam eye-gaze pointer tracking, intentional blink gestures (click, double-click, drag), local voice commands, Whisper speech-to-text dictation, palm-gesture voice muting, emergency-stop shortcuts, an optional local Windows Speech wake listener, and a `PilotSetup.exe` installer. |
-| [**SimpleEnglishRag**](https://github.com/parm2006/SimpleEnglishRag) | RAG, Hybrid Search, MCP, Qdrant | Local-first RAG engine and CLI/MCP server indexing 476k+ Simple English Wikipedia chunks with automatic fallback to main English Wikipedia, FastEmbed ONNX dense + BM25 sparse retrieval, RRF fusion, cross-encoder re-ranking, multi-format ingestion (audio, vision, PDFs, tabular, web, AST code), Qdrant Cloud/Local transfer with suspended-cluster auto-wake, INT8 quantization, and confidence-threshold citation guardrails. |
-| [**NeuralNetworksRust**](https://github.com/parm2006/NeuralNetworksRust) | Deep Learning, Rust, Autograd | Pure-Rust deep-learning framework built from scratch using only the standard library, featuring dynamic reverse-mode automatic differentiation, strided multidimensional tensors with broadcasting, Linear/Conv2d/MaxPool2d/ReLU/Softmax modules, SGD/Adam/AdamW optimizers, binary `.bin` checkpoints, and finite-difference gradient verification against PyTorch. |
-| [**WinDirStat AI Companion**](https://github.com/parm2006/windirstat_companion) | Local LLM, C++23/MFC, C#/.NET 10 | Unofficial WinDirStat fork (`v2.8.5-ai.1`) bridging native C++23/MFC scan metadata across a versioned JSON boundary to an isolated C#/.NET 10 WPF Ollama assistant, keeping nondeterministic model explanations strictly separate from deterministic cleanup and temp-file safety controls. |
-| [**Conduit**](https://github.com/parm2006/Conduit) | Systems, Networking, Hardware Video | Windows wireless KVM (`v7.3.1` / `v7.3.2-beta.1`) sharing mouse/keyboard (hardware scan-code injection and 1:1 cursor projection), visual multi-monitor layout and Remote Mode, 60 FPS DXGI Desktop Duplication + hardware H.264 MFT video over AES-256-GCM UDP + Direct3D 11 rendering, bidirectional Chrome tab/window handoff, rich clipboard sync, on-paste file relay, TLS/RSA pairing, and SHA-256-verified in-app updates. |
+The web frontend lives in [`pmdev/`](pmdev/) (Three.js 3D orbital hero, Web Audio F-Lydian radar engine, compiled Rust WASM MNIST widget, live terminal search, and interactive demos).
 
 ---
 
-## More Applications & Tools
+## Research — UCSB ArchLab (Mar 2026 – Present)
 
-| Name | Focus | What it is |
+Memory-efficient zeroth-order optimization (Top-K MeZO) for edge-device language and speech models (manuscript currently under peer review):
+- **Llama-3.2-1B (12 Top-K MeZO runs):** `65.6%` SST-2 accuracy at `95.2%` measured activation sparsity without backward-pass activation graphs.
+- **Whisper-Tiny:** Evaluated across `2,703` LibriSpeech utterances using paired forward perturbation replay and FP16 overflow/gradient guards.
+
+---
+
+## Featured Builds
+
+| Build | Focus | Key Engineering & Verified Metrics |
 | :--- | :--- | :--- |
-| [**Freezlit**](https://github.com/parm2006/freezlit)<br>[Releases](https://github.com/parm2006/freezlit/releases/latest) | Desktop Study App, SQLite, Windows | Free offline-first Windows study app (`v1.5.5`) storing decks, images, and SQLite progress locally with zero telemetry or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode (no study caps or completion gates), Write & Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating `FreezlitSetup.exe` installer. |
-| [**IdeaQueue**](https://github.com/parm2006/IdeaQueue)<br>[Live app](https://ideaqueue.vercel.app) | React, TypeScript, Supabase, MCP | Spiral-notebook priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an [iPhone Shortcut](https://www.icloud.com/shortcuts/ace61478ef2547c68fb6341b2e522e24) Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration. |
-| [**Orator / Debate Fight Club**](https://github.com/parm2006/Orator_Debate_Sim) | Voice AI, TypeScript, Express, tRPC | Collaborative AI debate and conversation-practice web app (Debate, Sandbox, and Dojo modes) built with React 19, TypeScript, Express, tRPC, MySQL, AWS S3, Deepgram, Gemini, and ElevenLabs. |
-| [**StarWarsRag**](https://github.com/parm2006/StarWarsRAG) | RAG CLI, LangChain, Ollama | Command-line question-answering pipeline over Star Wars scripts using FastEmbed embeddings, local Qdrant vector search, and Llama 3.3 via LangChain. |
-| [**Scholarly Search Engine**](https://github.com/parm2006/Scholarly-Search-Engine) | Information Retrieval, FastAPI, React | Academic paper search prototype built with FastAPI, SQLAlchemy, PostgreSQL, and arXiv/Crossref ingestion, spotlighting contributions from women and underrepresented researchers. |
-| [**Terraria Pixel Art Converter**](https://github.com/parm2006/terraria-pixel-converter)<br>[Live app](https://terraria-pixel-art-converter.vercel.app/) | Image Processing, Python, Web | Converts pixel art images into Terraria block and wall previews and material lists via palette quantization and CIE Lab color matching. |
-| [**AI Screenshot Organizer**](https://github.com/parm2006/AI_Screenshot_Organizer) | Multimodal Automation, Gemini, Python | Windows utility that batches screenshots through Google Gemini vision to generate descriptive names and sort files into local folders with path sanitization. |
-| [**MathFinder**](https://github.com/parm2006/MathFinder) | Search Algorithms, Python | Algorithmic search tool (DFS, BFS, iterative-deepening DFS, and beam search) for discovering mathematical expressions approximating numeric targets. |
-| [**UCSB Coursework**](https://github.com/parm2006/UCSB-coursework) | Coursework Index | Portfolio index for UCSB computer science coursework spanning object-oriented design, data structures and algorithms, computer architecture, and operating systems. |
+| [**Pilot**](https://github.com/parm2006/Pilot) | Accessibility · Computer Vision · Voice | Hands-free Windows control using 9-point Ridge calibration, adaptive 1-Euro + dynamic bubble smoothing (`83.6 µs/frame`, `-88.5%` dwell RMS error, `-99.6%` jitter vs. raw MediaPipe), frame-7 left-eye wink click, sustained right-eye drag, offline Whisper dictation, and palm-gesture muting. |
+| [**Conduit**](https://github.com/parm2006/Conduit) | Systems · Networking · Hardware Video | Wireless Windows KVM (`v7.3.1`) with hardware scan-code input (`3.3 µs` cursor projection), `60 FPS` DXGI Desktop Duplication + H.264 MFT video (`~12×` faster local decoder startup via `VT_UI4` fix: `791 ms → 65 ms`), `1.19 GiB/s` AES-256-GCM UDP framing (`5.0 µs/pkt`), D3D11 rendering, TLS/RSA pairing, Chrome tab handoff, and `256 KiB` sliding-window file relay (`~5.5 MiB/s` LAN). |
+| [**Neural Networks in Rust**](https://github.com/parm2006/NeuralNetworksRust) | Deep Learning · Rust · Autograd | Pure-Rust deep-learning framework (`std + rand` only; zero BLAS or C/C++) implementing strided tensors, reverse-mode autograd, Flatten/Linear/ReLU/Sigmoid/Softmax layers, SGD/AdamW, and binary `.bin` checkpoints. Verified on `152/152` finite-diff tests (`tol ≤ 1e-3`), `96.69%` MNIST test accuracy, `32.5 µs` `batch=1` inference (`4.6×` faster than 1-thread PyTorch CPU, `3.87×` vs. NumPy, `89×` vs. pure Python), and `97×` faster batch-64 steps than pure Python. |
+| [**Simple English RAG (SER)**](https://github.com/parm2006/SimpleEnglishRag) | RAG · Hybrid Search · MCP · Qdrant | Local-first RAG engine & MCP server over `476k+` Simple English Wikipedia chunks (`48.9 ms` p50 hybrid FastEmbed ONNX + BM25 RRF, `+6.2%` Hit@k over dense-only), `4×` vector RAM reduction via Qdrant INT8 (`1,536 B → 384 B/vec`), `10.9×` faster local PDF ingest (`4.77` vs `0.44 pages/s`; `0.873` F1), `143k chunks/s` streaming XML, and `≥ 0.40` citation guardrails. |
+| [**WinDirStat AI Companion**](https://github.com/parm2006/windirstat_companion) | Local LLM · C++23/MFC · C#/.NET 10 | Unofficial WinDirStat fork bridging native C++23/MFC scan metadata across a bounded v1 JSON IPC contract (`20-child cap`, `1 MiB guard`, `2.0 ms` p50) to an isolated C#/.NET 10 WPF Ollama assistant, paired with a `372k paths/s` deterministic safety classifier separating model text from NTFS deletion controls. |
+| [**Terraria Pixel Art Converter**](https://github.com/parm2006/terraria-pixel-converter)<br>([Live app](https://terraria-pixel-art-converter.vercel.app/)) | Image Processing · CIE Lab · Web | Reconstructs pixel grids with consensus filtering, quantizes palettes using CIE Lab `ΔE` perceptual distance, and exports block/wall material lists. |
+
+---
+
+## More Projects
+
+- [**Freezlit**](https://github.com/parm2006/freezlit) ([Releases](https://github.com/parm2006/freezlit/releases/latest)) — Offline-first Windows SQLite study app (`v1.5.5`) with SM-2 spaced repetition, continuous Learn mode, 6 study games, and auto-updating `FreezlitSetup.exe`.
+- [**IdeaQueue**](https://github.com/parm2006/IdeaQueue) ([Live app](https://ideaqueue.vercel.app)) — Spiral-notebook priority queue in React 19, TypeScript, and Supabase Postgres with synced binary heap aging, Apple Shortcuts capture, and MCP integration.
+- [**Scholarly Search Engine**](https://github.com/parm2006/Scholarly-Search-Engine) — FastAPI, SQLAlchemy, and PostgreSQL paper retrieval platform with arXiv/Crossref ingestion spotlighting women and underrepresented researchers.
+- [**Clash of Clanker**](https://github.com/parm2006/Clash-of-Clanker) — Computer-vision Android emulator bot (`100+` community users) combining OpenCV template matching with ADB UI automation.
 
 ---
 
 ## License
 
-Copyright (c) 2026 Parth Mohnot.
-
-This portfolio repository is licensed under the [MIT License](LICENSE). Linked project repositories may use different licenses or include third-party assets and dependencies with their own terms.
+Copyright (c) 2026 Parth Mohnot. Licensed under the [MIT License](LICENSE).

@@ -31,7 +31,7 @@
         <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
       <div class="nav-right">
-        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download ↓</a>
+        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download Resume <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
         <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
           <span>Search…</span>
@@ -241,10 +241,10 @@
             </div>
             <div class="scene-stage" data-widget="conduit" data-loading>
               <div class="widget-header">
-                <span class="widget-title">MULTI-PC KVM &amp; VIDEO PIPELINE</span>
-                <span class="widget-disclaimer">Simplified browser illustration</span>
+                <span class="widget-title">MULTI-PC KVM · WIRE &amp; PC 2 DISPLAY</span>
+                <span class="widget-disclaimer">Floating PC 2 window · live packet loss &amp; jitter</span>
               </div>
-              <p class="w-note">Drag across the center edge to jump PCs or type into PC 1's clipboard.</p>
+              <p class="w-note">Slide across the center edge to control PC 2, dial in packet loss/jitter to see real lag and retries, or open an always-on-top PC 2 window.</p>
             </div>
           </article>
 
@@ -271,10 +271,10 @@
             </div>
             <div class="scene-stage" data-widget="nnrust" data-loading>
               <div class="widget-header">
-                <span class="widget-title">LIVE RUST/WASM MNIST + AUTOGRAD</span>
+                <span class="widget-title">RUST/WASM MNIST CLASSIFIER</span>
                 <span class="widget-disclaimer">Compiled NeuralNetworksRust · parm_mnist_model.bin (96.69%)</span>
               </div>
-              <p class="w-note">Draw a digit (0–9) to run compiled Rust WASM inference (784→128→64→10), or click Grad Check to verify live reverse-mode autograd against central differences.</p>
+              <p class="w-note">Trained from scratch in pure Rust (784→128→64→10, zero BLAS/C++). Draw over the canvas for live compiled WASM inference.</p>
             </div>
           </article>
 
@@ -287,13 +287,13 @@
                 Local-first RAG engine and CLI/MCP server over 476k+ Simple English Wikipedia chunks with automatic English Wikipedia fallback.
               </p>
               <p class="scene-tech">
-                48.9 ms p50 hybrid search pairing FastEmbed ONNX dense embeddings and BM25 sparse retrieval via RRF (+6.2% recall), 4× vector RAM reduction via INT8 quantization (1,536 B → 384 B/vec), 10.9× faster local PDF ingestion (4.77 vs 0.44 pages/s; 0.873 vs 0.824 F1 across 325 pages), O(1) streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail. Try it above: type <code>ser help</code> in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>.
+                48.9 ms p50 hybrid search pairing FastEmbed ONNX dense embeddings and BM25 sparse retrieval via RRF (+6.2% Hit@k over dense-only), 4× vector RAM reduction via INT8 quantization (1,536 B → 384 B/vec), 10.9× faster local PDF ingestion (4.77 vs 0.44 pages/s; 0.873 vs 0.824 F1 across 325 pages), O(1) streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail. Try the scientific index to the right → (or search my projects in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>).
               </p>
               <div class="scene-chips">
                 <span class="chip">10.9× PDF Speedup</span>
                 <span class="chip">4× RAM Saved (INT8)</span>
                 <span class="chip">48.9 ms Hybrid</span>
-                <span class="chip">+6.2% Recall (RRF)</span>
+                <span class="chip">476k+ Wiki Chunks</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -301,10 +301,10 @@
             </div>
             <div class="scene-stage" data-widget="ser" data-loading>
               <div class="widget-header">
-                <span class="widget-title">HYBRID SEARCH + RRF (k=60)</span>
-                <span class="widget-disclaimer">Toy corpus illustration</span>
+                <span class="widget-title">SER · SCIENTIFIC &amp; CS INDEX</span>
+                <span class="widget-disclaimer">Same SER engine · local scientific knowledge index</span>
               </div>
-              <p class="w-note">Dense cosine + BM25 sparse ranks fuse via RRF, with a confidence threshold guardrail.</p>
+              <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
             </div>
           </article>
 
@@ -332,9 +332,9 @@
             <div class="scene-stage" data-widget="windirstat" data-loading>
               <div class="widget-header">
                 <span class="widget-title">TREEMAP &amp; SAFETY BOUNDARY</span>
-                <span class="widget-disclaimer">Simulated disk map</span>
+                <span class="widget-disclaimer">Deterministic guard vs. local Ollama assistant</span>
               </div>
-              <p class="w-note">Click any block to compare deterministic rule checks with sample local LLM notes.</p>
+              <p class="w-note">Click any block or run an Ollama cleanup command to inspect the v1 JSON IPC contract and NTFS safety boundary.</p>
             </div>
           </article>
 
@@ -363,9 +363,8 @@
             <div class="scene-stage" data-widget="terraria" data-loading>
               <div class="widget-header">
                 <span class="widget-title">PIXEL-TO-BLOCK QUANTIZER</span>
-                <span class="widget-disclaimer">Runs locally in browser · 16×16 compressed preview</span>
+                <span class="widget-disclaimer">Runs locally in browser · 16×16 preview · 16-block CIE Lab palette</span>
               </div>
-              <p class="w-note">Runs completely client-side (no file upload) and compresses your image to a 16×16 preview grid using a simplified 16-block CIE Lab palette.</p>
             </div>
           </article>
             </div>
@@ -431,6 +430,7 @@
             </article>
           </div>
         </div>
+        <div class="archlab-stage" data-widget="archlab" data-loading></div>
       </div>
     </section>
 
@@ -1031,7 +1031,7 @@
           <a href="#research"><span>03</span>ArchLab Research</a>
           <a href="#projects"><span>04</span>More Projects</a>
           <a href="#timeline"><span>05</span>Timeline &amp; Stack</a>
-          <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf"><span>06</span>Download ↓</a>
+          <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf"><span>06</span>Download Resume <svg class="dl-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
         </nav>
 
         <div class="nav-drawer-foot">

@@ -1,57 +1,20 @@
-const PRESET_STROKES = {
-  '3': [
-    [
-      [0.26, 0.22],
-      [0.45, 0.16],
-      [0.68, 0.18],
-      [0.74, 0.30],
-      [0.64, 0.43],
-      [0.42, 0.48],
-      [0.68, 0.54],
-      [0.75, 0.70],
-      [0.64, 0.83],
-      [0.40, 0.85],
-      [0.24, 0.78],
-    ],
+const DEFAULT_SAMPLE_3 = [
+  [
+    [0.26, 0.22],
+    [0.45, 0.16],
+    [0.68, 0.18],
+    [0.74, 0.30],
+    [0.64, 0.43],
+    [0.42, 0.48],
+    [0.68, 0.54],
+    [0.75, 0.70],
+    [0.64, 0.83],
+    [0.40, 0.85],
+    [0.24, 0.78],
   ],
-  '7': [
-    [
-      [0.22, 0.20],
-      [0.76, 0.20],
-      [0.64, 0.42],
-      [0.52, 0.64],
-      [0.42, 0.84],
-    ],
-  ],
-  '8': [
-    [
-      [0.50, 0.48],
-      [0.32, 0.40],
-      [0.30, 0.24],
-      [0.50, 0.16],
-      [0.70, 0.24],
-      [0.68, 0.40],
-      [0.50, 0.48],
-      [0.28, 0.58],
-      [0.26, 0.76],
-      [0.50, 0.85],
-      [0.72, 0.76],
-      [0.70, 0.58],
-      [0.50, 0.48],
-    ],
-  ],
-  '4': [
-    [
-      [0.36, 0.18],
-      [0.28, 0.54],
-      [0.74, 0.54],
-    ],
-    [
-      [0.66, 0.18],
-      [0.62, 0.84],
-    ],
-  ],
-};
+];
+
+const PENCIL_CURSOR = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 21l3.6-.8L20.2 6.6a1.8 1.8 0 0 0 0-2.5l-.3-.3a1.8 1.8 0 0 0-2.5 0L3.8 17.4 3 21z' fill='%23FF7A3D' stroke='%23F5F2EB' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M3 21l1.2-3.2 2 2L3 21z' fill='%23C6F432'/%3E%3C/svg%3E") 2 21, crosshair`;
 
 function renderActivationGrid(ctx, data, cols, rows, accentRgb) {
   let maxV = 0;
@@ -88,7 +51,7 @@ export function mount(el) {
       .nn-pred-pill {
         font-family: var(--font-mono);
         font-size: 0.76rem;
-        padding: 6px 10px;
+        padding: 6px 12px;
         border-radius: 999px;
         border: 1px solid rgba(198,244,50,0.34);
         background: rgba(198,244,50,0.1);
@@ -122,7 +85,7 @@ export function mount(el) {
         border-radius: 10px;
         border: 1.5px dashed rgba(255,122,61,0.55);
         background: #090402;
-        cursor: crosshair;
+        cursor: ${PENCIL_CURSOR};
         touch-action: none;
       }
       .nn-mini-row {
@@ -183,38 +146,15 @@ export function mount(el) {
       }
       .nn-prob-pct { text-align: right; color: #C8C4D8; }
       .nn-prob-row.is-top .nn-prob-pct { color: #C6F432; }
-      .nn-eps-wrap {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(245,242,235,0.2);
-        background: rgba(255,255,255,0.04);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: #F5F2EB;
-      }
-      .nn-eps-wrap select {
-        background: transparent;
-        border: 0;
-        color: #FF8F5C;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 700;
-        outline: none;
-        cursor: pointer;
-      }
-      .nn-eps-wrap option { background: #140805; color: #F5F2EB; }
-      .nn-grads {
+      .nn-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
         font-family: var(--font-mono);
-        font-size: 0.73rem;
+        font-size: 0.72rem;
         font-variant-numeric: tabular-nums;
       }
-      .nn-grad-pill {
+      .nn-stat-pill {
         padding: 8px 10px;
         border-radius: 8px;
         background: rgba(255,122,61,0.14);
@@ -224,32 +164,27 @@ export function mount(el) {
         gap: 2px;
         min-width: 0;
       }
-      .nn-grad-pill span { color: #C8C4D8; font-size: 0.66rem; }
-      .nn-grad-pill strong { color: #F5F2EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .nn-grad-pill strong.is-pass { color: #C6F432; }
-      .nn-grad-pill strong.is-fail { color: #FF5A36; }
+      .nn-stat-pill span { color: #C8C4D8; font-size: 0.65rem; }
+      .nn-stat-pill strong { color: #F5F2EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nn-stat-pill strong.is-hi { color: #C6F432; }
       @media (max-width: 680px) {
         .nn-grid { grid-template-columns: 1fr; }
         .nn-draw { width: 164px; height: 164px; }
-        .nn-grads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .nn-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
     </style>
 
     <div class="nn-top-bar">
       <div class="w-controls">
-        <button type="button" class="w-btn is-active" data-preset="3">Draw 3</button>
-        <button type="button" class="w-btn" data-preset="7">Draw 7</button>
-        <button type="button" class="w-btn" data-preset="8">Draw 8</button>
-        <button type="button" class="w-btn" data-preset="4">Draw 4</button>
         <button type="button" class="w-btn" data-action="clear">Clear</button>
       </div>
-      <div class="nn-pred-pill" data-out="pred">Loading Rust WASM...</div>
+      <div class="nn-pred-pill" data-out="pred">—</div>
     </div>
 
     <div class="nn-box">
       <div class="nn-grid">
         <div class="nn-pad-col">
-          <canvas class="nn-draw" width="224" height="224" aria-label="Draw a handwritten MNIST digit"></canvas>
+          <canvas class="nn-draw" width="224" height="224" aria-label="MNIST digit drawing canvas"></canvas>
           <div class="nn-mini-row">
             <div class="nn-mini-item">
               <canvas class="nn-mini-canvas" data-canvas="in28" width="28" height="28" style="width:42px;height:42px"></canvas>
@@ -269,22 +204,11 @@ export function mount(el) {
       </div>
     </div>
 
-    <div class="w-controls">
-      <button type="button" class="w-btn is-active" data-action="gradcheck">Run Rust Grad Check (loss.backward)</button>
-      <label class="nn-eps-wrap">ε =
-        <select data-param="eps" aria-label="Finite difference step size">
-          <option value="1e-2">1e-2</option>
-          <option value="1e-3" selected>1e-3</option>
-          <option value="1e-4">1e-4</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="nn-grads">
-      <div class="nn-grad-pill"><span>Grad Check</span><strong data-out="gc-status">Ready</strong></div>
-      <div class="nn-grad-pill"><span>max |Δg|</span><strong data-out="gc-max">—</strong></div>
-      <div class="nn-grad-pill"><span>∂L/∂W₃ (Rust / Num)</span><strong data-out="gc-sample">—</strong></div>
-      <div class="nn-grad-pill"><span>CE Loss · Runtime</span><strong data-out="gc-meta">—</strong></div>
+    <div class="nn-stats" aria-label="Measured MNIST training and inference benchmarks">
+      <div class="nn-stat-pill"><span>10k Test Acc</span><strong class="is-hi">96.69% (9,669/10k)</strong></div>
+      <div class="nn-stat-pill"><span>vs PyTorch 1T (b=1)</span><strong class="is-hi">4.6× faster (32.5 µs)</strong></div>
+      <div class="nn-stat-pill"><span>vs Pure Python</span><strong>89× infer · 97× train</strong></div>
+      <div class="nn-stat-pill"><span>Engine &amp; Tests</span><strong>std-only · 152/152</strong></div>
     </div>
   `;
 
@@ -317,19 +241,11 @@ export function mount(el) {
   }
 
   const predOut = root.querySelector('[data-out="pred"]');
-  const gcStatusOut = root.querySelector('[data-out="gc-status"]');
-  const gcMaxOut = root.querySelector('[data-out="gc-max"]');
-  const gcSampleOut = root.querySelector('[data-out="gc-sample"]');
-  const gcMetaOut = root.querySelector('[data-out="gc-meta"]');
-  const epsSelect = root.querySelector('[data-param="eps"]');
-  const presetBtns = [...root.querySelectorAll('[data-preset]')];
 
   let wasm = null;
   let mem = null;
-  let lastInput = null;
-  let lastPred = 3;
+  let isDefaultSample = false;
   let rafScheduled = false;
-  let activePreset = '3';
 
   function clearCanvasSurface() {
     dctx.fillStyle = '#000';
@@ -343,18 +259,12 @@ export function mount(el) {
   }
 
   function resetOutputs() {
-    lastInput = null;
     for (let d = 0; d < 10; d++) {
       probRows[d].classList.remove('is-top');
       probFills[d].style.width = '0%';
       probPcts[d].textContent = '0.0%';
     }
-    predOut.innerHTML = wasm ? 'Draw a digit (0–9)' : 'Loading Rust WASM...';
-    gcStatusOut.textContent = 'Ready';
-    gcStatusOut.className = '';
-    gcMaxOut.textContent = '—';
-    gcSampleOut.textContent = '—';
-    gcMetaOut.textContent = '—';
+    predOut.textContent = wasm ? 'Cleared · —' : 'Loading Rust WASM...';
   }
 
   function normalizeCenterOfMass28() {
@@ -425,7 +335,6 @@ export function mount(el) {
       resetOutputs();
       return;
     }
-    lastInput = x;
     if (!wasm) return;
 
     new Float32Array(wasm.memory.buffer, mem.inPtr, 784).set(x);
@@ -438,9 +347,8 @@ export function mount(el) {
     const h1 = new Float32Array(wasm.memory.buffer, mem.h1Ptr, 128);
     const h2 = new Float32Array(wasm.memory.buffer, mem.h2Ptr, 64);
 
-    lastPred = pred;
     const conf = (probs[pred] * 100).toFixed(1);
-    const timeLabel = elapsedMs < 1 ? `${Math.round(elapsedMs * 1000)} µs` : `${elapsedMs.toFixed(2)} ms`;
+    const timeLabel = elapsedMs < 1 ? `${Math.max(1, Math.round(elapsedMs * 1000))} µs` : `${elapsedMs.toFixed(2)} ms`;
     predOut.innerHTML = `Pred: <strong>${pred}</strong> (${conf}%) · ${timeLabel} WASM`;
 
     for (let d = 0; d < 10; d++) {
@@ -460,17 +368,13 @@ export function mount(el) {
     requestAnimationFrame(runInference);
   }
 
-  function drawPreset(digit) {
-    activePreset = digit;
-    presetBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.preset === digit));
+  function drawDefault3() {
     clearCanvasSurface();
-    const strokes = PRESET_STROKES[digit];
-    if (!strokes) return;
     dctx.lineCap = 'round';
     dctx.lineJoin = 'round';
     dctx.strokeStyle = '#FFFFFF';
     dctx.lineWidth = 17;
-    strokes.forEach((pts) => {
+    DEFAULT_SAMPLE_3.forEach((pts) => {
       dctx.beginPath();
       pts.forEach(([nx, ny], idx) => {
         const px = nx * 224;
@@ -480,36 +384,8 @@ export function mount(el) {
       });
       dctx.stroke();
     });
+    isDefaultSample = true;
     runInference();
-  }
-
-  function runGradCheck() {
-    if (!wasm || !lastInput) {
-      drawPreset(activePreset || '3');
-      if (!wasm || !lastInput) return;
-    }
-    const eps = parseFloat(epsSelect?.value || '1e-3') || 1e-3;
-    new Float32Array(wasm.memory.buffer, mem.inPtr, 784).set(lastInput);
-    const t0 = performance.now();
-    const checked = wasm.nn_grad_check(mem.inPtr, lastPred >>> 0, eps, mem.metricsPtr);
-    const elapsedMs = performance.now() - t0;
-    if (checked <= 0) {
-      gcStatusOut.textContent = 'Err';
-      gcStatusOut.className = 'is-fail';
-      return;
-    }
-    const m = new Float32Array(wasm.memory.buffer, mem.metricsPtr, 7);
-    const baseLoss = m[0];
-    const maxErr = m[1];
-    const gAna = m[3];
-    const gNum = m[4];
-    const passed = m[6] >= 0.5;
-
-    gcStatusOut.textContent = passed ? 'PASS (tol ≤ 1e-3)' : 'HIGH ERR (try ε=1e-3)';
-    gcStatusOut.className = passed ? 'is-pass' : 'is-fail';
-    gcMaxOut.textContent = maxErr.toExponential(2);
-    gcSampleOut.textContent = `${gAna.toExponential(2)} / ${gNum.toExponential(2)}`;
-    gcMetaOut.textContent = `${baseLoss.toFixed(4)} · ${elapsedMs.toFixed(1)} ms`;
   }
 
   let drawing = false;
@@ -525,8 +401,12 @@ export function mount(el) {
 
   drawCanvas.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    if (isDefaultSample) {
+      isDefaultSample = false;
+      clearCanvasSurface();
+      resetOutputs();
+    }
     drawing = true;
-    presetBtns.forEach((b) => b.classList.remove('is-active'));
     drawCanvas.setPointerCapture?.(e.pointerId);
     lastPt = canvasCoords(e);
     dctx.fillStyle = '#FFFFFF';
@@ -561,17 +441,11 @@ export function mount(el) {
   drawCanvas.addEventListener('pointerup', endStroke);
   drawCanvas.addEventListener('pointercancel', endStroke);
 
-  presetBtns.forEach((btn) => {
-    btn.addEventListener('click', () => drawPreset(btn.dataset.preset));
-  });
-
   root.querySelector('[data-action="clear"]')?.addEventListener('click', () => {
-    presetBtns.forEach((b) => b.classList.remove('is-active'));
+    isDefaultSample = false;
     clearCanvasSurface();
     resetOutputs();
   });
-
-  root.querySelector('[data-action="gradcheck"]')?.addEventListener('click', runGradCheck);
 
   clearCanvasSurface();
   resetOutputs();
@@ -612,12 +486,11 @@ export function mount(el) {
         probsPtr: ex.nn_alloc(10 * 4),
         h1Ptr: ex.nn_alloc(128 * 4),
         h2Ptr: ex.nn_alloc(64 * 4),
-        metricsPtr: ex.nn_alloc(7 * 4),
       };
       root.dataset.wasmReady = 'true';
-      drawPreset('3');
+      drawDefault3();
     } catch (err) {
-      predOut.textContent = `WASM load error: ${err?.message || 'failed'}`;
+      predOut.textContent = `WASM error: ${err?.message || 'failed'}`;
     }
   })();
 }

@@ -290,7 +290,7 @@ export function mount(el) {
         srcCtx.fillRect(x, y, 1, 1);
       });
     });
-    statusEl.textContent = `Built-in sprite (${size}×${size}) — quantized locally.`;
+    statusEl.textContent = `${sprite.label} · ${size}×${size}`;
     quantizeFromSource(size);
   }
 
@@ -323,7 +323,7 @@ export function mount(el) {
       srcCtx.drawImage(img, 0, 0, size, size);
       quantizeFromSource(size);
       URL.revokeObjectURL(url);
-      statusEl.textContent = `Local preview compressed to 16×16 (${file.name}) — never uploaded.`;
+      statusEl.textContent = `${file.name} · 16×16 preview`;
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);

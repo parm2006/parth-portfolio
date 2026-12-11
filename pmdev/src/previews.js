@@ -72,6 +72,10 @@ export function initProjectPreviews() {
   };
 
   let isShowing = false;
+  let lastX = -1;
+  let lastY = -1;
+  let hasPointer = false;
+  let scrollRaf = 0;
 
   const showRow = (row, clientX, clientY) => {
     modal.style.setProperty('--preview-idx', row.dataset.previewIdx || '0');
@@ -82,28 +86,63 @@ export function initProjectPreviews() {
     }
   };
 
-  rows.forEach((row) => {
-    row.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
-      showRow(row, e.clientX, e.clientY);
-    });
-  });
-
-  grid.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
-    const row = e.target instanceof Element ? e.target.closest('.project-row[data-preview-idx]') : null;
-    if (!row) return;
-    showRow(row, e.clientX, e.clientY);
-  });
-
   const hide = () => {
     if (!isShowing) return;
     isShowing = false;
     modal.classList.remove('is-visible');
   };
 
+  const syncRowUnderPointer = () => {
+    scrollRaf = 0;
+    if (!hasPointer || window.innerWidth < 1024) {
+      hide();
+      return;
+    }
+    const hit = document.elementFromPoint(lastX, lastY);
+    const row = hit instanceof Element ? hit.closest('.project-row[data-preview-idx]') : null;
+    if (row) showRow(row, lastX, lastY);
+    else hide();
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'touch') return;
+      hasPointer = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    },
+    { passive: true },
+  );
+
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
+      hasPointer = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      showRow(row, e.clientX, e.clientY);
+    });
+  });
+
+  grid.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
+    hasPointer = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    const row = e.target instanceof Element ? e.target.closest('.project-row[data-preview-idx]') : null;
+    if (!row) return;
+    showRow(row, e.clientX, e.clientY);
+  });
+
   grid.addEventListener('pointerleave', hide);
-  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(syncRowUnderPointer);
+    },
+    { passive: true },
+  );
 }
 
 export function initLiveClock() {

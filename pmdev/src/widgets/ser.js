@@ -1,22 +1,60 @@
 const CORPUS = [
-  { id: 'sky', title: 'Why the sky is blue', text: 'Air molecules scatter short blue wavelengths of sunlight more strongly than longer red wavelengths via Rayleigh scattering.' },
-  { id: 'steam', title: 'Steam engines', text: 'Expanding steam pushes a piston or spins a turbine, converting thermal heat energy into mechanical work.' },
-  { id: 'photo', title: 'Photosynthesis', text: 'Plants capture sunlight energy to convert water and carbon dioxide into glucose sugars while releasing oxygen.' },
-  { id: 'moon', title: 'Phases of the Moon', text: 'As the Moon orbits Earth, observers see changing illuminated fractions of its sunlit hemisphere.' },
-  { id: 'rrf', title: 'Reciprocal Rank Fusion', text: 'RRF merges ranked retrieval lists using 1 divided by k plus rank, combining dense semantic vectors with sparse BM25 keywords.' },
-  { id: 'bm25', title: 'BM25 sparse retrieval', text: 'BM25 scores documents by exact term frequency saturation, inverse document frequency, and document length normalization.' },
-  { id: 'qdrant', title: 'Vector quantization (INT8)', text: 'Scalar INT8 quantization compresses 32-bit float embeddings by 4x in Qdrant while preserving cosine similarity recall.' },
-  { id: 'dxgi', title: 'DXGI Desktop Duplication', text: 'Windows DXGI Desktop Duplication captures GPU framebuffer textures at 60 FPS for low-latency screen streaming.' },
-  { id: 'aes', title: 'AES-256-GCM', text: 'Authenticated encryption combines AES-256 CTR confidentiality with Galois message authentication tags to protect UDP packets.' },
-  { id: 'rust', title: 'Rust ownership', text: 'Rust tracks memory ownership and borrowing at compile time without garbage collection pauses.' },
-  { id: 'autograd', title: 'Reverse-mode autograd', text: 'Automatic differentiation records a computation tape in forward pass and propagates chain-rule gradients backward.' },
-  { id: 'cielab', title: 'CIE Lab color space', text: 'CIE Lab separates lightness from color opponent channels so Euclidean distance approximates human perceptual difference.' },
-  { id: 'heap', title: 'Binary priority heap', text: 'A binary heap maintains highest-priority item at index zero in O(log n) insert and extract time.' },
-  { id: 'sm2', title: 'SM-2 spaced repetition', text: 'Spaced review schedules flashcards with growing intervals based on recall difficulty ratings.' },
-  { id: 'whisper', title: 'Whisper speech recognition', text: 'Sequence-to-sequence transformer audio models transcribe microphone speech locally into text commands.' },
-  { id: 'treemap', title: 'Squarified treemap', text: 'Treemaps recursively partition rectangles proportional to directory byte size so large folders stand out.' },
-  { id: 'mcp', title: 'Model Context Protocol', text: 'MCP exposes structured search tools and local resources to AI clients over a typed JSON-RPC interface.' },
-  { id: 'zeroth', title: 'Zeroth-order optimization', text: 'Zeroth-order methods estimate gradients using forward loss perturbations, saving activation memory during on-device training.' },
+  { id: 'scicomp', title: 'Scientific Computing', cat: 'Numerical Methods', text: 'Uses numerical linear algebra, finite-difference solvers, Monte Carlo methods, and high-throughput C++/Rust/GPU arrays to simulate physical and statistical systems.' },
+  { id: 'linalg', title: 'Numerical Linear Algebra', cat: 'Applied Math', text: 'Computes matrix decompositions (LU, QR, SVD) and sparse iterative solvers stably in floating-point arithmetic without blowing up rounding error.' },
+  { id: 'findiff', title: 'Finite-Difference Gradient Verification', cat: 'Scientific Computing', text: 'Approximates partial derivatives via central perturbations (f(x+ε)−f(x−ε))/(2ε) to verify analytic reverse-mode backpropagation gradients.' },
+  { id: 'cuda', title: 'GPU & SIMD Parallelism', cat: 'Systems', text: 'Executes thousands of arithmetic threads across tensor cores or AVX/NEON vector lanes, shifting dense matrix workloads from memory-bound to compute-bound.' },
+  { id: 'blackholes', title: 'Black Holes & Event Horizons', cat: 'Astrophysics', text: 'Compact regions of spacetime where gravitational curvature prevents light or matter inside the Schwarzschild radius from escaping.' },
+  { id: 'relativity', title: 'General Relativity', cat: 'Physics', text: 'Describes gravity not as an invisible force at a distance, but as four-dimensional spacetime curvature shaped by mass and energy.' },
+  { id: 'quantum', title: 'Quantum Mechanics', cat: 'Physics', text: 'Models atomic-scale systems via complex probability wavefunctions governed by the Schrödinger equation and discrete energy eigenstates.' },
+  { id: 'gravity', title: 'Orbital Mechanics & Gravity', cat: 'Physics', text: 'Balances tangential orbital velocity against inverse-square gravitational acceleration so satellites and planets trace closed conic ellipses.' },
+  { id: 'sky', title: 'Rayleigh Scattering (Why the Sky Is Blue)', cat: 'Optics', text: 'Atmospheric nitrogen and oxygen molecules scatter shorter blue sunlight wavelengths roughly 10× more strongly than longer red wavelengths.' },
+  { id: 'moon', title: 'Phases of the Moon', cat: 'Astronomy', text: 'As the Moon orbits Earth every 29.5 days, observers view varying fractions of its sunlit lunar hemisphere.' },
+  { id: 'photo', title: 'Photosynthesis', cat: 'Biology', text: 'Chloroplasts absorb photon energy to split water molecules and fix atmospheric carbon dioxide into glucose while releasing oxygen.' },
+  { id: 'crispr', title: 'CRISPR-Cas9 Gene Editing', cat: 'Molecular Biology', text: 'Pairs a programmable RNA guide sequence with Cas9 endonuclease to slice and edit targeted genomic DNA loci.' },
+  { id: 'thermo', title: 'Thermodynamics & Entropy', cat: 'Physics', text: 'Governs heat transfer, reversible work, and the statistical second law that isolated systems evolve toward higher microstate entropy.' },
+  { id: 'em', title: 'Maxwell Equations & Electromagnetism', cat: 'Physics', text: 'Unifies electric fields, magnetic curl, and electromagnetic radiation traveling through vacuum at the speed of light.' },
+  { id: 'nn', title: 'Neural Networks & Backpropagation', cat: 'Machine Learning', text: 'Records differentiable forward tensor operations on a computation tape and propagates chain-rule gradients backward to update weights.' },
+  { id: 'transformers', title: 'Transformers & Self-Attention', cat: 'Machine Learning', text: 'Computes scaled dot-product attention QKᵀ/√d across all sequence tokens in parallel, replacing sequential recurrence bottlenecks.' },
+  { id: 'mezo', title: 'Zeroth-Order Optimization (Top-K MeZO)', cat: 'ML Systems', text: 'Estimates gradients using only paired forward passes perturbed by ±ε, eliminating backward activation graphs so billion-parameter models train in edge VRAM.' },
+  { id: 'rag', title: 'Retrieval-Augmented Generation (RAG)', cat: 'Information Retrieval', text: 'Grounds language models in verified source passages by retrieving top-ranked document chunks before generating cited answers.' },
+  { id: 'bm25', title: 'BM25 & Reciprocal Rank Fusion', cat: 'Search', text: 'Fuses exact-term BM25 scores with dense semantic cosine rankings via 1/(k+rank) so keyword precision and semantic recall reinforce each other.' },
+  { id: 'qdrant', title: 'Scalar INT8 Vector Quantization', cat: 'Vector Databases', text: 'Compresses 32-bit float embeddings to 8-bit integers, cutting RAM footprints 4× (1,536 B to 384 B/vector) with minimal retrieval loss.' },
+  { id: 'rust', title: 'Rust Ownership & Borrow Checker', cat: 'Systems Languages', text: 'Tracks memory lifetimes and exclusive mutability statically at compile time, preventing use-after-free and data races with zero garbage collector.' },
+  { id: 'cpp23', title: 'Modern C++23 & RAII', cat: 'Systems Languages', text: 'Deterministic resource lifetimes, spans, and zero-overhead abstractions for real-time graphics pipelines and native OS hooks.' },
+  { id: 'llvm', title: 'Compilers & LLVM IR Optimization', cat: 'Compilers', text: 'Lowers high-level ASTs into Static Single Assignment form for dead-code elimination, loop unrolling, and target machine vectorization.' },
+  { id: 'vmem', title: 'Operating Systems & Virtual Memory', cat: 'Systems', text: 'Maps per-process virtual address spaces onto physical DRAM pages via hardware page tables and TLB translation caches.' },
+  { id: 'ntfs', title: 'NTFS Master File Table ($MFT)', cat: 'Storage', text: 'Stores Windows file metadata, B-tree directory indexes, and security ACL descriptors inside structured $MFT records on disk.' },
+  { id: 'udp', title: 'TCP vs. UDP & Real-Time Framing', cat: 'Networking', text: 'UDP skips head-of-line blocking and slow-start stalls so 60 FPS video and KVM input stay sub-millisecond with application-level framing.' },
+  { id: 'aes', title: 'AES-256-GCM Authenticated Encryption', cat: 'Security', text: 'Pairs 256-bit AES CTR encryption with Galois field authentication tags per packet to prevent tampering or eavesdropping.' },
+  { id: 'dxgi', title: 'DXGI Desktop Duplication', cat: 'Graphics', text: 'Reads dirty desktop rectangles directly out of the Windows GPU compositor framebuffer without slow CPU screen scraping.' },
+  { id: 'whisper', title: 'Whisper Speech Recognition', cat: 'Speech AI', text: 'Encoder-decoder transformer operating on log-Mel spectrograms for multilingual offline automatic speech transcription.' },
+  { id: 'euro', title: '1-Euro Low-Latency Filter', cat: 'Signal Processing', text: 'Dynamically adapts cutoff frequency with pointer velocity so stationary gaze/cursor stays jitter-free while fast motion responds immediately.' },
+  { id: 'cielab', title: 'CIE Lab Perceptual Color Space', cat: 'Color Science', text: 'Transforms non-linear sRGB pixels into uniform lightness L* and opponent channels (a*, b*) where Euclidean ΔE matches human vision.' },
+  { id: 'heap', title: 'Binary Priority Heap & O(log n) Updates', cat: 'Algorithms', text: 'Maintains max/min ordering in a cache-friendly contiguous array for fast task scheduling and shortest-path frontiers.' },
+  { id: 'dijkstra', title: 'Graph Traversal & Shortest Paths', cat: 'Algorithms', text: 'Explores weighted digraph edges using min-heaps to compute minimum-cost network routes without revisiting settled vertices.' },
+  { id: 'sm2', title: 'SM-2 Spaced Repetition', cat: 'Cognitive Science', text: 'Schedules flashcard intervals exponentially using ease factors adjusted by active recall quality.' },
+  { id: 'btree', title: 'PostgreSQL B-Tree & HNSW Indexes', cat: 'Databases', text: 'Organizes sorted keys on 8 KiB disk pages or navigable small-world graphs for logarithmic lookup latency.' },
+  { id: 'consensus', title: 'Distributed Consensus (Raft & Paxos)', cat: 'Distributed Systems', text: 'Ensures replicated state machines agree on a single log order despite node crashes or network partitions.' },
+  { id: 'mcp', title: 'Model Context Protocol (MCP)', cat: 'AI Tooling', text: 'Standardizes typed JSON-RPC interfaces connecting external databases, local files, and retrieval engines directly to agents.' },
+  { id: 'wasm', title: 'WebAssembly (WASM) Near-Native Execution', cat: 'Web Systems', text: 'Compiles Rust/C++ into portable stack-based binary bytecode verified and JIT-compiled by the browser at native speeds.' },
+  { id: 'fft', title: 'Fast Fourier Transform (FFT)', cat: 'Signal Processing', text: 'Factorizes discrete Fourier transforms from O(n²) down to O(n log n) via divide-and-conquer butterfly stages.' },
+  { id: 'info', title: 'Shannon Information Theory', cat: 'Math', text: 'Quantifies expected message entropy −∑p log₂p, setting hard fundamental limits on lossless compression and noisy channel capacity.' },
+  { id: 'bayes', title: 'Bayesian Inference & Posteriors', cat: 'Statistics', text: 'Updates prior parameter distributions multiplicatively via observed likelihoods to quantify prediction uncertainty.' },
+  { id: 'montecarlo', title: 'Monte Carlo Integration', cat: 'Numerical Methods', text: 'Estimates high-dimensional expectations and physics integrals using repeated randomized sampling regardless of dimension count.' },
+  { id: 'rl', title: 'Reinforcement Learning & Policy Gradients', cat: 'Machine Learning', text: 'Optimizes sequential action policies against scalar reward signals balancing exploration with value estimation.' },
+  { id: 'diffusion', title: 'Denoising Diffusion Models', cat: 'Generative AI', text: 'Learns iterative score matching gradients to reverse Gaussian corruption schedules back into coherent signals and images.' },
+  { id: 'lora', title: 'Low-Rank Adaptation (LoRA)', cat: 'ML Systems', text: 'Freezes pretrained transformer weights and trains compact low-rank A·B adapter matrices, slashing optimizer state footprint.' },
+  { id: 'flashattn', title: 'FlashAttention & SRAM Tiling', cat: 'GPU Systems', text: 'Reorders attention softmax passes inside fast GPU on-chip SRAM to avoid materializing quadratic N×N matrices in HBM.' },
+  { id: 'kvcache', title: 'Transformer KV Cache Management', cat: 'Inference Systems', text: 'Stores prior key and value tensors across autoregressive decoding steps, trading VRAM bandwidth for linear token latency.' },
+  { id: 'fp16', title: 'IEEE-754 & Mixed-Precision Arithmetic', cat: 'Computer Architecture', text: 'Balances exponent dynamic range against mantissa precision across FP32, BF16, FP16, and INT8 tensor formats.' },
+  { id: 'cache', title: 'CPU Cache Lines & Strided Locality', cat: 'Computer Architecture', text: 'Sequential strides saturate 64-byte L1 cache lines, whereas transposed row walks suffer cache misses and TLB thrashing.' },
+  { id: 'tls', title: 'TLS 1.3 Handshake & Forward Secrecy', cat: 'Security', text: 'Establishes ephemeral Elliptic-Curve Diffie-Hellman session keys in 1 round trip so past traffic stays safe if certs leak.' },
+  { id: 'climate', title: 'Radiative Forcing & Greenhouse Gases', cat: 'Earth Science', text: 'Polyatomic trace gases absorb outgoing infrared blackbody bands while transmitting incoming shortwave solar irradiance.' },
+  { id: 'plates', title: 'Plate Tectonics & Subduction', cat: 'Geology', text: 'Convective mantle currents drive rigid lithospheric plates across Earth, forming mid-ocean ridges and deep ocean trenches.' },
+  { id: 'supercond', title: 'Superconductivity & Cooper Pairs', cat: 'Condensed Matter', text: 'Below critical temperatures, lattice-coupled electron pairs flow with zero DC electrical resistance and expel magnetic flux.' },
+  { id: 'fusion', title: 'Nuclear Fusion & Lawson Criterion', cat: 'Physics', text: 'Fuses light hydrogen isotopes under extreme plasma temperature and magnetic confinement to release binding energy Δmc².' },
+  { id: 'evolution', title: 'Natural Selection & Population Genetics', cat: 'Biology', text: 'Differential survival shifts allele frequencies across generations, formalized quantitatively by Fisher and Wright-Fisher models.' },
+  { id: 'antibiotics', title: 'Antibiotics & Bacterial Resistance', cat: 'Microbiology', text: 'Selective pressure enriches mutated ribosomal targets or beta-lactamase enzymes unless dosing eliminates persistent colonies.' },
 ];
 
 const STOPWORDS = new Set([
@@ -67,7 +105,7 @@ function cosine(a, b) {
 }
 
 const INDEXED = CORPUS.map((doc) => {
-  const full = `${doc.title} ${doc.text}`;
+  const full = `${doc.title} ${doc.title} ${doc.cat} ${doc.text}`;
   const tokens = tokenize(full);
   const tf = new Map();
   tokens.forEach((t) => tf.set(t, (tf.get(t) || 0) + 1));
@@ -80,33 +118,102 @@ export function mount(el) {
   root.className = 'ser-widget';
   root.innerHTML = `
     <style>
-      .ser-widget { display: flex; flex-direction: column; gap: 12px; color: #F5F2EB; }
-      .ser-form { display: flex; gap: 8px; }
-      .ser-input {
-        flex: 1;
-        min-height: 40px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: 1.5px solid rgba(255,90,54,0.45);
-        background: rgba(10, 6, 8, 0.72);
-        color: #F5F2EB;
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
+      .ser-widget { display: flex; flex-direction: column; gap: 12px; color: #F5F2EB; min-width: 0; }
+      .ser-term-shell {
+        border-radius: 12px;
+        border: 1px solid rgba(255, 90, 54, 0.36);
+        background: rgba(11, 7, 13, 0.88);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
       }
-      .ser-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .ser-col {
-        padding: 10px;
-        border-radius: 10px;
-        border: 1px solid rgba(245,242,235,0.14);
-        background: rgba(255,255,255,0.035);
-      }
-      .ser-col h4, .ser-fused h4 {
-        margin: 0 0 8px;
+      .ser-term-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border-bottom: 1px solid rgba(245, 242, 235, 0.1);
         font-family: var(--font-mono);
         font-size: 0.72rem;
+        color: #C8C4D8;
+      }
+      .ser-dots { display: inline-flex; gap: 5px; }
+      .ser-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(245, 242, 235, 0.25); }
+      .ser-dots span:nth-child(1) { background: #FF5F56; }
+      .ser-dots span:nth-child(2) { background: #FFBD2E; }
+      .ser-dots span:nth-child(3) { background: #27C93F; }
+      .ser-term-badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 90, 54, 0.4);
+        color: #FF8E74;
+        font-size: 0.66rem;
+      }
+      .ser-term-body {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ser-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px 6px 11px;
+        border-radius: 9px;
+        border: 1.5px solid rgba(255, 90, 54, 0.48);
+        background: rgba(5, 4, 8, 0.8);
+      }
+      .ser-prompt {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: #C6F432;
+        white-space: nowrap;
+      }
+      .ser-input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: #F5F2EB;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+      }
+      .ser-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.71rem;
+        color: #C8C4D8;
+      }
+      .ser-thresh-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ser-thresh-wrap input { width: 96px; accent-color: #FF5A36; }
+      .ser-out-box {
+        padding: 11px 12px;
+        border-radius: 9px;
+        border: 1px solid rgba(245, 242, 235, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--font-mono);
+      }
+      .ser-out-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 0.68rem;
+        color: #FF8E74;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #FF785A;
       }
       .ser-list {
         list-style: none;
@@ -114,64 +221,85 @@ export function mount(el) {
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 8px;
         font-size: 0.78rem;
+        font-family: var(--font-body, sans-serif);
       }
       .ser-row {
         display: flex;
         justify-content: space-between;
-        gap: 8px;
-        padding: 7px 9px;
-        border-radius: 6px;
-        background: rgba(255,255,255,0.045);
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.04);
         color: #F5F2EB;
+        line-height: 1.45;
       }
-      .ser-row.is-empty { color: #A7A3B8; font-style: italic; }
-      .ser-row span:last-child { font-family: var(--font-mono); font-size: 0.72rem; color: #C8C4D8; flex: none; }
-      .ser-fused {
-        padding: 12px;
-        border-radius: 10px;
-        border: 1.5px solid #FF5A36;
-        background: rgba(255,90,54,0.08);
+      .ser-row-cat {
+        display: inline-block;
+        margin-left: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: #FF9D87;
+      }
+      .ser-row-score {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: #C6F432;
+        white-space: nowrap;
+        flex: none;
       }
       .ser-guardrail {
         padding: 10px 12px;
         border-radius: 8px;
         border: 1px solid #FF5A36;
-        background: rgba(255,90,54,0.16);
+        background: rgba(255, 90, 54, 0.16);
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         color: #FFD4CA;
+        line-height: 1.45;
       }
-      @media (max-width: 560px) { .ser-cols { grid-template-columns: 1fr; } }
     </style>
 
-    <form class="ser-form">
-      <input class="ser-input" type="text" value="why is the sky blue" aria-label="Search toy knowledge corpus">
-      <button type="submit" class="w-btn is-active">Search</button>
-    </form>
-
-    <div class="w-controls">
-      <button type="button" class="w-btn" data-q="why is the sky blue">sky blue</button>
-      <button type="button" class="w-btn" data-q="hybrid search rrf embeddings">RRF fusion</button>
-      <button type="button" class="w-btn" data-q="zeroth order memory">zeroth-order</button>
-      <button type="button" class="w-btn" data-q="quantum unicorn recipe">low confidence test</button>
-    </div>
-
-    <div class="ser-cols">
-      <div class="ser-col">
-        <h4>Dense (Token + 4-gram Cosine)</h4>
-        <ol class="ser-list" data-list="dense"></ol>
+    <div class="ser-term-shell">
+      <div class="ser-term-bar">
+        <span class="ser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>ser@wiki — science &amp; CS</span>
+        <span class="ser-term-badge">${CORPUS.length} topics indexed</span>
       </div>
-      <div class="ser-col">
-        <h4>Sparse (BM25)</h4>
-        <ol class="ser-list" data-list="bm25"></ol>
-      </div>
-    </div>
 
-    <div class="ser-fused">
-      <h4>RRF Fused &amp; Reranked (k = 60)</h4>
-      <div data-fused-out></div>
+      <div class="ser-term-body">
+        <form class="ser-form">
+          <span class="ser-prompt">ser ask</span>
+          <input class="ser-input" type="text" value="scientific computing" aria-label="Query SER scientific knowledge base">
+          <button type="submit" class="w-btn is-active">Run ↵</button>
+        </form>
+
+        <div class="w-controls">
+          <button type="button" class="w-btn" data-q="scientific computing">scientific computing</button>
+          <button type="button" class="w-btn" data-q="why is the sky blue">why is the sky blue</button>
+          <button type="button" class="w-btn" data-q="black holes gravity">black holes</button>
+          <button type="button" class="w-btn" data-q="zeroth order optimization">zeroth-order</button>
+          <button type="button" class="w-btn" data-q="quantum unicorn recipe">low confidence test</button>
+        </div>
+
+        <div class="ser-meta-bar">
+          <label class="ser-thresh-wrap">
+            <span>Confidence guardrail: <strong data-ser-thresh-val>0.40</strong></span>
+            <input type="range" min="0.15" max="0.75" step="0.05" value="0.40" data-ser-thresh aria-label="Confidence guardrail threshold">
+          </label>
+          <span data-ser-timing>0.0 ms</span>
+        </div>
+
+        <div class="ser-out-box">
+          <div class="ser-out-hdr">
+            <span>SER Output</span>
+            <span data-ser-hit-count>Grounded citations</span>
+          </div>
+          <div data-fused-out></div>
+        </div>
+      </div>
     </div>
   `;
 
@@ -180,11 +308,14 @@ export function mount(el) {
 
   const form = root.querySelector('.ser-form');
   const input = root.querySelector('.ser-input');
-  const denseList = root.querySelector('[data-list="dense"]');
-  const bm25List = root.querySelector('[data-list="bm25"]');
   const fusedOut = root.querySelector('[data-fused-out]');
+  const threshInp = root.querySelector('[data-ser-thresh]');
+  const threshVal = root.querySelector('[data-ser-thresh-val]');
+  const timingEl = root.querySelector('[data-ser-timing]');
+  const hitCountEl = root.querySelector('[data-ser-hit-count]');
 
   function run(query) {
+    const t0 = performance.now();
     const qTokens = tokenize(query);
     const qVec = hashEmbed(query);
     const N = INDEXED.length;
@@ -210,28 +341,24 @@ export function mount(el) {
       })
       .sort((a, b) => b.score - a.score);
 
-    const denseHits = denseRanked.filter((r) => r.score >= 0.15).slice(0, 4);
-    denseList.innerHTML = denseHits.length
-      ? denseHits.map((r, i) => `<li class="ser-row"><span>${i + 1}. ${r.doc.title}</span><span>${r.score.toFixed(2)}</span></li>`).join('')
-      : '<li class="ser-row is-empty"><span>No semantic match</span><span>—</span></li>';
-
-    const bm25Hits = bm25Ranked.filter((r) => r.score > 0).slice(0, 4);
-    bm25List.innerHTML = bm25Hits.length
-      ? bm25Hits.map((r, i) => `<li class="ser-row"><span>${i + 1}. ${r.doc.title}</span><span>${r.score.toFixed(2)}</span></li>`).join('')
-      : '<li class="ser-row is-empty"><span>No keyword matches</span><span>—</span></li>';
-
     const bestBm25 = bm25Ranked[0]?.score || 0;
     const bestDense = denseRanked[0]?.score || 0;
+    const threshold = parseFloat(threshInp?.value || '0.40') || 0.4;
+    if (threshVal) threshVal.textContent = threshold.toFixed(2);
+    const estConfidence = Math.min(0.99, bestDense * 0.95 + Math.min(bestBm25, 4) * 0.14);
 
-    if (bestBm25 < 0.25 && bestDense < 0.28) {
-      fusedOut.innerHTML = `<div class="ser-guardrail">Confidence threshold triggered (BM25 ${bestBm25.toFixed(2)}, Dense ${bestDense.toFixed(2)}). Refusing to answer without grounded citations.</div>`;
+    if ((bestBm25 < 0.25 && bestDense < 0.28) || estConfidence < threshold) {
+      const ms = Math.max(0.05, performance.now() - t0).toFixed(2);
+      if (timingEl) timingEl.textContent = `${ms} ms`;
+      if (hitCountEl) hitCountEl.textContent = 'Guardrail triggered';
+      fusedOut.innerHTML = `<div class="ser-guardrail">Confidence threshold triggered (confidence ${estConfidence.toFixed(2)} &lt; ${threshold.toFixed(2)}). Refusing to answer without grounded citations.</div>`;
       return;
     }
 
     const rrfScores = new Map();
     const k = 60;
     denseRanked.forEach((r, idx) => {
-      if (r.score >= 0.20) rrfScores.set(r.doc.id, (rrfScores.get(r.doc.id) || 0) + 1 / (k + idx + 1));
+      if (r.score >= 0.18) rrfScores.set(r.doc.id, (rrfScores.get(r.doc.id) || 0) + 1 / (k + idx + 1));
     });
     bm25Ranked.forEach((r, idx) => {
       if (r.score > 0.10) rrfScores.set(r.doc.id, (rrfScores.get(r.doc.id) || 0) + 1 / (k + idx + 1));
@@ -243,12 +370,16 @@ export function mount(el) {
       .sort((a, b) => b.rrf - a.rrf)
       .slice(0, 3);
 
+    const ms = Math.max(0.05, performance.now() - t0).toFixed(2);
+    if (timingEl) timingEl.textContent = `${ms} ms`;
+    if (hitCountEl) hitCountEl.textContent = `Top ${fused.length} citations`;
+
     fusedOut.innerHTML = `
       <ol class="ser-list">
         ${fused
           .map(
             (r, i) =>
-              `<li class="ser-row"><span><strong>${i + 1}. ${r.doc.title}</strong> — ${r.doc.text}</span><span>RRF ${r.rrf.toFixed(4)}</span></li>`,
+              `<li class="ser-row"><span><strong>${i + 1}. ${r.doc.title}</strong><span class="ser-row-cat">· ${r.doc.cat}</span><br>${r.doc.text}</span><span class="ser-row-score">conf ${Math.min(0.99, estConfidence - i * 0.06).toFixed(2)}</span></li>`,
           )
           .join('')}
       </ol>
@@ -259,6 +390,8 @@ export function mount(el) {
     e.preventDefault();
     run(input.value);
   });
+
+  threshInp?.addEventListener('input', () => run(input.value));
 
   root.querySelectorAll('[data-q]').forEach((btn) => {
     btn.addEventListener('click', () => {

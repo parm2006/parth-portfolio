@@ -462,8 +462,9 @@ export function initMotion() {
     scrollRafId = 0;
     const sy = window.scrollY;
 
-    // 1. Auto-hide nav
-    const collapsed = sy > 140;
+    // 1. Auto-hide nav only while inside Featured Builds (so either .site-nav or .featured-intro header is always shown)
+    const featuredRect = featuredSection ? featuredSection.getBoundingClientRect() : null;
+    const collapsed = featuredRect ? featuredRect.top <= 96 && featuredRect.bottom > 110 : false;
     if (collapsed !== lastScrolledCollapsed) {
       lastScrolledCollapsed = collapsed;
       document.body.classList.toggle('nav-collapsed', collapsed);

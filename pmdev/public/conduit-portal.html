@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conduit PC 2 Client · Wireless KVM Receiver</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      background: radial-gradient(circle at 22% 20%, #093533, #061114);
+      color: #F5F2EB;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border-left: 4px solid #3DF5C8;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(61,245,200,0.45);
+      background: rgba(61,245,200,0.12);
+      color: #3DF5C8;
+      font-weight: 700;
+    }
+    .stage {
+      flex: 1;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(61,245,200,0.38);
+      background: rgba(255,255,255,0.03);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(245,242,235,0.18);
+      background: rgba(0,0,0,0.35);
+      text-align: left;
+      font-size: 12px;
+    }
+    .box span { display: block; font-size: 10.5px; color: #9FA4B8; margin-bottom: 4px; }
+    .item {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #C6F432;
+      background: rgba(198,244,50,0.12);
+      color: #F5F2EB;
+      font-size: 12px;
+      width: 100%;
+      text-align: left;
+    }
+    #portal-cursor {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      border-radius: 50%;
+      background: #3DF5C8;
+      border: 2px solid #F5F2EB;
+      box-shadow: 0 0 14px #3DF5C8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <span style="color:#3DF5C8"><strong>CONDUIT PC 2 · CLIENT</strong></span>
+    <span class="badge" id="status-badge">BroadcastChannel READY</span>
+  </div>
+
+  <div class="stage">
+    <div style="font-size:12.5px;color:#C8C4D8" id="cursor-info">Move cursor across the center edge on PC 1, type clipboard text, or send Resume PDF.</div>
+    <div class="box">
+      <span>AES-256-GCM CLIPBOARD RELAY</span>
+      <strong id="clip-val">cargo test --release</strong>
+    </div>
+    <div id="files" style="display:flex;flex-direction:column;gap:8px;width:100%"></div>
+  </div>
+
+  <div class="row" style="color:#9FA4B8;font-size:11px">
+    <span id="bounds-info">Window: --</span>
+    <span id="rtt-info">Channel RTT: -- ms</span>
+  </div>
+  <div id="portal-cursor"></div>
+
+  <script>
+    const ch = new BroadcastChannel('pmdev-conduit-kvm');
+    const cur = document.getElementById('portal-cursor');
+    const clipVal = document.getElementById('clip-val');
+    const filesEl = document.getElementById('files');
+    const cursorInfo = document.getElementById('cursor-info');
+    const boundsInfo = document.getElementById('bounds-info');
+    const rttInfo = document.getElementById('rtt-info');
+
+    function sendBounds() {
+      const b = { type: 'window-bounds', x: window.screenX, y: window.screenY, w: window.outerWidth, h: window.outerHeight };
+      boundsInfo.textContent = `PC 2 Screen: (${b.x}, ${b.y}) ${b.w}×${b.h}`;
+      ch.postMessage(b);
+    }
+
+    ch.onmessage = (ev) => {
+      const m = ev.data || {};
+      if (m.type === 'ping') {
+        ch.postMessage({ type: 'pong', ts: m.ts });
+      } else if (m.type === 'rtt') {
+        rttInfo.textContent = `BroadcastChannel RTT: ${m.rtt} ms`;
+      } else if (m.type === 'cursor') {
+        if (m.onPc2) {
+          cur.style.opacity = '1';
+          cur.style.left = `${(m.nx * window.innerWidth).toFixed(1)}px`;
+          cur.style.top = `${(m.ny * window.innerHeight).toFixed(1)}px`;
+          cursorInfo.textContent = `Receiving 1:1 scan-codes · (${Math.round(m.nx * 100)}%, ${Math.round(m.ny * 100)}%)`;
+        } else {
+          cur.style.opacity = '0';
+          cursorInfo.textContent = 'Focus on PC 1 (Host) — slide past center edge to project here.';
+        }
+      } else if (m.type === 'clipboard') {
+        clipVal.textContent = m.text || '(empty)';
+      } else if (m.type === 'file-handoff') {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `<strong>${m.name}</strong> · ${m.meta} · received via 256 KiB sliding-window relay`;
+        filesEl.prepend(el);
+      }
+    };
+
+    window.addEventListener('resize', sendBounds);
+    setInterval(sendBounds, 600);
+    sendBounds();
+    ch.postMessage({ type: 'pc2-online' });
+  </script>
+</body>
+</html>

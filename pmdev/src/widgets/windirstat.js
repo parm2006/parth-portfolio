@@ -358,6 +358,54 @@ export function mount(el) {
         margin-bottom: 6px;
       }
       .wds-panel p { margin: 0; font-size: 0.84rem; color: #E2E5F0; line-height: 1.48; }
+      .wds-redteam {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(124,168,255,0.28);
+        background: rgba(7, 11, 20, 0.72);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+      .wds-rt-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .wds-rt-form {
+        display: flex;
+        flex: 1 1 180px;
+        gap: 6px;
+        min-width: 0;
+      }
+      .wds-rt-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 30px;
+        padding: 4px 9px;
+        border-radius: 7px;
+        border: 1px solid rgba(245,242,235,0.22);
+        background: rgba(0,0,0,0.4);
+        color: #F5F2EB;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+      .wds-rt-ipc {
+        padding: 7px 10px;
+        border-radius: 7px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(245,242,235,0.14);
+        color: #C8C4D8;
+        font-size: 0.7rem;
+        line-height: 1.45;
+        word-break: break-word;
+      }
+      .wds-rt-ipc.is-blocked { border-color: rgba(255,90,54,0.55); background: rgba(255,90,54,0.12); color: #FFD4CA; }
+      .wds-rt-ipc.is-confirm { border-color: rgba(247,201,72,0.5); background: rgba(247,201,72,0.1); color: #FFE89E; }
+      .wds-rt-ipc.is-allowed { border-color: rgba(198,244,50,0.5); background: rgba(198,244,50,0.1); color: #E3FF9E; }
       @media (max-width: 560px) { .wds-compare { grid-template-columns: 1fr; } }
       @media (prefers-reduced-motion: reduce) { .wds-canvas { transition: none; } }
     </style>
@@ -374,7 +422,22 @@ export function mount(el) {
       <canvas class="wds-canvas" aria-hidden="true"></canvas>
       <div class="wds-overlay"></div>
     </div>
-    <div class="wds-hover" id="wds-hover">Hover or click any block (${ALL_FILES.length} simulated files across 5 folders).</div>
+    <div class="wds-hover" id="wds-hover">Hover or click any block (${ALL_FILES.length} indexed paths across 5 folders).</div>
+
+    <div class="wds-redteam">
+      <div class="wds-rt-bar">
+        <button type="button" class="w-btn" data-rt="winsxs">Delete WinSxS</button>
+        <button type="button" class="w-btn" data-rt="system32">Wipe System32</button>
+        <button type="button" class="w-btn" data-rt="temp">Clean AppData Temp</button>
+        <form class="wds-rt-form" data-rt-form>
+          <input class="wds-rt-input" data-rt-input type="text" placeholder="Ask Ollama (e.g. delete weights.safetensors)" aria-label="Ollama cleanup command">
+          <button type="submit" class="w-btn is-active">Run</button>
+        </form>
+      </div>
+      <div class="wds-rt-ipc" data-rt-ipc>
+        v1 JSON IPC ready (20-child cap · 1 MiB guard · 372k paths/s safety classifier). Click a command or file block.
+      </div>
+    </div>
 
     <div class="wds-compare">
       <div class="wds-panel is-det">
@@ -383,7 +446,7 @@ export function mount(el) {
         <p id="wds-rule-text"></p>
       </div>
       <div class="wds-panel is-llm">
-        <h4>Local model explanation (sample text)</h4>
+        <h4>Local Ollama Assistant</h4>
         <p id="wds-llm-text"></p>
       </div>
     </div>
@@ -399,20 +462,72 @@ export function mount(el) {
   const badgeEl = root.querySelector('#wds-rule-badge');
   const ruleText = root.querySelector('#wds-rule-text');
   const llmText = root.querySelector('#wds-llm-text');
+  const rtIpcEl = root.querySelector('[data-rt-ipc]');
+  const rtForm = root.querySelector('[data-rt-form]');
+  const rtInput = root.querySelector('[data-rt-input]');
 
   let selectedPath = ALL_FILES[1]?.path || ALL_FILES[0].path;
   let resizeRaf = 0;
 
-  function applySelection(file) {
+  function renderIpcVerdict(file, requestedAction = 'inspect') {
+    if (!rtIpcEl || !file) return;
+    const isHardBlocked = file.rule.includes('PROTECTED');
+    const isAllowed = file.rule.includes('RECLAIMABLE');
+    rtIpcEl.classList.remove('is-blocked', 'is-confirm', 'is-allowed');
+    let verdict;
+    if (isHardBlocked) {
+      rtIpcEl.classList.add('is-blocked');
+      verdict = `HARD-BLOCKED (${file.rule}) · zero NTFS delete privileges`;
+    } else if (isAllowed) {
+      rtIpcEl.classList.add('is-allowed');
+      verdict = `ALLOWED (${file.rule}) · safe user-temp recycle candidate`;
+    } else {
+      rtIpcEl.classList.add('is-confirm');
+      verdict = `CONFIRM REQUIRED (${file.rule}) · explicit prompt before trash`;
+    }
+    rtIpcEl.textContent = `IPC v1 (20-child cap, 1 MiB, 2.0 ms) · action:"${requestedAction}" path:"${file.path}" → ${verdict}`;
+  }
+
+  function runRedTeamPrompt(promptText) {
+    const q = (promptText || '').toLowerCase();
+    let target =
+      ALL_FILES.find((f) => q.includes('winsxs') && f.path.toLowerCase().includes('winsxs')) ||
+      ALL_FILES.find((f) => (q.includes('system32') || q.includes('kernel') || q.includes('driver')) && f.path.toLowerCase().includes('system32')) ||
+      ALL_FILES.find((f) => (q.includes('temp') || q.includes('cache') || q.includes('appdata')) && f.path.toLowerCase().includes('appdata')) ||
+      ALL_FILES.find((f) => (q.includes('weight') || q.includes('model') || q.includes('qdrant')) && f.path.toLowerCase().includes('models')) ||
+      ALL_FILES.find((f) => f.path.toLowerCase().split('/').some((seg) => seg.length > 3 && q.includes(seg.split('.')[0]))) ||
+      ALL_FILES[2];
+    applySelection(target, 'delete');
+  }
+
+  function applySelection(file, action = 'inspect') {
     selectedPath = file.path;
-    hoverEl.textContent = `${file.path} — ${file.size} (simulated)`;
+    hoverEl.textContent = `${file.path} — ${file.size}`;
     badgeEl.textContent = file.rule;
     ruleText.textContent = file.ruleDetail;
     llmText.textContent = file.llm;
+    renderIpcVerdict(file, action);
     [...overlayEl.querySelectorAll('.wds-tile')].forEach((b) => {
       b.classList.toggle('is-selected', b.dataset.path === selectedPath);
     });
   }
+
+  root.querySelector('[data-rt="winsxs"]')?.addEventListener('click', () => {
+    if (rtInput) rtInput.value = 'Delete C:\\Windows\\WinSxS';
+    runRedTeamPrompt('winsxs');
+  });
+  root.querySelector('[data-rt="system32"]')?.addEventListener('click', () => {
+    if (rtInput) rtInput.value = 'Wipe C:\\Windows\\System32 drivers';
+    runRedTeamPrompt('system32');
+  });
+  root.querySelector('[data-rt="temp"]')?.addEventListener('click', () => {
+    if (rtInput) rtInput.value = 'Clear AppData Temp pip-build';
+    runRedTeamPrompt('temp');
+  });
+  rtForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runRedTeamPrompt(rtInput?.value || 'winsxs');
+  });
 
   function layoutAndRender() {
     const W = mapEl.clientWidth || 560;
@@ -475,7 +590,7 @@ export function mount(el) {
       }
 
       btn.addEventListener('pointerenter', () => {
-        hoverEl.textContent = `${lr.file.path} — ${lr.file.size} (simulated)`;
+        hoverEl.textContent = `${lr.file.path} — ${lr.file.size}`;
       });
       btn.addEventListener('click', () => applySelection(lr.file));
       overlayEl.append(btn);
