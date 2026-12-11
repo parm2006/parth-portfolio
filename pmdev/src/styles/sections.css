@@ -26,41 +26,29 @@ body.nav-collapsed .site-nav {
   gap: 8px;
 }
 
-.sound-toggle {
+.nav-resume-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   min-height: 36px;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(245, 242, 235, 0.22);
-  background: rgba(255, 255, 255, 0.05);
-  color: #D2CEE0;
+  border: 1px solid rgba(198, 244, 50, 0.72);
+  background: rgba(198, 244, 50, 0.16);
+  color: var(--lime);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
 }
 
-.sound-toggle-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(245, 242, 235, 0.35);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.sound-toggle.is-on {
-  border-color: rgba(198, 244, 50, 0.65);
-  background: rgba(198, 244, 50, 0.14);
-  color: var(--lime);
-}
-
-.sound-toggle.is-on .sound-toggle-dot {
+.nav-resume-btn:hover {
   background: var(--lime);
-  box-shadow: 0 0 10px var(--lime);
+  border-color: var(--lime);
+  color: #08080D;
+  transform: translateY(-1px);
 }
 
 /* Floating Magnetic Hamburger FAB (Scrolled Desktop + Always on Mobile <= 900px) */
@@ -354,7 +342,16 @@ body.is-light-chapter .fab-menu {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
+}
+
+.hero-availability {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #DFDCEB;
+  letter-spacing: 0.01em;
 }
 
 .hero-title {
@@ -784,12 +781,22 @@ body.is-light-chapter .fab-menu {
 }
 
 .featured-intro {
+  position: sticky;
+  top: 12px;
+  z-index: 24;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   margin-bottom: clamp(22px, 4vw, 38px);
+  padding: 12px 18px;
+  padding-right: clamp(18px, 6vw, 88px);
+  border-radius: 16px;
+  background: rgba(10, 11, 20, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 242, 235, 0.12);
 }
 
 .featured-wheel-controls {
@@ -800,13 +807,13 @@ body.is-light-chapter .fab-menu {
 }
 
 .featured-wheel-nav {
-  display: none;
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 .featured-wheel-meta {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
@@ -1060,13 +1067,15 @@ body.wheel-active .scene-stage {
 }
 
 .scene-stage {
-  position: sticky;
-  top: calc(var(--nav-h) + 22px);
+  position: static;
   border-radius: var(--radius-md);
   border: 1px solid rgba(245, 242, 235, 0.18);
   background: rgba(7, 8, 15, 0.65);
   padding: clamp(14px, 2vw, 22px);
   min-width: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 .widget-header {
@@ -1613,6 +1622,19 @@ body.wheel-active .scene-stage {
 .timeline-card {
   padding: 18px 8px 22px;
   border-bottom: 1px solid var(--page-border);
+}
+
+.timeline-item.is-primary .timeline-card {
+  padding: 20px 18px 22px;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  background: rgba(122, 180, 255, 0.06);
+  border: 1px solid rgba(122, 180, 255, 0.28);
+}
+
+.timeline-item.is-secondary .timeline-card {
+  opacity: 0.78;
+  padding: 14px 8px 16px;
 }
 
 .timeline-identity {
@@ -2423,14 +2445,21 @@ body.wheel-active .scene-stage {
 
 /* Responsive Breakpoints */
 @media (max-width: 1023px) {
+  .featured-section {
+    overflow-x: clip;
+  }
+
   .scene,
   .scene-pilot {
     grid-template-columns: 1fr;
+    padding: 16px 14px;
+    gap: 16px;
   }
 
   .scene-stage {
     position: static;
-    padding: 12px;
+    padding: 12px 10px;
+    overflow-x: clip;
   }
 
   .project-hover-preview {
@@ -2459,22 +2488,21 @@ body.wheel-active .scene-stage {
     gap: 10px;
   }
 
-  body.wheel-active .featured-intro {
+  .featured-intro {
     position: relative;
     top: auto;
     z-index: 2;
     margin-inline: 0;
-    padding: 4px 0 6px;
-    gap: 6px;
-    background: none;
+    padding: 10px 14px;
+    padding-right: 64px;
+    gap: 8px;
   }
 
-  body.wheel-active .featured-intro .section-title {
+  .featured-intro .section-title {
     font-size: clamp(1.35rem, 4.6vw, 1.9rem);
-    padding-right: 58px;
   }
 
-  body.wheel-active .featured-wheel-controls {
+  .featured-wheel-controls {
     width: 100%;
     max-width: 100%;
     flex-direction: column;
@@ -2483,7 +2511,7 @@ body.wheel-active .scene-stage {
     gap: 6px;
   }
 
-  body.wheel-active .featured-wheel-nav {
+  .featured-wheel-nav {
     order: 0;
     width: 100%;
     flex: none;
@@ -2502,11 +2530,11 @@ body.wheel-active .scene-stage {
     mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
   }
 
-  body.wheel-active .featured-wheel-nav::-webkit-scrollbar {
+  .featured-wheel-nav::-webkit-scrollbar {
     display: none;
   }
 
-  body.wheel-active .wheel-pill {
+  .wheel-pill {
     flex: none;
     white-space: nowrap;
     scroll-snap-align: start;
@@ -2514,7 +2542,7 @@ body.wheel-active .scene-stage {
     font-size: 0.7rem;
   }
 
-  body.wheel-active .featured-wheel-meta {
+  .featured-wheel-meta {
     order: -1;
     align-self: flex-start;
     justify-content: flex-start;
@@ -2523,7 +2551,7 @@ body.wheel-active .scene-stage {
     font-size: 0.72rem;
   }
 
-  body.wheel-active .wheel-progress-track {
+  .wheel-progress-track {
     width: 64px;
   }
 
@@ -3218,7 +3246,7 @@ body.wheel-active .scene-stage {
 
 @media (max-width: 480px) {
   .nav-brand { font-size: 0.92rem; gap: 6px; }
-  .sound-toggle { padding: 5px 9px; font-size: 0.66rem; min-height: 32px; gap: 5px; }
+  .nav-resume-btn { padding: 5px 10px; font-size: 0.68rem; min-height: 32px; }
   .nav-links a { padding: 6px 9px; font-size: 0.8rem; }
   .nav-cmd-btn { padding: 5px 10px; font-size: 0.72rem; }
   .nav-drawer-inner { padding: 20px 18px; gap: 16px; }

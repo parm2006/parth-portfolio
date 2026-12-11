@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Curriculum Vitae & Technical Resume — UCSB ArchLab research, Rust/C++ systems, AI tooling, and downloadable cleaned PDF.">
+  <meta name="theme-color" content="#06060B">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Resume — AI Systems &amp; Infrastructure</title>
+</head>
+<body class="resume-body">
+  <div class="page-backdrop resume-backdrop" id="page-backdrop" aria-hidden="true"></div>
+  <div class="resume-bulbs" aria-hidden="true">
+    <span class="resume-bulb is-amber"></span>
+    <span class="resume-bulb is-lime"></span>
+    <span class="resume-bulb is-sky"></span>
+    <span class="resume-bulb is-coral"></span>
+    <span class="resume-bulb is-amber-low"></span>
+  </div>
+  <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <header class="resume-nav">
+    <div class="resume-nav-inner">
+      <a class="resume-nav-back" href="/">← Back to Portfolio</a>
+      <div class="resume-nav-right">
+        <a class="resume-nav-link" href="/brief">15s Brief</a>
+        <a class="resume-nav-link" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="resume-download-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">
+          Download Cleaned PDF ↓
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="resume-stage">
+    <article class="resume-canvas" aria-label="Cleaned Web Resume">
+      <!-- Intentionally headerless & location-free as requested -->
+      <section class="resume-sec">
+        <div class="resume-sec-head">
+          <h2>Summary</h2>
+          <span>SEEKING SUMMER 2027 ML SYSTEMS &amp; INFRASTRUCTURE INTERNSHIPS</span>
+        </div>
+        <p class="resume-lead">
+          Computer Science and Applied Mathematics student building ML systems, low-latency networked software, and hands-free tools. Researches memory-efficient zeroth-order model adaptation at UCSB ArchLab and builds production software across Rust, C++23, Python, and PyTorch.
+        </p>
+      </section>
+
+      <section class="resume-sec">
+        <div class="resume-sec-head">
+          <h2>Education</h2>
+          <span>EXPECTED JUNE 2028</span>
+        </div>
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>University of California, Santa Barbara</h3>
+              <p class="resume-sub">B.S. in Computer Science and Applied Mathematics</p>
+            </div>
+            <span class="resume-meta">GPA: 3.96 / 4.00 · Dean's Honors</span>
+          </div>
+          <p class="resume-note">Dean's Honors (Fall 2024–Spring 2026); coursework and research across computer architecture, systems, numerical optimization, and machine learning.</p>
+        </div>
+      </section>
+
+      <section class="resume-sec">
+        <div class="resume-sec-head">
+          <h2>Experience</h2>
+          <span>RESEARCH &amp; TEACHING</span>
+        </div>
+
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>UCSB ArchLab</h3>
+              <p class="resume-sub">Undergraduate Researcher · Zeroth-Order Optimization</p>
+            </div>
+            <span class="resume-meta">March 2026 — Present</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Extended Top-K MeZO to Llama and Whisper-Tiny using paired clean and perturbed forward evaluations without backpropagation; edge-device zeroth-order training manuscript under peer review.</li>
+            <li>Built deterministic CPU/GPU perturbation replay and numerical guards protecting finite-difference updates against invalid gradients, FP16 overflow, and tensor-rank failures.</li>
+            <li>Recorded 65.6% SST-2 accuracy at 95.2% measured activation sparsity across 12 Llama-3.2-1B runs and engineered reproducible evaluation tooling across 2,703 LibriSpeech utterances.</li>
+          </ul>
+        </div>
+
+        <div class="resume-row is-compact">
+          <div class="resume-row-top">
+            <div>
+              <h3>The Coder School</h3>
+              <p class="resume-sub">Coding Instructor</p>
+            </div>
+            <span class="resume-meta">May 2026 — Present</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Teach Python and Scratch to students ages 8–14 each week, adapting explanations and debugging code to individual learning goals.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-sec">
+        <div class="resume-sec-head">
+          <h2>Selected Engineering Projects</h2>
+          <span>OPEN SOURCE &amp; VERIFIED BENCHMARKS</span>
+        </div>
+
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>Pilot <span class="resume-stack">Python · MediaPipe · Whisper · NSIS</span></h3>
+            </div>
+            <a class="resume-ext" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <ul class="resume-bullets">
+            <li>Built hands-free Windows desktop control via webcam eye-gaze tracking with adaptive 1-Euro and bubble smoothing (-88.5% dwell RMS error and -99.6% frame jitter vs. unsmoothed MediaPipe at 83.6 µs/frame).</li>
+            <li>Added frame-7 left-eye wink clicks, sustained right-eye drag, offline Whisper voice dictation, palm-gesture muting, and a native installer.</li>
+          </ul>
+        </div>
+
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>Conduit <span class="resume-stack">Python · C++ · Direct3D 11 · DXGI · H.264 MFT · AES-256-GCM UDP</span></h3>
+            </div>
+            <a class="resume-ext" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <ul class="resume-bullets">
+            <li>Built open-source Windows wireless KVM (v7.3.1) delivering 60 FPS DXGI capture and hardware H.264 MFT video (~12× faster local decoder startup: 791 ms → 65 ms) over 1.19 GiB/s AES-256-GCM UDP with 3.3 µs cursor projection.</li>
+            <li>Secured concurrent sessions via TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s LAN).</li>
+          </ul>
+        </div>
+
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>Neural Networks in Rust <span class="resume-stack">Rust (std + rand only) · Reverse-Mode Autograd · AdamW</span></h3>
+            </div>
+            <a class="resume-ext" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <ul class="resume-bullets">
+            <li>Implemented a pure-Rust deep-learning framework without external C/C++ or BLAS runtimes supporting multidimensional strided broadcasting tensors, Linear/Conv/activation layers, and Adam/AdamW.</li>
+            <li>Reached 96.69% MNIST test accuracy with 152/152 passing finite-difference gradient tests, running 3.87× faster single-sample inference than NumPy and 97× faster training steps than pure Python.</li>
+          </ul>
+        </div>
+
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>Simple English RAG <span class="resume-stack">Python · Qdrant · FastEmbed ONNX · BM25 · Ollama · MCP</span></h3>
+            </div>
+            <a class="resume-ext" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <ul class="resume-bullets">
+            <li>Built local-first RAG engine and CLI/MCP server indexing 476k+ Wikipedia chunks with 48.9 ms p50 FastEmbed + BM25 RRF hybrid search (+6.2% recall), 4× INT8 RAM savings, and 10.9× faster PDF ingestion (4.77 pages/s, 0.873 F1).</li>
+            <li>Added cross-encoder re-ranking, Qdrant Cloud auto-wake sync, and ≥0.40 citation guardrails.</li>
+          </ul>
+        </div>
+
+        <div class="resume-row">
+          <div class="resume-row-top">
+            <div>
+              <h3>WinDirStat AI Companion <span class="resume-stack">C++23 / MFC · C# / .NET 10 · Ollama</span></h3>
+            </div>
+            <a class="resume-ext" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <ul class="resume-bullets">
+            <li>Forked WinDirStat to stream bounded NTFS scan trees across a 2.0 ms p50 schema-v1 JSON IPC boundary (20-child cap, 1 MiB guard) to an isolated .NET 10 WPF Ollama assistant, paired with a 372k paths/s deterministic safety classifier.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-sec is-last">
+        <div class="resume-sec-head">
+          <h2>Technical Skills</h2>
+          <span>BORDERLESS STACK OVERVIEW</span>
+        </div>
+        <div class="resume-skills-grid">
+          <div class="resume-skill-group">
+            <h4>Languages &amp; ML</h4>
+            <p>Python, Rust, C, C++, C#, Java, TypeScript, SQL, PyTorch, Hugging Face Transformers, CUDA</p>
+          </div>
+          <div class="resume-skill-group">
+            <h4>Systems &amp; Infrastructure</h4>
+            <p>TCP/TLS, UDP, multithreading, Windows APIs (DXGI / MFT / MFC), Linux/UNIX, networking, Docker, PostgreSQL</p>
+          </div>
+          <div class="resume-skill-group">
+            <h4>Engineering</h4>
+            <p>FastAPI, React, Next.js, REST APIs, WebSockets, MCP, Git, automated testing, PowerShell, NSIS</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script type="module" src="/src/resume.js"></script>
+</body>
+</html>

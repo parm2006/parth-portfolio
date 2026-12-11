@@ -1,0 +1,345 @@
+.resume-body {
+  background: #06060B;
+  color: #F5F2EB;
+  overflow-x: hidden;
+}
+
+.resume-backdrop {
+  background: radial-gradient(circle at 50% 18%, rgba(28, 34, 66, 0.34), #06060B 72%);
+}
+
+/* Subtle warm ambient glowing filament / bokeh bulbs floating in background */
+.resume-bulbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.resume-bulb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+  animation: bulb-float 16s ease-in-out infinite alternate;
+}
+
+.resume-bulb::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 224, 0.9), transparent 72%);
+  filter: blur(6px);
+}
+
+.resume-bulb.is-amber {
+  width: 220px;
+  height: 220px;
+  top: 12%;
+  left: 4%;
+  background: radial-gradient(circle, rgba(255, 194, 72, 0.42), rgba(255, 128, 36, 0.14) 55%, transparent 74%);
+  animation-duration: 15s;
+}
+
+.resume-bulb.is-lime {
+  width: 250px;
+  height: 250px;
+  top: 46%;
+  right: 3%;
+  background: radial-gradient(circle, rgba(198, 244, 50, 0.28), rgba(61, 245, 200, 0.08) 58%, transparent 74%);
+  animation-duration: 19s;
+  animation-delay: -5s;
+}
+
+.resume-bulb.is-sky {
+  width: 240px;
+  height: 240px;
+  bottom: 12%;
+  left: 6%;
+  background: radial-gradient(circle, rgba(90, 200, 250, 0.32), rgba(74, 144, 226, 0.08) 58%, transparent 74%);
+  animation-duration: 18s;
+  animation-delay: -8s;
+}
+
+.resume-bulb.is-coral {
+  width: 200px;
+  height: 200px;
+  top: 20%;
+  right: 7%;
+  background: radial-gradient(circle, rgba(255, 90, 54, 0.32), rgba(255, 168, 76, 0.1) 58%, transparent 74%);
+  animation-duration: 21s;
+  animation-delay: -3s;
+}
+
+.resume-bulb.is-amber-low {
+  width: 210px;
+  height: 210px;
+  bottom: 10%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(255, 210, 102, 0.34), rgba(255, 120, 42, 0.1) 58%, transparent 74%);
+  animation-duration: 17s;
+  animation-delay: -11s;
+}
+
+@keyframes bulb-float {
+  0% { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0.32; }
+  50% { transform: translate3d(18px, -22px, 0) scale(1.08); opacity: 0.56; }
+  100% { transform: translate3d(-14px, 16px, 0) scale(0.98); opacity: 0.38; }
+}
+
+/* Minimal sticky top utility bar */
+.resume-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(6, 6, 11, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+}
+
+.resume-nav-inner {
+  width: min(1040px, 100% - 32px);
+  margin: 0 auto;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume-nav-back {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #F5F2EB;
+  text-decoration: none;
+}
+
+.resume-nav-back:hover { color: #C6F432; }
+
+.resume-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.resume-nav-link {
+  font-size: 0.88rem;
+  color: #B6B9CC;
+  text-decoration: none;
+}
+
+.resume-nav-link:hover { color: #F5F2EB; }
+
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #C6F432;
+  color: #08090F;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.resume-download-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Main reading canvas: solid obsidian core smoothly fading into transparent animated backdrop */
+.resume-stage {
+  position: relative;
+  z-index: 4;
+  padding: clamp(22px, 4vw, 48px) clamp(8px, 3vw, 24px) 84px;
+}
+
+.resume-canvas {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 54px) clamp(24px, 7.5vw, 96px);
+  background: linear-gradient(
+    90deg,
+    rgba(7, 8, 14, 0) 0%,
+    rgba(7, 8, 14, 0.86) 7%,
+    #07080E 15%,
+    #07080E 85%,
+    rgba(7, 8, 14, 0.86) 93%,
+    rgba(7, 8, 14, 0) 100%
+  );
+}
+
+.resume-sec {
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.11);
+}
+
+.resume-sec.is-last {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.resume-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.resume-sec-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  letter-spacing: -0.025em;
+  color: #F5F2EB;
+}
+
+.resume-sec-head span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #C6F432;
+}
+
+.resume-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #DCD9D0;
+  max-width: 78ch;
+}
+
+.resume-row {
+  margin-top: 20px;
+}
+
+.resume-row:first-of-type {
+  margin-top: 4px;
+}
+
+.resume-row.is-compact {
+  opacity: 0.84;
+}
+
+.resume-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume-row-top h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: #F5F2EB;
+}
+
+.resume-stack {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #7AB4FF;
+  margin-left: 8px;
+}
+
+.resume-sub {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+  color: #B8BCCF;
+}
+
+.resume-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #9FA4B8;
+}
+
+.resume-note {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: #C5C7D4;
+}
+
+.resume-ext {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #C6F432;
+  text-decoration: none;
+}
+
+.resume-ext:hover { text-decoration: underline; }
+
+.resume-bullets {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.resume-bullets li {
+  font-size: 0.97rem;
+  line-height: 1.58;
+  color: #D2D5E2;
+}
+
+.resume-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.resume-skill-group h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7AB4FF;
+}
+
+.resume-skill-group p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #DCD9D0;
+}
+
+@media (max-width: 780px) {
+  .resume-canvas {
+    padding: 24px 18px;
+    background: linear-gradient(
+      90deg,
+      rgba(7, 8, 14, 0.45) 0%,
+      #07080E 6%,
+      #07080E 94%,
+      rgba(7, 8, 14, 0.45) 100%
+    );
+  }
+  .resume-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-bulb {
+    animation: none;
+  }
+}

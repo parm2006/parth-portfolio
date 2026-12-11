@@ -1,6 +1,5 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { runtime, exposeForWebdriver } from './runtime.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,23 +39,8 @@ export function initMotion() {
   const scenes = [...document.querySelectorAll('.featured-scenes .scene')];
   const pills = [...document.querySelectorAll('.wheel-pill[data-wheel-idx]')];
 
-  let lenis = null;
-  if (!prefersReduced) {
-    lenis = new Lenis({
-      duration: 1.2,
-      wheelMultiplier: 0.72,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    runtime.lenis = lenis;
-    exposeForWebdriver('__lenis', lenis);
-
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-  }
+  const lenis = null;
+  runtime.lenis = null;
 
   // Cached layout geometry so the scroll tick does ZERO layout reads
   const metrics = {
@@ -498,8 +482,30 @@ export function initMotion() {
       timelineList.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
     }
 
-    // 4. Update momentum target for silky Featured scrubbing & continuous page backdrop morph
-    if (wheelActive && !isMobileWheel) {
+    // 4. Update active pill + continuous Featured progress + page backdrop morph
+    if (!wheelActive && scenes.length) {
+      const firstTop = scenes[0].getBoundingClientRect().top + sy;
+      const lastTop = scenes[scenes.length - 1].getBoundingClientRect().top + sy;
+      const span = Math.max(1, lastTop - firstTop);
+      const contProg = Math.max(0, Math.min(1, (sy + 140 - firstTop) / span));
+
+      const focusLine = sy + metrics.winHeight * 0.38;
+      let activeIdx = 0;
+      for (let i = 0; i < scenes.length; i++) {
+        const sceneTop = scenes[i].getBoundingClientRect().top + sy;
+        if (sceneTop <= focusLine) activeIdx = i;
+      }
+      if (activeIdx !== currentActiveIdx || wheelCounterEl) {
+        currentActiveIdx = activeIdx;
+        pills.forEach((pill, i) => pill.classList.toggle('is-active', i === activeIdx));
+        if (wheelCounterEl) {
+          wheelCounterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
+        }
+      }
+      if (wheelProgressFill) {
+        wheelProgressFill.style.setProperty('--wheel-progress', contProg.toFixed(4));
+      }
+    } else if (wheelActive && !isMobileWheel) {
       targetP = getTargetP(sy);
     }
     updateBackdropForScroll(sy, smoothP);
@@ -595,7 +601,7 @@ export function initMotion() {
 
   function syncWheelMode() {
     isMobileWheel = window.innerWidth <= 1023;
-    const shouldWheel = !prefersReduced && !!runway && scenes.length > 0;
+    const shouldWheel = false;
     if (shouldWheel !== wheelActive) {
       wheelActive = shouldWheel;
       document.body.classList.toggle('wheel-active', wheelActive);
@@ -624,7 +630,11 @@ export function initMotion() {
   }
 
   runtime.getFeaturedScrollTop = (sceneId, immediate = false) => {
-    if (!wheelActive) return null;
+    if (!wheelActive) {
+      const target = scenes.find((s) => s.id === sceneId);
+      if (!target) return null;
+      return Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 120));
+    }
     const idx = scenes.findIndex((s) => s.id === sceneId);
     if (idx < 0) return null;
     if (isMobileWheel) {
@@ -650,11 +660,18 @@ export function initMotion() {
   // Initialize wheel & metrics first so ScrollTriggers see final runway height
   syncWheelMode();
 
-  // Wheel pills click navigation
+  // Wheel pills click navigation -> smooth native scroll directly to full-height card
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
       runtime.sfx?.playTick();
       const idx = Number(pill.dataset.wheelIdx || 0);
+      if (!wheelActive) {
+        const target = scenes[idx];
+        if (!target) return;
+        const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 120));
+        window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
+        return;
+      }
       if (isMobileWheel) {
         const dir = idx > mobileIdx ? 1 : idx < mobileIdx ? -1 : 0;
         goToMobileCard(idx, { direction: dir, align: true });
@@ -899,6 +916,7 @@ export function initMotion() {
   window.addEventListener(
     'scroll',
     () => {
+      ScrollTrigger.update();
       flashScrollbar();
       scheduleScrollTick();
     },
