@@ -1,117 +1,100 @@
-.brief-body {
+.resume-body {
   margin: 0;
+  padding-top: 0;
   font-family: var(--font-body);
-  background: #06060B;
+  background-color: transparent;
+  --scroll-accent: #C6F432;
   color: #F5F2EB;
   line-height: 1.56;
   overflow-x: clip;
 }
 
-.brief-backdrop {
+.resume-body .page-backdrop {
+  z-index: -3;
   background: #06060B;
 }
 
-/* Shared animated floating blobs layer viewed through frosted glass cards */
-.brief-blobs {
+/* Shared animated floating blobs layer viewed through frosted glass cards (matches Tools & Primitives) */
+.resume-blobs {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   overflow: hidden;
 }
 
-.brief-blob {
+.resume-body .bg-3d-canvas {
+  z-index: -1;
+}
+
+.resume-blob {
   position: absolute;
+  top: 0;
+  left: 0;
   border-radius: 50%;
-  filter: blur(76px);
-  opacity: 0.3;
+  filter: blur(44px);
+  mix-blend-mode: screen;
   will-change: transform;
-  animation: brief-blob-drift 22s ease-in-out infinite alternate;
+  transform: translate3d(var(--blob-x, 0px), var(--blob-y, 0px), 0) scale(var(--blob-s, 1));
 }
 
-.brief-blob.is-orange {
-  width: 360px;
-  height: 360px;
-  top: 6%;
-  left: 8%;
-  background: radial-gradient(circle, rgba(255, 90, 54, 0.72), transparent 68%);
-  animation-duration: 20s;
-}
-
-.brief-blob.is-blue {
-  width: 400px;
-  height: 400px;
-  top: 22%;
-  right: 6%;
-  background: radial-gradient(circle, rgba(90, 200, 250, 0.62), transparent 68%);
-  animation-duration: 25s;
-  animation-delay: -6s;
-}
-
-.brief-blob.is-lime {
-  width: 320px;
-  height: 320px;
-  top: 52%;
-  left: 34%;
-  background: radial-gradient(circle, rgba(198, 244, 50, 0.45), transparent 68%);
-  animation-duration: 23s;
-  animation-delay: -10s;
-}
-
-.brief-blob.is-amber {
-  width: 350px;
-  height: 350px;
-  bottom: 8%;
-  left: 6%;
-  background: radial-gradient(circle, rgba(247, 201, 72, 0.56), transparent 68%);
-  animation-duration: 24s;
-  animation-delay: -4s;
-}
-
-.brief-blob.is-mint {
+.resume-blob.is-orange {
   width: 340px;
   height: 340px;
-  bottom: 12%;
-  right: 12%;
-  background: radial-gradient(circle, rgba(61, 245, 200, 0.52), transparent 68%);
-  animation-duration: 21s;
-  animation-delay: -13s;
+  background: radial-gradient(circle, rgba(255, 96, 48, 0.72), rgba(255, 58, 92, 0.3) 48%, rgba(255, 58, 92, 0) 74%);
 }
 
-@keyframes brief-blob-drift {
-  0% { transform: translate3d(0, 0, 0) scale(0.95); }
-  50% { transform: translate3d(42px, -34px, 0) scale(1.08); }
-  100% { transform: translate3d(-32px, 28px, 0) scale(1.0); }
+.resume-blob.is-blue {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(42, 130, 255, 0.72), rgba(56, 210, 255, 0.32) 48%, rgba(56, 210, 255, 0) 74%);
 }
 
-.brief-back-link {
+.resume-blob.is-amber {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(247, 201, 72, 0.58), rgba(255, 136, 48, 0.24) 50%, rgba(247, 201, 72, 0) 74%);
+}
+
+.resume-blob.is-lime {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(198, 244, 50, 0.48), rgba(61, 245, 200, 0.18) 50%, rgba(198, 244, 50, 0) 74%);
+}
+
+.resume-blob.is-mint {
+  width: 310px;
+  height: 310px;
+  background: radial-gradient(circle, rgba(61, 245, 200, 0.52), rgba(42, 130, 255, 0.2) 50%, rgba(61, 245, 200, 0) 74%);
+}
+
+.resume-back-link {
   gap: 8px;
 }
 
-.brief-wrap {
+.resume-wrap {
   width: min(1020px, 100% - 32px);
   margin-inline: auto;
 }
 
-.brief-main {
+.resume-main {
   position: relative;
   z-index: 2;
-  padding-top: calc(var(--nav-h) + clamp(26px, 4vw, 48px));
+  padding-top: calc(var(--nav-h) + 22px + clamp(24px, 3.6vw, 44px));
   padding-bottom: 76px;
   display: flex;
   flex-direction: column;
   gap: 34px;
 }
 
-.brief-hero {
+.resume-hero {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+  padding-bottom: 12px;
 }
 
-.brief-eyebrow {
+.resume-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
@@ -119,7 +102,7 @@
   color: var(--lime);
 }
 
-.brief-hero h1 {
+.resume-hero h1 {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.6vw, 3.2rem);
@@ -129,21 +112,21 @@
   color: #F5F2EB;
 }
 
-.brief-lead {
+.resume-lead {
   margin: 0;
   max-width: 72ch;
   color: #CECAE0;
   font-size: 1.04rem;
 }
 
-.brief-actions {
+.resume-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 6px;
 }
 
-.brief-btn {
+.resume-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -159,26 +142,26 @@
   transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
 }
 
-.brief-btn:hover {
+.resume-btn:hover {
   border-color: var(--lime);
   transform: translateY(-1px);
   text-decoration: none;
 }
 
-.brief-btn.is-primary {
+.resume-btn.is-primary {
   background: var(--lime);
   border-color: var(--lime);
   color: #08080D;
   font-weight: 700;
 }
 
-.brief-sec {
+.resume-sec {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.brief-sec-head {
+.resume-sec-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -186,7 +169,7 @@
   gap: 8px;
 }
 
-.brief-sec-head h2 {
+.resume-sec-head h2 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -195,7 +178,7 @@
   color: #F5F2EB;
 }
 
-.brief-sec-head span {
+.resume-sec-head span {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -203,16 +186,16 @@
   letter-spacing: 0.08em;
 }
 
-.brief-grid {
+.resume-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-/* Frosted glass windows over the shared floating blob background */
-.brief-card {
+/* Frosted glass windows over the shared floating blob + 3D background */
+.resume-card {
   position: relative;
-  background: rgba(11, 13, 22, 0.58);
+  background: rgba(10, 12, 22, 0.48);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(245, 242, 235, 0.14);
@@ -224,11 +207,11 @@
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
 }
 
-.brief-list-card {
-  padding: 6px 20px;
+.resume-list-card {
+  padding: 10px 20px;
 }
 
-.brief-card-head {
+.resume-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -236,8 +219,8 @@
   gap: 8px;
 }
 
-.brief-card h3,
-.brief-row h3 {
+.resume-card h3,
+.resume-row h3 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.08rem;
@@ -245,25 +228,25 @@
   color: #F5F2EB;
 }
 
-.brief-tag {
+.resume-tag {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
   color: #9DA4BF;
 }
 
-.brief-card p,
-.brief-row p {
+.resume-card p,
+.resume-row p {
   margin: 0;
   font-size: 0.94rem;
   color: #D2CEE0;
 }
 
-.brief-card p strong {
+.resume-card p strong {
   color: #F5F2EB;
 }
 
-.brief-links {
+.resume-links {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
@@ -274,43 +257,33 @@
   padding-top: 4px;
 }
 
-.brief-links a,
-.brief-row a {
+.resume-links a,
+.resume-row a {
   color: var(--lime);
   text-decoration: none;
 }
 
-.brief-links a:hover,
-.brief-row a:hover {
+.resume-links a:hover,
+.resume-row a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.brief-list {
+.resume-list {
   display: flex;
   flex-direction: column;
+  gap: 8px;
 }
 
-.brief-row {
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+.resume-row {
+  padding: 12px 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.brief-row:last-child {
-  border-bottom: 0;
-}
-
 @media (max-width: 780px) {
-  .brief-grid {
+  .resume-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brief-blob {
-    animation: none;
   }
 }

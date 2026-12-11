@@ -1314,24 +1314,45 @@ function initGalleryParallax(lenis) {
   const states = rows.map((row) => {
     const dir = Number(row.dataset.galleryDir || 1) >= 0 ? 1 : -1;
     const originals = [...row.children];
-    originals.forEach((node) => {
-      const clone = node.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.dataset.galleryClone = '1';
-      row.append(clone);
-    });
-    const halfWidth = Math.max(1, row.scrollWidth / 2);
+    let copies = 1;
+
+    const appendCopy = () => {
+      originals.forEach((node) => {
+        const clone = node.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.galleryClone = '1';
+        row.append(clone);
+      });
+      copies += 1;
+    };
+
+    const singleWidth = Math.max(1, row.scrollWidth);
+    const minTotal = Math.max(window.innerWidth * 2.5, singleWidth * 3);
+    while ((copies < 2 || row.scrollWidth < minTotal) && copies < 12) {
+      appendCopy();
+    }
+
+    const loopWidth = Math.max(1, row.scrollWidth / copies);
     return {
       row,
       dir,
-      halfWidth,
-      x: dir < 0 ? 0 : -halfWidth * 0.5,
+      originals,
+      copies,
+      appendCopy,
+      loopWidth,
+      x: dir < 0 ? 0 : -loopWidth,
     };
   });
 
   const updateWidths = () => {
+    const minTotal = window.innerWidth * 2.4;
     states.forEach((s) => {
-      s.halfWidth = Math.max(1, s.row.scrollWidth / 2);
+      while (s.row.scrollWidth < minTotal && s.copies < 12) {
+        s.appendCopy();
+      }
+      s.loopWidth = Math.max(1, s.row.scrollWidth / s.copies);
+      while (s.x <= -s.loopWidth) s.x += s.loopWidth;
+      while (s.x > 0) s.x -= s.loopWidth;
     });
   };
   window.addEventListener('resize', updateWidths);
@@ -1356,8 +1377,8 @@ function initGalleryParallax(lenis) {
 
     states.forEach((s) => {
       s.x += s.dir * 38 * dt;
-      while (s.x <= -s.halfWidth) s.x += s.halfWidth;
-      while (s.x > 0) s.x -= s.halfWidth;
+      while (s.x <= -s.loopWidth) s.x += s.loopWidth;
+      while (s.x > 0) s.x -= s.loopWidth;
       s.row.style.transform = `translate3d(${s.x.toFixed(2)}px, 0, 0)`;
     });
   });

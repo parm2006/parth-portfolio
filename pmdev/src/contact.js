@@ -11,38 +11,29 @@ function buildGmailComposeUrl(mailtoHref) {
   return `https://mail.google.com/mail/?${gmail.toString()}`;
 }
 
-export function armGmailFallback(mailtoHref) {
-  if (navigator.webdriver) return;
-  const gmailUrl = buildGmailComposeUrl(mailtoHref);
-  let handled = false;
-  const markHandled = () => {
-    handled = true;
-  };
-  window.addEventListener('blur', markHandled, { once: true });
-  document.addEventListener('visibilitychange', markHandled, { once: true });
-
-  window.setTimeout(() => {
-    window.removeEventListener('blur', markHandled);
-    document.removeEventListener('visibilitychange', markHandled);
-    if (!handled && !document.hidden) {
-      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-    }
-  }, 550);
+export function isMobileDevice() {
+  return (
+    Boolean(window.matchMedia?.('(pointer: coarse)')?.matches) ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')
+  );
 }
 
 export function openEmailOrGmail(mailtoHref = 'mailto:?subject=Reaching%20out%20from%20parthmohnot.dev') {
-  armGmailFallback(mailtoHref);
-  window.location.assign(mailtoHref);
+  if (navigator.webdriver) return;
+  if (isMobileDevice()) {
+    window.location.assign(mailtoHref);
+    return;
+  }
+  window.open(buildGmailComposeUrl(mailtoHref), '_blank', 'noopener,noreferrer');
 }
 
 export function bindMailLinks(root = document) {
   root.addEventListener('click', (e) => {
     const link = e.target instanceof Element ? e.target.closest('a[data-mail-smart]') : null;
-    if (!link) return;
-    const href = link.getAttribute('href') || '';
-    window.setTimeout(() => {
-      if (e.defaultPrevented) return;
-      armGmailFallback(href);
-    }, 0);
+    if (!link || e.defaultPrevented) return;
+    if (navigator.webdriver || isMobileDevice()) return;
+    e.preventDefault();
+    const href = link.getAttribute('href') || 'mailto:?subject=Reaching%20out%20from%20parthmohnot.dev';
+    window.open(buildGmailComposeUrl(href), '_blank', 'noopener,noreferrer');
   });
 }

@@ -75,11 +75,11 @@ export function initCommandPalette() {
     { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers led by Pilot, Conduit, Neural Networks in Rust, and Simple English RAG.' },
     { group: 'Sections', kind: 'section', label: 'UCSB ArchLab Research', target: 'research', meta: 'section', desc: 'Memory-efficient zeroth-order optimization on edge language and speech models (manuscript under peer review).' },
     { group: 'Sections', kind: 'section', label: 'Projects', target: 'projects', meta: 'section', desc: 'Other open-source projects beyond the featured builds.' },
-    { group: 'Sections', kind: 'section', label: 'Experience Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, and UC Santa Barbara.' },
+    { group: 'Sections', kind: 'section', label: 'Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, and UC Santa Barbara.' },
   ];
 
   const externalLinks = [
-    { group: 'Links', kind: 'link', label: 'Resume', url: '/brief', meta: 'resume', desc: 'Direct engineering & research overview with downloadable PDF.' },
+    { group: 'Links', kind: 'link', label: 'Resume', url: '/resume', meta: 'resume', desc: 'Direct engineering & research overview with downloadable PDF.' },
     { group: 'Links', kind: 'link', label: 'Download PDF ↓', url: '/Parth_Mohnot_Resume.pdf', meta: 'pdf', desc: 'Open or download resume PDF.' },
     { group: 'Links', kind: 'link', label: 'Open GitHub profile ↗', url: 'https://github.com/parm2006', meta: 'github.com', desc: 'Browse all public repositories and releases by Parth Mohnot.' },
     { group: 'Links', kind: 'link', label: 'Open LinkedIn ↗', url: 'https://www.linkedin.com/in/parthmohnot/', meta: 'linkedin.com', desc: 'View Parth Mohnot\'s LinkedIn profile and background.' },

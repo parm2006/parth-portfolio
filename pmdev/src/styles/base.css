@@ -63,7 +63,7 @@ html.lenis body {
 
 body {
   margin: 0;
-  padding-top: var(--nav-h);
+  padding-top: 0;
   font-family: var(--font-body);
   background-color: transparent;
   color: var(--ink);
