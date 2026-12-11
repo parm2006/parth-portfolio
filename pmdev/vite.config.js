@@ -12,8 +12,6 @@ function briefCleanUrl() {
       const query = qIdx === -1 ? '' : req.url.slice(qIdx);
       if (pathname === '/brief' || pathname === '/brief/') {
         req.url = `/brief/index.html${query}`;
-      } else if (pathname === '/resume' || pathname === '/resume/') {
-        req.url = `/resume/index.html${query}`;
       }
     }
     next();
@@ -36,7 +34,6 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         brief: resolve(__dirname, 'brief/index.html'),
-        resume: resolve(__dirname, 'resume/index.html'),
       },
     },
   },

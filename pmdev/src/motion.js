@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { runtime, exposeForWebdriver } from './runtime.js';
+import { openEmailOrGmail } from './contact.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1347,20 +1348,14 @@ function initGalleryParallax(lenis) {
     obs.observe(section);
   }
 
-  let prevScrollY = window.scrollY;
   let lastTime = gsap.ticker.time;
   gsap.ticker.add((time) => {
     const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
     lastTime = time;
     if (!inView) return;
 
-    const sy = window.scrollY;
-    const rawVel = lenis ? Math.abs(lenis.velocity) : Math.abs(sy - prevScrollY) * 1.4;
-    prevScrollY = sy;
-    const boost = Math.min(180, rawVel * 3.5);
-
     states.forEach((s) => {
-      s.x += s.dir * (36 + boost) * dt;
+      s.x += s.dir * 38 * dt;
       while (s.x <= -s.halfWidth) s.x += s.halfWidth;
       while (s.x > 0) s.x -= s.halfWidth;
       s.row.style.transform = `translate3d(${s.x.toFixed(2)}px, 0, 0)`;
@@ -1526,9 +1521,9 @@ function initFooterSlider() {
   let suppressTimer = 0;
   let resetLabelTimer = 0;
 
-  // Slide release or tap: open the OS / phone default mail client with blank To: field.
+  // Slide release or tap: try OS/default mail app first, automatically falling back to Gmail Web Compose.
   const openMailFromGesture = () => {
-    window.location.assign(orb.href);
+    openEmailOrGmail(orb.href);
   };
 
   const armClickSuppression = () => {

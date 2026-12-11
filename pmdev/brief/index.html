@@ -3,37 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parth Mohnot — Clean technical summary: UCSB ArchLab research, AI systems, native tooling, experience, and skills.">
-  <meta name="theme-color" content="#F4F2EC">
+  <meta name="description" content="Parth Mohnot — Resume: UCSB ArchLab research, AI systems, native tooling, experience, and skills.">
+  <meta name="theme-color" content="#06060B">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Parth Mohnot — Technical Brief</title>
+  <title>Parth Mohnot — Resume</title>
 </head>
-<body>
-  <header class="brief-nav">
-    <div class="brief-wrap brief-nav-inner">
-      <a class="brief-back" href="/">← Full Interactive Site</a>
-      <nav class="brief-nav-links" aria-label="Brief sections">
-        <a href="/resume">Resume</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
+<body class="brief-body">
+  <div class="page-backdrop brief-backdrop" id="page-backdrop" aria-hidden="true"></div>
+  <div class="brief-blobs" id="brief-blobs" aria-hidden="true">
+    <span class="brief-blob is-orange"></span>
+    <span class="brief-blob is-blue"></span>
+    <span class="brief-blob is-lime"></span>
+    <span class="brief-blob is-amber"></span>
+    <span class="brief-blob is-mint"></span>
+  </div>
+  <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand brief-back-link" href="/" aria-label="Back to main site">
+        <span aria-hidden="true">←</span>
+        <span>Back</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#featured">Featured</a>
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#timeline">Experience</a>
+        <a href="/brief" class="is-active" aria-current="page">Resume</a>
         <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
+      <div class="nav-right">
+        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download ↓</a>
+      </div>
     </div>
   </header>
 
   <main class="brief-wrap brief-main">
     <section class="brief-hero">
-      <span class="brief-eyebrow">SANTA BARBARA, CA · UCSB CS + APPLIED MATH '28 · 3.96/4.00 GPA</span>
+      <span class="brief-eyebrow">CS &amp; APPLIED MATH '28 · UCSB · 3.96/4.00 GPA</span>
       <h1>Parth Mohnot</h1>
       <p class="brief-lead">
-        Undergraduate researcher at UCSB ArchLab and systems/ML builder working across zeroth-order optimization, pure-Rust deep learning, hardware-accelerated networking, and local retrieval. <strong>Seeking Summer 2027 ML Systems / Infrastructure internships &amp; research.</strong>
+        Building ML systems, low-latency networked software, and hands-free tools. Researching memory-efficient zeroth-order optimization at UCSB ArchLab. Seeking Summer 2027 ML Systems &amp; Infrastructure internships and research.
       </p>
       <div class="brief-actions">
-        <a class="brief-btn is-primary" href="/resume">Read Resume &amp; PDF →</a>
-        <a class="brief-btn" href="mailto:?subject=Reaching%20out%20from%20parthmohnot.dev">Open Mail App ↗</a>
+        <a class="brief-btn is-primary" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download ↓</a>
+        <a class="brief-btn" href="mailto:?subject=Reaching%20out%20from%20parthmohnot.dev" data-mail-smart>Get in touch ↗</a>
         <a class="brief-btn" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a class="brief-btn" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
@@ -84,7 +100,7 @@
             <h3>Conduit</h3>
             <span class="brief-tag">Python · C++ · DXGI · TLS</span>
           </div>
-          <p>Open-source Windows wireless KVM (v7.3.1) with 60 FPS DXGI + H.264 MFT video (~12× faster local decoder startup: 791 ms → 65 ms) over 1.19 GiB/s AES-256-GCM UDP, 3.3 µs cursor projection, TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s LAN).</p>
+          <p>Open-source Windows wireless KVM (v7.3.1) with 60 FPS DXGI + H.264 MFT video (~12× faster local decoder startup: 791 ms → 65 ms) over 1.19 GiB/s AES-256-GCM UDP, 3.3 µs cursor projection, TLS/RSA pairing, Chrome tab handoff, and a 256 KiB sliding-window file relay (~5.5 MiB/s).</p>
           <div class="brief-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release ↗</a>
@@ -137,34 +153,36 @@
         </article>
       </div>
 
-      <div class="brief-list">
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>Freezlit</h3>
-            <span class="brief-tag">Desktop App · TypeScript · SQLite</span>
+      <div class="brief-card brief-list-card">
+        <div class="brief-list">
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>Freezlit</h3>
+              <span class="brief-tag">Desktop App · TypeScript · SQLite</span>
+            </div>
+            <p>Offline-first flashcard &amp; SM-2 spaced repetition workspace with zero-flash theme persistence. <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </div>
-          <p>Offline-first flashcard &amp; SM-2 spaced repetition workspace with zero-flash theme persistence. <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-        </div>
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>IdeaQueue</h3>
-            <span class="brief-tag">React 19 · TypeScript · Supabase Postgres</span>
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>IdeaQueue</h3>
+              <span class="brief-tag">React 19 · TypeScript · Supabase Postgres</span>
+            </div>
+            <p>Spiral-notebook priority queue syncing a browser binary heap with indexed Postgres aging &amp; RLS. <a href="https://ideaqueue.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a> · <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </div>
-          <p>Spiral-notebook priority queue syncing a browser binary heap with indexed Postgres aging &amp; RLS. <a href="https://ideaqueue.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a> · <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-        </div>
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>Scholarly Search Engine</h3>
-            <span class="brief-tag">Python · FastAPI · Next.js</span>
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>Scholarly Search Engine</h3>
+              <span class="brief-tag">Python · FastAPI · Next.js</span>
+            </div>
+            <p>Unified paper search indexing arXiv, OpenAlex, and Crossref with 28-signal TF-IDF/metadata scoring and verifiable author annotations. <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </div>
-          <p>Unified paper search indexing arXiv, OpenAlex, and Crossref with 28-signal TF-IDF/metadata scoring and verifiable author annotations. <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-        </div>
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>Clash of Clanker</h3>
-            <span class="brief-tag">AutoHotkey v2 · ADB · Python OCR</span>
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>Clash of Clanker</h3>
+              <span class="brief-tag">AutoHotkey v2 · ADB · Python OCR</span>
+            </div>
+            <p>Background Android automation using ADB framebuffer capture, OCR loot parsing, and template matching without taking over mouse/keyboard focus. <a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </div>
-          <p>Background Android automation using ADB framebuffer capture, OCR loot parsing, and template matching without taking over mouse/keyboard focus. <a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
         </div>
       </div>
     </section>
@@ -174,27 +192,29 @@
         <h2>Experience &amp; Education</h2>
         <span>2024 — PRESENT</span>
       </div>
-      <div class="brief-list">
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>UCSB ArchLab — Undergraduate Researcher</h3>
-            <span class="brief-tag">Mar 2026 – Present</span>
+      <div class="brief-card brief-list-card">
+        <div class="brief-list">
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>UCSB ArchLab — Undergraduate Researcher</h3>
+              <span class="brief-tag">Mar 2026 – Present</span>
+            </div>
+            <p>Zeroth-order optimization (Top-K MeZO) in PyTorch &amp; Hugging Face for memory-constrained language and speech adaptation.</p>
           </div>
-          <p>Zeroth-order optimization (Top-K MeZO) in PyTorch &amp; Hugging Face for memory-constrained language and speech adaptation.</p>
-        </div>
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>The Coder School — Coding Instructor</h3>
-            <span class="brief-tag">May 2026 – Present</span>
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>The Coder School — Coding Instructor</h3>
+              <span class="brief-tag">May 2026 – Present</span>
+            </div>
+            <p>Teaching Python and Scratch weekly to students ages 8–14, guiding project builds and live debugging.</p>
           </div>
-          <p>Teaching Python and Scratch weekly to students ages 8–14, guiding project builds and live debugging.</p>
-        </div>
-        <div class="brief-row">
-          <div class="brief-card-head">
-            <h3>UC Santa Barbara — B.S. Computer Science &amp; Applied Mathematics</h3>
-            <span class="brief-tag">2024 – 2028 (Expected) · 3.96 GPA</span>
+          <div class="brief-row">
+            <div class="brief-card-head">
+              <h3>UC Santa Barbara — B.S. Computer Science &amp; Applied Mathematics</h3>
+              <span class="brief-tag">2024 – 2028 (Expected) · 3.96 GPA</span>
+            </div>
+            <p>Dean's Honors (Fall 2024–Spring 2026); coursework spanning systems, computer architecture, algorithms, and applied math.</p>
           </div>
-          <p>Dean's Honors (Fall 2024–Spring 2026); coursework spanning systems, computer architecture, algorithms, and applied math.</p>
         </div>
       </div>
     </section>
@@ -204,12 +224,14 @@
         <h2>Technical Skills</h2>
         <span>LANGUAGES · ML · SYSTEMS</span>
       </div>
-      <div class="brief-list">
-        <div class="brief-row">
-          <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++23, C# (.NET 10), TypeScript, SQL, PyTorch, Hugging Face Transformers, CUDA, MediaPipe, FastEmbed ONNX</p>
-        </div>
-        <div class="brief-row">
-          <p><strong>Systems &amp; Web:</strong> DXGI / Direct3D 11, H.264 MFT, AES-256-GCM UDP, TCP/TLS, Qdrant / BM25 + RRF, FastAPI, React, PostgreSQL, SQLite, Docker, Git</p>
+      <div class="brief-card brief-list-card">
+        <div class="brief-list">
+          <div class="brief-row">
+            <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++23, C# (.NET 10), TypeScript, SQL, PyTorch, Hugging Face Transformers, CUDA, MediaPipe, FastEmbed ONNX</p>
+          </div>
+          <div class="brief-row">
+            <p><strong>Systems &amp; Web:</strong> DXGI / Direct3D 11, H.264 MFT, AES-256-GCM UDP, TCP/TLS, Qdrant / BM25 + RRF, FastAPI, React, PostgreSQL, SQLite, Docker, Git</p>
+          </div>
         </div>
       </div>
     </section>

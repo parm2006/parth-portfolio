@@ -102,7 +102,7 @@ export function initAudio() {
     if (!enabled || e.pointerType === 'touch') return;
     const target =
       e.target instanceof Element
-        ? e.target.closest('.btn-liquid, .wheel-pill, .project-row, .nav-links a, .nav-drawer-links a, .nav-resume-btn')
+        ? e.target.closest('a, button, [role="button"], .project-row, .wheel-pill, .terminal-chip, .w-btn')
         : null;
     if (!target) {
       lastHoverEl = null;

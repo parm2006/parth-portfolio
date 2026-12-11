@@ -11,6 +11,7 @@ import { initCommandPalette } from './palette.js';
 import { initHeroAmbient, initProjectPreviews, initLiveClock, initProjectDrawer } from './previews.js';
 import { initBg3D } from './bg3d.js';
 import { initAudio } from './audio.js';
+import { bindMailLinks } from './contact.js';
 import { runtime } from './runtime.js';
 
 const widgetLoaders = {
@@ -89,5 +90,6 @@ initProjectPreviews();
 initProjectDrawer();
 initLiveClock();
 initCommandPalette();
+bindMailLinks();
 mountAllWidgetsEagerly();
 warmPilotAssetsOnIdle();

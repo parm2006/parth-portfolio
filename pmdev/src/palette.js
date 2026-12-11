@@ -79,7 +79,8 @@ export function initCommandPalette() {
   ];
 
   const externalLinks = [
-    { group: 'Links', kind: 'link', label: 'Clean Summary / Brief', url: '/brief', meta: 'brief', desc: 'Fast single-page Swiss light-mode overview without 3D animations.' },
+    { group: 'Links', kind: 'link', label: 'Resume', url: '/brief', meta: 'resume', desc: 'Direct engineering & research overview with downloadable PDF.' },
+    { group: 'Links', kind: 'link', label: 'Download PDF ↓', url: '/Parth_Mohnot_Resume.pdf', meta: 'pdf', desc: 'Open or download resume PDF.' },
     { group: 'Links', kind: 'link', label: 'Open GitHub profile ↗', url: 'https://github.com/parm2006', meta: 'github.com', desc: 'Browse all public repositories and releases by Parth Mohnot.' },
     { group: 'Links', kind: 'link', label: 'Open LinkedIn ↗', url: 'https://www.linkedin.com/in/parthmohnot/', meta: 'linkedin.com', desc: 'View Parth Mohnot\'s LinkedIn profile and background.' },
     { group: 'Links', kind: 'link', label: 'Portfolio Repository ↗', url: 'https://github.com/parm2006/parth-portfolio', meta: 'github.com', desc: 'Source repository and project index for parthmohnot.dev.' },

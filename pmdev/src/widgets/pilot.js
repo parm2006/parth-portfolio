@@ -138,7 +138,7 @@ export function mount(el) {
     </div>
   `;
 
-  if (noteEl) noteEl.before(root);
+  if (noteEl) noteEl.after(root);
   else el.append(root);
 
   const arena = root.querySelector('.pilot-arena');
