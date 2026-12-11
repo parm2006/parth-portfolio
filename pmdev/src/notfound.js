@@ -6,7 +6,7 @@ import './styles/sections.css';
 import './styles/notfound.css';
 import { initBg3D } from './bg3d.js';
 import { initAudio } from './audio.js';
-import { runtime } from './runtime.js';
+import { runtime, exposeForWebdriver } from './runtime.js';
 
 const KNOWN_ROUTES = [
   { path: '/', label: 'Home' },
@@ -108,8 +108,9 @@ function initNotFoundScene() {
   const offCtx = off.getContext('2d');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Crisp red-and-white dust palette matching parthmohnot.dev's coral/crimson spectrum
-  const PALETTE = ['#FF5A36', '#FF2E4D', '#F5F2EB', '#FFFFFF', '#FF785A', '#E11D48', '#FFE4DE'];
+  // Separate pure red palette for the two "4"s and pure white palette for the "0"
+  const RED_PALETTE = ['#FF3B30', '#FF5A36', '#E11D48', '#FF453A'];
+  const WHITE_PALETTE = ['#FFFFFF', '#F5F2EB', '#EAE6DC'];
   let w = window.innerWidth;
   let h = window.innerHeight;
   let dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -130,26 +131,45 @@ function initNotFoundScene() {
     const sh = Math.max(240, Math.floor(h));
     off.width = sw;
     off.height = sh;
-    offCtx.clearRect(0, 0, sw, sh);
 
     const fontSize = Math.min(sw * 0.36, sh * 0.44, 340);
-    offCtx.fillStyle = '#FFFFFF';
-    offCtx.textAlign = 'center';
-    offCtx.textBaseline = 'middle';
-    offCtx.font = `900 ${Math.round(fontSize)}px "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif`;
-    offCtx.fillText('404', sw * 0.5, sh * 0.47);
+    const fontStr = `900 ${Math.round(fontSize)}px "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif`;
+    offCtx.font = fontStr;
+    const w4 = offCtx.measureText('4').width;
+    const w0 = offCtx.measureText('0').width;
+    const glyphGap = fontSize * 0.04;
+    const totalW = w4 * 2 + w0 + glyphGap * 2;
+    const startX = sw * 0.5 - totalW * 0.5;
+    const centerY = sh * 0.47;
 
-    const data = offCtx.getImageData(0, 0, sw, sh).data;
+    const glyphs = [
+      { char: '4', cx: startX + w4 * 0.5, kind: 'red', idx: 0 },
+      { char: '0', cx: startX + w4 + glyphGap + w0 * 0.5, kind: 'white', idx: 1 },
+      { char: '4', cx: startX + w4 + glyphGap + w0 + glyphGap + w4 * 0.5, kind: 'red', idx: 2 },
+    ];
+
     const step = Math.max(4, Math.round(Math.sqrt((sw * sh) / 28000) * 1.15));
     const targets = [];
 
-    for (let y = 0; y < sh; y += step) {
-      for (let x = 0; x < sw; x += step) {
-        if (data[(y * sw + x) * 4 + 3] > 128) {
-          targets.push({
-            tx: x + (Math.random() - 0.5) * 2.4,
-            ty: y + (Math.random() - 0.5) * 2.4,
-          });
+    for (const g of glyphs) {
+      offCtx.clearRect(0, 0, sw, sh);
+      offCtx.fillStyle = '#FFFFFF';
+      offCtx.font = fontStr;
+      offCtx.textAlign = 'center';
+      offCtx.textBaseline = 'middle';
+      offCtx.fillText(g.char, g.cx, centerY);
+
+      const data = offCtx.getImageData(0, 0, sw, sh).data;
+      for (let y = 0; y < sh; y += step) {
+        for (let x = 0; x < sw; x += step) {
+          if (data[(y * sw + x) * 4 + 3] > 128) {
+            targets.push({
+              tx: x + (Math.random() - 0.5) * 2.2,
+              ty: y + (Math.random() - 0.5) * 2.2,
+              kind: g.kind,
+              digitIdx: g.idx,
+            });
+          }
         }
       }
     }
@@ -160,8 +180,10 @@ function initNotFoundScene() {
     for (let i = 0; i < count; i++) {
       const t = targets[Math.floor(i * stride)];
       const prev = particles[i % Math.max(1, particles.length)];
-      const isWhiteCore = i % 3 === 0 || Math.abs(t.tx - sw * 0.5) < sw * 0.085 && i % 2 === 0;
-      const col = isWhiteCore ? PALETTE[i % 2 === 0 ? 3 : 2] : PALETTE[(i * 7) % PALETTE.length];
+      const col =
+        t.kind === 'red'
+          ? RED_PALETTE[i % RED_PALETTE.length]
+          : WHITE_PALETTE[i % WHITE_PALETTE.length];
       next.push({
         x: prev ? prev.x : t.tx + (Math.random() - 0.5) * 90,
         y: prev ? prev.y : t.ty + (Math.random() - 0.5) * 90,
@@ -170,6 +192,8 @@ function initNotFoundScene() {
         tx: t.tx,
         ty: t.ty,
         r: 1.5 + Math.random() * 1.9,
+        kind: t.kind,
+        digitIdx: t.digitIdx,
         col,
         phase: Math.random() * Math.PI * 2,
         z: 0.75 + Math.random() * 0.55,
@@ -178,7 +202,26 @@ function initNotFoundScene() {
     particles = next;
   }
 
+  exposeForWebdriver('__nfDebug', {
+    getDigitColorCounts() {
+      const counts = {
+        digit0Red: 0,
+        digit0White: 0,
+        digit1Red: 0,
+        digit1White: 0,
+        digit2Red: 0,
+        digit2White: 0,
+      };
+      for (const p of particles) {
+        const key = `digit${p.digitIdx}${p.kind === 'red' ? 'Red' : 'White'}`;
+        counts[key] += 1;
+      }
+      return counts;
+    },
+  });
+
   const CARDS_DATA = [
+    { tag: 'ME · HOME', title: 'Parth Mohnot', desc: 'UCSB CS + Math · Solar System', accent: '#FF5A36', href: '/' },
     { tag: 'SYSTEMS · SUN', title: 'Pilot', desc: 'Eye-gaze control · 83.6 µs', accent: '#C6F432', href: '/#scene-pilot' },
     { tag: 'NETWORKING', title: 'Conduit', desc: '60 FPS DXGI · Wireless KVM', accent: '#3DF5C8', href: '/#scene-conduit' },
     { tag: 'UCSB ARCHLAB', title: 'Top-K MeZO', desc: 'Zero-backprop LLM adaptation', accent: '#5AC8FA', href: '/#research' },
@@ -201,6 +244,7 @@ function initNotFoundScene() {
   const bodies = CARDS_DATA.map((item, i) => {
     const el = document.createElement('div');
     el.className = 'nf-card';
+    el.dataset.href = item.href;
     el.setAttribute('role', 'link');
     el.setAttribute('tabindex', '0');
     el.style.setProperty('--card-accent', item.accent);
@@ -212,10 +256,18 @@ function initNotFoundScene() {
     cardsLayer.append(el);
 
     const { cw, ch, minY, maxY, maxX } = getBounds();
-    const col = i % 3;
-    const row = Math.floor(i / 3);
-    const x = Math.max(16, Math.min(maxX, w * (0.1 + col * 0.34)));
-    const y = Math.max(minY, Math.min(maxY, h * (0.2 + row * 0.42)));
+    const spawnFracs = [
+      [0.06, 0.45],
+      [0.14, 0.19],
+      [0.43, 0.72],
+      [0.74, 0.19],
+      [0.16, 0.72],
+      [0.72, 0.72],
+      [0.82, 0.45],
+    ];
+    const [fx, fy] = spawnFracs[i % spawnFracs.length];
+    const x = Math.max(16, Math.min(maxX, w * fx));
+    const y = Math.max(minY, Math.min(maxY, minY + (maxY - minY) * fy));
 
     const body = {
       el,
@@ -227,6 +279,10 @@ function initNotFoundScene() {
       rot: prefersReduced ? 0 : (Math.random() - 0.5) * 6,
       vrot: 0,
       dragging: false,
+      moved: false,
+      downX: 0,
+      downY: 0,
+      downTime: 0,
       lastPx: 0,
       lastPy: 0,
       dragDist: 0,
@@ -235,6 +291,10 @@ function initNotFoundScene() {
     el.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       body.dragging = true;
+      body.moved = false;
+      body.downX = e.clientX;
+      body.downY = e.clientY;
+      body.downTime = performance.now();
       body.lastPx = e.clientX;
       body.lastPy = e.clientY;
       body.dragDist = 0;
@@ -250,6 +310,9 @@ function initNotFoundScene() {
       const dx = e.clientX - body.lastPx;
       const dy = e.clientY - body.lastPy;
       body.dragDist += Math.hypot(dx, dy);
+      if (body.dragDist > 5 || Math.hypot(e.clientX - body.downX, e.clientY - body.downY) > 5) {
+        body.moved = true;
+      }
       body.x += dx;
       body.y += dy;
       body.vx = dx * 0.74;
@@ -259,11 +322,11 @@ function initNotFoundScene() {
       body.lastPy = e.clientY;
     });
 
-    const release = () => {
+    const release = (e) => {
       if (!body.dragging) return;
       body.dragging = false;
       el.classList.remove('is-dragging');
-      if (body.dragDist < 6) {
+      if (e.type !== 'pointercancel' && !body.moved && performance.now() - body.downTime < 350) {
         window.location.assign(body.href);
       }
     };
@@ -528,7 +591,7 @@ function initNotFoundScene() {
       }
 
       const spd = Math.hypot(p.vx, p.vy);
-      ctx.fillStyle = spd > 4.2 ? '#FFFFFF' : spd > 2.2 ? '#FF2E4D' : p.col;
+      ctx.fillStyle = spd > 2.4 ? (p.kind === 'red' ? '#FF6E4A' : '#FFFFFF') : p.col;
       const sz = p.r + Math.min(2.1, spd * 0.12);
       ctx.beginPath();
       ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
