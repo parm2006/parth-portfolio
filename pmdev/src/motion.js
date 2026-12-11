@@ -1326,19 +1326,31 @@ function initGalleryParallax(lenis) {
       copies += 1;
     };
 
+    const origCount = originals.length;
+    const measurePeriod = () => {
+      const first = row.children[0];
+      const next = row.children[origCount];
+      if (first && next) {
+        const diff = next.offsetLeft - first.offsetLeft;
+        if (diff > 10) return diff;
+      }
+      return Math.max(1, row.scrollWidth / copies);
+    };
+
     const singleWidth = Math.max(1, row.scrollWidth);
     const minTotal = Math.max(window.innerWidth * 2.5, singleWidth * 3);
     while ((copies < 2 || row.scrollWidth < minTotal) && copies < 12) {
       appendCopy();
     }
 
-    const loopWidth = Math.max(1, row.scrollWidth / copies);
+    const loopWidth = measurePeriod();
     return {
       row,
       dir,
       originals,
       copies,
       appendCopy,
+      measurePeriod,
       loopWidth,
       x: dir < 0 ? 0 : -loopWidth,
     };
@@ -1350,7 +1362,7 @@ function initGalleryParallax(lenis) {
       while (s.row.scrollWidth < minTotal && s.copies < 12) {
         s.appendCopy();
       }
-      s.loopWidth = Math.max(1, s.row.scrollWidth / s.copies);
+      s.loopWidth = s.measurePeriod();
       while (s.x <= -s.loopWidth) s.x += s.loopWidth;
       while (s.x > 0) s.x -= s.loopWidth;
     });

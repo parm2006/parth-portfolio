@@ -4,12 +4,13 @@ import { defineConfig } from 'vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-function resumeCleanUrl() {
-  const rewrite = (req, res, next) => {
+function routeRewrites() {
+  const rewrite = (isPreview) => (req, res, next) => {
     if (req.url) {
       const qIdx = req.url.indexOf('?');
       const pathname = qIdx === -1 ? req.url : req.url.slice(0, qIdx);
       const query = qIdx === -1 ? '' : req.url.slice(qIdx);
+
       if (pathname === '/brief' || pathname === '/brief/') {
         res.statusCode = 302;
         res.setHeader('Location', `/resume${query}`);
@@ -18,28 +19,41 @@ function resumeCleanUrl() {
       }
       if (pathname === '/resume' || pathname === '/resume/') {
         req.url = `/resume/index.html${query}`;
+      } else if (pathname === '/404' || pathname === '/404/') {
+        req.url = `/404.html${query}`;
+      } else if (
+        isPreview &&
+        pathname !== '/' &&
+        pathname !== '/index.html' &&
+        !pathname.includes('.') &&
+        !pathname.startsWith('/assets/') &&
+        !pathname.startsWith('/mediapipe/')
+      ) {
+        req.url = `/404.html${query}`;
       }
     }
     next();
   };
+
   return {
-    name: 'resume-clean-url',
+    name: 'route-rewrites',
     configureServer(server) {
-      server.middlewares.use(rewrite);
+      server.middlewares.use(rewrite(false));
     },
     configurePreviewServer(server) {
-      server.middlewares.use(rewrite);
+      server.middlewares.use(rewrite(true));
     },
   };
 }
 
 export default defineConfig({
-  plugins: [resumeCleanUrl()],
+  plugins: [routeRewrites()],
   build: {
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
         resume: resolve(__dirname, 'resume/index.html'),
+        '404': resolve(__dirname, '404.html'),
       },
     },
   },

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="404 — Page not found on parthmohnot.dev.">
+  <meta name="theme-color" content="#06060B">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>404 — Parth Mohnot</title>
+</head>
+<body class="nf-body">
+  <div class="page-backdrop nf-backdrop" id="page-backdrop" aria-hidden="true"></div>
+  <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand nf-back-link" href="/" aria-label="Back to main site">
+        <span aria-hidden="true">←</span>
+        <span>Back</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#featured">Featured</a>
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#timeline">Timeline</a>
+        <a href="/resume">Resume</a>
+        <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="nf-stage" id="nf-stage">
+    <canvas class="nf-dust-canvas" id="nf-dust-canvas" aria-label="Interactive 404 red and white dust hologram"></canvas>
+
+    <div class="nf-top-bar">
+      <span class="nf-caption">Throw cards through 404 · Click anywhere to pulse</span>
+      <button type="button" class="nf-pulse-btn" id="nf-pulse-btn">Pulse ✦</button>
+    </div>
+
+    <div class="nf-cards-layer" id="nf-cards-layer"></div>
+
+    <section class="nf-recovery-hud" aria-label="Route recovery">
+      <div class="nf-recovery-match" id="nf-recovery-match">
+        No route for <code>/</code> · Try a link above or head home.
+      </div>
+      <div class="nf-recovery-actions">
+        <a class="nf-rec-btn" href="/resume" id="nf-match-btn">Open /resume ↗</a>
+        <a class="nf-rec-btn is-primary" href="/">← Back Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/notfound.js"></script>
+</body>
+</html>
