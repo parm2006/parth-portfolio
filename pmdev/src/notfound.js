@@ -34,8 +34,8 @@ function levenshtein(a, b) {
 }
 
 function findClosestRoute(rawPath) {
-  const clean = String(rawPath || '/').toLowerCase().replace(/^\/+/, '');
-  if (!clean) return KNOWN_ROUTES[1];
+  const clean = String(rawPath || '/').toLowerCase().replace(/^\/+|\/+$/g, '');
+  if (!clean || clean === '404' || clean.length < 2) return null;
 
   const aliases = [
     { tokens: ['resume', 'brief', 'cv', 'pdf', 'download'], route: KNOWN_ROUTES[1] },
@@ -49,7 +49,7 @@ function findClosestRoute(rawPath) {
   let bestDist = Infinity;
   for (const al of aliases) {
     for (const tok of al.tokens) {
-      if (tok.includes(clean) || clean.includes(tok)) return al.route;
+      if (clean.length >= 3 && (tok.includes(clean) || clean.includes(tok))) return al.route;
       const d = levenshtein(clean, tok);
       if (d <= 2 && d < bestDist) {
         bestDist = d;
@@ -59,20 +59,21 @@ function findClosestRoute(rawPath) {
   }
   if (bestAlias) return bestAlias;
 
-  let best = KNOWN_ROUTES[1];
+  let best = null;
   let bestScore = Infinity;
   for (const r of KNOWN_ROUTES) {
+    if (r.path === '/') continue;
     const slug = r.path.toLowerCase().replace(/^[/#]+/, '');
     if (!slug) continue;
     const dist = levenshtein(clean, slug);
-    const subBonus = slug.includes(clean) || clean.includes(slug) ? -2.5 : 0;
+    const subBonus = clean.length >= 3 && (slug.includes(clean) || clean.includes(slug)) ? -2.5 : 0;
     const score = dist + subBonus;
     if (score < bestScore) {
       bestScore = score;
       best = r;
     }
   }
-  return bestScore <= 5 ? best : KNOWN_ROUTES[0];
+  return bestScore <= 3 ? best : null;
 }
 
 function initRecoveryHud() {
@@ -86,21 +87,28 @@ function initRecoveryHud() {
     matchEl.append(document.createTextNode('No route for '));
     const code = document.createElement('code');
     code.textContent = rawPath;
-    matchEl.append(code, document.createTextNode(' · Did you mean '));
-    const strong = document.createElement('strong');
-    strong.textContent = suggested.path;
-    matchEl.append(strong, document.createTextNode(` (${suggested.label})?`));
+    matchEl.append(code);
+    if (suggested) {
+      matchEl.append(document.createTextNode(' · Did you mean '));
+      const strong = document.createElement('strong');
+      strong.textContent = suggested.path;
+      matchEl.append(strong, document.createTextNode(` (${suggested.label})?`));
+    }
   }
   if (matchBtn) {
-    matchBtn.textContent = `Open ${suggested.path} ↗`;
-    matchBtn.setAttribute('href', suggested.path);
+    if (suggested) {
+      matchBtn.hidden = false;
+      matchBtn.textContent = `Open ${suggested.path} ↗`;
+      matchBtn.setAttribute('href', suggested.path);
+    } else {
+      matchBtn.hidden = true;
+    }
   }
 }
 
 function initNotFoundScene() {
   const canvas = document.getElementById('nf-dust-canvas');
   const cardsLayer = document.getElementById('nf-cards-layer');
-  const pulseBtn = document.getElementById('nf-pulse-btn');
   if (!canvas || !cardsLayer) return;
 
   const ctx = canvas.getContext('2d');
@@ -115,7 +123,6 @@ function initNotFoundScene() {
   let h = window.innerHeight;
   let dpr = Math.min(2, window.devicePixelRatio || 1);
   let particles = [];
-  const shockwaves = [];
   const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
 
   const bgStars = Array.from({ length: 110 }, () => ({
@@ -132,7 +139,9 @@ function initNotFoundScene() {
     off.width = sw;
     off.height = sh;
 
-    const fontSize = Math.min(sw * 0.36, sh * 0.44, 340);
+    // Upper-center 404 so structured grid below stays completely clear at initial rest
+    const isNarrow = sw < 720;
+    const fontSize = isNarrow ? Math.min(sw * 0.34, sh * 0.22, 180) : Math.min(sw * 0.3, sh * 0.34, 280);
     const fontStr = `900 ${Math.round(fontSize)}px "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif`;
     offCtx.font = fontStr;
     const w4 = offCtx.measureText('4').width;
@@ -140,7 +149,7 @@ function initNotFoundScene() {
     const glyphGap = fontSize * 0.04;
     const totalW = w4 * 2 + w0 + glyphGap * 2;
     const startX = sw * 0.5 - totalW * 0.5;
-    const centerY = sh * 0.47;
+    const centerY = isNarrow ? Math.max(155, sh * 0.25) : Math.max(210, sh * 0.33);
 
     const glyphs = [
       { char: '4', cx: startX + w4 * 0.5, kind: 'red', idx: 0 },
@@ -185,10 +194,10 @@ function initNotFoundScene() {
           ? RED_PALETTE[i % RED_PALETTE.length]
           : WHITE_PALETTE[i % WHITE_PALETTE.length];
       next.push({
-        x: prev ? prev.x : t.tx + (Math.random() - 0.5) * 90,
-        y: prev ? prev.y : t.ty + (Math.random() - 0.5) * 90,
-        vx: prev ? prev.vx : (Math.random() - 0.5) * 1.6,
-        vy: prev ? prev.vy : (Math.random() - 0.5) * 1.6,
+        x: prev ? prev.x : t.tx + (Math.random() - 0.5) * 32,
+        y: prev ? prev.y : t.ty + (Math.random() - 0.5) * 32,
+        vx: prev ? prev.vx : (Math.random() - 0.5) * 0.8,
+        vy: prev ? prev.vy : (Math.random() - 0.5) * 0.8,
         tx: t.tx,
         ty: t.ty,
         r: 1.5 + Math.random() * 1.9,
@@ -232,16 +241,54 @@ function initNotFoundScene() {
 
   const getBounds = () => {
     const narrow = w < 720;
-    const cw = narrow ? 140 : 184;
-    const ch = narrow ? 56 : 90;
-    const minY = narrow ? 118 : 134;
-    const maxY = Math.max(minY + 60, h - (narrow ? 128 : 108) - ch);
+    const cw = narrow ? 148 : 184;
+    const ch = narrow ? 68 : 114;
+    const minY = narrow ? 82 : 90;
+    const maxY = Math.max(minY + 60, h - (narrow ? 124 : 96) - ch);
     const maxX = Math.max(32, w - cw - 14);
-    return { cw, ch, minY, maxY, maxX };
+    return { cw, ch, minY, maxY, maxX, narrow };
   };
 
+  function getStructuredSlots(measuredH) {
+    const { cw, ch: defaultCh, narrow, minY, maxY } = getBounds();
+    const ch = measuredH || defaultCh;
+    const gapX = narrow ? 10 : 14;
+    const gapY = narrow ? 10 : 14;
+
+    if (!narrow) {
+      // Desktop: clean 4 + 3 centered structured rows below 404
+      const row1W = 4 * cw + 3 * gapX;
+      const row2W = 3 * cw + 2 * gapX;
+      const startX1 = (w - row1W) * 0.5;
+      const startX2 = (w - row2W) * 0.5;
+      const totalH = ch * 2 + gapY;
+      const maxTop = Math.max(minY, h - 98 - totalH);
+      const topY = Math.max(minY, Math.min(maxTop, h * 0.53));
+      return CARDS_DATA.map((_, i) => {
+        if (i < 4) return { x: startX1 + i * (cw + gapX), y: topY };
+        return { x: startX2 + (i - 4) * (cw + gapX), y: topY + ch + gapY };
+      });
+    }
+
+    // Mobile: clean 2 + 2 + 2 + 1 centered structured grid below 404
+    const cols = 2;
+    const rowW = cols * cw + gapX;
+    const startX = (w - rowW) * 0.5;
+    const rowsTotal = 4;
+    const totalH = rowsTotal * ch + (rowsTotal - 1) * gapY;
+    const topY = Math.max(minY + 185, h - 134 - totalH);
+    return CARDS_DATA.map((_, i) => {
+      const r = Math.floor(i / 2);
+      const c = i % 2;
+      if (i === 6) {
+        return { x: (w - cw) * 0.5, y: topY + r * (ch + gapY) };
+      }
+      return { x: startX + c * (cw + gapX), y: topY + r * (ch + gapY) };
+    });
+  }
+
   let lastBumpSfx = 0;
-  const bodies = CARDS_DATA.map((item, i) => {
+  const bodies = CARDS_DATA.map((item) => {
     const el = document.createElement('div');
     el.className = 'nf-card';
     el.dataset.href = item.href;
@@ -255,28 +302,15 @@ function initNotFoundScene() {
     `;
     cardsLayer.append(el);
 
-    const { cw, ch, minY, maxY, maxX } = getBounds();
-    const spawnFracs = [
-      [0.06, 0.45],
-      [0.14, 0.19],
-      [0.43, 0.72],
-      [0.74, 0.19],
-      [0.16, 0.72],
-      [0.72, 0.72],
-      [0.82, 0.45],
-    ];
-    const [fx, fy] = spawnFracs[i % spawnFracs.length];
-    const x = Math.max(16, Math.min(maxX, w * fx));
-    const y = Math.max(minY, Math.min(maxY, minY + (maxY - minY) * fy));
-
-    const body = {
+    return {
       el,
       href: item.href,
-      x,
-      y,
-      vx: prefersReduced ? 0 : (Math.random() - 0.5) * 1.4,
-      vy: prefersReduced ? 0 : (Math.random() - 0.5) * 1.2,
-      rot: prefersReduced ? 0 : (Math.random() - 0.5) * 6,
+      awake: false,
+      x: 24,
+      y: 360,
+      vx: 0,
+      vy: 0,
+      rot: 0,
       vrot: 0,
       dragging: false,
       moved: false,
@@ -287,6 +321,22 @@ function initNotFoundScene() {
       lastPy: 0,
       dragDist: 0,
     };
+  });
+
+  const snapUnawakenedGrid = () => {
+    const measuredH = Math.max(...bodies.map((b) => b.el.offsetHeight || 0));
+    const slots = getStructuredSlots(measuredH);
+    bodies.forEach((b, idx) => {
+      if (!b.awake && slots[idx]) {
+        b.x = slots[idx].x;
+        b.y = slots[idx].y;
+      }
+    });
+  };
+  snapUnawakenedGrid();
+
+  bodies.forEach((body) => {
+    const { el } = body;
 
     el.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
@@ -312,12 +362,15 @@ function initNotFoundScene() {
       body.dragDist += Math.hypot(dx, dy);
       if (body.dragDist > 5 || Math.hypot(e.clientX - body.downX, e.clientY - body.downY) > 5) {
         body.moved = true;
+        body.awake = true;
       }
-      body.x += dx;
-      body.y += dy;
-      body.vx = dx * 0.74;
-      body.vy = dy * 0.74;
-      body.vrot = Math.max(-3.5, Math.min(3.5, dx * 0.08));
+      if (body.awake) {
+        body.x += dx;
+        body.y += dy;
+        body.vx = dx * 0.74;
+        body.vy = dy * 0.74;
+        body.vrot = Math.max(-3.5, Math.min(3.5, dx * 0.08));
+      }
       body.lastPx = e.clientX;
       body.lastPy = e.clientY;
     });
@@ -338,45 +391,7 @@ function initNotFoundScene() {
         window.location.assign(body.href);
       }
     });
-
-    return body;
   });
-
-  function fireShockwave(sx, sy, power = 20, playSound = true) {
-    shockwaves.push({ x: sx, y: sy, r: 8, alpha: 0.92, col: Math.random() > 0.35 ? '#FF5A36' : '#FFFFFF' });
-    const radius = Math.min(320, Math.max(220, w * 0.22));
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const dx = p.x - sx;
-      const dy = p.y - sy;
-      const dist = Math.hypot(dx, dy);
-      if (dist < radius) {
-        const strength = ((radius - dist) / radius) * power;
-        const ang = Math.atan2(dy, dx);
-        p.vx += Math.cos(ang) * strength + (Math.random() - 0.5) * 4;
-        p.vy += Math.sin(ang) * strength + (Math.random() - 0.5) * 4;
-      }
-    }
-    if (playSound) runtime.sfx?.playPlanet();
-  }
-
-  function triggerPulse(withSound = true) {
-    fireShockwave(w * 0.5, h * 0.47, 24, withSound);
-    if (prefersReduced) return;
-    const cx = w * 0.5;
-    const cy = h * 0.47;
-    bodies.forEach((b, idx) => {
-      const { cw, ch } = getBounds();
-      const bx = b.x + cw * 0.5;
-      const by = b.y + ch * 0.5;
-      // Direct 2 cards across the 404 dust hologram immediately, push others into lively orbits
-      const ang = idx < 2 ? Math.atan2(cy - by, cx - bx) : Math.atan2(by - cy, bx - cx) + 0.9;
-      const speed = idx < 2 ? 7.2 : 4.2 + Math.random() * 2.5;
-      b.vx = Math.cos(ang) * speed;
-      b.vy = Math.sin(ang) * speed;
-      b.vrot = (idx % 2 === 0 ? 1 : -1) * (0.45 + Math.random() * 0.65);
-    });
-  }
 
   function resize() {
     w = window.innerWidth;
@@ -386,6 +401,7 @@ function initNotFoundScene() {
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sampleTargets();
+    snapUnawakenedGrid();
   }
 
   resize();
@@ -393,6 +409,7 @@ function initNotFoundScene() {
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
       sampleTargets();
+      snapUnawakenedGrid();
     });
   }
 
@@ -406,25 +423,9 @@ function initNotFoundScene() {
   const onLeave = () => {
     pointer.active = false;
   };
-  const onStageClick = (e) => {
-    if (e.target.closest('.nf-card, .nf-top-bar, .nf-recovery-hud, .site-nav')) return;
-    fireShockwave(e.clientX, e.clientY, 21, true);
-  };
 
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerleave', onLeave);
-  document.getElementById('nf-stage')?.addEventListener('click', onStageClick);
-  pulseBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    triggerPulse(true);
-  });
-
-  // Fire immediate non-stationary pulse on load (silent to respect autoplay policies)
-  if (!prefersReduced) {
-    window.setTimeout(() => {
-      triggerPulse(false);
-    }, 90);
-  }
 
   let t = 0;
   const tick = () => {
@@ -432,18 +433,40 @@ function initNotFoundScene() {
     t += 0.018;
 
     const { cw, ch, minY, maxY, maxX } = getBounds();
+    const pointerSpeed = Math.hypot(pointer.vx, pointer.vy);
 
-    // 1. Update zero-gravity project cards (dragged & bouncing)
+    // 1. Structured rest until discovered (fast cursor graze, drag/fling, or collision from another card)
     if (!prefersReduced) {
+      for (const b of bodies) {
+        if (!b.dragging && pointer.active && pointerSpeed > 4.2) {
+          const cx = b.x + cw * 0.5;
+          const cy = b.y + ch * 0.5;
+          const dx = cx - pointer.x;
+          const dy = cy - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < (b.awake ? 135 : 88)) {
+            b.awake = true;
+            const inv = 1 / Math.max(1, dist);
+            const push = b.awake ? 0.34 : 1.1;
+            b.vx += dx * inv * push + pointer.vx * 0.09;
+            b.vy += dy * inv * push + pointer.vy * 0.09;
+            b.vrot += (Math.random() - 0.5) * 0.25;
+          }
+        }
+      }
+
       for (let i = 0; i < bodies.length; i++) {
         for (let j = i + 1; j < bodies.length; j++) {
           const a = bodies[i];
           const b = bodies[j];
+          if (!a.awake && !b.awake) continue;
           const dx = (b.x + cw * 0.5) - (a.x + cw * 0.5);
           const dy = (b.y + ch * 0.5) - (a.y + ch * 0.5);
           const ox = cw * 0.94 - Math.abs(dx);
           const oy = ch * 0.94 - Math.abs(dy);
           if (ox > 0 && oy > 0) {
+            a.awake = true;
+            b.awake = true;
             if (ox < oy) {
               const sign = dx >= 0 ? 1 : -1;
               a.x -= sign * ox * 0.5;
@@ -475,22 +498,10 @@ function initNotFoundScene() {
       }
 
       for (const b of bodies) {
-        if (!b.dragging) {
-          if (pointer.active) {
-            const cx = b.x + cw * 0.5;
-            const cy = b.y + ch * 0.5;
-            const dx = cx - pointer.x;
-            const dy = cy - pointer.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 1 && dist < 140) {
-              const f = ((140 - dist) / 140) * 0.24;
-              b.vx += (dx / dist) * f;
-              b.vy += (dy / dist) * f;
-            }
-          }
+        if (b.awake && !b.dragging) {
           b.vx *= 0.996;
           b.vy *= 0.996;
-          if (Math.hypot(b.vx, b.vy) < 0.32) {
+          if (Math.hypot(b.vx, b.vy) < 0.28) {
             b.vx += (Math.random() - 0.5) * 0.05;
             b.vy += (Math.random() - 0.5) * 0.05;
           }
@@ -504,7 +515,9 @@ function initNotFoundScene() {
           if (b.y < minY) { b.y = minY; b.vy = Math.abs(b.vy) * 0.9; }
           else if (b.y > maxY) { b.y = maxY; b.vy = -Math.abs(b.vy) * 0.9; }
         }
-        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(2)}deg)`;
+        b.el.style.transform = b.awake
+          ? `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(2)}deg)`
+          : `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
       }
     } else {
       for (const b of bodies) {
@@ -512,10 +525,11 @@ function initNotFoundScene() {
       }
     }
 
-    // 2. Render & couple Red-and-White Dust Hologram (cards carve wakes directly through dust!)
+    // 2. Render & couple Red-and-White Dust Hologram (moving cards carve wakes directly through dust!)
     ctx.clearRect(0, 0, w, h);
 
-    const halo = ctx.createRadialGradient(w * 0.5, h * 0.47, 18, w * 0.5, h * 0.47, Math.min(w, h) * 0.46);
+    const haloCenterY = w < 720 ? Math.max(155, h * 0.25) : Math.max(210, h * 0.33);
+    const halo = ctx.createRadialGradient(w * 0.5, haloCenterY, 18, w * 0.5, haloCenterY, Math.min(w, h) * 0.42);
     halo.addColorStop(0, 'rgba(255, 58, 72, 0.09)');
     halo.addColorStop(0.55, 'rgba(255, 90, 54, 0.04)');
     halo.addColorStop(1, 'rgba(6, 6, 11, 0)');
@@ -554,9 +568,10 @@ function initNotFoundScene() {
           }
         }
 
-        // Physical collision: any card flying/dragged through the 404 hologram blasts & swirls dust!
+        // Physical collision: awakened/thrown cards plow wakes straight through the 404 dust
         for (let bi = 0; bi < bodies.length; bi++) {
           const b = bodies[bi];
+          if (!b.awake) continue;
           if (
             p.x < b.x - cardPushPad ||
             p.x > b.x + cw + cardPushPad ||
@@ -596,20 +611,6 @@ function initNotFoundScene() {
       ctx.beginPath();
       ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
       ctx.fill();
-    }
-
-    for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i];
-      sw.r += 14;
-      sw.alpha *= 0.93;
-      ctx.strokeStyle = sw.col === '#FFFFFF'
-        ? `rgba(255, 255, 255, ${sw.alpha.toFixed(3)})`
-        : `rgba(255, 90, 54, ${sw.alpha.toFixed(3)})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-      ctx.stroke();
-      if (sw.alpha < 0.03) shockwaves.splice(i, 1);
     }
 
     pointer.vx *= 0.7;

@@ -36,19 +36,14 @@
   <main class="nf-stage" id="nf-stage">
     <canvas class="nf-dust-canvas" id="nf-dust-canvas" aria-label="Interactive 404 red and white dust hologram"></canvas>
 
-    <div class="nf-top-bar">
-      <span class="nf-caption">Throw cards through 404 · Click anywhere to pulse</span>
-      <button type="button" class="nf-pulse-btn" id="nf-pulse-btn">Pulse ✦</button>
-    </div>
-
     <div class="nf-cards-layer" id="nf-cards-layer"></div>
 
     <section class="nf-recovery-hud" aria-label="Route recovery">
       <div class="nf-recovery-match" id="nf-recovery-match">
-        No route for <code>/</code> · Try a link above or head home.
+        No route for <code>/</code>
       </div>
       <div class="nf-recovery-actions">
-        <a class="nf-rec-btn" href="/resume" id="nf-match-btn">Open /resume ↗</a>
+        <a class="nf-rec-btn" href="/resume" id="nf-match-btn" hidden>Open /resume ↗</a>
         <a class="nf-rec-btn is-primary" href="/">← Back Home</a>
       </div>
     </section>
