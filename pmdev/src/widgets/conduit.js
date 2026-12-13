@@ -1,0 +1,1083 @@
+import { runtime } from '../runtime.js';
+import { openEmailOrGmail } from '../contact.js';
+
+export function mount(el) {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noteEl = el.querySelector('.w-note');
+
+  const root = document.createElement('div');
+  root.className = 'conduit-widget';
+  root.innerHTML = `
+    <style>
+      .conduit-widget { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+      .conduit-monitors {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 6px;
+        height: 174px;
+        padding: 10px;
+        border-radius: 12px;
+        background: #061114;
+        border: 1px solid rgba(61,245,200,0.3);
+        user-select: none;
+        touch-action: none;
+      }
+      .conduit-pc {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        border: 1.5px solid rgba(245,242,235,0.16);
+        background: rgba(255,255,255,0.03);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        transition: border-color .2s, background-color .2s;
+      }
+      .conduit-pc-state {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .conduit-pc.is-active {
+        border-color: #3DF5C8;
+        background: rgba(61,245,200,0.1);
+      }
+      .conduit-pc.is-stalled {
+        border-color: #FF5A36;
+        background: rgba(255,90,54,0.12);
+      }
+      .conduit-pc-label { font-weight: 700; color: #3DF5C8; }
+      .conduit-pc.is-stalled .conduit-pc-label { color: #FF785A; }
+      .conduit-edge {
+        position: absolute;
+        left: 50%;
+        top: 14px;
+        bottom: 14px;
+        width: 2px;
+        margin-left: -1px;
+        background: repeating-linear-gradient(to bottom, #3DF5C8 0 6px, transparent 6px 12px);
+        pointer-events: none;
+      }
+      .conduit-cursor {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #3DF5C8;
+        box-shadow: 0 0 12px #3DF5C8;
+        margin: -7px 0 0 -7px;
+        pointer-events: none;
+      }
+      .conduit-cursor.is-remote {
+        width: 11px;
+        height: 11px;
+        margin: -5.5px 0 0 -5.5px;
+        background: #C6F432;
+        box-shadow: 0 0 10px rgba(198,244,50,0.7);
+      }
+      .conduit-pipe {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .conduit-stage {
+        padding: 8px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(245,242,235,0.16);
+        background: rgba(255,255,255,0.03);
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 0.71rem;
+        white-space: nowrap;
+        transition: border-color .16s, background-color .16s, transform .16s;
+      }
+      .conduit-stage.is-lit {
+        border-color: #3DF5C8;
+        background: rgba(61,245,200,0.2);
+        color: #3DF5C8;
+        transform: translateY(-2px);
+      }
+      .conduit-stage.is-drop {
+        border-color: #FF5A36;
+        background: rgba(255,90,54,0.22);
+        color: #FFD4CA;
+      }
+      .conduit-wire {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(61,245,200,0.28);
+        background: rgba(6, 17, 20, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+      .conduit-wire-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 10px;
+        align-items: center;
+      }
+      .conduit-slider {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .conduit-slider input { width: 100%; max-width: 96px; accent-color: #3DF5C8; }
+      .conduit-pkt-btn {
+        padding: 5px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(61,245,200,0.45);
+        background: rgba(61,245,200,0.1);
+        color: #3DF5C8;
+        font-family: var(--font-mono);
+        font-size: 0.69rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .conduit-pkt-btn.is-open { background: rgba(61,245,200,0.22); }
+      .conduit-wire-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        color: #C8C4D8;
+        font-size: 0.69rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .conduit-wire-stats strong { color: #3DF5C8; }
+      .conduit-wire-stats strong.is-warn { color: #FF785A; }
+      .conduit-pkt-read {
+        display: none;
+        padding: 8px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(61,245,200,0.34);
+        background: rgba(0,0,0,0.42);
+        color: #E2FBF4;
+        font-size: 0.69rem;
+        line-height: 1.5;
+      }
+      .conduit-pkt-read.is-open { display: block; }
+      .conduit-clip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        min-width: 0;
+      }
+      .conduit-clip-box {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .conduit-clip-box input,
+      .conduit-clip-out {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 36px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(245,242,235,0.2);
+        background: rgba(0,0,0,0.35);
+        color: #F5F2EB;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+      }
+      .conduit-clip-out {
+        display: flex;
+        align-items: flex-start;
+        border-style: dashed;
+        border-color: #3DF5C8;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        max-height: 76px;
+        overflow-y: auto;
+      }
+      .conduit-qr-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        background: #051317;
+        border: 1px solid rgba(61, 245, 200, 0.42);
+      }
+      .conduit-qr-overlay.is-open { display: flex; }
+      .conduit-qr-hdr {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: #3DF5C8;
+        flex: none;
+      }
+      .conduit-qr-hdr-right { display: flex; align-items: center; gap: 6px; }
+      .conduit-phone-pill {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(245,242,235,0.22);
+        background: rgba(255,255,255,0.06);
+        color: #C8C4D8;
+        font-size: 0.66rem;
+      }
+      .conduit-phone-pill.is-live {
+        border-color: rgba(61,245,200,0.75);
+        background: rgba(61,245,200,0.16);
+        color: #3DF5C8;
+      }
+      .conduit-qr-close,
+      .conduit-qr-copy {
+        padding: 4px 9px;
+        border-radius: 7px;
+        border: 1px solid rgba(61,245,200,0.4);
+        background: rgba(61,245,200,0.1);
+        color: #3DF5C8;
+        font-family: var(--font-mono);
+        font-size: 0.67rem;
+        cursor: pointer;
+      }
+      .conduit-qr-frame {
+        flex: none;
+        width: min(260px, 65vw, calc(100% - 8px));
+        max-height: min(260px, calc(100% - 88px));
+        aspect-ratio: 1;
+        height: auto;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid rgba(61,245,200,0.28);
+        background: #030C10;
+        overflow: hidden;
+        position: relative;
+      }
+      .conduit-qr-frame canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .conduit-qr-ftr {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        flex: none;
+      }
+      .conduit-qr-ftr a {
+        color: #3DF5C8;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .conduit-wire-top { grid-template-columns: 1fr; }
+        .conduit-pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .conduit-clip { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 520px) {
+        .conduit-stage {
+          white-space: normal;
+          font-size: 0.66rem;
+          padding: 7px 6px;
+        }
+        .conduit-monitors {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr 1fr;
+          height: 210px !important;
+          gap: 8px;
+        }
+        .conduit-edge {
+          left: 14px;
+          right: 14px;
+          top: 50%;
+          bottom: auto;
+          width: auto;
+          height: 2px;
+          margin-left: 0;
+          margin-top: -1px;
+          background: repeating-linear-gradient(to right, #3DF5C8 0 6px, transparent 6px 12px);
+        }
+      }
+    </style>
+
+    <div class="conduit-monitors" aria-label="Dual PC KVM edge crossing stage">
+      <div class="conduit-pc is-active" data-pc="1">
+        <span class="conduit-pc-label">PC 1 · Host</span>
+        <span class="conduit-pc-state">Input focus: LOCAL</span>
+      </div>
+      <div class="conduit-pc" data-pc="2">
+        <span class="conduit-pc-label">PC 2 · Client</span>
+        <span class="conduit-pc-state">Waiting on LAN</span>
+      </div>
+      <div class="conduit-edge" aria-hidden="true"></div>
+      <div class="conduit-cursor" data-cur-local style="left:25%;top:50%" aria-hidden="true"></div>
+      <div class="conduit-cursor is-remote" data-cur-remote style="left:75%;top:50%;opacity:0" aria-hidden="true"></div>
+    </div>
+
+    <div class="w-controls">
+      <button type="button" class="w-btn is-active" data-spawn-portal>Open PC 2 Window ↗</button>
+      <button type="button" class="w-btn" data-pair-phone>Pair Phone (QR)</button>
+      <button type="button" class="w-btn" data-send-file>Send Resume.pdf →</button>
+      <button type="button" class="w-btn" data-send-gmail>Gmail on Phone →</button>
+    </div>
+
+    <div class="conduit-pipe" aria-label="Six-step frame and input delivery pipeline">
+      <div class="conduit-stage is-lit">1. Screen Capture</div>
+      <div class="conduit-stage">2. Video Compress</div>
+      <div class="conduit-stage">3. Encrypt Packet</div>
+      <div class="conduit-stage">4. Send over Wi-Fi</div>
+      <div class="conduit-stage">5. Verify &amp; Decrypt</div>
+      <div class="conduit-stage">6. Draw on PC 2</div>
+    </div>
+
+    <div class="conduit-wire">
+      <div class="conduit-wire-top">
+        <label class="conduit-slider">
+          <span>Loss <strong data-conduit-loss-val>0%</strong></span>
+          <input type="range" min="0" max="100" step="5" value="0" data-conduit-loss aria-label="Simulated UDP packet loss percentage">
+        </label>
+        <label class="conduit-slider">
+          <span>Jitter <strong data-conduit-jitter-val>2 ms</strong></span>
+          <input type="range" min="0" max="100" step="2" value="2" data-conduit-jitter aria-label="Simulated network jitter ms">
+        </label>
+        <button type="button" class="conduit-pkt-btn" data-inspect-pkt>Inspect Packet ▾</button>
+      </div>
+      <div class="conduit-wire-stats" data-conduit-metrics></div>
+      <div class="conduit-pkt-read" data-pkt-read></div>
+    </div>
+
+    <div class="conduit-clip">
+      <label class="conduit-clip-box">
+        <span>PC 1 Clipboard (type to sync)</span>
+        <input type="text" value="cargo test --release" aria-label="PC 1 clipboard input">
+      </label>
+      <div class="conduit-clip-box">
+        <span>PC 2 Clipboard (encrypted relay)</span>
+        <div class="conduit-clip-out">cargo test --release</div>
+      </div>
+    </div>
+
+    <div class="conduit-qr-overlay" data-qr-overlay aria-hidden="true">
+      <div class="conduit-qr-hdr">
+        <strong>CONDUIT · PAIR PHONE</strong>
+        <div class="conduit-qr-hdr-right">
+          <span class="conduit-phone-pill" data-phone-pill>Waiting for scan…</span>
+          <button type="button" class="conduit-qr-close" data-qr-close>Close ×</button>
+        </div>
+      </div>
+      <div class="conduit-qr-frame">
+        <canvas data-conduit-qr-canvas></canvas>
+      </div>
+      <div class="conduit-qr-ftr">
+        <a data-phone-link href="#" target="_blank" rel="noopener noreferrer">Open phone view ↗</a>
+        <button type="button" class="conduit-qr-copy" data-copy-phone-url>Copy link</button>
+      </div>
+    </div>
+  `;
+
+  if (noteEl) noteEl.before(root);
+  else el.append(root);
+
+  const area = root.querySelector('.conduit-monitors');
+  const pc1 = root.querySelector('[data-pc="1"]');
+  const pc2 = root.querySelector('[data-pc="2"]');
+  const localCur = root.querySelector('[data-cur-local]');
+  const remoteCur = root.querySelector('[data-cur-remote]');
+  const stages = [...root.querySelectorAll('.conduit-stage')];
+  const clipIn = root.querySelector('.conduit-clip-box input');
+  const clipOut = root.querySelector('.conduit-clip-out');
+  const spawnBtn = root.querySelector('[data-spawn-portal]');
+  const pairPhoneBtn = root.querySelector('[data-pair-phone]');
+  const sendFileBtn = root.querySelector('[data-send-file]');
+  const sendGmailBtn = root.querySelector('[data-send-gmail]');
+  const qrOverlay = root.querySelector('[data-qr-overlay]');
+  const qrCloseBtn = root.querySelector('[data-qr-close]');
+  const qrCanvas = root.querySelector('[data-conduit-qr-canvas]');
+  const phonePill = root.querySelector('[data-phone-pill]');
+  const phoneLink = root.querySelector('[data-phone-link]');
+  const copyPhoneUrlBtn = root.querySelector('[data-copy-phone-url]');
+  const lossInp = root.querySelector('[data-conduit-loss]');
+  const jitterInp = root.querySelector('[data-conduit-jitter]');
+  const lossVal = root.querySelector('[data-conduit-loss-val]');
+  const jitterVal = root.querySelector('[data-conduit-jitter-val]');
+  const pktBtn = root.querySelector('[data-inspect-pkt]');
+  const pktRead = root.querySelector('[data-pkt-read]');
+  const metricsEl = root.querySelector('[data-conduit-metrics]');
+
+  let onPc2 = false;
+  let seqNum = 1186;
+  let droppedPackets = 0;
+  let lastDeliveryState = 'Delivered';
+  let portalWin = null;
+  let pipState = null;
+  let portalOnline = false;
+  let clipTimer = 0;
+  let fileTimer = 0;
+  let pipeTimer = 0;
+  let pipeStep = 0;
+
+  // Phone pairing state (BroadcastChannel + WebRTC PeerJS)
+  let phoneRoom = '';
+  let phoneUrl = '';
+  let phoneMatrix = null;
+  let phoneBc = null;
+  let hostPeer = null;
+  const phoneConns = new Set();
+  const seenPhoneMsgIds = new Set();
+  let phoneConnected = false;
+  let qrDestroy = null;
+  let qrModuleCache = null;
+
+  const ch = 'BroadcastChannel' in window ? new BroadcastChannel('pmdev-conduit-kvm') : null;
+
+  function makeMsgId() {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  function updatePortalButtonLabel() {
+    if (!spawnBtn) return;
+    const isOpen =
+      Boolean(pipState?.win && !pipState.win.closed) || Boolean(portalWin && !portalWin.closed);
+    spawnBtn.textContent = isOpen ? 'Close PC 2 Window ×' : 'Open PC 2 Window ↗';
+  }
+
+  function closePortalWindows() {
+    if (pipState?.win && !pipState.win.closed) {
+      try {
+        pipState.win.close();
+      } catch {}
+    }
+    if (portalWin && !portalWin.closed) {
+      try {
+        portalWin.close();
+      } catch {}
+    }
+    pipState = null;
+    portalWin = null;
+    portalOnline = false;
+    updatePortalButtonLabel();
+  }
+
+  function closeQrOverlay() {
+    if (qrDestroy) {
+      qrDestroy();
+      qrDestroy = null;
+    }
+    if (qrOverlay) {
+      qrOverlay.classList.remove('is-open');
+      qrOverlay.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function sendToPhone(payload) {
+    if (!phoneBc && phoneConns.size === 0) return;
+    const msg = { ...payload, from: 'host', _id: payload._id || makeMsgId() };
+    if (phoneBc) phoneBc.postMessage(msg);
+    for (const conn of phoneConns) {
+      if (conn.open) {
+        try {
+          conn.send(msg);
+        } catch {
+          // Ignore transient send error
+        }
+      }
+    }
+  }
+
+  function handlePhoneMessage(m) {
+    if (!m || typeof m !== 'object' || m.from !== 'phone') return;
+    if (m._id) {
+      if (seenPhoneMsgIds.has(m._id)) return;
+      seenPhoneMsgIds.add(m._id);
+      if (seenPhoneMsgIds.size > 160) {
+        const oldest = seenPhoneMsgIds.values().next().value;
+        if (oldest) seenPhoneMsgIds.delete(oldest);
+      }
+    }
+    if (m.type === 'peer-join' && m.role === 'phone') {
+      phoneConnected = true;
+      if (phonePill) {
+        phonePill.textContent = 'Phone Connected · Live';
+        phonePill.classList.add('is-live');
+      }
+      if (pairPhoneBtn) {
+        pairPhoneBtn.textContent = 'Phone Live ✓';
+        pairPhoneBtn.classList.add('is-active');
+      }
+      const pc2Label = pc2.querySelector('.conduit-pc-label');
+      if (pc2Label) pc2Label.textContent = 'PC 2 / PHONE · LIVE';
+      pc2.querySelector('.conduit-pc-state').textContent = 'Phone linked · slide cursor here';
+      setTimeout(() => closeQrOverlay(), 650);
+    } else if (m.type === 'remote-click-ack') {
+      pc2.querySelector('.conduit-pc-state').textContent = `Phone: ${m.target}`;
+    }
+  }
+
+  function getNet() {
+    return {
+      loss: parseInt(lossInp.value, 10) || 0,
+      jitter: parseInt(jitterInp.value, 10) || 0,
+    };
+  }
+
+  function sendToPortal(msg) {
+    if (pipState && !pipState.win.closed) {
+      pipState.handleMessage(msg);
+    }
+    if (ch) ch.postMessage(msg);
+  }
+
+  function renderWireMetrics() {
+    const { loss, jitter } = getNet();
+    lossVal.textContent = `${loss}%`;
+    jitterVal.textContent = `${jitter} ms`;
+    const effFps = loss >= 100 ? 0 : Math.round(Math.max(8, 60 * (1 - loss / 140) - jitter * 0.22));
+    const delayMs = loss >= 100 ? 'STALLED' : `${(1.17 + jitter * 1.15 + loss * 0.6).toFixed(1)} ms`;
+    metricsEl.innerHTML = `
+      <span>Video: <strong class="${loss >= 80 ? 'is-warn' : ''}">${effFps} FPS</strong></span>
+      <span>Latency: <strong class="${loss >= 100 || jitter >= 40 ? 'is-warn' : ''}">${delayMs}</strong></span>
+      <span>Dropped: <strong class="${droppedPackets > 0 ? 'is-warn' : ''}">${droppedPackets}</strong></span>
+    `;
+  }
+
+  function updatePacketInspector() {
+    const { loss, jitter } = getNet();
+    const open = pktRead.classList.contains('is-open');
+    pktBtn.textContent = `Inspect Packet ${open ? '▴' : '▾'}`;
+    const actionLabel = onPc2 ? 'Mouse Input + Screen Frame' : 'Heartbeat + Screen Frame';
+    pktRead.textContent = `Packet #${seqNum} · ${actionLabel} · Encryption: AES-256-GCM (5.0 µs) · Decode p50: 1.17 ms · Size: 1,424 B total (header + video slice + 16 B integrity tag) · Queue delay: ~${jitter} ms · Status: ${lastDeliveryState}${
+      loss >= 100 ? ' (all UDP packets blocked)' : loss > 0 ? ` (${loss}% loss)` : ''
+    }`;
+  }
+
+  function updatePc2VisualState() {
+    const { loss } = getNet();
+    pc2.classList.toggle('is-stalled', loss >= 100);
+    if (loss >= 100) {
+      pc2.classList.remove('is-active');
+      pc2.querySelector('.conduit-pc-state').textContent = 'LINK STALLED · 100% loss';
+    } else {
+      pc2.classList.toggle('is-active', onPc2);
+      if (!onPc2) pc2.querySelector('.conduit-pc-state').textContent = 'Waiting on LAN';
+    }
+    sendToPortal({ type: 'net', loss, stalled: loss >= 100 });
+  }
+
+  function setCursor(pctX, pctY) {
+    const clampedX = Math.max(4, Math.min(96, pctX));
+    const clampedY = Math.max(8, Math.min(92, pctY));
+    localCur.style.left = `${clampedX.toFixed(1)}%`;
+    localCur.style.top = `${clampedY.toFixed(1)}%`;
+    const stacked = window.matchMedia('(max-width: 520px)').matches;
+    const nextPc2 = stacked ? clampedY > 50 : clampedX > 50;
+    if (nextPc2 !== onPc2) {
+      onPc2 = nextPc2;
+      runtime.sfx?.playTick();
+    } else {
+      onPc2 = nextPc2;
+    }
+
+    pc1.classList.toggle('is-active', !onPc2);
+    pc1.querySelector('.conduit-pc-state').textContent = onPc2 ? 'Streaming to PC 2' : 'Input focus: LOCAL';
+
+    const { loss, jitter } = getNet();
+    seqNum += 1;
+
+    if (!onPc2) {
+      remoteCur.style.opacity = '0';
+      updatePc2VisualState();
+      sendToPortal({ type: 'cursor', onPc2: false, nx: 0, ny: 0.5 });
+      if (phoneConnected) sendToPhone({ type: 'cursor', onPhone: false, nx: 0, ny: 0.5 });
+      updatePacketInspector();
+      return;
+    }
+
+    remoteCur.style.opacity = '1';
+    const isDropped = loss >= 100 || Math.random() * 100 < loss;
+    if (isDropped) {
+      droppedPackets += 1;
+      lastDeliveryState = loss >= 100 ? 'Dropped (Stalled)' : 'Dropped → Retrying';
+      pc2.classList.toggle('is-stalled', loss >= 100);
+      pc2.querySelector('.conduit-pc-state').textContent =
+        loss >= 100 ? 'LINK STALLED · 100% loss' : `Packet #${seqNum} dropped · retrying`;
+      renderWireMetrics();
+      updatePacketInspector();
+      return;
+    }
+
+    const waitMs = jitter > 0 ? Math.round(jitter * (0.65 + Math.random() * 0.7)) : 0;
+    const deliver = () => {
+      const { loss: curLoss } = getNet();
+      if (curLoss >= 100 || !onPc2) return;
+      lastDeliveryState = 'Delivered';
+      remoteCur.style.left = `${clampedX.toFixed(1)}%`;
+      remoteCur.style.top = `${clampedY.toFixed(1)}%`;
+      pc2.classList.remove('is-stalled');
+      pc2.classList.add('is-active');
+      if (!phoneConnected) {
+        pc2.querySelector('.conduit-pc-state').textContent = `Receiving cursor (${waitMs} ms lag)`;
+      }
+      const nx = stacked ? Math.min(1, Math.max(0, clampedX / 100)) : Math.min(1, Math.max(0, (clampedX - 50) / 50));
+      const ny = stacked ? Math.min(1, Math.max(0, (clampedY - 50) / 50)) : clampedY / 100;
+      sendToPortal({ type: 'cursor', onPc2: true, nx, ny });
+      if (phoneConnected) sendToPhone({ type: 'cursor', onPhone: true, nx, ny });
+      renderWireMetrics();
+      updatePacketInspector();
+    };
+
+    if (waitMs > 4) setTimeout(deliver, waitMs);
+    else deliver();
+  }
+
+  function setupDocumentPip() {
+    if (!('documentPictureInPicture' in window)) return false;
+    const pipW = Math.min(390, Math.max(280, Math.round(window.innerWidth - 48)));
+    const pipH = Math.min(320, Math.max(240, Math.round(window.innerHeight - 120)));
+    window.documentPictureInPicture
+      .requestWindow({ width: pipW, height: pipH })
+      .then((pipWin) => {
+        portalOnline = true;
+        pipWin.document.title = 'Conduit PC 2 · Floating Display';
+        pipWin.document.body.innerHTML = `
+          <style>
+            * { box-sizing: border-box; }
+            body {
+              margin: 0; height: 100vh; padding: 14px;
+              background: radial-gradient(circle at 20% 20%, #093533, #061114);
+              color: #F5F2EB; font-family: ui-monospace, Menlo, monospace;
+              display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+              border-left: 4px solid #3DF5C8; overflow: hidden;
+            }
+            .hdr { display: flex; justify-content: space-between; font-size: 11px; color: #3DF5C8; flex: none; }
+            .box { padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(61,245,200,0.3); background: rgba(0,0,0,0.35); font-size: 11px; }
+            #p-files { max-height: 92px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+            .item { padding: 7px 10px; border-radius: 7px; border: 1px solid #C6F432; background: rgba(198,244,50,0.12); font-size: 11px; }
+            .cur { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #C6F432; border: 2px solid #fff; pointer-events: none; opacity: 0; }
+          </style>
+          <div class="hdr"><strong>CONDUIT PC 2 · ALWAYS ON TOP</strong><span id="p-st">CONNECTED</span></div>
+          <div style="flex:1;min-height:0;border:1.5px dashed rgba(61,245,200,0.35);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:center;overflow:hidden">
+            <div id="p-cur-txt" style="font-size:11px;color:#C8C4D8">Slide into PC 2 on the portfolio page to project here.</div>
+            <div class="box"><span style="color:#9FA4B8;font-size:10px;display:block">CLIPBOARD</span><strong id="p-clip">cargo test --release</strong></div>
+            <div id="p-files"></div>
+          </div>
+          <div class="hdr" style="color:#9FA4B8"><span>Stay visible while clicking PC 1</span><span>AES-256-GCM</span></div>
+          <div class="cur" id="p-cur"></div>
+        `;
+        const pCur = pipWin.document.getElementById('p-cur');
+        const pCurTxt = pipWin.document.getElementById('p-cur-txt');
+        const pClip = pipWin.document.getElementById('p-clip');
+        const pFiles = pipWin.document.getElementById('p-files');
+        const pSt = pipWin.document.getElementById('p-st');
+
+        pipState = {
+          win: pipWin,
+          handleMessage(m) {
+            if (!pipWin || pipWin.closed) return;
+            if (m.type === 'net') {
+              pSt.textContent = m.stalled ? 'STALLED (100% LOSS)' : m.loss > 0 ? `${m.loss}% LOSS` : 'CONNECTED';
+              pSt.style.color = m.stalled ? '#FF5A36' : '#3DF5C8';
+            } else if (m.type === 'cursor') {
+              pCur.style.opacity = m.onPc2 ? '1' : '0';
+              if (m.onPc2) {
+                pCur.style.left = `${(m.nx * pipWin.innerWidth).toFixed(1)}px`;
+                pCur.style.top = `${(m.ny * pipWin.innerHeight).toFixed(1)}px`;
+                pCurTxt.textContent = `Receiving cursor (${Math.round(m.nx * 100)}%, ${Math.round(m.ny * 100)}%)`;
+              } else {
+                pCurTxt.textContent = 'Focus on PC 1 — slide into PC 2 to project here.';
+              }
+            } else if (m.type === 'clipboard') {
+              pClip.textContent = m.text || '(empty)';
+            } else if (m.type === 'file-handoff') {
+              const row = pipWin.document.createElement('div');
+              row.className = 'item';
+              row.textContent = `Received ${m.name} (${m.meta})`;
+              pFiles.prepend(row);
+            } else if (m.type === 'open-gmail') {
+              const row = pipWin.document.createElement('div');
+              row.className = 'item';
+              row.textContent = `Gmail handoff → ${m.to}`;
+              pFiles.prepend(row);
+            }
+          },
+        };
+        let blurTimer = 0;
+        const maybeCloseOnAppSwitch = () => {
+          clearTimeout(blurTimer);
+          blurTimer = setTimeout(() => {
+            if (!pipWin || pipWin.closed) return;
+            if (document.hidden || (!document.hasFocus() && !pipWin.document.hasFocus())) {
+              pipWin.close();
+            }
+          }, 120);
+        };
+        const onVisChange = () => {
+          if (document.hidden && pipWin && !pipWin.closed) pipWin.close();
+        };
+        const sceneEl = el.closest('#scene-conduit');
+        const sceneVisObs = new IntersectionObserver(
+          (entries) => {
+            if (entries[0] && !entries[0].isIntersecting && pipWin && !pipWin.closed) {
+              pipWin.close();
+            }
+          },
+          { threshold: 0.05 },
+        );
+        if (sceneEl) sceneVisObs.observe(sceneEl);
+        const wheelMutObs = sceneEl
+          ? new MutationObserver(() => {
+              if (
+                document.body.classList.contains('wheel-active') &&
+                !sceneEl.classList.contains('is-wheel-active') &&
+                pipWin &&
+                !pipWin.closed
+              ) {
+                pipWin.close();
+              }
+            })
+          : null;
+        if (wheelMutObs && sceneEl) wheelMutObs.observe(sceneEl, { attributes: true, attributeFilter: ['class'] });
+
+        window.addEventListener('blur', maybeCloseOnAppSwitch);
+        pipWin.addEventListener('blur', maybeCloseOnAppSwitch);
+        document.addEventListener('visibilitychange', onVisChange);
+
+        pipWin.addEventListener('pagehide', () => {
+          clearTimeout(blurTimer);
+          sceneVisObs.disconnect();
+          wheelMutObs?.disconnect();
+          window.removeEventListener('blur', maybeCloseOnAppSwitch);
+          document.removeEventListener('visibilitychange', onVisChange);
+          pipState = null;
+          portalOnline = !!(portalWin && !portalWin.closed);
+          updatePortalButtonLabel();
+          renderWireMetrics();
+        });
+        updatePortalButtonLabel();
+        pipState.handleMessage({ type: 'clipboard', text: clipIn?.value || '' });
+        updatePc2VisualState();
+        renderWireMetrics();
+      })
+      .catch(() => {
+        openFallbackPopup();
+      });
+    return true;
+  }
+
+  function openFallbackPopup() {
+    const availLeft = window.screen?.availLeft || 0;
+    const availTop = window.screen?.availTop || 0;
+    const availW = window.screen?.availWidth || 1280;
+    const availH = window.screen?.availHeight || 720;
+    const w = Math.max(280, Math.min(400, Math.round(window.innerWidth - 48), availW - 24));
+    const h = Math.max(240, Math.min(340, Math.round(window.innerHeight - 120), availH - 24));
+    const minLeft = availLeft + 12;
+    const maxLeft = Math.max(minLeft, availLeft + availW - w - 12);
+    const minTop = availTop + 12;
+    const maxTop = Math.max(minTop, availTop + availH - h - 12);
+    const rawLeft = Math.round((window.screenX || 0) + (window.outerWidth || window.innerWidth) - w - 20);
+    const rawTop = Math.round((window.screenY || 0) + 64);
+    const left = Math.max(minLeft, Math.min(maxLeft, rawLeft));
+    const top = Math.max(minTop, Math.min(maxTop, rawTop));
+    portalWin = window.open(
+      '/conduit-portal',
+      'pmdev_conduit_pc2',
+      `width=${w},height=${h},left=${left},top=${top}`,
+    );
+    if (!portalWin) {
+      return;
+    }
+    updatePortalButtonLabel();
+    setTimeout(() => sendToPortal({ type: 'clipboard', text: clipIn?.value || '' }), 350);
+  }
+
+  let peerModPromise = null;
+
+  async function ensurePhoneBridgeAndOpenQr() {
+    if (qrOverlay?.classList.contains('is-open')) {
+      closeQrOverlay();
+      return;
+    }
+    runtime.openOverlay?.('conduit-qr');
+    qrOverlay?.classList.add('is-open');
+    qrOverlay?.setAttribute('aria-hidden', 'false');
+    if (phonePill && !phoneConnected) phonePill.textContent = 'Generating QR…';
+
+    try {
+      if (!qrModuleCache) {
+        const [qrMod, artMod] = await Promise.all([
+          import('qrcode'),
+          import('./conduit-qr-art.js'),
+        ]);
+        qrModuleCache = {
+          QRCode: qrMod.default || qrMod,
+          mountQrArt: artMod.mountQrArt,
+          PeerCtor: null,
+        };
+      }
+
+      if (!phoneRoom) {
+        const bytes = new Uint8Array(3);
+        crypto.getRandomValues(bytes);
+        phoneRoom = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+        phoneUrl = `${window.location.origin}/conduit-phone?room=${phoneRoom}`;
+        const qr = qrModuleCache.QRCode.create(phoneUrl, { errorCorrectionLevel: 'M' });
+        const size = qr.modules.size;
+        const bits = new Array(size * size);
+        for (let r = 0; r < size; r += 1) {
+          for (let c = 0; c < size; c += 1) {
+            bits[r * size + c] = qr.modules.get(r, c) ? 1 : 0;
+          }
+        }
+        phoneMatrix = { size, bits };
+
+        if (phoneLink) phoneLink.href = phoneUrl;
+
+        if ('BroadcastChannel' in window) {
+          phoneBc = new BroadcastChannel(`pmdev-conduit-phone-${phoneRoom}`);
+          phoneBc.onmessage = (ev) => handlePhoneMessage(ev.data);
+        }
+      }
+
+      if (qrCanvas && phoneMatrix) {
+        if (qrDestroy) qrDestroy();
+        qrDestroy = qrModuleCache.mountQrArt(qrCanvas, phoneMatrix);
+      }
+      if (phonePill && !phoneConnected) phonePill.textContent = 'Waiting for phone scan…';
+
+      if (!hostPeer && !peerModPromise) {
+        peerModPromise = import('peerjs')
+          .then((peerMod) => {
+            const PeerCtor = peerMod.Peer || peerMod.default?.Peer || peerMod.default;
+            if (!PeerCtor || !phoneRoom) return;
+            hostPeer = new PeerCtor(`pmdev-conduit-${phoneRoom}`, {
+              config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] },
+            });
+            hostPeer.on('connection', (conn) => {
+              phoneConns.add(conn);
+              conn.on('data', (data) => handlePhoneMessage(data));
+              conn.on('close', () => phoneConns.delete(conn));
+            });
+          })
+          .catch(() => {
+            // BroadcastChannel remains active even if PeerJS fails
+          });
+      }
+    } catch {
+      if (phonePill) phonePill.textContent = 'QR init failed';
+    }
+  }
+
+  if (ch) {
+    ch.onmessage = (ev) => {
+      const m = ev.data || {};
+      if (m.type === 'pc2-online' || m.type === 'window-bounds') {
+        portalOnline = true;
+        renderWireMetrics();
+      }
+    };
+  }
+
+  area.addEventListener('pointermove', (e) => {
+    const r = area.getBoundingClientRect();
+    setCursor(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+  });
+
+  area.addEventListener('pointerdown', (e) => {
+    const r = area.getBoundingClientRect();
+    const pctX = Math.max(4, Math.min(96, ((e.clientX - r.left) / r.width) * 100));
+    const pctY = Math.max(8, Math.min(92, ((e.clientY - r.top) / r.height) * 100));
+    const stacked = window.matchMedia('(max-width: 520px)').matches;
+    const hitPc2 = stacked ? pctY > 50 : pctX > 50;
+    if (!hitPc2 || !phoneConnected) return;
+    localCur.style.transform = 'scale(0.68)';
+    setTimeout(() => {
+      localCur.style.transform = '';
+    }, 140);
+    sendToPhone({
+      type: 'click',
+      nx: stacked ? Math.min(1, Math.max(0, pctX / 100)) : Math.min(1, Math.max(0, (pctX - 50) / 50)),
+      ny: stacked ? Math.min(1, Math.max(0, (pctY - 50) / 50)) : pctY / 100,
+    });
+  });
+
+  spawnBtn?.addEventListener('click', () => {
+    const isOpen =
+      Boolean(pipState?.win && !pipState.win.closed) || Boolean(portalWin && !portalWin.closed);
+    if (isOpen) {
+      closePortalWindows();
+      return;
+    }
+    if (!setupDocumentPip()) openFallbackPopup();
+  });
+
+  pairPhoneBtn?.addEventListener('click', () => {
+    ensurePhoneBridgeAndOpenQr();
+  });
+
+  qrCloseBtn?.addEventListener('click', () => {
+    closeQrOverlay();
+  });
+
+  runtime.registerOverlay?.('conduit-qr', closeQrOverlay);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && qrOverlay?.classList.contains('is-open')) {
+      closeQrOverlay();
+    }
+  });
+
+  copyPhoneUrlBtn?.addEventListener('click', async () => {
+    if (!phoneUrl) return;
+    try {
+      await navigator.clipboard.writeText(phoneUrl);
+      copyPhoneUrlBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyPhoneUrlBtn.textContent = 'Copy link';
+      }, 1500);
+    } catch {
+      // Ignore clipboard failure
+    }
+  });
+
+  sendFileBtn?.addEventListener('click', () => {
+    clearTimeout(fileTimer);
+    setCursor(76, 52);
+    const { loss, jitter } = getNet();
+    if (loss >= 100) {
+      lastDeliveryState = 'File Blocked (100% loss)';
+      pc2.classList.add('is-stalled');
+      pc2.querySelector('.conduit-pc-state').textContent = 'Transfer stalled · 100% loss';
+      updatePacketInspector();
+      return;
+    }
+    const extraRetry = loss > 0 ? jitter * 1.5 + 140 : 0;
+    const totalDelay = Math.round(jitter + extraRetry);
+    if (totalDelay > 20) {
+      pc2.querySelector('.conduit-pc-state').textContent =
+        loss > 0 ? 'Packet dropped · retrying transfer...' : `Transferring (${totalDelay} ms)...`;
+    }
+    fileTimer = setTimeout(() => {
+      if (getNet().loss >= 100) return;
+      const meta = '42 KB · 13.2 MiB/s LAN · BLAKE3';
+      sendToPortal({ type: 'file-handoff', name: 'Parth_Mohnot_Resume.pdf', meta });
+      if (phoneConnected || phoneBc) {
+        sendToPhone({ type: 'file', name: 'Parth_Mohnot_Resume.pdf', url: '/Parth_Mohnot_Resume.pdf' });
+      }
+      pc2.querySelector('.conduit-pc-state').textContent = 'Received Parth_Mohnot_Resume.pdf';
+      lastDeliveryState = loss > 0 ? 'Delivered after retry' : 'Delivered';
+      updatePacketInspector();
+    }, totalDelay);
+  });
+
+  sendGmailBtn?.addEventListener('click', () => {
+    const to = ['hello', 'parthmohnot.dev'].join('@');
+    setCursor(76, 52);
+    if (phoneConnected) {
+      sendToPhone({ type: 'open-gmail', to, subject: 'Reaching out via Conduit' });
+      pc2.querySelector('.conduit-pc-state').textContent = 'Opened Gmail compose on phone';
+    } else {
+      openEmailOrGmail('mailto:?subject=Reaching%20out%20via%20Conduit');
+      sendToPortal({ type: 'open-gmail', to });
+      pc2.querySelector('.conduit-pc-state').textContent = 'Launched Gmail compose';
+    }
+  });
+
+  pktBtn?.addEventListener('click', () => {
+    pktRead.classList.toggle('is-open');
+    pktBtn.classList.toggle('is-open', pktRead.classList.contains('is-open'));
+    updatePacketInspector();
+  });
+
+  function startPipelineLoop() {
+    clearInterval(pipeTimer);
+    if (prefersReduced) return;
+    const { jitter } = getNet();
+    const stepMs = Math.max(180, 420 + jitter * 4);
+    pipeTimer = window.setInterval(() => {
+      const { loss } = getNet();
+      const droppedTick = loss >= 100 || (loss > 0 && Math.random() * 100 < loss);
+      if (droppedTick && pipeStep >= 3) {
+        droppedPackets += 1;
+        stages.forEach((s, i) => {
+          s.classList.toggle('is-lit', false);
+          s.classList.toggle('is-drop', i === 3);
+        });
+        renderWireMetrics();
+        if (loss >= 100) return;
+      } else {
+        pipeStep = (pipeStep + 1) % stages.length;
+        stages.forEach((s, i) => {
+          s.classList.remove('is-drop');
+          s.classList.toggle('is-lit', i === pipeStep);
+        });
+      }
+    }, stepMs);
+  }
+
+  [lossInp, jitterInp].forEach((inp) =>
+    inp?.addEventListener('input', () => {
+      updatePc2VisualState();
+      renderWireMetrics();
+      updatePacketInspector();
+      startPipelineLoop();
+    }),
+  );
+
+  clipIn?.addEventListener('input', () => {
+    clearTimeout(clipTimer);
+    const val = clipIn.value || '(empty)';
+    const { loss, jitter } = getNet();
+    if (loss >= 100) {
+      clipOut.textContent = '[Stalled — 100% packet loss]';
+      return;
+    }
+    const wait = Math.round(jitter + (loss > 0 ? 120 : 0));
+    const applyClip = () => {
+      if (getNet().loss >= 100) {
+        clipOut.textContent = '[Stalled — 100% packet loss]';
+        return;
+      }
+      clipOut.textContent = val;
+      sendToPortal({ type: 'clipboard', text: val });
+    };
+    if (wait > 20) {
+      clipOut.textContent = loss > 0 ? 'Retrying packet...' : 'Syncing...';
+      clipTimer = setTimeout(applyClip, wait);
+    } else {
+      applyClip();
+    }
+  });
+
+  renderWireMetrics();
+  updatePacketInspector();
+
+  if (!prefersReduced) {
+    const obs = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting) startPipelineLoop();
+      else clearInterval(pipeTimer);
+    });
+    obs.observe(root);
+  }
+}

@@ -1,0 +1,21 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.tmp
+*.log
+
+# Build and dependencies
+node_modules/
+/pmdev/dist/
+
+# Git worktrees
+.worktrees/
+
+# Private application and resume workspace
+/applications/
+/.agents/
+/.vercel/
+/pmdev/.vercel/
+

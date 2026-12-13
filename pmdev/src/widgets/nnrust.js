@@ -1,0 +1,514 @@
+const DEFAULT_SAMPLE_3 = [
+  [
+    [0.26, 0.22],
+    [0.45, 0.16],
+    [0.68, 0.18],
+    [0.74, 0.30],
+    [0.64, 0.43],
+    [0.42, 0.48],
+    [0.68, 0.54],
+    [0.75, 0.70],
+    [0.64, 0.83],
+    [0.40, 0.85],
+    [0.24, 0.78],
+  ],
+];
+
+const PENCIL_CURSOR = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 21l3.6-.8L20.2 6.6a1.8 1.8 0 0 0 0-2.5l-.3-.3a1.8 1.8 0 0 0-2.5 0L3.8 17.4 3 21z' fill='%23FF7A3D' stroke='%23F5F2EB' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M3 21l1.2-3.2 2 2L3 21z' fill='%23C6F432'/%3E%3C/svg%3E") 2 21, crosshair`;
+
+function renderActivationGrid(ctx, data, cols, rows, accentRgb) {
+  let maxV = 0;
+  for (let i = 0; i < data.length; i++) {
+    if (data[i] > maxV) maxV = data[i];
+  }
+  const scale = maxV > 1e-6 ? 1 / maxV : 0;
+  const img = ctx.createImageData(cols, rows);
+  for (let i = 0; i < cols * rows; i++) {
+    const t = Math.min(1, Math.max(0, (data[i] || 0) * scale));
+    const k = i * 4;
+    img.data[k] = Math.round(14 + accentRgb[0] * t);
+    img.data[k + 1] = Math.round(8 + accentRgb[1] * t);
+    img.data[k + 2] = Math.round(6 + accentRgb[2] * t);
+    img.data[k + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+export function mount(el) {
+  const noteEl = el.querySelector('.w-note');
+  const root = document.createElement('div');
+  root.className = 'nn-widget';
+  root.innerHTML = `
+    <style>
+      .nn-widget { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+      .nn-top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .nn-pred-pill {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(198,244,50,0.34);
+        background: rgba(198,244,50,0.1);
+        color: #F5F2EB;
+        font-variant-numeric: tabular-nums;
+      }
+      .nn-pred-pill strong { color: #C6F432; }
+      .nn-box {
+        padding: 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,122,61,0.38);
+        background: #140805;
+        overflow: hidden;
+      }
+      .nn-grid {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .nn-pad-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .nn-draw {
+        width: 176px;
+        height: 176px;
+        display: block;
+        border-radius: 10px;
+        border: 1.5px dashed rgba(255,122,61,0.55);
+        background: #090402;
+        cursor: ${PENCIL_CURSOR};
+        touch-action: none;
+      }
+      .nn-mini-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+      }
+      .nn-mini-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        color: #C8C4D8;
+      }
+      .nn-mini-canvas {
+        display: block;
+        border-radius: 5px;
+        border: 1px solid rgba(245,242,235,0.2);
+        background: #090402;
+        image-rendering: pixelated;
+      }
+      .nn-probs {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        padding-top: 2px;
+      }
+      .nn-prob-row {
+        display: grid;
+        grid-template-columns: 16px minmax(0, 1fr) 48px;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .nn-prob-row.is-top { color: #C6F432; font-weight: 700; }
+      .nn-prob-track {
+        height: 9px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        overflow: hidden;
+      }
+      .nn-prob-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: #FF7A3D;
+        transition: width .12s ease-out, background-color .12s;
+      }
+      .nn-prob-row.is-top .nn-prob-fill {
+        background: #C6F432;
+        box-shadow: 0 0 8px rgba(198,244,50,0.45);
+      }
+      .nn-prob-pct { text-align: right; color: #C8C4D8; }
+      .nn-prob-row.is-top .nn-prob-pct { color: #C6F432; }
+      .nn-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .nn-stat-pill {
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: rgba(255,122,61,0.14);
+        border: 1px solid rgba(255,122,61,0.34);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .nn-stat-pill span { color: #C8C4D8; font-size: 0.65rem; }
+      .nn-stat-pill strong { color: #F5F2EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nn-stat-pill strong.is-hi { color: #C6F432; }
+      @media (max-width: 680px) {
+        .nn-grid { grid-template-columns: 1fr; }
+        .nn-draw { width: 164px; height: 164px; }
+        .nn-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    </style>
+
+    <div class="nn-top-bar">
+      <div class="w-controls">
+        <button type="button" class="w-btn" data-action="clear">Clear</button>
+      </div>
+      <div class="nn-pred-pill" data-out="pred">—</div>
+    </div>
+
+    <div class="nn-box">
+      <div class="nn-grid">
+        <div class="nn-pad-col">
+          <canvas class="nn-draw" width="224" height="224" aria-label="MNIST digit drawing canvas"></canvas>
+          <div class="nn-mini-row">
+            <div class="nn-mini-item">
+              <canvas class="nn-mini-canvas" data-canvas="in28" width="28" height="28" style="width:42px;height:42px"></canvas>
+              <span>28×28 COM</span>
+            </div>
+            <div class="nn-mini-item">
+              <canvas class="nn-mini-canvas" data-canvas="h1" width="16" height="8" style="width:84px;height:42px"></canvas>
+              <span>h1 [128]</span>
+            </div>
+            <div class="nn-mini-item">
+              <canvas class="nn-mini-canvas" data-canvas="h2" width="8" height="8" style="width:42px;height:42px"></canvas>
+              <span>h2 [64]</span>
+            </div>
+          </div>
+        </div>
+        <div class="nn-probs" role="list" aria-label="Digit probabilities"></div>
+      </div>
+    </div>
+
+    <div class="nn-stats" aria-label="Measured MNIST training and inference benchmarks">
+      <div class="nn-stat-pill"><span>10k Test Acc</span><strong class="is-hi">96.69% (9,669/10k)</strong></div>
+      <div class="nn-stat-pill"><span>vs PyTorch 1T (b=1)</span><strong class="is-hi">4.6× faster (32.5 µs)</strong></div>
+      <div class="nn-stat-pill"><span>vs Pure Python</span><strong>89× infer · 97× train</strong></div>
+      <div class="nn-stat-pill"><span>Engine &amp; Tests</span><strong>std-only · 152/152</strong></div>
+    </div>
+  `;
+
+  if (noteEl) noteEl.before(root);
+  else el.append(root);
+
+  const drawCanvas = root.querySelector('.nn-draw');
+  const dctx = drawCanvas.getContext('2d', { willReadFrequently: true });
+  const c28 = root.querySelector('[data-canvas="in28"]');
+  const ctx28 = c28.getContext('2d', { willReadFrequently: true });
+  const h1Canvas = root.querySelector('[data-canvas="h1"]');
+  const h1Ctx = h1Canvas.getContext('2d');
+  const h2Canvas = root.querySelector('[data-canvas="h2"]');
+  const h2Ctx = h2Canvas.getContext('2d');
+
+  const probsContainer = root.querySelector('.nn-probs');
+  const probRows = [];
+  const probFills = [];
+  const probPcts = [];
+  for (let d = 0; d < 10; d++) {
+    const row = document.createElement('div');
+    row.className = 'nn-prob-row';
+    row.setAttribute('role', 'listitem');
+    row.dataset.probRow = String(d);
+    row.innerHTML = `<span>${d}</span><div class="nn-prob-track"><div class="nn-prob-fill"></div></div><span class="nn-prob-pct">0.0%</span>`;
+    probsContainer.append(row);
+    probRows.push(row);
+    probFills.push(row.querySelector('.nn-prob-fill'));
+    probPcts.push(row.querySelector('.nn-prob-pct'));
+  }
+
+  const predOut = root.querySelector('[data-out="pred"]');
+
+  let wasm = null;
+  let mem = null;
+  let isDefaultSample = false;
+  let userInteracted = false;
+  let rafScheduled = false;
+  let rafId = 0;
+
+  function clearCanvasSurface() {
+    dctx.fillStyle = '#000';
+    dctx.fillRect(0, 0, 224, 224);
+    ctx28.fillStyle = '#000';
+    ctx28.fillRect(0, 0, 28, 28);
+    h1Ctx.fillStyle = '#090402';
+    h1Ctx.fillRect(0, 0, 16, 8);
+    h2Ctx.fillStyle = '#090402';
+    h2Ctx.fillRect(0, 0, 8, 8);
+  }
+
+  function resetOutputs() {
+    for (let d = 0; d < 10; d++) {
+      probRows[d].classList.remove('is-top');
+      probFills[d].style.width = '0%';
+      probPcts[d].textContent = '0.0%';
+    }
+    predOut.textContent = wasm ? 'Draw a digit — idle' : 'Loading Rust WASM…';
+  }
+
+  function normalizeCenterOfMass28() {
+    const src = dctx.getImageData(0, 0, 224, 224).data;
+    let minX = 224, maxX = -1, minY = 224, maxY = -1;
+    let inkPixels = 0;
+    for (let y = 0; y < 224; y++) {
+      for (let x = 0; x < 224; x++) {
+        if (src[(y * 224 + x) * 4] > 20) {
+          inkPixels += 1;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    ctx28.fillStyle = '#000';
+    ctx28.fillRect(0, 0, 28, 28);
+    if (maxX < minX || inkPixels < 6) return null;
+
+    const bw = Math.max(1, maxX - minX + 1);
+    const bh = Math.max(1, maxY - minY + 1);
+    const scale = 20 / Math.max(bw, bh);
+    const tw = bw * scale;
+    const th = bh * scale;
+    const ox = (28 - tw) / 2;
+    const oy = (28 - th) / 2;
+
+    ctx28.imageSmoothingEnabled = true;
+    ctx28.imageSmoothingQuality = 'high';
+    ctx28.drawImage(drawCanvas, minX, minY, bw, bh, ox, oy, tw, th);
+
+    const rough = ctx28.getImageData(0, 0, 28, 28);
+    let mass = 0;
+    let cx = 0;
+    let cy = 0;
+    for (let y = 0; y < 28; y++) {
+      for (let x = 0; x < 28; x++) {
+        const v = rough.data[(y * 28 + x) * 4];
+        mass += v;
+        cx += x * v;
+        cy += y * v;
+      }
+    }
+    if (mass < 120) {
+      ctx28.fillStyle = '#000';
+      ctx28.fillRect(0, 0, 28, 28);
+      return null;
+    }
+    if (mass > 0) {
+      const shiftX = Math.round(13.5 - cx / mass);
+      const shiftY = Math.round(13.5 - cy / mass);
+      if (shiftX !== 0 || shiftY !== 0) {
+        const tmp = document.createElement('canvas');
+        tmp.width = 28;
+        tmp.height = 28;
+        tmp.getContext('2d').putImageData(rough, 0, 0);
+        ctx28.fillStyle = '#000';
+        ctx28.fillRect(0, 0, 28, 28);
+        ctx28.drawImage(tmp, shiftX, shiftY);
+      }
+    }
+
+    const centered = ctx28.getImageData(0, 0, 28, 28).data;
+    const out = new Float32Array(784);
+    for (let i = 0; i < 784; i++) out[i] = centered[i * 4] / 255;
+    return out;
+  }
+
+  function runInference() {
+    rafScheduled = false;
+    rafId = 0;
+    const x = normalizeCenterOfMass28();
+    if (!x) {
+      resetOutputs();
+      return;
+    }
+    if (!wasm) return;
+
+    new Float32Array(wasm.memory.buffer, mem.inPtr, 784).set(x);
+    const t0 = performance.now();
+    const pred = wasm.nn_infer(mem.inPtr, mem.probsPtr, mem.h1Ptr, mem.h2Ptr);
+    const elapsedMs = performance.now() - t0;
+    if (pred < 0) return;
+
+    const probs = new Float32Array(wasm.memory.buffer, mem.probsPtr, 10);
+    const h1 = new Float32Array(wasm.memory.buffer, mem.h1Ptr, 128);
+    const h2 = new Float32Array(wasm.memory.buffer, mem.h2Ptr, 64);
+
+    const conf = (probs[pred] * 100).toFixed(1);
+    const timeLabel = elapsedMs < 1 ? `${Math.max(1, Math.round(elapsedMs * 1000))} µs` : `${elapsedMs.toFixed(2)} ms`;
+    predOut.innerHTML = `Pred: <strong>${pred}</strong> (${conf}%) · ${timeLabel} WASM`;
+
+    for (let d = 0; d < 10; d++) {
+      const pct = probs[d] * 100;
+      probRows[d].classList.toggle('is-top', d === pred);
+      probFills[d].style.width = `${pct.toFixed(1)}%`;
+      probPcts[d].textContent = `${pct.toFixed(1)}%`;
+    }
+
+    renderActivationGrid(h1Ctx, h1, 16, 8, [255, 122, 61]);
+    renderActivationGrid(h2Ctx, h2, 8, 8, [198, 244, 50]);
+  }
+
+  function scheduleInference() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    rafId = requestAnimationFrame(runInference);
+  }
+
+  function drawDefault3() {
+    clearCanvasSurface();
+    dctx.lineCap = 'round';
+    dctx.lineJoin = 'round';
+    dctx.strokeStyle = '#FFFFFF';
+    dctx.lineWidth = 17;
+    DEFAULT_SAMPLE_3.forEach((pts) => {
+      dctx.beginPath();
+      pts.forEach(([nx, ny], idx) => {
+        const px = nx * 224;
+        const py = ny * 224;
+        if (idx === 0) dctx.moveTo(px, py);
+        else dctx.lineTo(px, py);
+      });
+      dctx.stroke();
+    });
+    isDefaultSample = true;
+    runInference();
+  }
+
+  let drawing = false;
+  let lastPt = null;
+
+  function canvasCoords(e) {
+    const r = drawCanvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / Math.max(1, r.width)) * 224,
+      y: ((e.clientY - r.top) / Math.max(1, r.height)) * 224,
+    };
+  }
+
+  drawCanvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    userInteracted = true;
+    if (isDefaultSample) {
+      isDefaultSample = false;
+      clearCanvasSurface();
+      resetOutputs();
+    }
+    drawing = true;
+    drawCanvas.setPointerCapture?.(e.pointerId);
+    lastPt = canvasCoords(e);
+    dctx.fillStyle = '#FFFFFF';
+    dctx.beginPath();
+    dctx.arc(lastPt.x, lastPt.y, 8.5, 0, Math.PI * 2);
+    dctx.fill();
+    scheduleInference();
+  });
+
+  drawCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    e.preventDefault();
+    const pt = canvasCoords(e);
+    dctx.lineCap = 'round';
+    dctx.lineJoin = 'round';
+    dctx.strokeStyle = '#FFFFFF';
+    dctx.lineWidth = 17;
+    dctx.beginPath();
+    dctx.moveTo(lastPt.x, lastPt.y);
+    dctx.lineTo(pt.x, pt.y);
+    dctx.stroke();
+    lastPt = pt;
+    scheduleInference();
+  });
+
+  const endStroke = () => {
+    if (!drawing) return;
+    drawing = false;
+    lastPt = null;
+    runInference();
+  };
+  drawCanvas.addEventListener('pointerup', endStroke);
+  drawCanvas.addEventListener('pointercancel', endStroke);
+
+  root.querySelector('[data-action="clear"]')?.addEventListener('click', () => {
+    userInteracted = true;
+    isDefaultSample = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    rafScheduled = false;
+    clearCanvasSurface();
+    resetOutputs();
+  });
+
+  clearCanvasSurface();
+  resetOutputs();
+
+  (async () => {
+    try {
+      const wasmRespPromise = fetch('/wasm/nnrust.wasm');
+      const binPromise = fetch('/wasm/parm_mnist_model.bin').then((r) => {
+        if (!r.ok) throw new Error(`Weights HTTP ${r.status}`);
+        return r.arrayBuffer();
+      });
+
+      const wasmResp = await wasmRespPromise;
+      if (!wasmResp.ok) throw new Error(`WASM HTTP ${wasmResp.status}`);
+
+      let instance;
+      if (WebAssembly.instantiateStreaming) {
+        try {
+          ({ instance } = await WebAssembly.instantiateStreaming(wasmResp.clone()));
+        } catch {
+          ({ instance } = await WebAssembly.instantiate(await wasmResp.arrayBuffer()));
+        }
+      } else {
+        ({ instance } = await WebAssembly.instantiate(await wasmResp.arrayBuffer()));
+      }
+
+      const binBytes = new Uint8Array(await binPromise);
+      const ex = instance.exports;
+      const uploadPtr = ex.nn_alloc(binBytes.length);
+      new Uint8Array(ex.memory.buffer, uploadPtr, binBytes.length).set(binBytes);
+      const paramCount = ex.nn_load_model(uploadPtr, binBytes.length);
+      ex.nn_dealloc(uploadPtr, binBytes.length);
+      if (paramCount <= 0) throw new Error(`Model parse error ${paramCount}`);
+
+      wasm = ex;
+      mem = {
+        inPtr: ex.nn_alloc(784 * 4),
+        probsPtr: ex.nn_alloc(10 * 4),
+        h1Ptr: ex.nn_alloc(128 * 4),
+        h2Ptr: ex.nn_alloc(64 * 4),
+      };
+      root.dataset.wasmReady = 'true';
+      if (!userInteracted) drawDefault3();
+      else resetOutputs();
+    } catch (err) {
+      predOut.textContent = `WASM error: ${err?.message || 'failed'}`;
+    }
+  })();
+}

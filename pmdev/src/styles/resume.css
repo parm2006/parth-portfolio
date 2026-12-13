@@ -1,0 +1,232 @@
+.resume-body {
+  margin: 0;
+  padding-top: 0;
+  font-family: var(--font-body);
+  background-color: transparent;
+  --scroll-accent: #C6F432;
+  color: #F5F2EB;
+  line-height: 1.56;
+  overflow-x: clip;
+}
+
+.resume-body .page-backdrop {
+  z-index: -2;
+  background: #06060B;
+}
+
+.resume-body .bg-3d-canvas {
+  z-index: -1;
+}
+
+.resume-back-link {
+  gap: 8px;
+}
+
+.resume-wrap {
+  max-width: 980px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 36px);
+}
+
+.resume-main {
+  position: relative;
+  z-index: 2;
+  padding-block: calc(var(--nav-h) + 22px + clamp(24px, 4vw, 48px)) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.resume-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+.resume-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+}
+
+.resume-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: #F5F2EB;
+}
+
+.resume-lead {
+  margin: 0;
+  max-width: 68ch;
+  color: #C8C4D8;
+  font-size: 1.05rem;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.18);
+  background: rgba(13, 15, 25, 0.88);
+  color: #F5F2EB;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 0.16s ease, transform 0.12s ease;
+}
+
+.resume-btn:hover {
+  border-color: var(--lime);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.resume-btn.is-primary {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #08080D;
+  font-weight: 700;
+}
+
+.resume-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resume-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.resume-sec-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #F5F2EB;
+}
+
+.resume-sec-head span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #9DA4BF;
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.resume-card {
+  background: rgba(13, 15, 25, 0.88);
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.resume-card h3,
+.resume-row h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #F5F2EB;
+}
+
+.resume-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--lime);
+}
+
+.resume-card p,
+.resume-row p {
+  margin: 0;
+  color: #C8C4D8;
+  font-size: 0.92rem;
+}
+
+.resume-card p strong,
+.resume-row p strong {
+  color: #F5F2EB;
+}
+
+.resume-links {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.resume-links a,
+.resume-row a {
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.resume-links a:hover,
+.resume-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resume-row {
+  background: rgba(13, 15, 25, 0.88);
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 720px) {
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+}
