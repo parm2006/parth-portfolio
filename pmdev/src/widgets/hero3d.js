@@ -77,15 +77,15 @@ const SONAR_TAGS = {
 };
 
 const PLANET_SPEC = [
-  { id: 'pilot', planet: 'Mercury', radius: 0.11, orbit: 1.05, kind: 'mercury', color: '#C6F432', speed: 0.0046 },
-  { id: 'neuralnetworksrust', planet: 'Venus', radius: 0.14, orbit: 1.42, kind: 'venus', color: '#FF7A3D', speed: 0.0038 },
-  { id: 'windirstat-companion', planet: 'Earth', radius: 0.15, orbit: 1.82, kind: 'earth', color: '#7CA8FF', speed: 0.0031 },
-  { id: 'simpleenglishrag', planet: 'Mars', radius: 0.13, orbit: 2.16, kind: 'mars', color: '#FF5A36', speed: 0.0026 },
-  { id: 'terraria-pixel-converter', planet: 'Jupiter', radius: 0.24, orbit: 2.98, kind: 'jupiter', color: '#F7C948', speed: 0.0019 },
-  { id: 'freezlit', planet: 'Saturn', radius: 0.22, orbit: 3.60, kind: 'saturn', color: '#3DF5C8', speed: 0.0015, ring: 'prominent' },
-  { id: 'scholarly-search-engine', planet: 'Uranus', radius: 0.16, orbit: 4.18, kind: 'uranus', color: '#FF6E4A', speed: 0.0011, ring: 'thin' },
-  { id: 'ideaqueue', planet: 'Neptune', radius: 0.15, orbit: 4.68, kind: 'neptune', color: '#7AB4FF', speed: 0.00085 },
-  { id: 'clashofclanker', planet: 'Pluto', radius: 0.08, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
+  { id: 'pilot', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
+  { id: 'neuralnetworksrust', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
+  { id: 'windirstat-companion', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
+  { id: 'simpleenglishrag', planet: 'Mars', radius: 0.11, orbit: 2.16, kind: 'mars', color: '#E26346', speed: 0.0026 },
+  { id: 'terraria-pixel-converter', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
+  { id: 'freezlit', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
+  { id: 'scholarly-search-engine', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
+  { id: 'ideaqueue', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
+  { id: 'clashofclanker', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
 ];
 
 function makePlanetTexture(THREE, kind) {
