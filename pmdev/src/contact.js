@@ -36,15 +36,38 @@ export function openEmailOrGmail(mailtoHref = 'mailto:?subject=Reaching%20out%20
   window.open(buildGmailComposeUrl(mailtoHref), '_blank', 'noopener,noreferrer');
 }
 
+function getCopyLiveRegion() {
+  let el = document.getElementById('copy-live-region');
+  if (!el) {
+    el = document.createElement('span');
+    el.id = 'copy-live-region';
+    el.className = 'sr-only';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.append(el);
+  }
+  return el;
+}
+
+function announceCopy(text) {
+  const el = getCopyLiveRegion();
+  el.textContent = '';
+  window.setTimeout(() => {
+    el.textContent = text;
+  }, 15);
+}
+
 function copyTextFallback(text) {
   const ta = document.createElement('textarea');
   ta.value = text;
-  ta.setAttribute('readonly', '');
   ta.style.position = 'fixed';
-  ta.style.top = '-9999px';
+  ta.style.top = '0';
+  ta.style.left = '-9999px';
   ta.style.opacity = '0';
   document.body.append(ta);
+  ta.focus({ preventScroll: true });
   ta.select();
+  ta.setSelectionRange(0, text.length);
   let ok = false;
   try {
     ok = document.execCommand('copy');
@@ -55,29 +78,44 @@ function copyTextFallback(text) {
   return ok;
 }
 
-async function copyEmailAddress(btn) {
+export async function copyTextWithFeedback(btn, text, { copiedLabel = 'Copied ✓', failedLabel } = {}) {
+  if (!btn || !text) return false;
   const defaultLabel = btn.dataset.copyDefault || btn.textContent.trim();
   btn.dataset.copyDefault = defaultLabel;
+
   let copied = false;
   if (navigator.clipboard?.writeText) {
     try {
-      await navigator.clipboard.writeText(CONTACT_ADDR);
+      await navigator.clipboard.writeText(text);
       copied = true;
     } catch {
-      copied = copyTextFallback(CONTACT_ADDR);
+      copied = copyTextFallback(text);
     }
   } else {
-    copied = copyTextFallback(CONTACT_ADDR);
+    copied = copyTextFallback(text);
   }
-  if (copied) {
-    const prevTimer = Number(btn.dataset.copyTimer || 0);
-    if (prevTimer) clearTimeout(prevTimer);
-    btn.textContent = `Copied ${CONTACT_ADDR} ✓`;
-    const timer = window.setTimeout(() => {
-      btn.textContent = defaultLabel;
-    }, 1800);
-    btn.dataset.copyTimer = String(timer);
-  }
+
+  const prevTimer = Number(btn.dataset.copyTimer || 0);
+  if (prevTimer) clearTimeout(prevTimer);
+
+  const feedbackText = copied ? copiedLabel : failedLabel || `Copy: ${text}`;
+  btn.textContent = feedbackText;
+  btn.classList.toggle('is-copied', copied);
+  announceCopy(feedbackText);
+
+  const timer = window.setTimeout(() => {
+    btn.textContent = defaultLabel;
+    btn.classList.remove('is-copied');
+  }, 2000);
+  btn.dataset.copyTimer = String(timer);
+  return copied;
+}
+
+async function copyEmailAddress(btn) {
+  return copyTextWithFeedback(btn, CONTACT_ADDR, {
+    copiedLabel: `Copied ${CONTACT_ADDR} ✓`,
+    failedLabel: `Email: ${CONTACT_ADDR}`,
+  });
 }
 
 export function bindMailLinks(root = document) {

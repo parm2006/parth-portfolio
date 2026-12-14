@@ -20,7 +20,7 @@ const CORPUS = [
   { id: 'bm25', title: 'BM25 & Reciprocal Rank Fusion', cat: 'Search', text: 'Fuses exact-term BM25 scores with dense semantic cosine rankings via 1/(k+rank) so keyword precision and semantic recall reinforce each other.' },
   { id: 'qdrant', title: 'Scalar INT8 Vector Quantization', cat: 'Vector Databases', text: 'Compresses 32-bit float embeddings to 8-bit integers, cutting RAM footprints 4× (1,536 B to 384 B/vector) with minimal retrieval loss.' },
   { id: 'rust', title: 'Rust Ownership & Borrow Checker', cat: 'Systems Languages', text: 'Tracks memory lifetimes and exclusive mutability statically at compile time, preventing use-after-free and data races with zero garbage collector.' },
-  { id: 'cpp23', title: 'Modern C++23 & RAII', cat: 'Systems Languages', text: 'Deterministic resource lifetimes, spans, and zero-overhead abstractions for real-time graphics pipelines and native OS hooks.' },
+  { id: 'cpp23', title: 'Modern C++ & RAII', cat: 'Systems Languages', text: 'Deterministic resource lifetimes, spans, and zero-overhead abstractions for real-time graphics pipelines and native OS hooks.' },
   { id: 'llvm', title: 'Compilers & LLVM IR Optimization', cat: 'Compilers', text: 'Lowers high-level ASTs into Static Single Assignment form for dead-code elimination, loop unrolling, and target machine vectorization.' },
   { id: 'vmem', title: 'Operating Systems & Virtual Memory', cat: 'Systems', text: 'Maps per-process virtual address spaces onto physical DRAM pages via hardware page tables and TLB translation caches.' },
   { id: 'ntfs', title: 'NTFS Master File Table ($MFT)', cat: 'Storage', text: 'Stores Windows file metadata, B-tree directory indexes, and security ACL descriptors inside structured $MFT records on disk.' },

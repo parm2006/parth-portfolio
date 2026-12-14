@@ -28,7 +28,7 @@
         <a href="https://www.linkedin.com/in/parthmohnot/" class="nav-ext-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
       <div class="nav-right">
-        <button type="button" class="nav-sound-btn" data-sound-toggle aria-pressed="true" aria-label="Sound is on. Click to mute." title="Sound: On">
+        <button type="button" class="nav-sound-btn is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound is muted. Click to unmute." title="Sound: Muted">
           <span class="nav-sound-label">Sound</span>
           <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
           <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
@@ -65,7 +65,7 @@
           <span class="resume-tag">PyTorch · Hugging Face · CUDA</span>
         </div>
         <p>
-          Undergraduate researcher in UCSB ArchLab building memory-efficient PyTorch training and evaluation pipelines, deterministic CPU/GPU tooling, and mixed-precision numerical safeguards for resource-constrained hardware.
+          Undergraduate researcher in UCSB ArchLab building memory-efficient PyTorch training and evaluation pipelines, deterministic CPU/GPU tooling, and mixed-precision numerical safeguards for resource-constrained hardware. Current work is under peer review—quantitative results are withheld until publication.
         </p>
         <div class="resume-links">
           <a href="https://www.arch.cs.ucsb.edu/" target="_blank" rel="noopener noreferrer">UCSB ArchLab ↗</a>
@@ -84,9 +84,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>Conduit</h3>
-            <span class="resume-tag">Python · C++17 · DXGI · TLS</span>
+            <span class="resume-tag">Python · C++ · DXGI · TLS</span>
           </div>
-          <p>Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s end-to-end Wi-Fi transfer with BLAKE3 integrity verification, ~2.4× faster than before), backed by 1,135 Python and native C++17 tests.</p>
+          <p>Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s median, ~2.4× faster than before).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release ↗</a>
@@ -110,7 +110,7 @@
             <h3>Neural Networks in Rust</h3>
             <span class="resume-tag">Rust std-only · Autograd</span>
           </div>
-          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, neural layers, and SGD/AdamW. Verified across 152/152 tests, reaching 96.69% MNIST accuracy with 32.5 µs single-sample (b=1) inference (3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, 89× vs. pure Python).</p>
+          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, neural layers, and SGD/AdamW. Reaches 96.69% MNIST accuracy with 32.5 µs single-sample (b=1) inference (3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, 89× vs. pure Python).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
@@ -119,9 +119,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>WinDirStat AI Companion</h3>
-            <span class="resume-tag">C++23 / MFC · C# / .NET 10</span>
+            <span class="resume-tag">C++ / MFC · C# / .NET</span>
           </div>
-          <p>Adds a local Ollama AI assistant to WinDirStat by streaming bounded C++23/MFC scan metadata to an isolated C#/.NET 10 UI in 2.0 ms (median) without serializing the full tree. A deterministic safety classifier scans 372k paths/s to keep LLM explanations isolated from NTFS delete controls.</p>
+          <p>Adds a local Ollama AI assistant to WinDirStat by streaming bounded C++/MFC scan metadata to an isolated C#/.NET UI in 2.0 ms (median) without serializing the full tree. A deterministic safety classifier scans 372k paths/s to keep LLM explanations isolated from NTFS delete controls.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
@@ -132,7 +132,7 @@
             <h3>Simple English RAG</h3>
             <span class="resume-tag">Python · Qdrant · ONNX · MCP</span>
           </div>
-          <p>Offline knowledge engine &amp; MCP server indexing 476k+ Simple English Wikipedia passages with hybrid dense + BM25 search at 48.9 ms median latency (+6.2% Hit@k over dense-only) and 4× smaller vector RAM via INT8. Adds 10.9× faster local PDF parsing, streaming XML chunking (143k chunks/s), and ≥0.40 citation guardrails.</p>
+          <p>Offline knowledge engine &amp; MCP server over Simple English Wikipedia and local PDFs with hybrid dense + BM25 search at 48.9 ms median latency (+6.2% Hit@k over dense-only) and 4× smaller vector RAM via INT8. Adds 10.9× faster local PDF parsing, streaming XML chunking (143k chunks/s), and ≥0.40 citation guardrails.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
@@ -220,7 +220,7 @@
       </div>
       <div class="resume-list">
         <div class="resume-row">
-          <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++23, C# (.NET 10), TypeScript, SQL, PyTorch, Hugging Face Transformers, CUDA, MediaPipe, FastEmbed ONNX</p>
+          <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++, C# (.NET), TypeScript, SQL, PyTorch, Hugging Face Transformers, CUDA, MediaPipe, FastEmbed ONNX</p>
         </div>
         <div class="resume-row">
           <p><strong>Systems &amp; Web:</strong> DXGI / Direct3D 11, H.264 MFT, AES-256-GCM UDP, TCP/TLS, Qdrant / BM25 + RRF, FastAPI, React, PostgreSQL, SQLite, Docker, Git</p>

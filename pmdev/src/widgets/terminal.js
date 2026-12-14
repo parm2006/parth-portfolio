@@ -14,7 +14,7 @@ const SER_COMMAND_DOCS = [
   { cmd: 'ser search <query> | /search', desc: 'Keyword BM25 search over indexed items', web: true },
   { cmd: 'ser projects | /projects', desc: 'List all indexed projects with short descriptions', web: true },
   { cmd: 'ser research | /research', desc: 'UCSB ArchLab research overview', web: true },
-  { cmd: 'ser stats | /stats', desc: 'Show live BM25 index & 476k-chunk SER telemetry', web: true },
+  { cmd: 'ser stats | /stats', desc: 'Show live BM25 index & SER telemetry', web: true },
   { cmd: 'ser help | --help | -h | /help', desc: 'Show this SER command table', web: true },
   { cmd: '/exit, /quit', desc: 'Exit REPL (stays open in web terminal)', web: true },
   { cmd: 'ser add <target> | /add', desc: 'Ingest file, folder, PDF, URL, or Wikipedia title', web: false },
@@ -199,11 +199,11 @@ export function mount(el) {
 
   function printBenchmarks() {
     const rows = [
-      ['Conduit', '1.17 ms p50 / 9.54 ms p95 H.264 · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s LAN paste (BLAKE3)'],
+      ['Conduit', '1.17 ms p50 / 9.54 ms p95 H.264 · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s LAN paste'],
       ['Pilot', '83.6 µs/frame smoothing · -88.5% dwell RMS error · -99.6% jitter'],
-      ['NN-Rust', '96.69% MNIST accuracy · 32.5 µs b=1 (3.87× vs NumPy) · 152/152 finite-diff tests'],
+      ['NN-Rust', '96.69% MNIST accuracy · 32.5 µs b=1 (3.87× vs NumPy · 4.6× vs PyTorch 1T)'],
       ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s safety classifier'],
-      ['SER', '476k+ chunks · 48.9 ms p50 ONNX+BM25 RRF (+6.2% recall) · 4× INT8 RAM'],
+      ['SER', '48.9 ms p50 ONNX+BM25 RRF (+6.2% Hit@k) · 4× INT8 RAM'],
       ['Terraria', '15.8 ms native 32×32 (344 ms at 4× noisy grid recovery) · 544 CIE Lab materials'],
     ]
       .map(
@@ -276,7 +276,7 @@ export function mount(el) {
       const featCount = projects.filter((p) => p.featuredId).length;
       const otherCount = projects.length - featCount;
       appendLine(
-        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) · ${vocab.size} unique BM25 terms.\nSER production engine: 476k+ Wikipedia chunks · 48.9 ms p50 ONNX+BM25 RRF (+6.2% recall) · 4× Qdrant INT8 RAM reduction.`,
+        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX+BM25 RRF (48.9 ms p50, +6.2% Hit@k) · 4× INT8 RAM reduction.`,
       );
       return;
     }
@@ -345,7 +345,7 @@ export function mount(el) {
             'Commands:',
             '  ser bench       verified benchmarks across all builds & research',
             '  ser <query>     search Parth\'s projects with BM25 retrieval',
-            '  ser stats       live BM25 index & 476k-chunk SER telemetry',
+            '  ser stats       live BM25 index & SER telemetry',
             '  ser projects    list all projects with descriptions',
             '  ser research    UCSB ArchLab research overview',
             '  ser help        list all SER CLI commands (web & desktop)',

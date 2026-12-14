@@ -1286,6 +1286,19 @@ body.wheel-active .scene-stage {
   margin-top: 4px;
 }
 
+.research-note {
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--page-accent-blue);
+  background: rgba(122, 180, 255, 0.08);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--page-ink);
+  max-width: 52ch;
+}
+
 .research-link {
   font-weight: 700;
   font-size: 0.92rem;

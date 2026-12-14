@@ -127,6 +127,11 @@ textarea:focus-visible,
   border: 0;
 }
 
+.is-copied {
+  border-color: var(--lime) !important;
+  color: var(--lime) !important;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;

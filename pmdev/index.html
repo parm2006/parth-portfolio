@@ -31,7 +31,7 @@
         <a href="https://www.linkedin.com/in/parthmohnot/" class="nav-ext-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
       <div class="nav-right">
-        <button type="button" class="nav-sound-btn" data-sound-toggle aria-pressed="true" aria-label="Sound is on. Click to mute." title="Sound: On">
+        <button type="button" class="nav-sound-btn is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound is muted. Click to unmute." title="Sound: Muted">
           <span class="nav-sound-label">Sound</span>
           <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
           <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
@@ -200,12 +200,12 @@
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
               <p class="scene-tech">
-                Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s end-to-end Wi-Fi transfer with BLAKE3 integrity verification, ~2.4× faster than before), backed by 1,135 Python and native C++17 tests.
+                Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s median, ~2.4× faster than before).
               </p>
               <div class="scene-chips">
                 <span class="chip">1.17 ms p50 / 9.54 ms p95 H.264</span>
                 <span class="chip">10.9 ms p50 / 29.4 ms p95 Switch</span>
-                <span class="chip">1,135 Tests · C++17</span>
+                <span class="chip">13.2 MiB/s LAN Paste</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -260,12 +260,12 @@
                 A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
               </p>
               <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Verified across 152/152 tests, reaching 96.69% MNIST accuracy while running single-sample inference in 32.5 µs (3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, and 89× faster than pure Python).
+                Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Reaches 96.69% MNIST accuracy while running single-sample (b=1) inference in 32.5 µs—3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, and 89× faster than pure Python.
               </p>
               <div class="scene-chips">
                 <span class="chip">96.69% MNIST Accuracy</span>
                 <span class="chip">32.5 µs b=1 (3.87× NumPy)</span>
-                <span class="chip">152/152 Tests Passing</span>
+                <span class="chip">Zero-Dep Rust Autograd</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -283,13 +283,13 @@
           <!-- 04 WINDIRSTAT AI COMPANION -->
           <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0A1D45" data-fg="#F5F2EB" data-accent="#7CA8FF" aria-labelledby="scene-windirstat-title">
             <div class="scene-copy">
-              <span class="scene-num">04 / LOCAL LLM · C++23 / MFC · C# / .NET 10</span>
+              <span class="scene-num">04 / LOCAL LLM · C++ / MFC · C# / .NET</span>
               <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
               <p class="scene-summary">
                 Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM.
               </p>
               <p class="scene-tech">
-                Streams bounded scan metadata from the native C++23/MFC scanner to an isolated C#/.NET 10 Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.
+                Streams bounded scan metadata from the native C++/MFC scanner to an isolated C#/.NET Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.
               </p>
               <div class="scene-chips">
                 <span class="chip">2.0 ms Scan Handoff</span>
@@ -315,10 +315,10 @@
               <span class="scene-num">05 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
               <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
               <p class="scene-summary">
-                Fast, offline knowledge engine and MCP server that lets AI tools search 476k+ Simple English Wikipedia passages and local PDFs with cited answers.
+                Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers.
               </p>
               <p class="scene-tech">
-                Pairs dense embeddings and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms median retrieval (+6.2% Hit@k over dense-only), while shrinking vector memory 4× with INT8 compression. Adds 10.9× faster local PDF parsing (with higher F1 across 325 pages), streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail. Try the scientific index to the right → (or search my projects in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>).
+                Pairs dense embeddings and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms median retrieval (+6.2% Hit@k over dense-only), while shrinking vector memory 4× with INT8 compression. Adds 10.9× faster local PDF parsing (with higher F1), streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail. Try the scientific index to the right → (or search my projects in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>).
               </p>
               <div class="scene-chips">
                 <span class="chip">48.9 ms Search Latency</span>
@@ -384,6 +384,7 @@
             <span class="research-eyebrow">UCSB ARCHLAB · MAR 2026 — PRESENT</span>
             <p class="research-statement">Training and adapting neural networks on memory-limited hardware—without requiring cloud-scale GPU memory.</p>
             <p class="research-sub">Undergraduate researcher in UCSB's Computer Architecture Lab (ArchLab), working on memory-efficient machine learning systems, reproducible PyTorch evaluation tooling, and numerical stability for resource-constrained hardware.</p>
+            <p class="research-note">Current work is under peer review—quantitative results are withheld until publication.</p>
             <div class="research-links">
               <a class="research-link" href="https://www.arch.cs.ucsb.edu/" target="_blank" rel="noopener noreferrer">UCSB ArchLab ↗</a>
               <a class="research-link" href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab People ↗</a>
@@ -549,7 +550,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#3DF5C8" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#3DF5C8">
             <h3>Conduit</h3>
-            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s end-to-end Wi-Fi transfer with BLAKE3 integrity verification, ~2.4× faster than before), backed by 1,135 Python and native C++17 tests.</p>
+            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s median, ~2.4× faster than before).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
@@ -567,7 +568,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF7A3D" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF7A3D">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Verified across 152/152 tests, reaching 96.69% MNIST accuracy while running single-sample inference in 32.5 µs (3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, and 89× faster than pure Python).</p>
+            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Reaches 96.69% MNIST accuracy while running single-sample (b=1) inference in 32.5 µs—3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, and 89× faster than pure Python.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -575,15 +576,15 @@
 
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#7CA8FF" data-featured="scene-windirstat" data-short="Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM." style="--card-color:#7CA8FF">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">Streams bounded scan metadata from the native C++23/MFC scanner to an isolated C#/.NET 10 Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.</p>
+            <p class="project-summary">Streams bounded scan metadata from the native C++/MFC scanner to an isolated C#/.NET Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search 476k+ Simple English Wikipedia passages and local PDFs with cited answers." style="--card-color:#FF5A36">
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF5A36" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers." style="--card-color:#FF5A36">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Pairs dense embeddings and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms median retrieval (+6.2% Hit@k over dense-only), while shrinking vector memory 4× with INT8 compression. Adds 10.9× faster local PDF parsing (with higher F1 across 325 pages), streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail.</p>
+            <p class="project-summary">Pairs dense embeddings and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms median retrieval (+6.2% Hit@k over dense-only), while shrinking vector memory 4× with INT8 compression. Adds 10.9× faster local PDF parsing (with higher F1), streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -675,8 +676,8 @@
             <div class="primitives-group">
               <h4 class="primitives-cat">Systems &amp; Native</h4>
               <div class="primitives-list">
-                <span class="primitive-chip">C++23 / MFC</span>
-                <span class="primitive-chip">C# / .NET 10</span>
+                <span class="primitive-chip">C++ / MFC</span>
+                <span class="primitive-chip">C# / .NET</span>
                 <span class="primitive-chip">Rust (std-only)</span>
                 <span class="primitive-chip">DXGI &amp; Direct3D 11</span>
                 <span class="primitive-chip">H.264 MFT</span>
@@ -717,8 +718,7 @@
     </section>
 
     <!-- TWO-ROW COUNTER-SCROLLING ENGINEERING GALLERY -->
-    <section class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="gallery-heading">
-      <h2 class="sr-only" id="gallery-heading">Engineering Showcase</h2>
+    <div class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" role="region" aria-label="Engineering showcase">
       <div class="gallery-row" data-gallery-dir="1">
         <figure class="gallery-card">
           <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
@@ -798,7 +798,7 @@
           <figcaption class="gallery-caption">Idea Queue · Spiral Web UI</figcaption>
         </figure>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer" id="contact" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#C6F432">
@@ -986,7 +986,7 @@
             <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-            <button type="button" class="nav-sound-btn nav-drawer-sound" data-sound-toggle aria-pressed="true" aria-label="Sound is on. Click to mute." title="Sound: On">
+            <button type="button" class="nav-sound-btn nav-drawer-sound is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound is muted. Click to unmute." title="Sound: Muted">
               <span class="nav-sound-label">Sound</span>
               <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
               <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>

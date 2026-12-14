@@ -11,13 +11,16 @@ import { runtime, exposeForWebdriver } from './runtime.js';
 const KNOWN_ROUTES = [
   { path: '/', label: 'Home' },
   { path: '/resume', label: 'Resume' },
-  { path: '/blog', label: 'Blog' },
   { path: '/#featured', label: 'Featured Builds' },
   { path: '/#research', label: 'ArchLab Research' },
   { path: '/#projects', label: 'More Projects' },
   { path: '/#timeline', label: 'Timeline' },
   { path: '/Parth_Mohnot_Resume.pdf', label: 'Download PDF' },
 ];
+
+function routeByPath(targetPath) {
+  return KNOWN_ROUTES.find((r) => r.path === targetPath) || KNOWN_ROUTES[0];
+}
 
 function levenshtein(a, b) {
   const m = a.length;
@@ -39,12 +42,11 @@ function findClosestRoute(rawPath) {
   if (!clean || clean === '404' || clean.length < 2) return null;
 
   const aliases = [
-    { tokens: ['resume', 'brief', 'cv', 'pdf', 'download'], route: KNOWN_ROUTES[1] },
-    { tokens: ['blog', 'posts', 'articles', 'writing', 'notes'], route: KNOWN_ROUTES[2] },
-    { tokens: ['featured', 'pilot', 'conduit', 'nnrust', 'ser', 'windirstat', 'terraria'], route: KNOWN_ROUTES[3] },
-    { tokens: ['research', 'archlab'], route: KNOWN_ROUTES[4] },
-    { tokens: ['projects', 'freezlit', 'ideaqueue', 'scholarly', 'clash'], route: KNOWN_ROUTES[5] },
-    { tokens: ['timeline', 'experience', 'stack', 'skills'], route: KNOWN_ROUTES[6] },
+    { tokens: ['resume', 'brief', 'cv', 'pdf', 'download'], route: routeByPath('/resume') },
+    { tokens: ['featured', 'pilot', 'conduit', 'nnrust', 'ser', 'windirstat', 'terraria'], route: routeByPath('/#featured') },
+    { tokens: ['research', 'archlab'], route: routeByPath('/#research') },
+    { tokens: ['projects', 'freezlit', 'ideaqueue', 'scholarly', 'clash'], route: routeByPath('/#projects') },
+    { tokens: ['timeline', 'experience', 'stack', 'skills'], route: routeByPath('/#timeline') },
   ];
 
   let bestAlias = null;

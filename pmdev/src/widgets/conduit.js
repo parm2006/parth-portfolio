@@ -1,4 +1,5 @@
 import { runtime } from '../runtime.js';
+import { copyTextWithFeedback } from '../contact.js';
 
 export function mount(el) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -428,7 +429,7 @@ export function mount(el) {
       <button type="button" class="w-btn" data-send-file>Transfer Resume</button>
     </div>
 
-    <div class="conduit-popup-fallback" data-popup-fallback hidden>
+    <div class="conduit-popup-fallback" data-popup-fallback role="status" aria-live="polite" hidden>
       <span>Browser blocked the PC 2 pop-up window.</span>
       <a href="/conduit-portal" target="_blank" rel="noopener noreferrer">Open PC 2 tab ↗</a>
     </div>
@@ -804,9 +805,11 @@ export function mount(el) {
     if (!('documentPictureInPicture' in window)) return false;
     const pipW = Math.min(390, Math.max(280, Math.round(window.innerWidth - 48)));
     const pipH = Math.min(320, Math.max(240, Math.round(window.innerHeight - 120)));
-    window.documentPictureInPicture
-      .requestWindow({ width: pipW, height: pipH })
-      .then((pipWin) => {
+    try {
+      const pipReq = window.documentPictureInPicture?.requestWindow?.({ width: pipW, height: pipH });
+      if (!pipReq || typeof pipReq.then !== 'function') return false;
+      pipReq
+        .then((pipWin) => {
         portalOnline = true;
         setPopupFallback(false);
         pipWin.document.title = 'Conduit PC 2 · Floating Display';
@@ -932,7 +935,10 @@ export function mount(el) {
       .catch(() => {
         openFallbackPopup();
       });
-    return true;
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function openFallbackPopup() {
@@ -955,7 +961,7 @@ export function mount(el) {
       'pmdev_conduit_pc2',
       `width=${w},height=${h},left=${left},top=${top}`,
     );
-    if (!portalWin) {
+    if (!portalWin || portalWin.closed) {
       setPopupFallback(true);
       const stEl = pc2.querySelector('.conduit-pc-state');
       if (stEl) stEl.textContent = 'Pop-up blocked — use link above';
@@ -1134,17 +1140,12 @@ export function mount(el) {
     }
   });
 
-  copyPhoneUrlBtn?.addEventListener('click', async () => {
+  copyPhoneUrlBtn?.addEventListener('click', () => {
     if (!phoneUrl) return;
-    try {
-      await navigator.clipboard.writeText(phoneUrl);
-      copyPhoneUrlBtn.textContent = 'Copied ✓';
-      setTimeout(() => {
-        copyPhoneUrlBtn.textContent = 'Copy link';
-      }, 1500);
-    } catch {
-      // Ignore clipboard failure
-    }
+    copyTextWithFeedback(copyPhoneUrlBtn, phoneUrl, {
+      copiedLabel: 'Copied ✓',
+      failedLabel: 'Copy blocked',
+    });
   });
 
   sendFileBtn?.addEventListener('click', () => {
@@ -1166,7 +1167,7 @@ export function mount(el) {
     }
     fileTimer = setTimeout(() => {
       if (getNet().loss >= 100) return;
-      const meta = '42 KB · 13.2 MiB/s LAN · BLAKE3';
+      const meta = '42 KB · 13.2 MiB/s LAN';
       sendToPortal({ type: 'file-handoff', name: 'Parth_Mohnot_Resume.pdf', meta });
       if (phoneConnected) {
         sendToPhone({ type: 'file', name: 'Parth_Mohnot_Resume.pdf', url: '/Parth_Mohnot_Resume.pdf' });

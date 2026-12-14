@@ -191,11 +191,11 @@ export function mount(el) {
       </div>
     </div>
 
-    <div class="nn-stats" aria-label="Measured MNIST training and inference benchmarks">
-      <div class="nn-stat-pill"><span>10k Test Acc</span><strong class="is-hi">96.69% (9,669/10k)</strong></div>
+    <div class="nn-stats" aria-label="Measured MNIST benchmarks">
+      <div class="nn-stat-pill"><span>MNIST Accuracy</span><strong class="is-hi">96.69%</strong></div>
       <div class="nn-stat-pill"><span>vs PyTorch 1T (b=1)</span><strong class="is-hi">4.6× faster (32.5 µs)</strong></div>
-      <div class="nn-stat-pill"><span>vs Pure Python</span><strong>89× infer · 97× train</strong></div>
-      <div class="nn-stat-pill"><span>Engine &amp; Tests</span><strong>std-only · 152/152</strong></div>
+      <div class="nn-stat-pill"><span>vs NumPy / Python</span><strong>3.87× NumPy · 89× Python</strong></div>
+      <div class="nn-stat-pill"><span>Dependencies</span><strong>std + rand only</strong></div>
     </div>
   `;
 

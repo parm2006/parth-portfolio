@@ -4,16 +4,16 @@ import { runtime, exposeForWebdriver } from './runtime.js';
 const STORAGE_KEY = 'pmdev_sound_enabled';
 
 /**
- * Web Audio spacey BGM + harmonic-locked SFX engine (defaults ON; synced across pages via localStorage).
+ * Web Audio spacey BGM + harmonic-locked SFX engine (defaults muted; synced across pages via localStorage).
  */
 export function initAudio() {
   const lab = new AstroSoundLab();
-  let enabled = true;
+  let enabled = false;
   try {
     const saved = window.localStorage?.getItem(STORAGE_KEY);
-    if (saved === '0' || saved === 'false') enabled = false;
+    if (saved === '1' || saved === 'true') enabled = true;
   } catch {
-    // Default to enabled when storage is unavailable
+    // Default to muted when storage is unavailable
   }
   lab.setUserMuted(!enabled);
 
