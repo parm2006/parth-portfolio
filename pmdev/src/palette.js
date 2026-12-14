@@ -72,14 +72,13 @@ export function initCommandPalette() {
   const sections = [
     { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with Pilot as the sun and 9 project planets.' },
     { group: 'Sections', kind: 'section', label: 'SER Site Search', target: 'terminal', meta: 'section', desc: 'Search Parth\'s projects directly using SER keyword commands (type ser help for all commands).' },
-    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers led by Pilot, Conduit, Neural Networks in Rust, and Simple English RAG.' },
+    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers led by Conduit, Pilot, Neural Networks in Rust, and Simple English RAG.' },
     { group: 'Sections', kind: 'section', label: 'UCSB ArchLab Research', target: 'research', meta: 'section', desc: 'Undergraduate research in UCSB ArchLab on memory-efficient machine learning systems.' },
     { group: 'Sections', kind: 'section', label: 'Projects', target: 'projects', meta: 'section', desc: 'Other open-source projects beyond the featured builds.' },
     { group: 'Sections', kind: 'section', label: 'Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, and UC Santa Barbara.' },
   ];
 
   const externalLinks = [
-    { group: 'Links', kind: 'link', label: 'Engineering Blog', url: '/blog', meta: 'blog', desc: 'Engineering blog — currently under construction.' },
     { group: 'Links', kind: 'link', label: 'Resume', url: '/resume', meta: 'resume', desc: 'Direct engineering & research overview with downloadable PDF.' },
     { group: 'Links', kind: 'link', label: 'Download PDF ↓', url: '/Parth_Mohnot_Resume.pdf', meta: 'pdf', desc: 'Open or download resume PDF.' },
     { group: 'Links', kind: 'link', label: 'Open GitHub profile ↗', url: 'https://github.com/parm2006', meta: 'github.com', desc: 'Browse all public repositories and releases by Parth Mohnot.' },

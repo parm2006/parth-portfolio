@@ -103,6 +103,30 @@ export function mount(el) {
         background: rgba(61, 245, 200, 0.24);
         color: #3DF5C8;
       }
+      .conduit-popup-fallback {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 193, 7, 0.48);
+        background: rgba(255, 193, 7, 0.12);
+        color: #FFE39A;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+      }
+      .conduit-popup-fallback.is-open {
+        display: flex;
+      }
+      .conduit-popup-fallback a {
+        color: #3DF5C8;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        white-space: nowrap;
+      }
       .conduit-pipe {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -404,6 +428,11 @@ export function mount(el) {
       <button type="button" class="w-btn" data-send-file>Transfer Resume</button>
     </div>
 
+    <div class="conduit-popup-fallback" data-popup-fallback hidden>
+      <span>Browser blocked the PC 2 pop-up window.</span>
+      <a href="/conduit-portal" target="_blank" rel="noopener noreferrer">Open PC 2 tab ↗</a>
+    </div>
+
     <div class="conduit-pipe" aria-label="Six-step frame and input delivery pipeline">
       <div class="conduit-stage is-lit">1. Screen Capture</div>
       <div class="conduit-stage">2. Video Compress</div>
@@ -440,9 +469,9 @@ export function mount(el) {
       </div>
     </div>
 
-    <div class="conduit-qr-overlay" data-qr-overlay aria-hidden="true">
+    <div class="conduit-qr-overlay" data-qr-overlay role="dialog" aria-modal="true" aria-labelledby="conduit-qr-title" aria-hidden="true">
       <div class="conduit-qr-hdr">
-        <strong>CONDUIT · PAIR PHONE</strong>
+        <strong id="conduit-qr-title">CONDUIT · PAIR PHONE</strong>
         <div class="conduit-qr-hdr-right">
           <span class="conduit-phone-pill" data-phone-pill>Waiting for scan…</span>
           <button type="button" class="conduit-qr-close" data-qr-close>Close ×</button>
@@ -470,6 +499,7 @@ export function mount(el) {
   const clipIn = root.querySelector('.conduit-clip-box input');
   const clipOut = root.querySelector('.conduit-clip-out');
   const spawnBtn = root.querySelector('[data-spawn-portal]');
+  const popupFallback = root.querySelector('[data-popup-fallback]');
   const pairPhoneBtn = root.querySelector('[data-pair-phone]');
   const sendFileBtn = root.querySelector('[data-send-file]');
   const qrOverlay = root.querySelector('[data-qr-overlay]');
@@ -526,6 +556,16 @@ export function mount(el) {
     spawnBtn.textContent = isOpen ? 'Close PC 2 Window ×' : 'Open PC 2 Window ↗';
   }
 
+  function setPopupFallback(show) {
+    if (!popupFallback) return;
+    popupFallback.hidden = !show;
+    popupFallback.classList.toggle('is-open', Boolean(show));
+  }
+
+  popupFallback?.querySelector('a')?.addEventListener('click', () => {
+    setPopupFallback(false);
+  });
+
   function closePortalWindows() {
     if (pipState?.win && !pipState.win.closed) {
       try {
@@ -540,10 +580,12 @@ export function mount(el) {
     pipState = null;
     portalWin = null;
     portalOnline = false;
+    setPopupFallback(false);
     updatePortalButtonLabel();
   }
 
   function closeQrOverlay() {
+    const restoreFocus = Boolean(qrOverlay && document.activeElement && qrOverlay.contains(document.activeElement));
     if (qrDestroy) {
       qrDestroy();
       qrDestroy = null;
@@ -552,6 +594,7 @@ export function mount(el) {
       qrOverlay.classList.remove('is-open');
       qrOverlay.setAttribute('aria-hidden', 'true');
     }
+    if (restoreFocus) pairPhoneBtn?.focus();
   }
 
   function sendToPhone(payload) {
@@ -765,6 +808,7 @@ export function mount(el) {
       .requestWindow({ width: pipW, height: pipH })
       .then((pipWin) => {
         portalOnline = true;
+        setPopupFallback(false);
         pipWin.document.title = 'Conduit PC 2 · Floating Display';
         pipWin.document.body.innerHTML = `
           <style>
@@ -912,8 +956,12 @@ export function mount(el) {
       `width=${w},height=${h},left=${left},top=${top}`,
     );
     if (!portalWin) {
+      setPopupFallback(true);
+      const stEl = pc2.querySelector('.conduit-pc-state');
+      if (stEl) stEl.textContent = 'Pop-up blocked — use link above';
       return;
     }
+    setPopupFallback(false);
     updatePortalButtonLabel();
     setTimeout(() => sendToPortal({ type: 'clipboard', text: clipIn?.value || '' }), 350);
   }
@@ -928,6 +976,7 @@ export function mount(el) {
     runtime.openOverlay?.('conduit-qr');
     qrOverlay?.classList.add('is-open');
     qrOverlay?.setAttribute('aria-hidden', 'false');
+    qrCloseBtn?.focus();
     if (phonePill && !phoneConnected) phonePill.textContent = 'Generating QR…';
 
     try {

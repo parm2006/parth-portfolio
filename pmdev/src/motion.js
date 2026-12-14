@@ -79,7 +79,7 @@ export function initMotion() {
   let bgStops = [];
 
   function applyInterpolatedTheme(bgRgb, accentRgb, light) {
-    const isLight = light >= 0.46;
+    const isLight = light >= 0.38;
     if (bgRgb === lastBgRgb && accentRgb === lastAccentRgb && isLight === lastIsLight) return;
 
     const rootStyle = document.documentElement.style;
@@ -308,8 +308,8 @@ export function initMotion() {
     }
 
     const resY = Math.max(startLightY + 80, researchTop - winH * 0.12);
-    const resHoldY = Math.max(resY + 20, projectsTop - winH * 0.58);
-    const projY = Math.max(resHoldY + 60, projectsTop - winH * 0.12);
+    const resHoldY = Math.max(resY + 20, projectsTop - winH * 0.42);
+    const projY = Math.max(resHoldY + 48, projectsTop - winH * 0.24);
     const timeY = Math.max(projY + 60, timelineTop - winH * 0.25);
     const galY = Math.max(timeY + 60, galleryTop - winH * 0.45);
     const conY = Math.max(galY + 60, contactTop - winH * 0.45);
@@ -458,7 +458,8 @@ export function initMotion() {
     updateBackdropForScroll(sy, clampedP);
   }
 
-  const scrollNavLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const allNavLinks = [...document.querySelectorAll('.nav-links a')];
+  const scrollNavLinks = allNavLinks.filter((link) => (link.getAttribute('href') || '').startsWith('#'));
   const scrollNavTargets = scrollNavLinks
     .map((link) => {
       const id = link.getAttribute('href').slice(1);
@@ -480,7 +481,7 @@ export function initMotion() {
     if (contactElForSpy && contactElForSpy.getBoundingClientRect().top <= anchorY) {
       winning = null;
     }
-    scrollNavLinks.forEach((a) => a.classList.toggle('is-active', a === winning));
+    allNavLinks.forEach((a) => a.classList.toggle('is-active', a === winning));
   }
 
   function runScrollTick() {
@@ -963,6 +964,8 @@ export function initMotion() {
     syncWheelMode();
     ScrollTrigger.refresh();
   });
+
+  window.addEventListener('hashchange', updateActiveNavLink);
 
   if ('ResizeObserver' in window) {
     let roRaf = 0;

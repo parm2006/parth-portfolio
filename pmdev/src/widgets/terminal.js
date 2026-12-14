@@ -199,9 +199,9 @@ export function mount(el) {
 
   function printBenchmarks() {
     const rows = [
+      ['Conduit', '1.17 ms p50 / 9.54 ms p95 H.264 · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s LAN paste (BLAKE3)'],
       ['Pilot', '83.6 µs/frame smoothing · -88.5% dwell RMS error · -99.6% jitter'],
-      ['Conduit', '1.17 ms p50 H.264 (791→65 ms) · 10.9 ms handoff · 13.2 MiB/s LAN · BLAKE3 6.4×'],
-      ['NN-Rust', '96.69% MNIST accuracy · 3.87× faster vs NumPy · 152/152 finite-diff tests'],
+      ['NN-Rust', '96.69% MNIST accuracy · 32.5 µs b=1 (3.87× vs NumPy) · 152/152 finite-diff tests'],
       ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s safety classifier'],
       ['SER', '476k+ chunks · 48.9 ms p50 ONNX+BM25 RRF (+6.2% recall) · 4× INT8 RAM'],
       ['Terraria', '15.8 ms native 32×32 (344 ms at 4× noisy grid recovery) · 544 CIE Lab materials'],

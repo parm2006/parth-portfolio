@@ -65,7 +65,7 @@ const ATMO_THEMES = {
 };
 
 const SONAR_TAGS = {
-  conduit: 'Conduit',
+  pilot: 'Pilot',
   neuralnetworksrust: 'Neural Networks in Rust',
   simpleenglishrag: 'Simple English RAG',
   'windirstat-companion': 'WinDirStat AI',
@@ -77,7 +77,7 @@ const SONAR_TAGS = {
 };
 
 const PLANET_SPEC = [
-  { id: 'conduit', planet: 'Mercury', radius: 0.12, orbit: 1.05, kind: 'earth', color: '#3DF5C8', speed: 0.0046 },
+  { id: 'pilot', planet: 'Mercury', radius: 0.12, orbit: 1.05, kind: 'earth', color: '#C6F432', speed: 0.0046 },
   { id: 'neuralnetworksrust', planet: 'Venus', radius: 0.14, orbit: 1.42, kind: 'mars', color: '#FF7A3D', speed: 0.0038 },
   { id: 'windirstat-companion', planet: 'Earth', radius: 0.15, orbit: 1.82, kind: 'uranus', color: '#7CA8FF', speed: 0.0031, ring: 'thin' },
   { id: 'simpleenglishrag', planet: 'Mars', radius: 0.16, orbit: 2.16, kind: 'venus', color: '#FF5A36', speed: 0.0026 },
@@ -422,13 +422,13 @@ export async function mount(el) {
   rimLight.position.set(-5, 4, -5);
   scene.add(ambient, sunLight, rimLight);
 
-  // Central Sun = Pilot
-  const pilotProj = projectMap.get('pilot') || {
-    id: 'pilot',
-    name: 'Pilot',
-    category: 'AI & Accessibility',
-    domId: 'project-pilot',
-    featuredId: 'scene-pilot',
+  // Central Sun = Conduit
+  const conduitProj = projectMap.get('conduit') || {
+    id: 'conduit',
+    name: 'Conduit',
+    category: 'Systems',
+    domId: 'project-conduit',
+    featuredId: 'scene-conduit',
   };
   const SUN_SCALE = Math.cbrt(0.9);
   const SUN_RADIUS = 0.58 * SUN_SCALE;
@@ -440,9 +440,9 @@ export async function mount(el) {
   sunMesh.userData = {
     isSun: true,
     radius: SUN_RADIUS,
-    proj: pilotProj,
-    tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(pilotProj.name)}</strong> · ${escapeHtml(pilotProj.category)}`,
-    target: pilotProj.featuredId || 'scene-pilot',
+    proj: conduitProj,
+    tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(conduitProj.name)}</strong> · ${escapeHtml(conduitProj.category)}`,
+    target: conduitProj.featuredId || 'scene-conduit',
   };
   solarSystem.add(sunMesh);
 
@@ -677,7 +677,7 @@ export async function mount(el) {
 
   // Fiery Red Solar Flare CME: pool of 4 turbulent plasma waves + 140 coronal ember particles + 9 non-overwriting HUD labels
   const FLARE_TAG_DURATION = {
-    conduit: 4.4,
+    pilot: 4.4,
     neuralnetworksrust: 4.4,
     simpleenglishrag: 4.4,
     'windirstat-companion': 4.4,

@@ -113,7 +113,7 @@ body.nav-collapsed .site-nav {
   position: fixed;
   top: 14px;
   right: 18px;
-  z-index: 65;
+  z-index: 75;
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -127,20 +127,26 @@ body.nav-collapsed .site-nav {
   overflow: hidden;
   scale: 0;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: scale 0.35s var(--ease-spring), opacity 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: scale 0.35s var(--ease-spring), opacity 0.25s ease, visibility 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 body.nav-collapsed .fab-menu,
 body.drawer-open .fab-menu {
   scale: 1;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
 .fab-menu:hover {
   border-color: var(--lime);
   background: #181B24;
+}
+
+.fab-menu > * {
+  pointer-events: none;
 }
 
 .fab-menu-lines {
@@ -1180,7 +1186,7 @@ body.wheel-active .scene-stage {
 .timeline-place,
 .timeline-role,
 .timeline-detail {
-  transition: color 0.22s ease;
+  transition: color 0.09s ease;
 }
 
 /* UCSB ArchLab Research (Dark Chapter) */
@@ -1368,7 +1374,7 @@ body.wheel-active .scene-stage {
   background: transparent;
   padding-block: clamp(56px, 7vw, 96px);
   color: var(--page-ink);
-  transition: color 0.3s ease;
+  transition: color 0.09s ease;
 }
 
 .projects-section .section-head {
@@ -1377,7 +1383,7 @@ body.wheel-active .scene-stage {
 
 .projects-section .section-title {
   color: var(--page-ink);
-  transition: color 0.3s ease;
+  transition: color 0.09s ease;
 }
 
 .projects-grid {
@@ -1396,7 +1402,7 @@ body.wheel-active .scene-stage {
   border-radius: 14px;
   border-bottom: 1px solid var(--page-border);
   cursor: pointer;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.3s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.12s ease, color 0.09s ease;
 }
 
 .project-row:last-child {
@@ -1503,7 +1509,7 @@ body.is-light-chapter .project-visual {
   letter-spacing: -0.03em;
   margin: 0;
   color: var(--page-ink);
-  transition: color 0.25s ease;
+  transition: color 0.09s ease;
 }
 
 .project-row:hover h3 {
@@ -1516,7 +1522,7 @@ body.is-light-chapter .project-visual {
   font-size: 0.96rem;
   line-height: 1.5;
   max-width: 68ch;
-  transition: color 0.3s ease;
+  transition: color 0.09s ease;
 }
 
 .project-row-meta {
@@ -1546,7 +1552,7 @@ body.is-light-chapter .project-visual {
   border-radius: 999px;
   border: 1px solid rgba(245, 242, 235, 0.16);
   background: rgba(255, 255, 255, 0.06);
-  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  transition: color 0.09s ease, border-color 0.12s ease, background-color 0.12s ease;
 }
 
 body.is-light-chapter .project-cat {
@@ -1564,7 +1570,7 @@ body.is-light-chapter .project-cat {
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--page-ink);
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
+  transition: background-color 0.2s ease, border-color 0.12s ease, color 0.09s ease, transform 0.25s var(--ease-spring);
 }
 
 .project-row:hover .project-row-arrow {
@@ -1586,7 +1592,7 @@ body.is-light-chapter .project-row:hover .project-row-arrow {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--page-ink);
-  transition: color 0.3s ease;
+  transition: color 0.09s ease;
 }
 
 .project-card-links a {
@@ -3071,6 +3077,7 @@ body.is-light-chapter .footer-bottom a:hover {
     right: 17px;
     scale: 1;
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 
