@@ -1,5 +1,4 @@
 import { runtime } from '../runtime.js';
-import { openEmailOrGmail } from '../contact.js';
 
 export function mount(el) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,32 +79,87 @@ export function mount(el) {
         background: #C6F432;
         box-shadow: 0 0 10px rgba(198,244,50,0.7);
       }
+      .conduit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .conduit-actions .w-btn {
+        border: 1px solid rgba(61, 245, 200, 0.48);
+        background: rgba(61, 245, 200, 0.11);
+        color: #E6FFF8;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
+      }
+      .conduit-actions .w-btn:hover {
+        border-color: #3DF5C8;
+        background: rgba(61, 245, 200, 0.22);
+        color: #FFFFFF;
+        transform: translateY(-1px);
+      }
+      .conduit-actions .w-btn.is-active {
+        border-color: #3DF5C8;
+        background: rgba(61, 245, 200, 0.24);
+        color: #3DF5C8;
+      }
       .conduit-pipe {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        gap: 6px 10px;
+        padding: 8px 10px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px dashed rgba(245, 242, 235, 0.10);
+        pointer-events: none;
+        user-select: none;
+        cursor: default;
       }
       .conduit-stage {
-        padding: 8px 8px;
-        border-radius: 8px;
-        border: 1px solid rgba(245,242,235,0.16);
-        background: rgba(255,255,255,0.03);
-        text-align: center;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 4px;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        text-align: left;
         font-family: var(--font-mono);
-        font-size: 0.71rem;
+        font-size: 0.69rem;
+        color: rgba(200, 196, 216, 0.52);
         white-space: nowrap;
-        transition: border-color .16s, background-color .16s, transform .16s;
+        pointer-events: none;
+        user-select: none;
+        cursor: default;
+        transition: color .16s;
+      }
+      .conduit-stage::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(245, 242, 235, 0.22);
+        flex: none;
+        transition: background-color .16s, box-shadow .16s;
       }
       .conduit-stage.is-lit {
-        border-color: #3DF5C8;
-        background: rgba(61,245,200,0.2);
+        border: none;
+        background: transparent;
         color: #3DF5C8;
-        transform: translateY(-2px);
+        transform: none;
+      }
+      .conduit-stage.is-lit::before {
+        background: #3DF5C8;
+        box-shadow: 0 0 8px #3DF5C8;
       }
       .conduit-stage.is-drop {
-        border-color: #FF5A36;
-        background: rgba(255,90,54,0.22);
-        color: #FFD4CA;
+        border: none;
+        background: transparent;
+        color: #FF8B70;
+      }
+      .conduit-stage.is-drop::before {
+        background: #FF5A36;
+        box-shadow: 0 0 8px #FF5A36;
       }
       .conduit-wire {
         padding: 10px 12px;
@@ -132,17 +186,25 @@ export function mount(el) {
       }
       .conduit-slider input { width: 100%; max-width: 96px; accent-color: #3DF5C8; }
       .conduit-pkt-btn {
-        padding: 5px 10px;
+        padding: 5px 11px;
         border-radius: 7px;
-        border: 1px solid rgba(61,245,200,0.45);
-        background: rgba(61,245,200,0.1);
-        color: #3DF5C8;
+        border: 1px solid rgba(61,245,200,0.52);
+        background: rgba(61,245,200,0.13);
+        color: #E6FFF8;
         font-family: var(--font-mono);
         font-size: 0.69rem;
+        font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.26);
+        transition: border-color .16s, background-color .16s, transform .16s;
       }
-      .conduit-pkt-btn.is-open { background: rgba(61,245,200,0.22); }
+      .conduit-pkt-btn:hover {
+        border-color: #3DF5C8;
+        background: rgba(61,245,200,0.24);
+        transform: translateY(-1px);
+      }
+      .conduit-pkt-btn.is-open { background: rgba(61,245,200,0.24); color: #3DF5C8; }
       .conduit-wire-stats {
         display: flex;
         flex-wrap: wrap;
@@ -284,10 +346,9 @@ export function mount(el) {
         font-size: 0.68rem;
         flex: none;
       }
-      .conduit-qr-ftr a {
-        color: #3DF5C8;
-        text-decoration: underline;
-        text-underline-offset: 2px;
+      .conduit-qr-hint {
+        color: #C8C4D8;
+        font-size: 0.66rem;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -301,7 +362,7 @@ export function mount(el) {
         .conduit-stage {
           white-space: normal;
           font-size: 0.66rem;
-          padding: 7px 6px;
+          padding: 3px 2px;
         }
         .conduit-monitors {
           grid-template-columns: 1fr;
@@ -337,11 +398,10 @@ export function mount(el) {
       <div class="conduit-cursor is-remote" data-cur-remote style="left:75%;top:50%;opacity:0" aria-hidden="true"></div>
     </div>
 
-    <div class="w-controls">
+    <div class="w-controls conduit-actions">
       <button type="button" class="w-btn is-active" data-spawn-portal>Open PC 2 Window ↗</button>
       <button type="button" class="w-btn" data-pair-phone>Pair Phone (QR)</button>
-      <button type="button" class="w-btn" data-send-file>Send Resume.pdf →</button>
-      <button type="button" class="w-btn" data-send-gmail>Gmail on Phone →</button>
+      <button type="button" class="w-btn" data-send-file>Transfer Resume</button>
     </div>
 
     <div class="conduit-pipe" aria-label="Six-step frame and input delivery pipeline">
@@ -392,7 +452,7 @@ export function mount(el) {
         <canvas data-conduit-qr-canvas></canvas>
       </div>
       <div class="conduit-qr-ftr">
-        <a data-phone-link href="#" target="_blank" rel="noopener noreferrer">Open phone view ↗</a>
+        <span class="conduit-qr-hint" data-qr-hint>Scan with your phone camera</span>
         <button type="button" class="conduit-qr-copy" data-copy-phone-url>Copy link</button>
       </div>
     </div>
@@ -412,12 +472,11 @@ export function mount(el) {
   const spawnBtn = root.querySelector('[data-spawn-portal]');
   const pairPhoneBtn = root.querySelector('[data-pair-phone]');
   const sendFileBtn = root.querySelector('[data-send-file]');
-  const sendGmailBtn = root.querySelector('[data-send-gmail]');
   const qrOverlay = root.querySelector('[data-qr-overlay]');
   const qrCloseBtn = root.querySelector('[data-qr-close]');
   const qrCanvas = root.querySelector('[data-conduit-qr-canvas]');
   const phonePill = root.querySelector('[data-phone-pill]');
-  const phoneLink = root.querySelector('[data-phone-link]');
+  const qrHint = root.querySelector('[data-qr-hint]');
   const copyPhoneUrlBtn = root.querySelector('[data-copy-phone-url]');
   const lossInp = root.querySelector('[data-conduit-loss]');
   const jitterInp = root.querySelector('[data-conduit-jitter]');
@@ -440,6 +499,7 @@ export function mount(el) {
   let pipeStep = 0;
 
   // Phone pairing state (BroadcastChannel + WebRTC PeerJS)
+  const isLocalhostOrigin = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname);
   let phoneRoom = '';
   let phoneUrl = '';
   let phoneMatrix = null;
@@ -448,6 +508,8 @@ export function mount(el) {
   const phoneConns = new Set();
   const seenPhoneMsgIds = new Set();
   let phoneConnected = false;
+  let phoneHeartbeatTimer = 0;
+  let lastPhonePongAt = 0;
   let qrDestroy = null;
   let qrModuleCache = null;
 
@@ -493,6 +555,7 @@ export function mount(el) {
   }
 
   function sendToPhone(payload) {
+    if (!phoneConnected && payload?.type !== 'ping' && payload?.type !== 'host-hello') return;
     if (!phoneBc && phoneConns.size === 0) return;
     const msg = { ...payload, from: 'host', _id: payload._id || makeMsgId() };
     if (phoneBc) phoneBc.postMessage(msg);
@@ -507,6 +570,41 @@ export function mount(el) {
     }
   }
 
+  function setPhoneDisconnected(pillMsg) {
+    phoneConnected = false;
+    clearInterval(phoneHeartbeatTimer);
+    phoneHeartbeatTimer = 0;
+    if (phonePill) {
+      phonePill.classList.remove('is-live');
+      phonePill.textContent =
+        pillMsg || (isLocalhostOrigin ? 'Localhost — needs live site' : 'Waiting for phone scan…');
+    }
+    if (pairPhoneBtn) {
+      pairPhoneBtn.textContent = 'Pair Phone (QR)';
+      pairPhoneBtn.classList.remove('is-active');
+    }
+    const pc2Label = pc2.querySelector('.conduit-pc-label');
+    if (pc2Label) pc2Label.textContent = 'PC 2 · Client';
+    updatePc2VisualState();
+  }
+
+  function startPhoneHeartbeat() {
+    clearInterval(phoneHeartbeatTimer);
+    lastPhonePongAt = Date.now();
+    phoneHeartbeatTimer = window.setInterval(() => {
+      if (!phoneConnected) {
+        clearInterval(phoneHeartbeatTimer);
+        phoneHeartbeatTimer = 0;
+        return;
+      }
+      if (Date.now() - lastPhonePongAt > 12000) {
+        setPhoneDisconnected('Phone disconnected');
+        return;
+      }
+      sendToPhone({ type: 'ping', ts: Date.now() });
+    }, 5000);
+  }
+
   function handlePhoneMessage(m) {
     if (!m || typeof m !== 'object' || m.from !== 'phone') return;
     if (m._id) {
@@ -519,6 +617,8 @@ export function mount(el) {
     }
     if (m.type === 'peer-join' && m.role === 'phone') {
       phoneConnected = true;
+      startPhoneHeartbeat();
+      sendToPhone({ type: 'host-hello', room: phoneRoom });
       if (phonePill) {
         phonePill.textContent = 'Phone Connected · Live';
         phonePill.classList.add('is-live');
@@ -531,7 +631,12 @@ export function mount(el) {
       if (pc2Label) pc2Label.textContent = 'PC 2 / PHONE · LIVE';
       pc2.querySelector('.conduit-pc-state').textContent = 'Phone linked · slide cursor here';
       setTimeout(() => closeQrOverlay(), 650);
+    } else if (m.type === 'pong') {
+      lastPhonePongAt = Date.now();
+    } else if (m.type === 'peer-leave') {
+      setPhoneDisconnected('Phone disconnected');
     } else if (m.type === 'remote-click-ack') {
+      lastPhonePongAt = Date.now();
       pc2.querySelector('.conduit-pc-state').textContent = `Phone: ${m.target}`;
     }
   }
@@ -853,8 +958,6 @@ export function mount(el) {
         }
         phoneMatrix = { size, bits };
 
-        if (phoneLink) phoneLink.href = phoneUrl;
-
         if ('BroadcastChannel' in window) {
           phoneBc = new BroadcastChannel(`pmdev-conduit-phone-${phoneRoom}`);
           phoneBc.onmessage = (ev) => handlePhoneMessage(ev.data);
@@ -865,7 +968,15 @@ export function mount(el) {
         if (qrDestroy) qrDestroy();
         qrDestroy = qrModuleCache.mountQrArt(qrCanvas, phoneMatrix);
       }
-      if (phonePill && !phoneConnected) phonePill.textContent = 'Waiting for phone scan…';
+      if (qrHint) {
+        qrHint.textContent = isLocalhostOrigin
+          ? 'Phones cannot reach localhost — test QR on parthmohnot.dev'
+          : 'Scan with your phone camera';
+      }
+      if (phonePill && !phoneConnected) {
+        phonePill.classList.remove('is-live');
+        phonePill.textContent = isLocalhostOrigin ? 'Localhost — needs live site' : 'Waiting for phone scan…';
+      }
 
       if (!hostPeer && !peerModPromise) {
         peerModPromise = import('peerjs')
@@ -875,14 +986,40 @@ export function mount(el) {
             hostPeer = new PeerCtor(`pmdev-conduit-${phoneRoom}`, {
               config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] },
             });
+            hostPeer.on('open', () => {
+              if (!phoneConnected && phonePill) {
+                phonePill.textContent = isLocalhostOrigin
+                  ? 'Localhost — needs live site'
+                  : 'Ready · Waiting for scan…';
+              }
+            });
             hostPeer.on('connection', (conn) => {
               phoneConns.add(conn);
+              conn.on('open', () => {
+                try {
+                  conn.send({ type: 'host-hello', room: phoneRoom, from: 'host', _id: makeMsgId() });
+                } catch {
+                  // Ignore send error on just-opened connection
+                }
+              });
               conn.on('data', (data) => handlePhoneMessage(data));
-              conn.on('close', () => phoneConns.delete(conn));
+              const handleConnDrop = () => {
+                phoneConns.delete(conn);
+                if (phoneConns.size === 0 && phoneConnected) {
+                  setPhoneDisconnected('Phone disconnected');
+                }
+              };
+              conn.on('close', handleConnDrop);
+              conn.on('error', handleConnDrop);
+            });
+            hostPeer.on('error', () => {
+              if (!phoneConnected && phonePill) phonePill.textContent = 'Signaling offline';
             });
           })
           .catch(() => {
-            // BroadcastChannel remains active even if PeerJS fails
+            if (!phoneConnected && phonePill && !isLocalhostOrigin) {
+              phonePill.textContent = 'Signaling unavailable';
+            }
           });
       }
     } catch {
@@ -982,26 +1119,13 @@ export function mount(el) {
       if (getNet().loss >= 100) return;
       const meta = '42 KB · 13.2 MiB/s LAN · BLAKE3';
       sendToPortal({ type: 'file-handoff', name: 'Parth_Mohnot_Resume.pdf', meta });
-      if (phoneConnected || phoneBc) {
+      if (phoneConnected) {
         sendToPhone({ type: 'file', name: 'Parth_Mohnot_Resume.pdf', url: '/Parth_Mohnot_Resume.pdf' });
       }
-      pc2.querySelector('.conduit-pc-state').textContent = 'Received Parth_Mohnot_Resume.pdf';
+      pc2.querySelector('.conduit-pc-state').textContent = 'Transferred Parth_Mohnot_Resume.pdf';
       lastDeliveryState = loss > 0 ? 'Delivered after retry' : 'Delivered';
       updatePacketInspector();
     }, totalDelay);
-  });
-
-  sendGmailBtn?.addEventListener('click', () => {
-    const to = ['hello', 'parthmohnot.dev'].join('@');
-    setCursor(76, 52);
-    if (phoneConnected) {
-      sendToPhone({ type: 'open-gmail', to, subject: 'Reaching out via Conduit' });
-      pc2.querySelector('.conduit-pc-state').textContent = 'Opened Gmail compose on phone';
-    } else {
-      openEmailOrGmail('mailto:?subject=Reaching%20out%20via%20Conduit');
-      sendToPortal({ type: 'open-gmail', to });
-      pc2.querySelector('.conduit-pc-state').textContent = 'Launched Gmail compose';
-    }
   });
 
   pktBtn?.addEventListener('click', () => {

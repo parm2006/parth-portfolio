@@ -5,7 +5,7 @@
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1160px, calc(100% - 28px));
+  width: min(1220px, calc(100% - 28px));
   z-index: 40;
   min-height: 56px;
   border-radius: 16px;
@@ -29,6 +29,53 @@ body.nav-collapsed .site-nav {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.nav-sound-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F5F2EB;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.nav-sound-btn:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.nav-sound-btn .sound-icon-on {
+  color: var(--lime);
+}
+
+.nav-sound-btn .sound-icon-off {
+  display: none;
+}
+
+.nav-sound-btn.is-muted {
+  color: rgba(245, 242, 235, 0.56);
+  border-color: rgba(245, 242, 235, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-sound-btn.is-muted .sound-icon-on {
+  display: none;
+}
+
+.nav-sound-btn.is-muted .sound-icon-off {
+  display: inline-block;
+  color: #FF785A;
 }
 
 .nav-resume-btn {
@@ -3052,6 +3099,16 @@ body.is-light-chapter .footer-bottom a:hover {
   .nav-cmd-btn span {
     display: none;
   }
+  .nav-resume-full {
+    display: none;
+  }
+  .nav-resume-short {
+    display: inline;
+  }
+  .nav-sound-btn {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
 }
 
 @media (min-width: 901px) and (max-width: 1080px) {
@@ -3075,9 +3132,25 @@ body.is-light-chapter .footer-bottom a:hover {
     padding: 7px 10px;
     gap: 6px;
   }
+  .nav-right {
+    gap: 5px;
+  }
   .nav-brand {
     font-size: 0.86rem;
     gap: 5px;
+  }
+  .nav-sound-label {
+    display: none;
+  }
+  .nav-drawer-sound .nav-sound-label {
+    display: inline;
+  }
+  .nav-sound-btn {
+    padding: 5px 8px;
+    min-height: 32px;
+  }
+  .nav-drawer-sound {
+    padding: 6px 10px;
   }
   .nav-resume-full {
     display: none;
@@ -3092,6 +3165,22 @@ body.is-light-chapter .footer-bottom a:hover {
   }
   .fab-menu {
     right: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-brand {
+    font-size: 0.80rem;
+  }
+  .nav-resume-btn {
+    padding: 4px 7px;
+    font-size: 0.66rem;
+  }
+  .nav-sound-btn {
+    padding: 4px 7px;
+  }
+  .nav-drawer-sound {
+    padding: 6px 10px;
   }
 }
 
@@ -3296,6 +3385,7 @@ body.is-light-chapter .footer-bottom a:hover {
 .nav-drawer-socials {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 14px;
   font-size: 0.85rem;
   font-weight: 700;

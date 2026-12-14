@@ -64,6 +64,7 @@ export class AstroSoundLab {
     this.sfxGainValue = 0.12;
     this.filterCutoffHz = 850;
     this.isTabMuted = false;
+    this.isUserMuted = false;
 
     this.noteCursor = 0;
     this.orbitPanBias = 0;
@@ -122,6 +123,7 @@ export class AstroSoundLab {
     return Boolean(
       this.ctx &&
         this.ctx.state === 'running' &&
+        !this.isUserMuted &&
         !this.isTabMuted &&
         !document.hidden &&
         document.hasFocus(),
@@ -259,12 +261,20 @@ export class AstroSoundLab {
   }
 
   resumeIfSuspended() {
-    if (!this.ctx || this.isTabMuted || document.hidden || !document.hasFocus()) return;
+    if (!this.ctx || this.isUserMuted || this.isTabMuted || document.hidden || !document.hasFocus()) return;
     if (this.ctx.state === 'suspended') {
       this.ctx
         .resume()
         .then(() => {
-          if (!this.ctx || this.ctx.state !== 'running' || this.isTabMuted || document.hidden || !document.hasFocus()) return;
+          if (
+            !this.ctx ||
+            this.ctx.state !== 'running' ||
+            this.isUserMuted ||
+            this.isTabMuted ||
+            document.hidden ||
+            !document.hasFocus()
+          )
+            return;
           const now = this.ctx.currentTime;
           if (this.masterGain) {
             this.masterGain.gain.cancelScheduledValues(now);
@@ -293,6 +303,8 @@ export class AstroSoundLab {
       if (!this.tabAutoMute || !this.ctx || !this.humMasterGain) return;
       if (document.hidden || !document.hasFocus()) {
         this._applyTabMute(true, 'Browser tab unfocused -> auto-muted');
+      } else if (this.isUserMuted) {
+        this.isTabMuted = false;
       } else {
         this._applyTabMute(false, 'Browser tab active -> smoothly restored');
       }
@@ -368,6 +380,43 @@ export class AstroSoundLab {
       }
     }
     this._notify(reason);
+  }
+
+  setUserMuted(muted) {
+    this.isUserMuted = Boolean(muted);
+    this._clearTransientTimers();
+    if (!this.ctx || !this.masterGain) {
+      this._notify(this.isUserMuted ? 'Sound muted by user' : 'Sound unmuted by user');
+      return;
+    }
+    const now = this.ctx.currentTime;
+    if (this.isUserMuted) {
+      if (this.ctx.state === 'running') {
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.08);
+        this.suspendTimer = window.setTimeout(() => {
+          this.suspendTimer = null;
+          if ((this.isUserMuted || this.isTabMuted) && this.ctx && this.ctx.state === 'running') {
+            this.ctx.suspend().catch(() => {});
+          }
+        }, 110);
+      }
+    } else if (!this.isTabMuted && !document.hidden && document.hasFocus()) {
+      if (this.ctx.state === 'running') {
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.linearRampToValueAtTime(1.0, now + 0.25);
+        if (this.humMasterGain && this.activeHumId) {
+          this.humMasterGain.gain.cancelScheduledValues(now);
+          this.humMasterGain.gain.setValueAtTime(Math.max(0.0001, this.humMasterGain.gain.value), now);
+          this.humMasterGain.gain.linearRampToValueAtTime(this.humGainValue, now + 0.45);
+        }
+      } else {
+        this.resumeIfSuspended();
+      }
+    }
+    this._notify(this.isUserMuted ? 'Sound muted by user' : 'Sound unmuted by user');
   }
 
   simulateTabBlur(durationMs = 2500) {

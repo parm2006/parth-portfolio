@@ -147,9 +147,16 @@ function handleMessage(m) {
     }
   }
 
+  if (m.type === 'ping') {
+    sendBack({ type: 'pong', ts: m.ts });
+    return;
+  }
+
   markConnected();
 
-  if (m.type === 'cursor') {
+  if (m.type === 'host-hello') {
+    return;
+  } else if (m.type === 'cursor') {
     cur.style.opacity = m.onPhone ? '1' : '0';
     if (m.onPhone) {
       const vx = m.nx * window.innerWidth;
@@ -204,9 +211,10 @@ function handleMessage(m) {
   }
 }
 
+if (statusBadge) statusBadge.textContent = 'CONNECTING…';
+
 if (bc) {
   bc.onmessage = (ev) => handleMessage(ev.data);
-  markConnected(`CONNECTED · ${room}`);
   sendBack({ type: 'peer-join', role: 'phone' });
 }
 
@@ -224,10 +232,13 @@ try {
       sendBack({ type: 'peer-join', role: 'phone' });
     });
     conn.on('data', (data) => handleMessage(data));
-    conn.on('close', () => {
+    const onDrop = () => {
       if (activeConn === conn) activeConn = null;
-      if (!connected && statusBadge) statusBadge.textContent = 'DISCONNECTED';
-    });
+      connected = false;
+      if (statusBadge) statusBadge.textContent = 'DISCONNECTED';
+    };
+    conn.on('close', onDrop);
+    conn.on('error', onDrop);
   };
 
   peer.on('open', connectToHost);
@@ -252,3 +263,9 @@ siteBtn?.addEventListener('click', () => {
   sendBack({ type: 'remote-click-ack', target: 'Open Portfolio' });
   if (!navigator.webdriver) window.location.href = '/';
 });
+
+const notifyLeave = () => {
+  sendBack({ type: 'peer-leave', role: 'phone' });
+};
+window.addEventListener('pagehide', notifyLeave);
+window.addEventListener('beforeunload', notifyLeave);

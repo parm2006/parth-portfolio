@@ -1,18 +1,4 @@
-const DEFAULT_SAMPLE_3 = [
-  [
-    [0.26, 0.22],
-    [0.45, 0.16],
-    [0.68, 0.18],
-    [0.74, 0.30],
-    [0.64, 0.43],
-    [0.42, 0.48],
-    [0.68, 0.54],
-    [0.75, 0.70],
-    [0.64, 0.83],
-    [0.40, 0.85],
-    [0.24, 0.78],
-  ],
-];
+import parthDigits from './parth-digits.json';
 
 const PENCIL_CURSOR = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 21l3.6-.8L20.2 6.6a1.8 1.8 0 0 0 0-2.5l-.3-.3a1.8 1.8 0 0 0-2.5 0L3.8 17.4 3 21z' fill='%23FF7A3D' stroke='%23F5F2EB' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M3 21l1.2-3.2 2 2L3 21z' fill='%23C6F432'/%3E%3C/svg%3E") 2 21, crosshair`;
 
@@ -176,6 +162,7 @@ export function mount(el) {
 
     <div class="nn-top-bar">
       <div class="w-controls">
+        <button type="button" class="w-btn" data-action="draw-sample">Draw a Number</button>
         <button type="button" class="w-btn" data-action="clear">Clear</button>
       </div>
       <div class="nn-pred-pill" data-out="pred">—</div>
@@ -248,6 +235,24 @@ export function mount(el) {
   let userInteracted = false;
   let rafScheduled = false;
   let rafId = 0;
+  let sampleAnimRaf = 0;
+  let lastSampleKey = null;
+
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function getAvailableDigitKeys() {
+    const raw = parthDigits?.digits && typeof parthDigits.digits === 'object' ? parthDigits.digits : {};
+    return Object.keys(raw).filter(
+      (k) => Array.isArray(raw[k]) && raw[k].some((stroke) => Array.isArray(stroke) && stroke.length > 0),
+    );
+  }
+
+  function stopSampleAnimation() {
+    if (sampleAnimRaf) {
+      cancelAnimationFrame(sampleAnimRaf);
+      sampleAnimRaf = 0;
+    }
+  }
 
   function clearCanvasSurface() {
     dctx.fillStyle = '#000';
@@ -378,24 +383,87 @@ export function mount(el) {
     rafId = requestAnimationFrame(runInference);
   }
 
-  function drawDefault3() {
+  function drawStrokesProgress(strokes, progress) {
     clearCanvasSurface();
     dctx.lineCap = 'round';
     dctx.lineJoin = 'round';
     dctx.strokeStyle = '#FFFFFF';
     dctx.lineWidth = 17;
-    DEFAULT_SAMPLE_3.forEach((pts) => {
+
+    const segments = [];
+    for (const pts of strokes) {
+      if (!Array.isArray(pts) || pts.length === 0) continue;
+      if (pts.length === 1) {
+        segments.push({ single: true, x: pts[0][0] * 224, y: pts[0][1] * 224, len: 1 });
+        continue;
+      }
+      for (let i = 1; i < pts.length; i += 1) {
+        const x1 = pts[i - 1][0] * 224;
+        const y1 = pts[i - 1][1] * 224;
+        const x2 = pts[i][0] * 224;
+        const y2 = pts[i][1] * 224;
+        segments.push({ x1, y1, x2, y2, len: Math.max(0.5, Math.hypot(x2 - x1, y2 - y1)) });
+      }
+    }
+
+    const totalLen = segments.reduce((acc, s) => acc + s.len, 0);
+    if (totalLen <= 0) return;
+    let remaining = totalLen * Math.max(0, Math.min(1, progress));
+
+    for (const seg of segments) {
+      if (remaining <= 0) break;
+      if (seg.single) {
+        dctx.fillStyle = '#FFFFFF';
+        dctx.beginPath();
+        dctx.arc(seg.x, seg.y, 8.5, 0, Math.PI * 2);
+        dctx.fill();
+        remaining -= seg.len;
+        continue;
+      }
+      const ratio = Math.min(1, remaining / seg.len);
       dctx.beginPath();
-      pts.forEach(([nx, ny], idx) => {
-        const px = nx * 224;
-        const py = ny * 224;
-        if (idx === 0) dctx.moveTo(px, py);
-        else dctx.lineTo(px, py);
-      });
+      dctx.moveTo(seg.x1, seg.y1);
+      dctx.lineTo(seg.x1 + (seg.x2 - seg.x1) * ratio, seg.y1 + (seg.y2 - seg.y1) * ratio);
       dctx.stroke();
-    });
+      remaining -= seg.len;
+    }
+  }
+
+  function drawSampleDigit(digitKey, animate = true) {
+    stopSampleAnimation();
+    const strokes = parthDigits?.digits?.[digitKey];
+    if (!Array.isArray(strokes) || strokes.length === 0) return;
+    lastSampleKey = String(digitKey);
     isDefaultSample = true;
-    runInference();
+
+    if (!animate || prefersReducedMotion()) {
+      drawStrokesProgress(strokes, 1);
+      runInference();
+      return;
+    }
+
+    const startMs = performance.now();
+    const durationMs = 220;
+    const tick = (now) => {
+      const t = Math.min(1, (now - startMs) / durationMs);
+      drawStrokesProgress(strokes, t);
+      scheduleInference();
+      if (t < 1) {
+        sampleAnimRaf = requestAnimationFrame(tick);
+      } else {
+        sampleAnimRaf = 0;
+        runInference();
+      }
+    };
+    sampleAnimRaf = requestAnimationFrame(tick);
+  }
+
+  function drawNextSample() {
+    const keys = getAvailableDigitKeys();
+    if (keys.length === 0) return;
+    const candidates = keys.length > 1 ? keys.filter((k) => k !== lastSampleKey) : keys;
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    drawSampleDigit(pick, true);
   }
 
   let drawing = false;
@@ -411,6 +479,7 @@ export function mount(el) {
 
   drawCanvas.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    stopSampleAnimation();
     userInteracted = true;
     if (isDefaultSample) {
       isDefaultSample = false;
@@ -452,7 +521,13 @@ export function mount(el) {
   drawCanvas.addEventListener('pointerup', endStroke);
   drawCanvas.addEventListener('pointercancel', endStroke);
 
+  root.querySelector('[data-action="draw-sample"]')?.addEventListener('click', () => {
+    userInteracted = true;
+    drawNextSample();
+  });
+
   root.querySelector('[data-action="clear"]')?.addEventListener('click', () => {
+    stopSampleAnimation();
     userInteracted = true;
     isDefaultSample = false;
     if (rafId) {
@@ -505,8 +580,14 @@ export function mount(el) {
         h2Ptr: ex.nn_alloc(64 * 4),
       };
       root.dataset.wasmReady = 'true';
-      if (!userInteracted) drawDefault3();
-      else resetOutputs();
+      if (!userInteracted) {
+        const keys = getAvailableDigitKeys();
+        const initialKey = keys.includes('3') ? '3' : keys[0];
+        if (initialKey) drawSampleDigit(initialKey, false);
+        else resetOutputs();
+      } else {
+        resetOutputs();
+      }
     } catch (err) {
       predOut.textContent = `WASM error: ${err?.message || 'failed'}`;
     }

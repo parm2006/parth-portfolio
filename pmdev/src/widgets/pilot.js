@@ -236,7 +236,7 @@ export function mount(el) {
     dragPoseBiasY = 0;
     cursorEl.style.left = '50%';
     cursorEl.style.top = '50%';
-    setStatus('Recentered to center · Say "recenter" anytime');
+    setStatus('Recentered to center · Say "recenter" or "stop" anytime');
   }
 
   recenterFallbackBtn?.addEventListener('click', recenter);
@@ -256,6 +256,12 @@ export function mount(el) {
       recognition.onresult = (event) => {
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0]?.transcript?.toLowerCase() || '';
+          if (/\bstop\b/i.test(transcript)) {
+            if (running) {
+              stopDemo('Stopped via voice command — click Start Camera Demo');
+            }
+            return;
+          }
           if (transcript.includes('recenter') || transcript.includes('re-center')) {
             recenter();
           }
@@ -430,7 +436,7 @@ export function mount(el) {
       toggleBtn.textContent = 'Stop Camera';
 
       const voiceActive = startSpeechRecenterOnly();
-      setStatus(voiceActive ? 'Tracking live · Browser speech "recenter" active (or click Recenter)' : 'Tracking live · Click Recenter if needed');
+      setStatus(voiceActive ? 'Tracking live · Say "recenter" or "stop" anytime (or click Recenter)' : 'Tracking live · Click Recenter if needed');
       rafId = requestAnimationFrame(processFrame);
     } catch (err) {
       running = false;
@@ -442,7 +448,7 @@ export function mount(el) {
     }
   }
 
-  function stopDemo() {
+  function stopDemo(customStatus) {
     running = false;
     dragging = false;
     speechBlocked = true;
@@ -465,7 +471,7 @@ export function mount(el) {
     pip.classList.remove('is-live');
     recenterFallbackBtn?.classList.remove('is-shown');
     toggleBtn.textContent = 'Start Camera Demo';
-    setStatus(trackerReady ? 'Tracker ready — click Start Camera Demo' : 'Camera off — click Start Camera Demo');
+    setStatus(customStatus || (trackerReady ? 'Tracker ready — click Start Camera Demo' : 'Camera off — click Start Camera Demo'));
   }
 
   toggleBtn?.addEventListener('click', () => {
