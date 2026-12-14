@@ -307,19 +307,17 @@ export function initMotion() {
       startLightY = Math.max(stops[stops.length - 1].y, lastRect.bottom + sy - winH * 0.65);
     }
 
-    const resY = Math.max(startLightY + 80, researchTop - winH * 0.12);
-    const resHoldY = Math.max(resY + 20, projectsTop - winH * 0.42);
-    const projY = Math.max(resHoldY + 48, projectsTop - winH * 0.24);
-    const timeY = Math.max(projY + 60, timelineTop - winH * 0.25);
+    const resY = Math.max(startLightY + 80, researchTop - winH * 0.25);
+    const projY = Math.max(resY + 60, projectsTop - winH * 0.35);
+    const timeY = Math.max(projY + 60, timelineTop - winH * 0.35);
     const galY = Math.max(timeY + 60, galleryTop - winH * 0.45);
     const conY = Math.max(galY + 60, contactTop - winH * 0.45);
 
     stops.push({ y: resY, bg: hexToRgb('#0E111B'), accent: hexToRgb('#7AB4FF'), light: 0 });
-    stops.push({ y: resHoldY, bg: hexToRgb('#0E111B'), accent: hexToRgb('#7AB4FF'), light: 0 });
-    stops.push({ y: projY, bg: hexToRgb('#EFECE4'), accent: hexToRgb('#D13B1C'), light: 1 });
-    stops.push({ y: timeY, bg: hexToRgb('#EFECE4'), accent: hexToRgb('#D13B1C'), light: 1 });
-    stops.push({ y: galY, bg: hexToRgb('#EAE6DC'), accent: hexToRgb('#D13B1C'), light: 1 });
-    stops.push({ y: conY, bg: hexToRgb('#EFECE4'), accent: hexToRgb('#D13B1C'), light: 1 });
+    stops.push({ y: projY, bg: hexToRgb('#141219'), accent: hexToRgb('#7AB4FF'), light: 0 });
+    stops.push({ y: timeY, bg: hexToRgb('#111015'), accent: hexToRgb('#FF5A36'), light: 0 });
+    stops.push({ y: galY, bg: hexToRgb('#0A0B12'), accent: hexToRgb('#C6F432'), light: 0 });
+    stops.push({ y: conY, bg: hexToRgb('#06060B'), accent: hexToRgb('#C6F432'), light: 0 });
 
     bgStops = stops;
   }
