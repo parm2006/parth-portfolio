@@ -2,65 +2,65 @@ import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
 import { runtime, exposeForWebdriver } from '../runtime.js';
 
 const ATMO_THEMES = {
-  pilot: {
-    tint: '#121442',
-    glow: 'rgba(255, 168, 52, 0.92)',
-    cloud1: 'rgba(255, 226, 150, 0.92)',
-    cloud2: 'rgba(255, 118, 42, 0.8)',
-  },
-  clashofclanker: {
-    tint: '#141219',
-    glow: 'rgba(247, 201, 72, 0.82)',
-    cloud1: 'rgba(238, 230, 220, 0.9)',
-    cloud2: 'rgba(164, 146, 128, 0.78)',
-  },
-  'scholarly-search-engine': {
-    tint: '#141219',
-    glow: 'rgba(238, 214, 138, 0.88)',
-    cloud1: 'rgba(255, 240, 198, 0.92)',
-    cloud2: 'rgba(232, 168, 92, 0.82)',
-  },
   conduit: {
-    tint: '#04302E',
-    glow: 'rgba(61, 245, 200, 0.85)',
-    cloud1: 'rgba(225, 246, 255, 0.92)',
-    cloud2: 'rgba(56, 178, 245, 0.78)',
+    tint: '#291404',
+    glow: 'rgba(255, 184, 62, 0.92)',
+    cloud1: 'rgba(255, 234, 164, 0.92)',
+    cloud2: 'rgba(255, 126, 36, 0.82)',
   },
-  'terraria-pixel-converter': {
-    tint: '#0D2A12',
-    glow: 'rgba(247, 201, 72, 0.82)',
-    cloud1: 'rgba(255, 204, 178, 0.9)',
-    cloud2: 'rgba(218, 92, 54, 0.8)',
-  },
-  simpleenglishrag: {
-    tint: '#33102B',
-    glow: 'rgba(255, 142, 88, 0.86)',
-    cloud1: 'rgba(248, 224, 196, 0.9)',
-    cloud2: 'rgba(216, 132, 76, 0.82)',
+  pilot: {
+    tint: '#171922',
+    glow: 'rgba(196, 204, 224, 0.86)',
+    cloud1: 'rgba(232, 236, 246, 0.92)',
+    cloud2: 'rgba(134, 142, 164, 0.80)',
   },
   neuralnetworksrust: {
-    tint: '#331606',
-    glow: 'rgba(255, 176, 86, 0.88)',
-    cloud1: 'rgba(250, 234, 192, 0.9)',
-    cloud2: 'rgba(222, 168, 72, 0.8)',
+    tint: '#2A1D06',
+    glow: 'rgba(244, 204, 102, 0.88)',
+    cloud1: 'rgba(255, 242, 192, 0.92)',
+    cloud2: 'rgba(218, 166, 62, 0.82)',
   },
   'windirstat-companion': {
-    tint: '#0A1D45',
-    glow: 'rgba(124, 224, 230, 0.88)',
-    cloud1: 'rgba(212, 250, 255, 0.9)',
-    cloud2: 'rgba(92, 188, 228, 0.8)',
+    tint: '#0A1D42',
+    glow: 'rgba(84, 174, 255, 0.88)',
+    cloud1: 'rgba(224, 244, 255, 0.92)',
+    cloud2: 'rgba(56, 152, 236, 0.82)',
+  },
+  simpleenglishrag: {
+    tint: '#2E100B',
+    glow: 'rgba(236, 98, 66, 0.88)',
+    cloud1: 'rgba(255, 208, 186, 0.90)',
+    cloud2: 'rgba(198, 72, 42, 0.82)',
+  },
+  'terraria-pixel-converter': {
+    tint: '#27180C',
+    glow: 'rgba(232, 172, 110, 0.86)',
+    cloud1: 'rgba(248, 228, 198, 0.92)',
+    cloud2: 'rgba(194, 122, 74, 0.82)',
   },
   freezlit: {
     tint: '#141219',
-    glow: 'rgba(61, 245, 200, 0.84)',
-    cloud1: 'rgba(190, 222, 255, 0.9)',
-    cloud2: 'rgba(59, 110, 232, 0.82)',
+    glow: 'rgba(235, 206, 132, 0.86)',
+    cloud1: 'rgba(252, 240, 202, 0.92)',
+    cloud2: 'rgba(208, 174, 96, 0.80)',
+  },
+  'scholarly-search-engine': {
+    tint: '#141219',
+    glow: 'rgba(124, 224, 230, 0.88)',
+    cloud1: 'rgba(216, 250, 252, 0.92)',
+    cloud2: 'rgba(92, 196, 212, 0.82)',
   },
   ideaqueue: {
     tint: '#141219',
-    glow: 'rgba(122, 180, 255, 0.85)',
-    cloud1: 'rgba(226, 222, 232, 0.88)',
-    cloud2: 'rgba(164, 156, 174, 0.78)',
+    glow: 'rgba(66, 122, 245, 0.88)',
+    cloud1: 'rgba(186, 214, 255, 0.92)',
+    cloud2: 'rgba(42, 88, 212, 0.84)',
+  },
+  clashofclanker: {
+    tint: '#141219',
+    glow: 'rgba(210, 194, 176, 0.84)',
+    cloud1: 'rgba(240, 232, 222, 0.90)',
+    cloud2: 'rgba(166, 148, 130, 0.78)',
   },
 };
 
@@ -1060,7 +1060,9 @@ export async function mount(el) {
     overlay.style.setProperty('--atmo-cloud-1', theme.cloud1);
     overlay.style.setProperty('--atmo-cloud-2', theme.cloud2);
 
-    statusEl.textContent = `Entering ${proj.name || 'planet'} atmosphere...`;
+    statusEl.textContent = mesh.userData.isSun
+      ? `Entering ${proj.name || 'Sun'} corona...`
+      : `Entering ${proj.name || 'planet'} atmosphere...`;
     cloudsWrap.style.opacity = '1';
     overlay.classList.add('is-active');
     overlay.style.opacity = '1';

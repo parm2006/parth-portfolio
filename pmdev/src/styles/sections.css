@@ -1059,29 +1059,29 @@ body.wheel-active .scene-stage {
   grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
 }
 
-.scene-pilot {
-  --section-accent: #C6F432;
-  background: radial-gradient(circle at 12% 18%, rgba(198, 244, 50, 0.16), transparent 48%), radial-gradient(circle at 88% 85%, rgba(124, 92, 255, 0.18), transparent 46%), #121442;
-}
 .scene-conduit {
-  --section-accent: #3DF5C8;
-  background: radial-gradient(circle at 15% 20%, rgba(61, 245, 200, 0.16), transparent 46%), radial-gradient(circle at 85% 80%, rgba(90, 200, 250, 0.14), transparent 48%), #04302E;
+  --section-accent: #FFB84D;
+  background: radial-gradient(circle at 14% 20%, rgba(255, 184, 77, 0.22), transparent 46%), radial-gradient(circle at 86% 80%, rgba(255, 118, 36, 0.18), transparent 48%), #291404;
 }
-.scene-ser {
-  --section-accent: #FF5A36;
-  background: radial-gradient(circle at 15% 18%, rgba(255, 90, 54, 0.18), transparent 46%), radial-gradient(circle at 88% 82%, rgba(244, 114, 182, 0.14), transparent 46%), #33102B;
+.scene-pilot {
+  --section-accent: #C9D1E4;
+  background: radial-gradient(circle at 14% 18%, rgba(201, 209, 228, 0.16), transparent 48%), radial-gradient(circle at 88% 85%, rgba(134, 146, 178, 0.16), transparent 46%), #171922;
 }
 .scene-nnrust {
-  --section-accent: #FF7A3D;
-  background: radial-gradient(circle at 14% 22%, rgba(255, 122, 61, 0.18), transparent 46%), radial-gradient(circle at 88% 82%, rgba(247, 201, 72, 0.12), transparent 45%), #331606;
+  --section-accent: #F4C95D;
+  background: radial-gradient(circle at 14% 22%, rgba(244, 201, 93, 0.20), transparent 46%), radial-gradient(circle at 88% 82%, rgba(218, 152, 54, 0.16), transparent 46%), #2A1D06;
 }
 .scene-windirstat {
-  --section-accent: #7CA8FF;
-  background: radial-gradient(circle at 16% 20%, rgba(124, 168, 255, 0.18), transparent 46%), radial-gradient(circle at 85% 80%, rgba(61, 245, 200, 0.12), transparent 45%), #0A1D45;
+  --section-accent: #6EB5FF;
+  background: radial-gradient(circle at 16% 20%, rgba(110, 181, 255, 0.20), transparent 46%), radial-gradient(circle at 85% 80%, rgba(72, 169, 90, 0.16), transparent 46%), #0A1D42;
+}
+.scene-ser {
+  --section-accent: #FF6B4A;
+  background: radial-gradient(circle at 15% 18%, rgba(255, 107, 74, 0.20), transparent 46%), radial-gradient(circle at 88% 82%, rgba(196, 68, 38, 0.16), transparent 46%), #2E100B;
 }
 .scene-terraria {
-  --section-accent: #F7C948;
-  background: radial-gradient(circle at 15% 20%, rgba(247, 201, 72, 0.16), transparent 45%), radial-gradient(circle at 85% 82%, rgba(79, 168, 75, 0.20), transparent 48%), #0D2A12;
+  --section-accent: #EDB872;
+  background: radial-gradient(circle at 15% 20%, rgba(237, 184, 114, 0.20), transparent 46%), radial-gradient(circle at 85% 82%, rgba(194, 112, 66, 0.18), transparent 48%), #27180C;
 }
 
 .scene-copy {

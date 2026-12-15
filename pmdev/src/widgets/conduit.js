@@ -18,8 +18,8 @@ export function mount(el) {
         height: 174px;
         padding: 10px;
         border-radius: 12px;
-        background: #061114;
-        border: 1px solid rgba(61,245,200,0.3);
+        background: #120B05;
+        border: 1px solid rgba(255, 184, 77, 0.34);
         user-select: none;
         touch-action: none;
       }
@@ -189,8 +189,8 @@ export function mount(el) {
       .conduit-wire {
         padding: 10px 12px;
         border-radius: 10px;
-        border: 1px solid rgba(61,245,200,0.28);
-        background: rgba(6, 17, 20, 0.9);
+        border: 1px solid rgba(255, 184, 77, 0.32);
+        background: rgba(18, 11, 5, 0.92);
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -303,8 +303,8 @@ export function mount(el) {
         padding: 14px 16px;
         box-sizing: border-box;
         border-radius: 10px;
-        background: #051317;
-        border: 1px solid rgba(61, 245, 200, 0.42);
+        background: #140C06;
+        border: 1px solid rgba(255, 184, 77, 0.42);
       }
       .conduit-qr-overlay.is-open { display: flex; }
       .conduit-qr-hdr {
