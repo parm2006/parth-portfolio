@@ -24,10 +24,10 @@ Undergraduate researcher in [UCSB ArchLab](https://www.arch.cs.ucsb.edu/people/i
 
 ## More Projects
 
-- [**Freezlit**](https://github.com/parm2006/freezlit) ([Releases](https://github.com/parm2006/freezlit/releases/latest)) — Free, offline-first study app (`v1.5.5`) for Windows and Mac with flashcards, spaced review, and zero tracking.
+- [**Freezlit**](https://github.com/parm2006/freezlit) ([Live website](https://parm2006.github.io/freezlit/) · [Releases](https://github.com/parm2006/freezlit/releases/latest)) — Free, offline-first study app (`v1.5.5`) for Windows and Mac with flashcards, spaced review, and zero tracking.
 - [**Scholarly Search Engine**](https://github.com/parm2006/Scholarly-Search-Engine) — Search engine foundation for Particle, a YouTube-style feed for scholarly papers to follow researchers, explore related papers, and spotlight underrepresented scholars.
 - [**Idea Queue**](https://github.com/parm2006/IdeaQueue) ([Live app](https://ideaqueue.vercel.app) · [iPhone Shortcut](https://www.icloud.com/shortcuts/893e0a8928bf45df9fd9c9e8bec8a7ea)) — Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth.
-- [**Clash of Clanker**](https://github.com/parm2006/ClashofClanker) — Automates Clash of Clans battles, resource collection, and upgrades without locking up your PC (`20+` users).
+- [**Clash of Clanker**](https://github.com/parm2006/ClashofClanker) ([Live website](https://parm2006.github.io/ClashofClanker/)) — Automates Clash of Clans battles, resource collection, and upgrades without locking up your PC (`20+` users).
 
 ---
 
