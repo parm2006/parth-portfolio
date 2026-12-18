@@ -41,11 +41,11 @@ function getCopyLiveRegion() {
   if (!el) {
     el = document.createElement('span');
     el.id = 'copy-live-region';
-    el.className = 'sr-only';
-    el.setAttribute('role', 'status');
-    el.setAttribute('aria-live', 'polite');
     document.body.append(el);
   }
+  el.className = 'sr-only';
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
   return el;
 }
 

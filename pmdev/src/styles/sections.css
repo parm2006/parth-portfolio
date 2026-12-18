@@ -821,10 +821,15 @@ body.is-light-chapter .fab-menu {
   padding: 6px 0;
 }
 
-.terminal-input:focus,
-.terminal-input:focus-visible {
+.terminal-input:focus {
   outline: none;
   box-shadow: none;
+}
+
+.terminal-input:focus-visible {
+  outline: 2px solid var(--section-accent, var(--lime));
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .terminal-input:focus::placeholder {
@@ -1063,11 +1068,11 @@ body.wheel-active .scene-stage {
   --section-accent: #FFB84D;
   background: radial-gradient(circle at 14% 20%, rgba(255, 184, 77, 0.22), transparent 46%), radial-gradient(circle at 86% 80%, rgba(255, 118, 36, 0.18), transparent 48%), #291404;
 }
-.scene-pilot {
+.scene-nnrust {
   --section-accent: #C9D1E4;
   background: radial-gradient(circle at 14% 18%, rgba(201, 209, 228, 0.16), transparent 48%), radial-gradient(circle at 88% 85%, rgba(134, 146, 178, 0.16), transparent 46%), #171922;
 }
-.scene-nnrust {
+.scene-pilot {
   --section-accent: #F4C95D;
   background: radial-gradient(circle at 14% 22%, rgba(244, 201, 93, 0.20), transparent 46%), radial-gradient(circle at 88% 82%, rgba(218, 152, 54, 0.16), transparent 46%), #2A1D06;
 }
@@ -3074,7 +3079,7 @@ body.is-light-chapter .footer-bottom a:hover {
   }
 
   body:has(#fab-menu) .nav-inner {
-    padding: 7px 56px 7px 14px;
+    padding: 7px 64px 7px 14px;
   }
 
   .nav-inner {
@@ -3084,10 +3089,10 @@ body.is-light-chapter .footer-bottom a:hover {
   }
 
   .fab-menu {
-    width: 40px;
-    height: 40px;
-    top: 17px;
-    right: 17px;
+    width: 44px;
+    height: 44px;
+    top: 15px;
+    right: 15px;
     scale: 1;
     opacity: 1;
     visibility: visible;

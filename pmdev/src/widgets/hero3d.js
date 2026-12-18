@@ -8,13 +8,13 @@ const ATMO_THEMES = {
     cloud1: 'rgba(255, 234, 164, 0.92)',
     cloud2: 'rgba(255, 126, 36, 0.82)',
   },
-  pilot: {
+  neuralnetworksrust: {
     tint: '#171922',
     glow: 'rgba(196, 204, 224, 0.86)',
     cloud1: 'rgba(232, 236, 246, 0.92)',
     cloud2: 'rgba(134, 142, 164, 0.80)',
   },
-  neuralnetworksrust: {
+  pilot: {
     tint: '#2A1D06',
     glow: 'rgba(244, 204, 102, 0.88)',
     cloud1: 'rgba(255, 242, 192, 0.92)',
@@ -65,8 +65,8 @@ const ATMO_THEMES = {
 };
 
 const SONAR_TAGS = {
-  pilot: 'Pilot',
   neuralnetworksrust: 'Neural Networks in Rust',
+  pilot: 'Pilot',
   simpleenglishrag: 'Simple English RAG',
   'windirstat-companion': 'WinDirStat AI',
   'terraria-pixel-converter': 'Terraria Pixel Art',
@@ -77,8 +77,8 @@ const SONAR_TAGS = {
 };
 
 const PLANET_SPEC = [
-  { id: 'pilot', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
-  { id: 'neuralnetworksrust', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
+  { id: 'neuralnetworksrust', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
+  { id: 'pilot', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
   { id: 'windirstat-companion', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
   { id: 'simpleenglishrag', planet: 'Mars', radius: 0.11, orbit: 2.16, kind: 'mars', color: '#E26346', speed: 0.0026 },
   { id: 'terraria-pixel-converter', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },

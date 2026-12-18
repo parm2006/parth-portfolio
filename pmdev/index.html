@@ -57,24 +57,19 @@
 
   <header class="site-nav">
     <div class="nav-inner">
-      <a class="nav-brand" href="#top" aria-label="Parth Mohnot — Code by Parth">
+      <a class="nav-brand" href="#top" aria-label="Parth Mohnot">
         <span class="brand-copy" aria-hidden="true">©</span>
-        <span class="brand-name-mask">
-          <span class="brand-name-primary">Parth Mohnot</span>
-          <span class="brand-name-alt" aria-hidden="true">Code by Parth</span>
-        </span>
+        <span>Parth Mohnot</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#featured">Featured</a>
         <a href="#research">Research</a>
+        <a href="#featured">Featured</a>
         <a href="#projects">Projects</a>
         <a href="#timeline">Timeline</a>
         <a href="/resume">Resume</a>
-        <a href="https://github.com/parm2006" class="nav-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/parthmohnot/" class="nav-ext-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
       <div class="nav-right">
-        <button type="button" class="nav-sound-btn is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound is muted. Click to unmute." title="Sound: Muted">
+        <button type="button" class="nav-sound-btn is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound" title="Sound: Muted">
           <span class="nav-sound-label">Sound</span>
           <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
           <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
@@ -138,7 +133,7 @@
               <span class="btn-liquid-fill" aria-hidden="true"></span>
               <span class="btn-liquid-label">Explore featured builds ↓</span>
             </a>
-            <a class="btn btn-magnetic" href="/resume">Resume →</a>
+            <a class="btn btn-magnetic" href="mailto:hello@parthmohnot.dev?subject=Reaching%20out%20from%20parthmohnot.dev" data-mail-smart>hello@parthmohnot.dev ↗</a>
           </div>
           <div class="hero-location-pill">
             <span>Located in Santa Barbara</span>
@@ -159,15 +154,16 @@
     <div class="project-marquee" aria-label="Project shortcuts" data-lenis-prevent-wheel>
       <div class="project-marquee-track" id="project-marquee-track">
         <span class="marquee-name">Parth Mohnot</span><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-pilot">Pilot</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-nnrust">Neural Networks in Rust</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#scene-pilot">Pilot</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-windirstat">WinDirStat AI Companion</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-ser">Simple English RAG</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-terraria">Terraria Pixel Art Converter</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-freezlit">Freezlit</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-scholarly-search-engine">Scholarly Search Engine</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-ideaqueue">Idea Queue</a><span class="marquee-sep" aria-hidden="true">✦</span>
+        <a href="#project-clashofclanker">Clash of Clanker</a><span class="marquee-sep" aria-hidden="true">✦</span>
       </div>
     </div>
 
@@ -210,211 +206,6 @@
       </div>
     </section>
 
-    <!-- FEATURED BUILDS -->
-    <section class="featured-section" id="featured" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="featured-heading">
-      <div class="featured-runway" id="featured-runway">
-        <div class="featured-pin">
-          <div class="wrap featured-pin-inner">
-            <div class="featured-intro">
-              <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
-              <div class="featured-wheel-controls">
-                <div class="featured-wheel-nav" role="tablist" aria-label="Featured builds wheel">
-                  <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Conduit</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="1">02 Pilot</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="2">03 NNRust</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="3">04 WinDirStat</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="4">05 SER</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 Terraria</button>
-                </div>
-                <div class="featured-wheel-meta">
-                  <span class="wheel-counter" id="wheel-counter">01 / 06</span>
-                  <span class="wheel-progress-track" aria-hidden="true"><span class="wheel-progress-fill" id="wheel-progress-fill"></span></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="featured-scenes">
-          <!-- 01 CONDUIT -->
-          <article class="scene scene-conduit" id="scene-conduit" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="scene-conduit-title">
-            <div class="scene-copy">
-              <span class="scene-num">01 / SYSTEMS · NETWORKING · HARDWARE VIDEO</span>
-              <h3 class="scene-title" id="scene-conduit-title">Conduit</h3>
-              <p class="scene-summary">
-                Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
-              </p>
-              <p class="scene-tech">
-                Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s median, ~2.4× faster than before).
-              </p>
-              <div class="scene-chips">
-                <span class="chip">1.17 ms p50 / 9.54 ms p95 H.264</span>
-                <span class="chip">10.9 ms p50 / 29.4 ms p95 Switch</span>
-                <span class="chip">13.2 MiB/s LAN Paste</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a class="btn" href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="conduit" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">MULTI-PC KVM · WIRE &amp; PHONE PAIRING</span>
-                <span class="widget-disclaimer">Floating PC 2 window · QR phone bridge · live wire telemetry</span>
-              </div>
-              <p class="w-note">Slide across the center edge to control PC 2 or a QR-paired phone, transfer files, or dial in packet loss/jitter.</p>
-            </div>
-          </article>
-
-          <!-- 02 PILOT -->
-          <article class="scene scene-pilot" id="scene-pilot" data-bg="#171922" data-fg="#F5F2EB" data-accent="#C9D1E4" aria-labelledby="scene-pilot-title">
-            <div class="scene-copy">
-              <span class="scene-num">02 / ACCESSIBILITY · VISION · VOICE</span>
-              <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
-              <p class="scene-summary">
-                Control a Windows PC hands-free using just a standard webcam and your voice.
-              </p>
-              <p class="scene-tech">
-                Stabilizes shaky MediaPipe webcam gaze with 9-point Ridge calibration and adaptive smoothing—cutting jitter by 99.6% and dwell error by 88.5% at 83.6 µs/frame so you can hit small UI buttons. Combines wink-to-click and right-eye drag gestures with offline Whisper dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">-99.6% Gaze Jitter</span>
-                <span class="chip">-88.5% Dwell Error</span>
-                <span class="chip">Offline Whisper Voice</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a class="btn" href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="pilot" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">PILOT — IN-BROWSER DEMO</span>
-                <span class="widget-disclaimer">Client-hosted MediaPipe · video never leaves your device</span>
-              </div>
-              <p class="w-note">Move head to move cursor · Wink left eye to click · Hold right eye closed to drag · Say "recenter" to center or "stop" to turn off camera.</p>
-            </div>
-          </article>
-
-          <!-- 03 NEURAL NETWORKS IN RUST -->
-          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#2A1D06" data-fg="#F5F2EB" data-accent="#F4C95D" aria-labelledby="scene-nnrust-title">
-            <div class="scene-copy">
-              <span class="scene-num">03 / DEEP LEARNING · RUST · AUTOGRAD</span>
-              <h3 class="scene-title" id="scene-nnrust-title">Neural Networks in Rust</h3>
-              <p class="scene-summary">
-                A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
-              </p>
-              <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Reaches 96.69% MNIST accuracy while running single-sample (b=1) inference in 32.5 µs—3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, and 89× faster than pure Python.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">96.69% MNIST Accuracy</span>
-                <span class="chip">32.5 µs b=1 (3.87× NumPy)</span>
-                <span class="chip">Zero-Dep Rust Autograd</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="nnrust" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">RUST/WASM MNIST CLASSIFIER</span>
-                <span class="widget-disclaimer">Compiled Neural Networks in Rust · parm_mnist_model.bin (96.69%)</span>
-              </div>
-              <p class="w-note">Trained from scratch in pure Rust (784→128→64→10, zero BLAS/C++). Draw over the canvas for live compiled WASM inference.</p>
-            </div>
-          </article>
-
-          <!-- 04 WINDIRSTAT AI COMPANION -->
-          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0A1D42" data-fg="#F5F2EB" data-accent="#6EB5FF" aria-labelledby="scene-windirstat-title">
-            <div class="scene-copy">
-              <span class="scene-num">04 / LOCAL LLM · C++ / MFC · C# / .NET</span>
-              <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
-              <p class="scene-summary">
-                Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM.
-              </p>
-              <p class="scene-tech">
-                Streams bounded scan metadata from the native C++/MFC scanner to an isolated C#/.NET Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">2.0 ms Scan Handoff</span>
-                <span class="chip">372k paths/s Path Guard</span>
-                <span class="chip">Offline Ollama AI</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="windirstat" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">TREEMAP &amp; SAFETY BOUNDARY</span>
-                <span class="widget-disclaimer">Deterministic guard vs. local Ollama assistant</span>
-              </div>
-              <p class="w-note">Click any block or run an Ollama cleanup command to inspect the v1 JSON IPC contract and NTFS safety boundary.</p>
-            </div>
-          </article>
-
-          <!-- 05 SIMPLE ENGLISH RAG -->
-          <article class="scene scene-ser" id="scene-ser" data-bg="#2E100B" data-fg="#F5F2EB" data-accent="#FF6B4A" aria-labelledby="scene-ser-title">
-            <div class="scene-copy">
-              <span class="scene-num">05 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
-              <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
-              <p class="scene-summary">
-                Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers.
-              </p>
-              <p class="scene-tech">
-                Pairs dense embeddings and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms median retrieval (+6.2% Hit@k over dense-only), while shrinking vector memory 4× with INT8 compression. Adds 10.9× faster local PDF parsing (with higher F1), streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail. Try the scientific index to the right → (or search my projects in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>).
-              </p>
-              <div class="scene-chips">
-                <span class="chip">48.9 ms Search Latency</span>
-                <span class="chip">10.9× Faster PDF Parsing</span>
-                <span class="chip">4× Less Vector RAM</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="ser" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">SER · SCIENTIFIC &amp; CS INDEX</span>
-                <span class="widget-disclaimer">Same SER engine · local scientific knowledge index</span>
-              </div>
-              <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
-            </div>
-          </article>
-
-          <!-- 06 TERRARIA PIXEL ART CONVERTER -->
-          <article class="scene scene-terraria" id="scene-terraria" data-bg="#27180C" data-fg="#F5F2EB" data-accent="#EDB872" aria-labelledby="scene-terraria-title">
-            <div class="scene-copy">
-              <span class="scene-num">06 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
-              <h3 class="scene-title" id="scene-terraria-title">Terraria Pixel Art Converter</h3>
-              <p class="scene-summary">
-                Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list.
-              </p>
-              <p class="scene-tech">
-                Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game. Converts native 32×32 sprites in 15.8 ms (median) and exports categorized block and wall counts.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">Perceptual Color Match</span>
-                <span class="chip">544 Blocks &amp; Walls</span>
-                <span class="chip">15.8 ms Sprite Match</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a>
-                <a class="btn" href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="terraria" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">PIXEL-TO-BLOCK QUANTIZER</span>
-                <span class="widget-disclaimer">Runs locally in browser · 16×16 preview · 16-block CIE Lab palette</span>
-              </div>
-            </div>
-          </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- UCSB ARCHLAB RESEARCH (Dark Chapter) -->
     <section class="research-section" id="research" data-bg="#0E111B" data-fg="#F5F2EB" data-accent="#7AB4FF" aria-labelledby="research-heading">
       <div class="wrap">
@@ -449,7 +240,7 @@
             <article class="research-row">
               <div class="research-row-head">
                 <h3>Evaluation &amp; Numerical Reliability</h3>
-                <span class="research-tag">Python · CUDA</span>
+                <span class="research-tag">Python · Profiling</span>
               </div>
               <p>
                 Building automated evaluation harnesses, memory profiling utilities, and numerical stability guards for floating-point workloads on resource-constrained hardware.
@@ -465,6 +256,211 @@
                 Connecting first-principles tensor layout, finite-difference verification, and autograd internals in <a href="#scene-nnrust">Neural Networks in Rust</a> with research in scalable ML systems.
               </p>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED BUILDS -->
+    <section class="featured-section" id="featured" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="featured-heading">
+      <div class="featured-runway" id="featured-runway">
+        <div class="featured-pin">
+          <div class="wrap featured-pin-inner">
+            <div class="featured-intro">
+              <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
+              <div class="featured-wheel-controls">
+                <div class="featured-wheel-nav" role="tablist" aria-label="Featured builds wheel">
+                  <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Conduit</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="1">02 NNRust</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="2">03 Pilot</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="3">04 WinDirStat</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="4">05 SER</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 Terraria</button>
+                </div>
+                <div class="featured-wheel-meta">
+                  <span class="wheel-counter" id="wheel-counter">01 / 06</span>
+                  <span class="wheel-progress-track" aria-hidden="true"><span class="wheel-progress-fill" id="wheel-progress-fill"></span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="featured-scenes">
+          <!-- 01 CONDUIT -->
+          <article class="scene scene-conduit" id="scene-conduit" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="scene-conduit-title">
+            <div class="scene-copy">
+              <span class="scene-num">01 / SYSTEMS · NETWORKING · HARDWARE VIDEO</span>
+              <h3 class="scene-title" id="scene-conduit-title">Conduit</h3>
+              <p class="scene-summary">
+                Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
+              </p>
+              <p class="scene-tech">
+                Streams 60 FPS desktop video via DXGI capture and hardware H.264 over encrypted AES-256-GCM UDP—with hardware decode/present measured at sub-10 ms p95 (32.0 ms max) and 65 ms first-frame startup (down from 791 ms). Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (up to 17.6 MiB/s).
+              </p>
+              <div class="scene-chips">
+                <span class="chip">1.17 ms p50 / 9.54 ms p95 Decode</span>
+                <span class="chip">10.9 ms p50 / 29.4 ms p95 Switch</span>
+                <span class="chip">13.2 MiB/s LAN Paste</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="conduit" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">MULTI-PC KVM · WIRE &amp; PHONE PAIRING</span>
+                <span class="widget-disclaimer">Floating PC 2 window · QR phone bridge · live wire telemetry</span>
+              </div>
+              <p class="w-note">Slide across the center edge to control PC 2 or a QR-paired phone, transfer files, or dial in packet loss/jitter.</p>
+            </div>
+          </article>
+
+          <!-- 02 NEURAL NETWORKS IN RUST -->
+          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#171922" data-fg="#F5F2EB" data-accent="#C9D1E4" aria-labelledby="scene-nnrust-title">
+            <div class="scene-copy">
+              <span class="scene-num">02 / DEEP LEARNING · RUST · AUTOGRAD</span>
+              <h3 class="scene-title" id="scene-nnrust-title">Neural Networks in Rust</h3>
+              <p class="scene-summary">
+                A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
+              </p>
+              <p class="scene-tech">
+                Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Evaluated on a 784→128→64→10 MNIST MLP; avoids Python/C-API dispatch overhead on single samples (4.6× faster than 1-thread PyTorch, 89× vs. pure Python), while BLAS-backed libraries lead on large batches.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">96.69% MNIST Accuracy</span>
+                <span class="chip">32.5 µs b=1 (3.87× NumPy)</span>
+                <span class="chip">Zero-Dep Rust Autograd</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="nnrust" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">RUST/WASM MNIST CLASSIFIER</span>
+                <span class="widget-disclaimer">Compiled Neural Networks in Rust · parm_mnist_model.bin (96.69%)</span>
+              </div>
+              <p class="w-note">Trained from scratch in pure Rust (784→128→64→10, zero BLAS/C++). Draw over the canvas for live compiled WASM inference.</p>
+            </div>
+          </article>
+
+          <!-- 03 PILOT -->
+          <article class="scene scene-pilot" id="scene-pilot" data-bg="#2A1D06" data-fg="#F5F2EB" data-accent="#F4C95D" aria-labelledby="scene-pilot-title">
+            <div class="scene-copy">
+              <span class="scene-num">03 / ACCESSIBILITY · VISION · VOICE</span>
+              <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
+              <p class="scene-summary">
+                Control a Windows PC hands-free using just a standard webcam and your voice.
+              </p>
+              <p class="scene-tech">
+                Stabilizes raw MediaPipe webcam gaze with 9-point Ridge calibration and a 1-Euro adaptive filter running in 83.6 µs/frame (post-landmark smoothing pass) so you can click small UI buttons reliably. Pairs wink-to-click and right-eye drag gestures with local speech dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">-99.6% Gaze Jitter</span>
+                <span class="chip">-88.5% Dwell Error</span>
+                <span class="chip">Offline Whisper Voice</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="pilot" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">PILOT — IN-BROWSER DEMO</span>
+                <span class="widget-disclaimer">Client-hosted MediaPipe · video never leaves your device</span>
+              </div>
+              <p class="w-note">Move head to move cursor · Wink left eye to click · Hold right eye closed to drag · Say "recenter" to center or "stop" to turn off camera.</p>
+            </div>
+          </article>
+
+          <!-- 04 WINDIRSTAT AI COMPANION -->
+          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0A1D42" data-fg="#F5F2EB" data-accent="#6EB5FF" aria-labelledby="scene-windirstat-title">
+            <div class="scene-copy">
+              <span class="scene-num">04 / LOCAL LLM · C++ / MFC · C# / .NET</span>
+              <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
+              <p class="scene-summary">
+                Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM.
+              </p>
+              <p class="scene-tech">
+                Streams bounded v1 JSON scan snapshots (20-child cap) from the native C++/MFC scanner to an isolated C#/.NET UI without serializing the full file tree. A deterministic safety classifier separates local LLM cleanup explanations from NTFS delete controls.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">2.0 ms Scan Handoff</span>
+                <span class="chip">372k paths/s Path Guard</span>
+                <span class="chip">Offline Ollama AI</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="windirstat" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">TREEMAP &amp; SAFETY BOUNDARY</span>
+                <span class="widget-disclaimer">Deterministic guard vs. local Ollama assistant</span>
+              </div>
+              <p class="w-note">Click any block or run an Ollama cleanup command to inspect the v1 JSON IPC contract and NTFS safety boundary.</p>
+            </div>
+          </article>
+
+          <!-- 05 SIMPLE ENGLISH RAG -->
+          <article class="scene scene-ser" id="scene-ser" data-bg="#2E100B" data-fg="#F5F2EB" data-accent="#FF6B4A" aria-labelledby="scene-ser-title">
+            <div class="scene-copy">
+              <span class="scene-num">05 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
+              <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
+              <p class="scene-summary">
+                Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers.
+              </p>
+              <p class="scene-tech">
+                Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search via reciprocal rank fusion with INT8 scalar quantization (1,536 B → 384 B/vector). Adds local LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and an anti-hallucination guardrail. Try the compact in-browser index in this panel (or search this site in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>).
+              </p>
+              <div class="scene-chips">
+                <span class="chip">48.9 ms Local Search</span>
+                <span class="chip">4× Less Vector RAM</span>
+                <span class="chip">≥0.40 Citation Guard</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="ser" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">SER · SCIENTIFIC &amp; CS INDEX</span>
+                <span class="widget-disclaimer">Same SER engine · 57-topic in-browser subset demo</span>
+              </div>
+              <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
+            </div>
+          </article>
+
+          <!-- 06 TERRARIA PIXEL ART CONVERTER -->
+          <article class="scene scene-terraria" id="scene-terraria" data-bg="#27180C" data-fg="#F5F2EB" data-accent="#EDB872" aria-labelledby="scene-terraria-title">
+            <div class="scene-copy">
+              <span class="scene-num">06 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
+              <h3 class="scene-title" id="scene-terraria-title">Terraria Pixel Art Converter</h3>
+              <p class="scene-summary">
+                Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list.
+              </p>
+              <p class="scene-tech">
+                Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches game blocks and walls using uniform color distance so builds stay faithful in-game and exports categorized material lists.
+              </p>
+              <div class="scene-chips">
+                <span class="chip">Perceptual CIE Lab</span>
+                <span class="chip">544 Blocks &amp; Walls</span>
+                <span class="chip">Auto Grid Cleanup</span>
+              </div>
+              <div class="scene-links">
+                <a class="btn btn-primary btn-magnetic" href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a>
+                <a class="btn" href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="scene-stage" data-widget="terraria" data-loading>
+              <div class="widget-header">
+                <span class="widget-title">PIXEL-TO-BLOCK QUANTIZER</span>
+                <span class="widget-disclaimer">Runs locally in browser · 16×16 preview · 16-block CIE Lab palette</span>
+              </div>
+            </div>
+          </article>
+            </div>
           </div>
         </div>
       </div>
@@ -595,33 +591,33 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#FFB84D" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#FFB84D">
             <h3>Conduit</h3>
-            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) at 1.17 ms median / 9.54 ms p95 receive-to-present latency (~12× faster first-frame startup: 791 ms → 65 ms) and switches cursors across PCs in 10.9 ms median (29.4 ms p95) over encrypted AES-256-GCM UDP. Includes TLS/RSA pairing, Chrome tab handoff, and encrypted LAN file paste (13.2 MiB/s median, ~2.4× faster than before).</p>
+            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) over encrypted AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode latency with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, up to 17.6 MiB/s).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
+          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#C9D1E4" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#C9D1E4">
+            <h3>Neural Networks in Rust</h3>
+            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Reaches 96.69% MNIST accuracy on a 784→128→64→10 MLP at 32.5 µs single-sample (b=1) inference (3.87× faster than NumPy, 4.6× vs. 1-thread PyTorch, 89× vs. pure Python), while BLAS leads large batches.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#F4C95D" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#F4C95D">
             <h3>Pilot</h3>
-            <p class="project-summary">Stabilizes shaky MediaPipe webcam gaze with 9-point Ridge calibration and adaptive smoothing—cutting jitter by 99.6% and dwell error by 88.5% at 83.6 µs/frame so you can hit small UI buttons. Combines wink-to-click and right-eye drag gestures with offline Whisper dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.</p>
+            <p class="project-summary">Stabilizes raw MediaPipe webcam gaze with 9-point Ridge calibration and a 1-Euro adaptive filter running in 83.6 µs/frame (post-landmark smoothing pass)—cutting jitter by 99.6% and dwell error by 88.5%. Combines wink-to-click and right-eye drag gestures with offline Whisper dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#F4C95D">
-            <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Reaches 96.69% MNIST accuracy while running single-sample (b=1) inference in 32.5 µs—3.87× faster than NumPy, 4.6× faster than 1-thread PyTorch, and 89× faster than pure Python.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#6EB5FF" data-featured="scene-windirstat" data-short="Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM." style="--card-color:#6EB5FF">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">Streams bounded scan metadata from the native C++/MFC scanner to an isolated C#/.NET Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.</p>
+            <p class="project-summary">Streams bounded v1 JSON scan snapshots (20-child cap) from the native C++/MFC scanner to an isolated C#/.NET Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -629,7 +625,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers." style="--card-color:#FF6B4A">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Pairs dense embeddings and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms median retrieval (+6.2% Hit@k over dense-only), while shrinking vector memory 4× with INT8 compression. Adds 10.9× faster local PDF parsing (with higher F1), streaming XML chunking (143k chunks/s), and a ≥0.40 confidence citation guardrail.</p>
+            <p class="project-summary">Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms local search and 4× less vector RAM with INT8 quantization (1,536 B → 384 B/vector). Adds LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a ≥0.40 citation guardrail.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -637,7 +633,7 @@
 
           <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games &amp; Creativity" data-color="#EDB872" data-featured="scene-terraria" data-short="Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list." style="--card-color:#EDB872">
             <h3>Terraria Pixel Art Converter</h3>
-            <p class="project-summary">Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game. Converts native 32×32 sprites in 15.8 ms (median) and exports categorized block and wall counts.</p>
+            <p class="project-summary">Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game and exports categorized block and wall counts.</p>
             <div class="project-card-links">
               <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
               <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -655,7 +651,24 @@
         </div>
 
         <div class="timeline-layout">
-          <ol class="timeline-list" id="timeline-list" aria-label="Timeline, featured current roles first">
+          <ol class="timeline-list" id="timeline-list" aria-label="Timeline, reverse chronological">
+            <li class="timeline-item is-secondary">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-identity">
+                  <span class="timeline-mark" data-mark="coder">
+                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
+                  </span>
+                  <div>
+                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
+                    <h3 class="timeline-place">The Coder School</h3>
+                    <p class="timeline-role">Coding instructor</p>
+                  </div>
+                </div>
+                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
+              </div>
+            </li>
+
             <li class="timeline-item is-primary">
               <span class="timeline-node" aria-hidden="true"></span>
               <div class="timeline-card">
@@ -672,23 +685,6 @@
                   </div>
                 </div>
                 <p class="timeline-detail">Researching memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
-              </div>
-            </li>
-
-            <li class="timeline-item is-secondary">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="coder">
-                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
-                    <h3 class="timeline-place">The Coder School</h3>
-                    <p class="timeline-role">Coding instructor</p>
-                  </div>
-                </div>
-                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
               </div>
             </li>
 
@@ -763,7 +759,8 @@
     </section>
 
     <!-- TWO-ROW COUNTER-SCROLLING ENGINEERING GALLERY -->
-    <div class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" role="region" aria-label="Engineering showcase">
+    <section class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="gallery-heading">
+      <h2 class="sr-only" id="gallery-heading">Engineering Showcase</h2>
       <div class="gallery-row" data-gallery-dir="1">
         <figure class="gallery-card">
           <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
@@ -824,7 +821,7 @@
             <text x="155" y="96" text-anchor="middle" fill="#F7C948" font-family="monospace" font-size="11">mul</text>
             <text x="244" y="96" text-anchor="middle" fill="#C6F432" font-family="monospace" font-size="11">∇L</text>
           </svg>
-          <figcaption class="gallery-caption">NN-Rust · Autograd DAG</figcaption>
+          <figcaption class="gallery-caption">NNRust · Autograd DAG</figcaption>
         </figure>
         <figure class="gallery-card">
           <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
@@ -843,7 +840,7 @@
           <figcaption class="gallery-caption">Idea Queue · Spiral Web UI</figcaption>
         </figure>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#C6F432">
@@ -1017,21 +1014,22 @@
         </button>
 
         <nav class="nav-drawer-links" aria-label="Drawer links">
-          <a href="/resume"><span>00</span>Resume</a>
           <a href="#terminal"><span>01</span>SER Terminal</a>
-          <a href="#featured"><span>02</span>Featured Builds</a>
-          <a href="#research"><span>03</span>ArchLab Research</a>
+          <a href="#research"><span>02</span>ArchLab Research</a>
+          <a href="#featured"><span>03</span>Featured Builds</a>
           <a href="#projects"><span>04</span>More Projects</a>
           <a href="#timeline"><span>05</span>Timeline &amp; Stack</a>
-          <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf"><span>06</span>Download Resume <svg class="dl-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
+          <a href="#contact"><span>06</span>Contact</a>
         </nav>
 
         <div class="nav-drawer-foot">
           <div class="nav-drawer-socials">
+            <a href="/resume">Resume</a>
+            <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download PDF ↓</a>
             <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-            <button type="button" class="nav-sound-btn nav-drawer-sound is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound is muted. Click to unmute." title="Sound: Muted">
+            <button type="button" class="nav-sound-btn nav-drawer-sound is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound" title="Sound: Muted">
               <span class="nav-sound-label">Sound</span>
               <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
               <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
@@ -1092,6 +1090,7 @@
     <div class="atmo-status" id="atmo-status"></div>
   </div>
 
+  <span id="copy-live-region" class="sr-only" role="status" aria-live="polite"></span>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

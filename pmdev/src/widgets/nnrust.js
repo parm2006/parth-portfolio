@@ -192,9 +192,9 @@ export function mount(el) {
     </div>
 
     <div class="nn-stats" aria-label="Measured MNIST benchmarks">
-      <div class="nn-stat-pill"><span>MNIST Accuracy</span><strong class="is-hi">96.69%</strong></div>
-      <div class="nn-stat-pill"><span>vs PyTorch 1T (b=1)</span><strong class="is-hi">4.6× faster (32.5 µs)</strong></div>
-      <div class="nn-stat-pill"><span>vs NumPy / Python</span><strong>3.87× NumPy · 89× Python</strong></div>
+      <div class="nn-stat-pill"><span>MNIST Accuracy (MLP)</span><strong class="is-hi">96.69%</strong></div>
+      <div class="nn-stat-pill"><span>Single-Sample (b=1)</span><strong class="is-hi">32.5 µs · 4.6× PyTorch 1T</strong></div>
+      <div class="nn-stat-pill"><span>b=1 Dispatch Regime</span><strong>3.87× NumPy · BLAS leads batches</strong></div>
       <div class="nn-stat-pill"><span>Dependencies</span><strong>std + rand only</strong></div>
     </div>
   `;

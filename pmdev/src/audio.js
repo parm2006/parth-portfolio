@@ -33,10 +33,7 @@ export function initAudio() {
     document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
       btn.classList.toggle('is-muted', !enabled);
-      btn.setAttribute(
-        'aria-label',
-        enabled ? 'Sound is on. Click to mute.' : 'Sound is muted. Click to unmute.',
-      );
+      btn.setAttribute('aria-label', 'Sound');
       btn.setAttribute('title', enabled ? 'Sound: On' : 'Sound: Muted');
     });
   };
@@ -142,7 +139,7 @@ export function initAudio() {
 
   window.addEventListener('storage', (e) => {
     if (e.key === STORAGE_KEY) {
-      api.setEnabled(e.newValue !== '0' && e.newValue !== 'false', false);
+      api.setEnabled(e.newValue === '1' || e.newValue === 'true', false);
     }
   });
 

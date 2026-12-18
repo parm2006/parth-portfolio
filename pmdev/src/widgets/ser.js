@@ -166,6 +166,9 @@ export function mount(el) {
         border: 1.5px solid rgba(255, 90, 54, 0.48);
         background: rgba(5, 4, 8, 0.8);
       }
+      .ser-form:focus-within {
+        border-color: rgba(255, 107, 74, 0.85);
+      }
       .ser-prompt {
         font-family: var(--font-mono);
         font-size: 0.76rem;
@@ -181,6 +184,11 @@ export function mount(el) {
         color: #F5F2EB;
         font-family: var(--font-mono);
         font-size: 0.8rem;
+      }
+      .ser-input:focus-visible {
+        outline: 2px solid #FF6B4A;
+        outline-offset: 2px;
+        border-radius: 4px;
       }
       .ser-meta-bar {
         display: flex;
@@ -266,7 +274,7 @@ export function mount(el) {
       <div class="ser-term-bar">
         <span class="ser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>ser@wiki — science &amp; CS</span>
-        <span class="ser-term-badge">${CORPUS.length} topics indexed</span>
+        <span class="ser-term-badge">${CORPUS.length}-topic in-browser subset demo</span>
       </div>
 
       <div class="ser-term-body">

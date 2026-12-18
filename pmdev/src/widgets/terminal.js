@@ -37,6 +37,105 @@ const DESKTOP_ONLY_SER = new Set([
 
 const SER_FLAG_SET = new Set(['--hybrid', '-h', '--hyb', '--rerank', '-r', '--re-rank']);
 
+const PROJECT_ALIASES = {
+  conduit:
+    'wireless kvm wifi screen share mouse keyboard h264 video dxgi udp aes clipboard file transfer phone qr multi-pc lan latency',
+  neuralnetworksrust:
+    'rust nnrust nn-rust autograd tensor mlp mnist wasm deep learning framework backprop optimizer sgd adamw zero-dep numpy pytorch',
+  pilot:
+    'gaze webcam eye hands-free accessibility voice whisper mediapipe wink drag smoothing 1-euro ridge',
+  'windirstat-companion':
+    'windirstat disk storage ntfs mfc c++ c# dotnet ollama llm treemap safety ipc guard',
+  simpleenglishrag:
+    'ser rag wikipedia wiki search qdrant bm25 rrf onnx mcp pdf int8 embeddings citation guardrail',
+  'terraria-pixel-converter':
+    'terraria pixel art converter cie lab color blocks walls blueprint web app frontend quantizer',
+  freezlit:
+    'freezlit flashcard study spaced repetition sm-2 sqlite desktop offline',
+  'scholarly-search-engine':
+    'particle scholarly papers academic arxiv openalex crossref fastapi postgres researcher youtube',
+  ideaqueue:
+    'idea queue notebook spiral priority queue heap react supabase oauth iphone shortcut notes',
+  clashofclanker:
+    'clash clanker clash of clans bot adb autohotkey ocr automation game',
+};
+
+const SITE_DOCS = [
+  {
+    id: 'site-research',
+    name: 'UCSB ArchLab Research',
+    category: 'Research · Mar 2026–Present',
+    href: '#research',
+    summary:
+      'Undergraduate researcher in UCSB ArchLab building memory-efficient ML training/evaluation systems and numerical safeguards (under peer review).',
+    aliases: 'research archlab lab ml systems pytorch evaluation memory peer review ucsb hugging face profiling',
+  },
+  {
+    id: 'site-education',
+    name: 'UC Santa Barbara Education',
+    category: 'B.S. CS + Applied Math',
+    href: '#timeline',
+    summary:
+      "B.S. Computer Science & Applied Mathematics (2024–2028 expected), 3.96/4.00 GPA, Dean's Honors (Fall 2024–Spring 2026).",
+    aliases: 'ucsb education gpa 3.96 degree major computer science applied math dean honors 2028 santa barbara',
+  },
+  {
+    id: 'site-internships',
+    name: 'Internships & Availability',
+    category: 'Summer 2027',
+    href: '#contact',
+    summary:
+      'Seeking Summer 2027 ML Systems / Infrastructure internships and research. Based in Santa Barbara, CA — reach out at hello@parthmohnot.dev.',
+    aliases: 'internship internships summer 2027 hiring availability santa barbara location infrastructure roles work',
+  },
+  {
+    id: 'site-timeline',
+    name: 'Timeline & Experience',
+    category: 'Experience',
+    href: '#timeline',
+    summary:
+      'The Coder School coding instructor (May 2026–present), UCSB ArchLab undergraduate researcher (Mar 2026–present), UC Santa Barbara CS + Applied Math.',
+    aliases: 'timeline experience coder school instructor teaching scratch python work history jobs',
+  },
+  {
+    id: 'site-skills',
+    name: 'Tools & Primitives',
+    category: 'Technical Stack',
+    href: '#timeline',
+    summary:
+      'C++/MFC, C#/.NET, Rust, Python, TypeScript, SQL, PyTorch, Hugging Face, ONNX, Qdrant, MediaPipe, Whisper, DXGI/D3D11, H.264 MFT, FastAPI, React, PostgreSQL.',
+    aliases: 'skills stack languages c++ python rust c# dotnet typescript sql pytorch react fastapi postgres docker tools',
+  },
+  {
+    id: 'site-resume',
+    name: 'Resume & PDF Download',
+    category: 'Overview & CV',
+    href: '/resume',
+    extraLink: { href: '/Parth_Mohnot_Resume.pdf', label: 'Download PDF ↓', download: 'Parth_Mohnot_Resume.pdf' },
+    summary:
+      'Interactive web resume (/resume) and downloadable Parth_Mohnot_Resume.pdf covering ArchLab research, flagship builds, experience, and skills.',
+    aliases: 'resume cv pdf download experience skills overview',
+  },
+  {
+    id: 'site-contact',
+    name: 'Contact & Profiles',
+    category: 'Direct Links',
+    href: '#contact',
+    summary:
+      'Email: hello@parthmohnot.dev · GitHub: github.com/parm2006 · LinkedIn: linkedin.com/in/parthmohnot',
+    aliases: 'contact email hello@parthmohnot.dev github linkedin reach out mail message',
+  },
+  {
+    id: 'site-benchmarks',
+    name: 'Verified System Benchmarks',
+    category: 'Featured Builds',
+    href: '#featured',
+    summary:
+      'Run "ser bench" for measured latency, throughput, and accuracy across Conduit, NNRust, Pilot, WinDirStat AI, SER, and Terraria.',
+    aliases: 'bench benchmarks latency fps speed performance metrics throughput p50 p95',
+  },
+];
+
 function formatConciseSummary(summary) {
   const clean = (summary || '').replace(/\s+/g, ' ').trim();
   if (!clean) return '';
@@ -110,12 +209,32 @@ export function mount(el) {
       .filter((t) => t.length > 1 && !STOPWORDS.has(t));
   }
 
-  const docs = projects.map((p) => {
-    const text = `${p.name} ${p.category} ${p.summary}`;
-    const tokens = tokenize(text);
+  const rawCorpus = [
+    ...projects.map((p) => ({
+      id: p.id,
+      name: p.name,
+      category: p.category,
+      href: `#${p.featuredId || p.domId}`,
+      summary: p.short || formatConciseSummary(p.summary),
+      text: `${p.name} ${p.name} ${p.category} ${PROJECT_ALIASES[p.id] || ''} ${p.summary}`,
+      extraLink: null,
+    })),
+    ...SITE_DOCS.map((s) => ({
+      id: s.id,
+      name: s.name,
+      category: s.category,
+      href: s.href,
+      summary: s.summary,
+      text: `${s.name} ${s.name} ${s.category} ${s.aliases || ''} ${s.summary}`,
+      extraLink: s.extraLink || null,
+    })),
+  ];
+
+  const docs = rawCorpus.map((item) => {
+    const tokens = tokenize(item.text);
     const counts = new Map();
     tokens.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
-    return { proj: p, tokens, counts };
+    return { item, tokens, counts };
   });
 
   const vocab = new Set();
@@ -140,7 +259,7 @@ export function mount(el) {
     const qTokens = tokenize(query);
     if (!qTokens.length) {
       appendLine('Usage: ser <keywords> — example: ser rust autograd. Type "ser help" for all commands.');
-      return;
+      return false;
     }
 
     const N = docs.length;
@@ -171,40 +290,42 @@ export function mount(el) {
             score += idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * d.tokens.length) / avgLen)));
           }
         });
-        return { proj: d.proj, score };
+        return { item: d.item, score };
       })
       .filter((r) => r.score > 0)
       .sort((a, b) => b.score - a.score);
 
     if (!scored.length) {
-      appendLine(`No matching project found for "${query}". Try "ser bench", "ser projects", or "ser help".`);
-      return;
+      appendLine(`No matching project or topic found for "${query}". Try "ser bench", "ser projects", or "ser help".`);
+      return false;
     }
 
-    const top = scored.slice(0, 2);
-    const blocks = top.map((item) => {
-      const target = item.proj.featuredId || item.proj.domId;
-      const summaryLine = item.proj.short || formatConciseSummary(item.proj.summary);
-      return `<a href="#${escapeHtml(target)}">${escapeHtml(item.proj.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.proj.category)}</span>\n${escapeHtml(summaryLine)}`;
+    const top = scored.slice(0, 3);
+    const blocks = top.map(({ item }) => {
+      const extra = item.extraLink
+        ? ` · <a href="${escapeHtml(item.extraLink.href)}"${item.extraLink.download ? ` download="${escapeHtml(item.extraLink.download)}"` : ''}>${escapeHtml(item.extraLink.label)}</a>`
+        : '';
+      return `<a href="${escapeHtml(item.href)}">${escapeHtml(item.name)}</a> <span class="term-entry-note">· ${escapeHtml(item.category)}${extra}</span>\n${escapeHtml(item.summary)}`;
     });
 
     const elapsedMs = Math.max(0.01, performance.now() - t0).toFixed(2);
-    const telemetryLine = `<span class="term-entry-note">BM25 index · ${docs.length} docs · ${vocab.size} terms · ${elapsedMs} ms</span>`;
+    const telemetryLine = `<span class="term-entry-note">BM25 index · ${docs.length} entries · ${vocab.size} terms · ${elapsedMs} ms</span>`;
     const body = `${blocks.join('\n')}\n${telemetryLine}`;
     const outputHtml = prefixLine
       ? `<span class="term-entry-note">${escapeHtml(prefixLine)}</span>\n${body}`
       : body;
     appendLine(outputHtml, 'term-entry-out', true);
+    return true;
   }
 
   function printBenchmarks() {
     const rows = [
-      ['Conduit', '1.17 ms p50 / 9.54 ms p95 H.264 · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s LAN paste'],
-      ['Pilot', '83.6 µs/frame smoothing · -88.5% dwell RMS error · -99.6% jitter'],
-      ['NN-Rust', '96.69% MNIST accuracy · 32.5 µs b=1 (3.87× vs NumPy · 4.6× vs PyTorch 1T)'],
-      ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s safety classifier'],
-      ['SER', '48.9 ms p50 ONNX+BM25 RRF (+6.2% Hit@k) · 4× INT8 RAM'],
-      ['Terraria', '15.8 ms native 32×32 (344 ms at 4× noisy grid recovery) · 544 CIE Lab materials'],
+      ['Conduit', '1.17 ms p50 / 9.54 ms p95 (32.0 ms max) H.264 receive-to-present · 65 ms startup (was 791 ms) · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s Wi-Fi paste'],
+      ['NNRust', '96.69% MNIST accuracy · 32.5 µs b=1 784→128→64→10 MLP (3.87× NumPy · 4.6× PyTorch 1T · BLAS leads larger batches)'],
+      ['Pilot', '83.6 µs/frame post-landmark 1-Euro smoothing · -88.5% dwell error · -99.6% gaze jitter'],
+      ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s deterministic NTFS delete guard'],
+      ['SER', '48.9 ms local ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF · 4× INT8 vector RAM (1,536 B → 384 B) · ≥0.40 citation guard'],
+      ['Terraria', '544 CIE Lab blocks & walls · consensus grid reconstruction & exported material lists'],
     ]
       .map(
         ([name, metric]) =>
@@ -276,7 +397,7 @@ export function mount(el) {
       const featCount = projects.filter((p) => p.featuredId).length;
       const otherCount = projects.length - featCount;
       appendLine(
-        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX+BM25 RRF (48.9 ms p50, +6.2% Hit@k) · 4× INT8 RAM reduction.`,
+        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) + ${SITE_DOCS.length} site guides · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF (48.9 ms local search) · 4× INT8 vector RAM reduction.`,
       );
       return;
     }
@@ -434,6 +555,26 @@ export function mount(el) {
         handleSerSubcommand(rest);
         break;
 
+      case 'gpa':
+      case 'education':
+      case 'ucsb':
+        runSerSearch('ucsb education gpa');
+        break;
+
+      case 'skills':
+      case 'stack':
+        runSerSearch('skills stack');
+        break;
+
+      case 'resume':
+      case 'cv':
+        runSerSearch('resume pdf');
+        break;
+
+      case 'email':
+        runSerSearch('contact email');
+        break;
+
       case '/exit':
       case '/quit':
       case 'exit':
@@ -457,7 +598,7 @@ export function mount(el) {
         break;
 
       default:
-        appendLine(`Unknown command "${cmd}". Type "help" or "ser help" for commands.`);
+        runSerSearch(trimmed);
     }
   }
 

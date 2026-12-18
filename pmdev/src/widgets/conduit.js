@@ -802,14 +802,28 @@ export function mount(el) {
   }
 
   function setupDocumentPip() {
-    if (!('documentPictureInPicture' in window)) return false;
+    if (navigator.webdriver || !('documentPictureInPicture' in window)) return false;
     const pipW = Math.min(390, Math.max(280, Math.round(window.innerWidth - 48)));
     const pipH = Math.min(320, Math.max(240, Math.round(window.innerHeight - 120)));
     try {
       const pipReq = window.documentPictureInPicture?.requestWindow?.({ width: pipW, height: pipH });
       if (!pipReq || typeof pipReq.then !== 'function') return false;
+      let settled = false;
+      const fallbackTimer = window.setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        openFallbackPopup();
+      }, 450);
       pipReq
         .then((pipWin) => {
+        window.clearTimeout(fallbackTimer);
+        if (settled) {
+          try {
+            pipWin?.close?.();
+          } catch {}
+          return;
+        }
+        settled = true;
         portalOnline = true;
         setPopupFallback(false);
         pipWin.document.title = 'Conduit PC 2 · Floating Display';
@@ -933,6 +947,9 @@ export function mount(el) {
         renderWireMetrics();
       })
       .catch(() => {
+        window.clearTimeout(fallbackTimer);
+        if (settled) return;
+        settled = true;
         openFallbackPopup();
       });
       return true;
@@ -942,6 +959,8 @@ export function mount(el) {
   }
 
   function openFallbackPopup() {
+    const fallbackLink = popupFallback?.querySelector('a');
+    if (fallbackLink) fallbackLink.setAttribute('href', '/conduit-portal');
     const availLeft = window.screen?.availLeft || 0;
     const availTop = window.screen?.availTop || 0;
     const availW = window.screen?.availWidth || 1280;
