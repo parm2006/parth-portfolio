@@ -52,7 +52,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#top">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
   <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
 
@@ -78,8 +78,8 @@
         <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf" aria-label="Download Resume (PDF)" title="Download Resume (PDF)"><span class="nav-resume-full">Download Resume</span><span class="nav-resume-short" aria-hidden="true">Resume</span> <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
         <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
-          <span>Search…</span>
-          <kbd id="palette-nav-kbd">Ctrl K</kbd>
+          <span>Search<span aria-hidden="true">…</span></span>
+          <kbd id="palette-nav-kbd" aria-hidden="true">Ctrl K</kbd>
         </button>
       </div>
     </div>
@@ -94,9 +94,9 @@
     <div class="custom-scrollbar-thumb" id="custom-scrollbar-thumb"></div>
   </div>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
     <!-- HERO (Full-Bleed 3D Solar System Canvas) -->
-    <section class="hero" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#F5F2EB" aria-labelledby="hero-title">
+    <section class="hero" id="top" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#F5F2EB" aria-labelledby="hero-title">
       <div class="hero-ambient" id="hero-ambient" aria-hidden="true">
         <div class="hero-ambient-orb"></div>
       </div>
@@ -155,7 +155,7 @@
 
     <!-- SCROLL-VELOCITY PROJECT MARQUEE -->
     <div class="project-marquee" aria-label="Project shortcuts" data-lenis-prevent-wheel>
-      <button type="button" class="motion-pause-btn" id="marquee-pause-btn" aria-pressed="false" aria-label="Pause scrolling project marquee">Pause <span aria-hidden="true">⏸</span></button>
+      <button type="button" class="motion-pause-btn" id="marquee-pause-btn" aria-label="Pause scrolling project marquee">Pause <span aria-hidden="true">⏸</span></button>
       <div class="project-marquee-track" id="project-marquee-track">
         <span class="marquee-name">Parth Mohnot</span><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
@@ -167,7 +167,6 @@
         <a href="#project-freezlit">Freezlit</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-scholarly-search-engine">Scholarly Search Engine</a><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#project-ideaqueue">Idea Queue</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#project-clashofclanker">Clash of Clanker</a><span class="marquee-sep" aria-hidden="true">✦</span>
       </div>
     </div>
 
@@ -277,9 +276,9 @@
                   <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Conduit</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="1">02 NNRust</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="2">03 Pilot</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="3">04 WinDirStat</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="3">04 WinDirStat AI</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="4">05 SER</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 Terraria</button>
+                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 Terraria Art</button>
                 </div>
                 <div class="featured-wheel-meta">
                   <span class="wheel-counter" id="wheel-counter">01 / 06</span>
@@ -298,7 +297,7 @@
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
               <p class="scene-tech">
-                Streams 60 FPS desktop video via DXGI capture and hardware H.264 over encrypted AES-256-GCM UDP—with receive-to-present decode/render measured at sub-10 ms p95 (32.0 ms max) and 65 ms first-frame startup (down from 791 ms). Includes TLS/RSA pairing, Chrome tab handoff, and 17.6 MiB/s peak Wi-Fi Explorer file paste.
+                Combines a native C++ DXGI/H.264 streamer with a Python control plane to stream 60 FPS desktop video over encrypted AES-256-GCM UDP—with receive-to-present decode/render measured at sub-10 ms p95 (32.0 ms max) and 65 ms first-frame startup (down from 791 ms). Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (17.6 MiB/s peak).
               </p>
               <div class="scene-chips">
                 <span class="chip">1.17 ms p50 / 9.54 ms p95 Decode</span>
@@ -595,7 +594,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#FFB84D" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#FFB84D">
             <h3>Conduit</h3>
-            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) over encrypted AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode/render with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, 17.6 MiB/s peak).</p>
+            <p class="project-summary">Combines a native C++ DXGI/H.264 streamer with a Python control plane to stream 60 FPS desktop video over encrypted AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode/render with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, 17.6 MiB/s peak).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
@@ -765,7 +764,7 @@
     <!-- TWO-ROW COUNTER-SCROLLING ENGINEERING GALLERY -->
     <section class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="gallery-heading">
       <h2 class="sr-only" id="gallery-heading">Engineering Showcase</h2>
-      <button type="button" class="motion-pause-btn" id="gallery-pause-btn" aria-pressed="false" aria-label="Pause scrolling engineering showcase">Pause <span aria-hidden="true">⏸</span></button>
+      <button type="button" class="motion-pause-btn" id="gallery-pause-btn" aria-label="Pause scrolling engineering showcase">Pause <span aria-hidden="true">⏸</span></button>
       <div class="gallery-row" data-gallery-dir="1">
         <figure class="gallery-card">
           <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">

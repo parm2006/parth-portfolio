@@ -205,7 +205,7 @@ export function mount(el) {
       <button type="button" class="w-btn" data-sprite="torch">Torch</button>
       <button type="button" class="w-btn" data-sprite="pickaxe">Pickaxe</button>
       <label class="w-btn tr-upload-btn">
-        <span>Upload image ↑</span>
+        <span>Upload image <span aria-hidden="true">↑</span></span>
         <input class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload local image to convert">
       </label>
     </div>

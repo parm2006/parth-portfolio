@@ -238,7 +238,7 @@ function initNotFoundScene() {
     { tag: 'SYSTEMS · SUN', title: 'Conduit', desc: '1.17 ms p50 H.264 · Wireless KVM', accent: '#3DF5C8', href: '/#scene-conduit' },
     { tag: 'ACCESSIBILITY', title: 'Pilot', desc: 'Eye-gaze control · 83.6 µs', accent: '#C6F432', href: '/#scene-pilot' },
     { tag: 'UCSB ARCHLAB', title: 'ArchLab Research', desc: 'Memory-efficient ML systems', accent: '#5AC8FA', href: '/#research' },
-    { tag: 'RUST AUTOGRAD', title: 'NN-Rust', desc: '3.87× vs NumPy · std-only', accent: '#FF7A3D', href: '/#scene-nnrust' },
+    { tag: 'RUST AUTOGRAD', title: 'NNRust', desc: '3.87× vs NumPy · std-only', accent: '#FF7A3D', href: '/#scene-nnrust' },
     { tag: 'DIRECT OVERVIEW', title: 'Resume', desc: 'View & download PDF', accent: '#C6F432', href: '/resume' },
     { tag: 'WIN32 / OLLAMA', title: 'WinDirStat AI', desc: '2.0 ms JSON IPC companion', accent: '#7CA8FF', href: '/#scene-windirstat' },
   ];

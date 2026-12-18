@@ -1145,10 +1145,9 @@ function initProjectMarquee(lenis) {
 
   pauseBtn?.addEventListener('click', () => {
     userPaused = !userPaused;
-    pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-    pauseBtn.setAttribute('aria-label', userPaused ? 'Play scrolling project marquee' : 'Pause scrolling project marquee');
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Resume scrolling project marquee' : 'Pause scrolling project marquee');
     pauseBtn.innerHTML = userPaused
-      ? 'Play <span aria-hidden="true">▶</span>'
+      ? 'Resume <span aria-hidden="true">▶</span>'
       : 'Pause <span aria-hidden="true">⏸</span>';
   });
 
@@ -1350,16 +1349,26 @@ function initGalleryParallax(lenis) {
   if (!section || !rows.length) return;
 
   let userPaused = false;
+  let focusPaused = false;
   pauseBtn?.addEventListener('click', () => {
     userPaused = !userPaused;
-    pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
     pauseBtn.setAttribute(
       'aria-label',
-      userPaused ? 'Play scrolling engineering showcase' : 'Pause scrolling engineering showcase',
+      userPaused ? 'Resume scrolling engineering showcase' : 'Pause scrolling engineering showcase',
     );
     pauseBtn.innerHTML = userPaused
-      ? 'Play <span aria-hidden="true">▶</span>'
+      ? 'Resume <span aria-hidden="true">▶</span>'
       : 'Pause <span aria-hidden="true">⏸</span>';
+  });
+  section.addEventListener('focusin', (e) => {
+    if (e.target instanceof Element && e.target.closest('.gallery-row')) {
+      focusPaused = true;
+    }
+  });
+  section.addEventListener('focusout', () => {
+    requestAnimationFrame(() => {
+      focusPaused = Boolean(document.activeElement instanceof Element && document.activeElement.closest('.gallery-section .gallery-row'));
+    });
   });
 
   const states = rows.map((row) => {
@@ -1436,7 +1445,7 @@ function initGalleryParallax(lenis) {
   gsap.ticker.add((time) => {
     const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
     lastTime = time;
-    if (!inView || userPaused) return;
+    if (!inView || userPaused || focusPaused) return;
 
     states.forEach((s) => {
       s.x += s.dir * 38 * dt;
