@@ -424,14 +424,14 @@ export function mount(el) {
     </div>
 
     <div class="w-controls conduit-actions">
-      <button type="button" class="w-btn is-active" data-spawn-portal>Open PC 2 Window ↗</button>
+      <button type="button" class="w-btn is-active" data-spawn-portal>Open PC 2 Window <span aria-hidden="true">↗</span></button>
       <button type="button" class="w-btn" data-pair-phone>Pair Phone (QR)</button>
       <button type="button" class="w-btn" data-send-file>Transfer Resume</button>
     </div>
 
     <div class="conduit-popup-fallback" data-popup-fallback role="status" aria-live="polite" hidden>
       <span>Browser blocked the PC 2 pop-up window.</span>
-      <a href="/conduit-portal" target="_blank" rel="noopener noreferrer">Open PC 2 tab ↗</a>
+      <a href="/conduit-portal" target="_blank" rel="noopener noreferrer">Open PC 2 tab <span aria-hidden="true">↗</span></a>
     </div>
 
     <div class="conduit-pipe" aria-label="Six-step frame and input delivery pipeline">
@@ -475,7 +475,7 @@ export function mount(el) {
         <strong id="conduit-qr-title">CONDUIT · PAIR PHONE</strong>
         <div class="conduit-qr-hdr-right">
           <span class="conduit-phone-pill" data-phone-pill>Waiting for scan…</span>
-          <button type="button" class="conduit-qr-close" data-qr-close>Close ×</button>
+          <button type="button" class="conduit-qr-close" data-qr-close>Close <span aria-hidden="true">×</span></button>
         </div>
       </div>
       <div class="conduit-qr-frame">
@@ -554,7 +554,9 @@ export function mount(el) {
     if (!spawnBtn) return;
     const isOpen =
       Boolean(pipState?.win && !pipState.win.closed) || Boolean(portalWin && !portalWin.closed);
-    spawnBtn.textContent = isOpen ? 'Close PC 2 Window ×' : 'Open PC 2 Window ↗';
+    spawnBtn.innerHTML = isOpen
+      ? 'Close PC 2 Window <span aria-hidden="true">×</span>'
+      : 'Open PC 2 Window <span aria-hidden="true">↗</span>';
   }
 
   function setPopupFallback(show) {

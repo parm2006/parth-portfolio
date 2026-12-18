@@ -46,6 +46,7 @@ function getCopyLiveRegion() {
   el.className = 'sr-only';
   el.setAttribute('role', 'status');
   el.setAttribute('aria-live', 'polite');
+  el.setAttribute('aria-atomic', 'true');
   return el;
 }
 
