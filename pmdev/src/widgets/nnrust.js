@@ -162,7 +162,7 @@ export function mount(el) {
 
     <div class="nn-top-bar">
       <div class="w-controls">
-        <button type="button" class="w-btn" data-action="draw-sample">Draw a Number</button>
+        <button type="button" class="w-btn" data-action="draw-sample" aria-label="Draw a sample hand-drawn digit and run WASM inference">Draw a Number</button>
         <button type="button" class="w-btn" data-action="clear">Clear</button>
       </div>
       <div class="nn-pred-pill" data-out="pred">—</div>
@@ -171,7 +171,7 @@ export function mount(el) {
     <div class="nn-box">
       <div class="nn-grid">
         <div class="nn-pad-col">
-          <canvas class="nn-draw" width="224" height="224" aria-label="MNIST digit drawing canvas"></canvas>
+          <canvas class="nn-draw" width="224" height="224" tabindex="0" role="img" aria-label="MNIST digit drawing canvas. Draw with a pointer or press Space or Enter to test a hand-drawn sample digit."></canvas>
           <div class="nn-mini-row">
             <div class="nn-mini-item">
               <canvas class="nn-mini-canvas" data-canvas="in28" width="28" height="28" style="width:42px;height:42px"></canvas>
@@ -353,9 +353,13 @@ export function mount(el) {
     if (!wasm) return;
 
     new Float32Array(wasm.memory.buffer, mem.inPtr, 784).set(x);
+    const BENCH_RUNS = 20;
     const t0 = performance.now();
-    const pred = wasm.nn_infer(mem.inPtr, mem.probsPtr, mem.h1Ptr, mem.h2Ptr);
-    const elapsedMs = performance.now() - t0;
+    let pred = -1;
+    for (let i = 0; i < BENCH_RUNS; i += 1) {
+      pred = wasm.nn_infer(mem.inPtr, mem.probsPtr, mem.h1Ptr, mem.h2Ptr);
+    }
+    const avgUs = ((performance.now() - t0) * 1000) / BENCH_RUNS;
     if (pred < 0) return;
 
     const probs = new Float32Array(wasm.memory.buffer, mem.probsPtr, 10);
@@ -363,7 +367,7 @@ export function mount(el) {
     const h2 = new Float32Array(wasm.memory.buffer, mem.h2Ptr, 64);
 
     const conf = (probs[pred] * 100).toFixed(1);
-    const timeLabel = elapsedMs < 1 ? `${Math.max(1, Math.round(elapsedMs * 1000))} µs` : `${elapsedMs.toFixed(2)} ms`;
+    const timeLabel = avgUs < 1000 ? `~${Math.max(1, Math.round(avgUs))} µs` : `${(avgUs / 1000).toFixed(2)} ms`;
     predOut.innerHTML = `Pred: <strong>${pred}</strong> (${conf}%) · ${timeLabel} WASM`;
 
     for (let d = 0; d < 10; d++) {
@@ -520,6 +524,13 @@ export function mount(el) {
   };
   drawCanvas.addEventListener('pointerup', endStroke);
   drawCanvas.addEventListener('pointercancel', endStroke);
+  drawCanvas.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      userInteracted = true;
+      drawNextSample();
+    }
+  });
 
   root.querySelector('[data-action="draw-sample"]')?.addEventListener('click', () => {
     userInteracted = true;

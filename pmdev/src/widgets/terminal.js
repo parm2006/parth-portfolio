@@ -9,7 +9,7 @@ const STOPWORDS = new Set([
 
 const SER_COMMAND_DOCS = [
   { cmd: 'ser <question> [--hybrid] [--rerank]', desc: 'Ask/search using SER retrieval over project index', web: true },
-  { cmd: 'ser bench | /bench', desc: 'Print verified system & ML benchmark table', web: true },
+  { cmd: 'ser bench | /bench', desc: 'Print recorded system & ML benchmark table', web: true },
   { cmd: 'ser ask <question> | /ask', desc: 'Project index retrieval (local Ollama RAG on desktop)', web: true },
   { cmd: 'ser search <query> | /search', desc: 'Keyword BM25 search over indexed items', web: true },
   { cmd: 'ser projects | /projects', desc: 'List all indexed projects with short descriptions', web: true },
@@ -320,11 +320,11 @@ export function mount(el) {
 
   function printBenchmarks() {
     const rows = [
-      ['Conduit', '1.17 ms p50 / 9.54 ms p95 (32.0 ms max) H.264 receive-to-present · 65 ms startup (was 791 ms) · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s Wi-Fi paste'],
+      ['Conduit', '1.17 ms p50 / 9.54 ms p95 (32.0 ms max) H.264 receive-to-present decode · 65 ms startup (was 791 ms) · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s median / 17.6 MiB/s peak Wi-Fi paste'],
       ['NNRust', '96.69% MNIST accuracy · 32.5 µs b=1 784→128→64→10 MLP (3.87× NumPy · 4.6× PyTorch 1T · BLAS leads larger batches)'],
       ['Pilot', '83.6 µs/frame post-landmark 1-Euro smoothing · -88.5% dwell error · -99.6% gaze jitter'],
       ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s deterministic NTFS delete guard'],
-      ['SER', '48.9 ms local ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF · 4× INT8 vector RAM (1,536 B → 384 B) · ≥0.40 citation guard'],
+      ['SER', '48.9 ms local ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF over ~238k Simple English Wikipedia articles · 4× INT8 vector RAM (1,536 B → 384 B) · ≥0.40 cosine guard'],
       ['Terraria', '544 CIE Lab blocks & walls · consensus grid reconstruction & exported material lists'],
     ]
       .map(
@@ -333,7 +333,7 @@ export function mount(el) {
       )
       .join('');
     appendLine(
-      `Verified benchmarks (measured hardware & suite runs):<div class="term-help-grid">${rows}</div>`,
+      `Measured project benchmarks (from local hardware & repo suites):<div class="term-help-grid">${rows}</div>`,
       'term-entry-out',
       true,
     );
@@ -464,7 +464,7 @@ export function mount(el) {
         appendLine(
           [
             'Commands:',
-            '  ser bench       verified benchmarks across all builds & research',
+            '  ser bench       recorded benchmarks across all builds & research',
             '  ser <query>     search Parth\'s projects with BM25 retrieval',
             '  ser stats       live BM25 index & SER telemetry',
             '  ser projects    list all projects with descriptions',

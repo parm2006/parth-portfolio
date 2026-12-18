@@ -52,6 +52,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
   <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
 
@@ -74,7 +75,7 @@
           <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
           <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
         </button>
-        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf"><span class="nav-resume-full">Download Resume</span><span class="nav-resume-short" aria-hidden="true">Resume</span> <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
+        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf" aria-label="Download Resume (PDF)" title="Download Resume (PDF)"><span class="nav-resume-full">Download Resume</span><span class="nav-resume-short" aria-hidden="true">Resume</span> <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
         <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
           <span>Search…</span>
@@ -131,9 +132,11 @@
           <div class="hero-actions">
             <a class="btn btn-primary btn-magnetic btn-liquid" href="#featured">
               <span class="btn-liquid-fill" aria-hidden="true"></span>
-              <span class="btn-liquid-label">Explore featured builds ↓</span>
+              <span class="btn-liquid-label">Explore featured builds <span aria-hidden="true">↓</span></span>
             </a>
             <a class="btn btn-magnetic" href="mailto:hello@parthmohnot.dev?subject=Reaching%20out%20from%20parthmohnot.dev" data-mail-smart>hello@parthmohnot.dev <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-magnetic" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-location-pill">
             <span>Located in Santa Barbara</span>
@@ -152,6 +155,7 @@
 
     <!-- SCROLL-VELOCITY PROJECT MARQUEE -->
     <div class="project-marquee" aria-label="Project shortcuts" data-lenis-prevent-wheel>
+      <button type="button" class="motion-pause-btn" id="marquee-pause-btn" aria-pressed="false" aria-label="Pause scrolling project marquee">Pause <span aria-hidden="true">⏸</span></button>
       <div class="project-marquee-track" id="project-marquee-track">
         <span class="marquee-name">Parth Mohnot</span><span class="marquee-sep" aria-hidden="true">✦</span>
         <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
@@ -190,7 +194,7 @@
             <button type="button" class="terminal-chip" data-cmd="ser help">ser help</button>
           </div>
           <div class="terminal-log" id="terminal-log" aria-live="polite">
-            <div class="term-entry-out">SER retrieval &amp; benchmark harness: run <code>ser bench</code> for verified metrics or <code>ser &lt;query&gt;</code> for BM25 project search.</div>
+            <div class="term-entry-out">SER retrieval &amp; benchmark harness: run <code>ser bench</code> for recorded benchmarks or <code>ser &lt;query&gt;</code> for BM25 project search.</div>
           </div>
           <form class="terminal-form" id="terminal-form">
             <label for="terminal-input" class="terminal-prompt">ser@parth:~$</label>
@@ -288,18 +292,18 @@
           <!-- 01 CONDUIT -->
           <article class="scene scene-conduit" id="scene-conduit" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="scene-conduit-title">
             <div class="scene-copy">
-              <span class="scene-num">01 / SYSTEMS · NETWORKING · HARDWARE VIDEO</span>
+              <span class="scene-num">01 / C++ · PYTHON · HARDWARE VIDEO</span>
               <h3 class="scene-title" id="scene-conduit-title">Conduit</h3>
               <p class="scene-summary">
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
               <p class="scene-tech">
-                Streams 60 FPS desktop video via DXGI capture and hardware H.264 over encrypted AES-256-GCM UDP—with hardware decode/present measured at sub-10 ms p95 (32.0 ms max) and 65 ms first-frame startup (down from 791 ms). Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (up to 17.6 MiB/s).
+                Streams 60 FPS desktop video via DXGI capture and hardware H.264 over encrypted AES-256-GCM UDP—with receive-to-present decode/render measured at sub-10 ms p95 (32.0 ms max) and 65 ms first-frame startup (down from 791 ms). Includes TLS/RSA pairing, Chrome tab handoff, and 17.6 MiB/s peak Wi-Fi Explorer file paste.
               </p>
               <div class="scene-chips">
                 <span class="chip">1.17 ms p50 / 9.54 ms p95 Decode</span>
                 <span class="chip">10.9 ms p50 / 29.4 ms p95 Switch</span>
-                <span class="chip">13.2 MiB/s LAN Paste</span>
+                <span class="chip">13.2 MiB/s Wi-Fi Paste</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -347,7 +351,7 @@
           <!-- 03 PILOT -->
           <article class="scene scene-pilot" id="scene-pilot" data-bg="#2A1D06" data-fg="#F5F2EB" data-accent="#F4C95D" aria-labelledby="scene-pilot-title">
             <div class="scene-copy">
-              <span class="scene-num">03 / ACCESSIBILITY · VISION · VOICE</span>
+              <span class="scene-num">03 / PYTHON · MEDIAPIPE · WHISPER</span>
               <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
               <p class="scene-summary">
                 Control a Windows PC hands-free using just a standard webcam and your voice.
@@ -406,18 +410,18 @@
           <!-- 05 SIMPLE ENGLISH RAG -->
           <article class="scene scene-ser" id="scene-ser" data-bg="#2E100B" data-fg="#F5F2EB" data-accent="#FF6B4A" aria-labelledby="scene-ser-title">
             <div class="scene-copy">
-              <span class="scene-num">05 / RAG · HYBRID SEARCH · MCP · QDRANT</span>
+              <span class="scene-num">05 / PYTHON · QDRANT · ONNX · MCP</span>
               <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
               <p class="scene-summary">
                 Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers.
               </p>
               <p class="scene-tech">
-                Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search via reciprocal rank fusion with INT8 scalar quantization (1,536 B → 384 B/vector). Adds local LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and an anti-hallucination guardrail. Try the compact in-browser index in this panel (or search this site in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal ↑</a>).
+                Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search over ~238k Simple English Wikipedia articles via reciprocal rank fusion with INT8 scalar quantization (1,536 B → 384 B/vector). Adds local LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a 0–1 cosine-similarity anti-hallucination guardrail. Try the compact in-browser index in this panel (or search this site in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal <span aria-hidden="true">↑</span></a>).
               </p>
               <div class="scene-chips">
                 <span class="chip">48.9 ms Local Search</span>
                 <span class="chip">4× Less Vector RAM</span>
-                <span class="chip">≥0.40 Citation Guard</span>
+                <span class="chip">≥0.40 Cosine Guard</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -591,7 +595,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#FFB84D" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#FFB84D">
             <h3>Conduit</h3>
-            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) over encrypted AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode latency with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, up to 17.6 MiB/s).</p>
+            <p class="project-summary">Streams 60 FPS desktop video (DXGI + hardware H.264) over encrypted AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode/render with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, 17.6 MiB/s peak).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
@@ -625,7 +629,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers." style="--card-color:#FF6B4A">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search via reciprocal rank fusion (RRF) for 48.9 ms local search and 4× less vector RAM with INT8 quantization (1,536 B → 384 B/vector). Adds LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a ≥0.40 citation guardrail.</p>
+            <p class="project-summary">Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search over ~238k Simple English Wikipedia articles via reciprocal rank fusion (RRF) for 48.9 ms local search and 4× less vector RAM with INT8 quantization (1,536 B → 384 B/vector). Adds LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a ≥0.40 cosine-similarity (0–1 scale) citation guardrail.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
@@ -651,24 +655,7 @@
         </div>
 
         <div class="timeline-layout">
-          <ol class="timeline-list" id="timeline-list" aria-label="Timeline, reverse chronological">
-            <li class="timeline-item is-secondary">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="coder">
-                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
-                    <h3 class="timeline-place">The Coder School</h3>
-                    <p class="timeline-role">Coding instructor</p>
-                  </div>
-                </div>
-                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
-              </div>
-            </li>
-
+          <ol class="timeline-list" id="timeline-list" aria-label="Timeline">
             <li class="timeline-item is-primary">
               <span class="timeline-node" aria-hidden="true"></span>
               <div class="timeline-card">
@@ -685,6 +672,23 @@
                   </div>
                 </div>
                 <p class="timeline-detail">Researching memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item is-secondary">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-identity">
+                  <span class="timeline-mark" data-mark="coder">
+                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
+                  </span>
+                  <div>
+                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
+                    <h3 class="timeline-place">The Coder School</h3>
+                    <p class="timeline-role">Coding instructor</p>
+                  </div>
+                </div>
+                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
               </div>
             </li>
 
@@ -761,6 +765,7 @@
     <!-- TWO-ROW COUNTER-SCROLLING ENGINEERING GALLERY -->
     <section class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="gallery-heading">
       <h2 class="sr-only" id="gallery-heading">Engineering Showcase</h2>
+      <button type="button" class="motion-pause-btn" id="gallery-pause-btn" aria-pressed="false" aria-label="Pause scrolling engineering showcase">Pause <span aria-hidden="true">⏸</span></button>
       <div class="gallery-row" data-gallery-dir="1">
         <figure class="gallery-card">
           <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
@@ -885,7 +890,7 @@
             <span id="footer-local-time">Santa Barbara · PT</span>
           </div>
         </div>
-        <a class="btn-magnetic" href="#top">Back to top ↑</a>
+        <a class="btn-magnetic" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
@@ -1025,7 +1030,7 @@
         <div class="nav-drawer-foot">
           <div class="nav-drawer-socials">
             <a href="/resume">Resume</a>
-            <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download PDF ↓</a>
+            <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
             <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo <span aria-hidden="true">↗</span></a>

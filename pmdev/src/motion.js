@@ -1121,6 +1121,7 @@ function initMagneticButtons() {
 function initProjectMarquee(lenis) {
   const band = document.querySelector('.project-marquee');
   const track = document.getElementById('project-marquee-track');
+  const pauseBtn = document.getElementById('marquee-pause-btn');
   if (!band || !track) return;
 
   const originals = [...track.children];
@@ -1134,11 +1135,31 @@ function initProjectMarquee(lenis) {
   let x = 0;
   let dir = -1;
   let hovered = false;
+  let userPaused = false;
+  let focusPaused = false;
   let wheelVel = 0;
   let inView = true;
   let prevScrollY = window.scrollY;
   let smoothVel = 0;
   let halfWidth = Math.max(1, track.scrollWidth / 2);
+
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Play scrolling project marquee' : 'Pause scrolling project marquee');
+    pauseBtn.innerHTML = userPaused
+      ? 'Play <span aria-hidden="true">▶</span>'
+      : 'Pause <span aria-hidden="true">⏸</span>';
+  });
+
+  track.addEventListener('focusin', () => {
+    focusPaused = true;
+  });
+  track.addEventListener('focusout', () => {
+    requestAnimationFrame(() => {
+      focusPaused = track.contains(document.activeElement);
+    });
+  });
 
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
@@ -1280,6 +1301,17 @@ function initProjectMarquee(lenis) {
       track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
       return;
     }
+    if (userPaused || focusPaused) {
+      prevScrollY = currentScrollY;
+      if (Math.abs(wheelVel) > 0.8) {
+        x += wheelVel * dt;
+        wheelVel *= Math.exp(-5.5 * dt);
+        while (x <= -halfWidth) x += halfWidth;
+        while (x > 0) x -= halfWidth;
+        track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      }
+      return;
+    }
     if (hovered) {
       x += wheelVel * dt;
       wheelVel *= Math.exp(-5.5 * dt);
@@ -1314,7 +1346,21 @@ function initProjectMarquee(lenis) {
 function initGalleryParallax(lenis) {
   const section = document.querySelector('.gallery-section');
   const rows = [...document.querySelectorAll('.gallery-row[data-gallery-dir]')];
+  const pauseBtn = document.getElementById('gallery-pause-btn');
   if (!section || !rows.length) return;
+
+  let userPaused = false;
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    pauseBtn.setAttribute(
+      'aria-label',
+      userPaused ? 'Play scrolling engineering showcase' : 'Pause scrolling engineering showcase',
+    );
+    pauseBtn.innerHTML = userPaused
+      ? 'Play <span aria-hidden="true">▶</span>'
+      : 'Pause <span aria-hidden="true">⏸</span>';
+  });
 
   const states = rows.map((row) => {
     const dir = Number(row.dataset.galleryDir || 1) >= 0 ? 1 : -1;
@@ -1390,7 +1436,7 @@ function initGalleryParallax(lenis) {
   gsap.ticker.add((time) => {
     const dt = Math.min(0.05, Math.max(0.001, time - lastTime));
     lastTime = time;
-    if (!inView) return;
+    if (!inView || userPaused) return;
 
     states.forEach((s) => {
       s.x += s.dir * 38 * dt;

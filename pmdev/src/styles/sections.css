@@ -2043,6 +2043,7 @@ body.is-light-chapter .timeline-item.is-primary .timeline-card {
 
 /* Two-Row Counter-Scrolling Engineering Banner */
 .gallery-section {
+  position: relative;
   --section-accent: var(--lime);
   padding-block: clamp(24px, 3.5vw, 44px) clamp(38px, 5vw, 68px);
   overflow: hidden;
@@ -3686,10 +3687,39 @@ body.is-light-chapter .footer-bottom a:hover {
     justify-content: center;
     white-space: normal;
   }
+  .motion-pause-btn {
+    display: none;
+  }
+}
+
+.motion-pause-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.22);
+  background: rgba(6, 6, 11, 0.78);
+  color: #E2DFEC;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.motion-pause-btn:hover,
+.motion-pause-btn:focus-visible {
+  border-color: var(--lime);
+  color: var(--lime);
+  background: rgba(11, 13, 20, 0.92);
 }
 
 /* Scroll-Velocity Project Marquee */
 .project-marquee {
+  position: relative;
   width: 100%;
   overflow: hidden;
   padding-block: clamp(18px, 3vw, 36px);

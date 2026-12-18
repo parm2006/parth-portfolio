@@ -810,22 +810,8 @@ export function mount(el) {
     try {
       const pipReq = window.documentPictureInPicture?.requestWindow?.({ width: pipW, height: pipH });
       if (!pipReq || typeof pipReq.then !== 'function') return false;
-      let settled = false;
-      const fallbackTimer = window.setTimeout(() => {
-        if (settled) return;
-        settled = true;
-        openFallbackPopup();
-      }, 450);
       pipReq
         .then((pipWin) => {
-        window.clearTimeout(fallbackTimer);
-        if (settled) {
-          try {
-            pipWin?.close?.();
-          } catch {}
-          return;
-        }
-        settled = true;
         portalOnline = true;
         setPopupFallback(false);
         pipWin.document.title = 'Conduit PC 2 · Floating Display';
@@ -949,9 +935,6 @@ export function mount(el) {
         renderWireMetrics();
       })
       .catch(() => {
-        window.clearTimeout(fallbackTimer);
-        if (settled) return;
-        settled = true;
         openFallbackPopup();
       });
       return true;

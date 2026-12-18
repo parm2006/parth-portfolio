@@ -55,7 +55,7 @@ function announceCopy(text) {
   el.textContent = '';
   window.setTimeout(() => {
     el.textContent = text;
-  }, 15);
+  }, 90);
 }
 
 function copyTextFallback(text) {

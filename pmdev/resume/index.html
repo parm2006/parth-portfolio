@@ -35,6 +35,7 @@
   </script>
 </head>
 <body class="resume-body">
+  <a class="skip-link" href="#resume-main">Skip to main content</a>
   <div class="page-backdrop resume-backdrop" id="page-backdrop" aria-hidden="true"></div>
   <canvas class="bg-3d-canvas" id="bg-3d-canvas" aria-hidden="true"></canvas>
 
@@ -57,12 +58,12 @@
           <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
           <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
         </button>
-        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf"><span class="nav-resume-full">Download Resume</span><span class="nav-resume-short" aria-hidden="true">Resume</span> <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
+        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf" aria-label="Download Resume (PDF)" title="Download Resume (PDF)"><span class="nav-resume-full">Download Resume</span><span class="nav-resume-short" aria-hidden="true">Resume</span> <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
       </div>
     </div>
   </header>
 
-  <main class="resume-wrap resume-main">
+  <main class="resume-wrap resume-main" id="resume-main">
     <section class="resume-hero">
       <span class="resume-eyebrow">CS &amp; APPLIED MATH '28 · UCSB · 3.96/4.00 GPA</span>
       <h1>Parth Mohnot</h1>
@@ -70,7 +71,7 @@
         Building ML systems, low-latency networked software, and hands-free tools. Researching memory-efficient ML systems at UCSB ArchLab. Seeking Summer 2027 ML Systems &amp; Infrastructure internships and research.
       </p>
       <div class="resume-actions">
-        <a class="resume-btn is-primary" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download Resume <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
+        <a class="resume-btn is-primary" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf" aria-label="Download Resume (PDF)" title="Download Resume (PDF)">Download Resume <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
         <a class="resume-btn" href="mailto:hello@parthmohnot.dev?subject=Reaching%20out%20from%20parthmohnot.dev" data-mail-smart>Get in touch <span aria-hidden="true">↗</span></a>
         <button type="button" class="resume-btn" data-copy-email>Copy hello@parthmohnot.dev</button>
         <a class="resume-btn" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -101,16 +102,16 @@
 
     <section class="resume-sec" id="projects">
       <div class="resume-sec-head">
-        <h2>Selected Projects</h2>
-        <span>6 FEATURED + 4 MORE</span>
+        <h2>Projects</h2>
+        <span>5 PROJECTS</span>
       </div>
       <div class="resume-grid">
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>Conduit</h3>
-            <span class="resume-tag">Python · C++ · DXGI · TLS</span>
+            <span class="resume-tag">Python · C++ · Direct3D 11 · DXGI · TLS</span>
           </div>
-          <p>Streams 60 FPS desktop video (DXGI + hardware H.264) over AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode latency with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, up to 17.6 MiB/s).</p>
+          <p>Streams 60 FPS desktop video (DXGI + hardware H.264 MFT) over AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode/render with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, 17.6 MiB/s peak).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release <span aria-hidden="true">↗</span></a>
@@ -142,6 +143,17 @@
 
         <article class="resume-card">
           <div class="resume-card-head">
+            <h3>Simple English RAG</h3>
+            <span class="resume-tag">Python · Qdrant · ONNX · MCP</span>
+          </div>
+          <p>Offline knowledge engine &amp; MCP server over ~238k Simple English Wikipedia articles and local PDFs combining 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 via RRF for 48.9 ms local search and 4× less vector RAM with INT8 quantization (1,536 B → 384 B/vector). Adds LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and ≥0.40 cosine-similarity (0–1 scale) citation guardrails.</p>
+          <div class="resume-links">
+            <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="resume-card">
+          <div class="resume-card-head">
             <h3>WinDirStat AI Companion</h3>
             <span class="resume-tag">C++ / MFC · C# / .NET</span>
           </div>
@@ -150,82 +162,28 @@
             <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-
-        <article class="resume-card">
-          <div class="resume-card-head">
-            <h3>Simple English RAG</h3>
-            <span class="resume-tag">Python · Qdrant · ONNX · MCP</span>
-          </div>
-          <p>Offline knowledge engine &amp; MCP server over Simple English Wikipedia and local PDFs combining 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 via RRF for 48.9 ms local search and 4× less vector RAM with INT8 quantization (1,536 B → 384 B/vector). Adds LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and ≥0.40 citation guardrails.</p>
-          <div class="resume-links">
-            <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="resume-card">
-          <div class="resume-card-head">
-            <h3>Terraria Pixel Art Converter</h3>
-            <span class="resume-tag">Python · CIE Lab ΔE · Web</span>
-          </div>
-          <p>Reconstructs the true pixel grid and cleans noisy cells via consensus logic, then matches 544 Terraria blocks and walls in perceptual CIE Lab color space and exports a categorized in-game material list.</p>
-          <div class="resume-links">
-            <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-
-      <div class="resume-list">
-        <div class="resume-row">
-          <div class="resume-card-head">
-            <h3>Freezlit</h3>
-            <span class="resume-tag">Desktop App · TypeScript · SQLite</span>
-          </div>
-          <p>Free, offline-first study app for Windows and Mac with flashcards, spaced review, and zero tracking. <a href="https://parm2006.github.io/freezlit/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></p>
-        </div>
-        <div class="resume-row">
-          <div class="resume-card-head">
-            <h3>Scholarly Search Engine</h3>
-            <span class="resume-tag">Python · FastAPI · Next.js</span>
-          </div>
-          <p>Search engine foundation for Particle—a YouTube-style feed for scholarly papers to follow researchers, explore related papers, and spotlight underrepresented scholars. <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></p>
-        </div>
-        <div class="resume-row">
-          <div class="resume-card-head">
-            <h3>Idea Queue</h3>
-            <span class="resume-tag">React 19 · TypeScript · Supabase Postgres</span>
-          </div>
-          <p>Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth. <a href="https://ideaqueue.vercel.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a> · <a href="https://www.icloud.com/shortcuts/893e0a8928bf45df9fd9c9e8bec8a7ea" target="_blank" rel="noopener noreferrer">iPhone Shortcut <span aria-hidden="true">↗</span></a></p>
-        </div>
-        <div class="resume-row">
-          <div class="resume-card-head">
-            <h3>Clash of Clanker</h3>
-            <span class="resume-tag">AutoHotkey v2 · ADB · Python OCR</span>
-          </div>
-          <p>Automates Clash of Clans battles, resource collection, and upgrades without locking up your PC. <a href="https://parm2006.github.io/ClashofClanker/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></p>
-        </div>
       </div>
     </section>
 
     <section class="resume-sec" id="timeline">
       <div class="resume-sec-head">
-        <h2>Timeline &amp; Education</h2>
+        <h2>Experience &amp; Education</h2>
         <span>2024 — PRESENT</span>
       </div>
       <div class="resume-list">
-        <div class="resume-row">
-          <div class="resume-card-head">
-            <h3>The Coder School — Coding Instructor</h3>
-            <span class="resume-tag">May 2026 – Present</span>
-          </div>
-          <p>Teaching Python and Scratch weekly to students ages 8–14, guiding project builds and live debugging.</p>
-        </div>
         <div class="resume-row">
           <div class="resume-card-head">
             <h3>UCSB ArchLab — Undergraduate Researcher</h3>
             <span class="resume-tag">Mar 2026 – Present</span>
           </div>
           <p>Memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
+        </div>
+        <div class="resume-row">
+          <div class="resume-card-head">
+            <h3>The Coder School — Coding Instructor</h3>
+            <span class="resume-tag">May 2026 – Present</span>
+          </div>
+          <p>Teaching Python and Scratch weekly to students ages 8–14, guiding project builds and live debugging.</p>
         </div>
         <div class="resume-row">
           <div class="resume-card-head">
@@ -240,14 +198,17 @@
     <section class="resume-sec" id="skills">
       <div class="resume-sec-head">
         <h2>Technical Skills</h2>
-        <span>LANGUAGES · ML · SYSTEMS</span>
+        <span>LANGUAGES · SYSTEMS · ENGINEERING</span>
       </div>
       <div class="resume-list">
         <div class="resume-row">
-          <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++, C# (.NET), TypeScript, SQL, PyTorch, Hugging Face Transformers, MediaPipe, FastEmbed ONNX</p>
+          <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++, C#, Java, TypeScript, SQL, PyTorch, Hugging Face Transformers, MediaPipe, FastEmbed ONNX</p>
         </div>
         <div class="resume-row">
-          <p><strong>Systems &amp; Web:</strong> DXGI / Direct3D 11, H.264 MFT, AES-256-GCM UDP, TCP/TLS, Qdrant / BM25 + RRF, FastAPI, React, PostgreSQL, SQLite, Docker, Git</p>
+          <p><strong>Systems &amp; Infrastructure:</strong> TCP/TLS, UDP, multithreading, DXGI / Direct3D 11, H.264 MFT, AES-256-GCM UDP, Windows APIs (DXGI/MFT/MFC), .NET WPF, Linux/UNIX, Docker, PostgreSQL</p>
+        </div>
+        <div class="resume-row">
+          <p><strong>Engineering:</strong> Qdrant / BM25 + RRF, FastAPI, React, Next.js, REST APIs, WebSockets, MCP, SQLite, Git, automated testing, NSIS</p>
         </div>
       </div>
     </section>
