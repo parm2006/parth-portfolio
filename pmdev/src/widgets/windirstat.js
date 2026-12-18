@@ -434,7 +434,7 @@ export function mount(el) {
           <button type="submit" class="w-btn is-active">Run</button>
         </form>
       </div>
-      <div class="wds-rt-ipc" data-rt-ipc>
+      <div class="wds-rt-ipc" data-rt-ipc role="status" aria-live="polite" aria-atomic="true">
         v1 JSON IPC ready (20-child cap · 1 MiB guard · 372k paths/s safety classifier). Click a command or file block.
       </div>
     </div>
@@ -576,17 +576,18 @@ export function mount(el) {
       btn.style.top = `${((lr.y / H) * 100).toFixed(3)}%`;
       btn.style.width = `${((lr.w / W) * 100).toFixed(3)}%`;
       btn.style.height = `${((lr.h / H) * 100).toFixed(3)}%`;
-      btn.setAttribute('aria-label', `${lr.file.path}, ${lr.file.size}`);
-
       if (lr.w >= 76 && lr.h >= 34) {
         const baseName = lr.file.path.split('/').pop();
+        btn.setAttribute('aria-label', `${baseName} ${lr.file.size} (${lr.file.path})`);
         const nameSpan = document.createElement('span');
         nameSpan.className = 'wds-tile-name';
         nameSpan.textContent = baseName;
         const sizeSpan = document.createElement('span');
         sizeSpan.className = 'wds-tile-size';
         sizeSpan.textContent = lr.file.size;
-        btn.append(nameSpan, sizeSpan);
+        btn.append(nameSpan, ' ', sizeSpan);
+      } else {
+        btn.setAttribute('aria-label', `${lr.file.path} ${lr.file.size}`);
       }
 
       btn.addEventListener('pointerenter', () => {

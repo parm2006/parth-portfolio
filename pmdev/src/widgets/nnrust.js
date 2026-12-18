@@ -162,10 +162,10 @@ export function mount(el) {
 
     <div class="nn-top-bar">
       <div class="w-controls">
-        <button type="button" class="w-btn" data-action="draw-sample" aria-label="Draw a sample hand-drawn digit and run WASM inference">Draw a Number</button>
+        <button type="button" class="w-btn" data-action="draw-sample" aria-label="Draw a Number (sample hand-drawn digit WASM inference)">Draw a Number</button>
         <button type="button" class="w-btn" data-action="clear">Clear</button>
       </div>
-      <div class="nn-pred-pill" data-out="pred">—</div>
+      <div class="nn-pred-pill" data-out="pred" role="status" aria-live="polite" aria-atomic="true">—</div>
     </div>
 
     <div class="nn-box">

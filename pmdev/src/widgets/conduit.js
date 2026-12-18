@@ -1,5 +1,6 @@
 import { runtime } from '../runtime.js';
 import { copyTextWithFeedback } from '../contact.js';
+import { trapFocusKeydown } from '../focus-trap.js';
 
 export function mount(el) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -416,7 +417,7 @@ export function mount(el) {
       </div>
       <div class="conduit-pc" data-pc="2">
         <span class="conduit-pc-label">PC 2 · Client</span>
-        <span class="conduit-pc-state">Waiting on LAN</span>
+        <span class="conduit-pc-state" role="status" aria-live="polite" aria-atomic="true">Waiting on LAN</span>
       </div>
       <div class="conduit-edge" aria-hidden="true"></div>
       <div class="conduit-cursor" data-cur-local style="left:25%;top:50%" aria-hidden="true"></div>
@@ -474,7 +475,7 @@ export function mount(el) {
       <div class="conduit-qr-hdr">
         <strong id="conduit-qr-title">CONDUIT · PAIR PHONE</strong>
         <div class="conduit-qr-hdr-right">
-          <span class="conduit-phone-pill" data-phone-pill>Waiting for scan…</span>
+          <span class="conduit-phone-pill" data-phone-pill role="status" aria-live="polite" aria-atomic="true">Waiting for scan…</span>
           <button type="button" class="conduit-qr-close" data-qr-close>Close <span aria-hidden="true">×</span></button>
         </div>
       </div>
@@ -587,8 +588,10 @@ export function mount(el) {
     updatePortalButtonLabel();
   }
 
-  function closeQrOverlay() {
-    const restoreFocus = Boolean(qrOverlay && document.activeElement && qrOverlay.contains(document.activeElement));
+  function closeQrOverlay({ restoreFocus = true } = {}) {
+    const shouldRestore =
+      restoreFocus &&
+      Boolean(qrOverlay && document.activeElement && qrOverlay.contains(document.activeElement));
     if (qrDestroy) {
       qrDestroy();
       qrDestroy = null;
@@ -597,7 +600,11 @@ export function mount(el) {
       qrOverlay.classList.remove('is-open');
       qrOverlay.setAttribute('aria-hidden', 'true');
     }
-    if (restoreFocus) pairPhoneBtn?.focus();
+    if (shouldRestore) {
+      const targetFocus = qrLastFocused && document.contains(qrLastFocused) ? qrLastFocused : pairPhoneBtn;
+      targetFocus?.focus({ preventScroll: true });
+    }
+    qrLastFocused = null;
   }
 
   function sendToPhone(payload) {
@@ -977,12 +984,14 @@ export function mount(el) {
   }
 
   let peerModPromise = null;
+  let qrLastFocused = null;
 
   async function ensurePhoneBridgeAndOpenQr() {
     if (qrOverlay?.classList.contains('is-open')) {
       closeQrOverlay();
       return;
     }
+    qrLastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : pairPhoneBtn;
     runtime.openOverlay?.('conduit-qr');
     qrOverlay?.classList.add('is-open');
     qrOverlay?.setAttribute('aria-hidden', 'false');
@@ -1137,10 +1146,14 @@ export function mount(el) {
     closeQrOverlay();
   });
 
-  runtime.registerOverlay?.('conduit-qr', closeQrOverlay);
+  runtime.registerOverlay?.('conduit-qr', () => closeQrOverlay({ restoreFocus: false }));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && qrOverlay?.classList.contains('is-open')) {
-      closeQrOverlay();
+    if (!qrOverlay?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeQrOverlay({ restoreFocus: true });
+    } else if (e.key === 'Tab') {
+      trapFocusKeydown(e, qrOverlay);
     }
   });
 

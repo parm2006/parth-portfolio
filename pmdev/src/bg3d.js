@@ -198,6 +198,7 @@ export function initBg3D() {
 
   let rafId = 0;
   let t = 0;
+  let disposed = false;
 
   const drawFrame = () => {
     ctx.clearRect(0, 0, w, h);
@@ -350,14 +351,26 @@ export function initBg3D() {
   drawFrame();
 
   const loop = () => {
+    if (disposed || document.hidden) {
+      rafId = 0;
+      return;
+    }
     rafId = requestAnimationFrame(loop);
-    if (document.hidden) return;
     drawFrame();
   };
+  const onVisibilityChange = () => {
+    if (!document.hidden && !disposed && !rafId) {
+      rafId = requestAnimationFrame(loop);
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
   rafId = requestAnimationFrame(loop);
 
   return () => {
+    disposed = true;
     cancelAnimationFrame(rafId);
+    rafId = 0;
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     window.removeEventListener('resize', resize);
     window.removeEventListener('resize', updateHomes);
   };

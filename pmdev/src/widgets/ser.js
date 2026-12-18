@@ -303,7 +303,7 @@ export function mount(el) {
         <div class="ser-out-box">
           <div class="ser-out-hdr">
             <span>SER Output</span>
-            <span data-ser-hit-count>Grounded citations</span>
+            <span data-ser-hit-count role="status" aria-live="polite" aria-atomic="true">Grounded citations</span>
           </div>
           <div data-fused-out></div>
         </div>

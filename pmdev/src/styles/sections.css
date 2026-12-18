@@ -392,6 +392,66 @@ body.is-light-chapter .fab-menu {
   pointer-events: none;
 }
 
+.hero.is-toned-hero .hero-ambient-orb {
+  opacity: 0.72;
+}
+
+.hero.is-toned-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 6, 11, 0.42) 0%,
+    rgba(6, 6, 11, 0.20) 34%,
+    rgba(6, 6, 11, 0.04) 58%,
+    rgba(6, 6, 11, 0) 74%
+  );
+}
+
+.hero-planet-nav {
+  position: absolute;
+  left: -9999px;
+  bottom: 18px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(92vw, 960px);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 242, 235, 0.24);
+  background: rgba(6, 6, 11, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.hero-planet-nav:focus-within {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-planet-jump-btn {
+  appearance: none;
+  border: 1px solid rgba(245, 242, 235, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F5F2EB;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hero-planet-jump-btn:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  background: rgba(198, 244, 50, 0.18);
+  border-color: var(--lime);
+}
+
 .hero-copy-col {
   max-width: min(640px, 100%);
   padding: 12px 18px 16px 0;
@@ -1065,28 +1125,24 @@ body.wheel-active .scene-stage {
 }
 
 .scene-conduit {
-  --section-accent: #FFB84D;
-  background: radial-gradient(circle at 14% 20%, rgba(255, 184, 77, 0.22), transparent 46%), radial-gradient(circle at 86% 80%, rgba(255, 118, 36, 0.18), transparent 48%), #291404;
-}
-.scene-nnrust {
-  --section-accent: #C9D1E4;
-  background: radial-gradient(circle at 14% 18%, rgba(201, 209, 228, 0.16), transparent 48%), radial-gradient(circle at 88% 85%, rgba(134, 146, 178, 0.16), transparent 46%), #171922;
-}
-.scene-pilot {
-  --section-accent: #F4C95D;
-  background: radial-gradient(circle at 14% 22%, rgba(244, 201, 93, 0.20), transparent 46%), radial-gradient(circle at 88% 82%, rgba(218, 152, 54, 0.16), transparent 46%), #2A1D06;
-}
-.scene-windirstat {
   --section-accent: #6EB5FF;
   background: radial-gradient(circle at 16% 20%, rgba(110, 181, 255, 0.20), transparent 46%), radial-gradient(circle at 85% 80%, rgba(72, 169, 90, 0.16), transparent 46%), #0A1D42;
 }
-.scene-ser {
+.scene-nnrust {
   --section-accent: #FF6B4A;
   background: radial-gradient(circle at 15% 18%, rgba(255, 107, 74, 0.20), transparent 46%), radial-gradient(circle at 88% 82%, rgba(196, 68, 38, 0.16), transparent 46%), #2E100B;
 }
-.scene-terraria {
+.scene-pilot {
+  --section-accent: #C9D1E4;
+  background: radial-gradient(circle at 14% 18%, rgba(201, 209, 228, 0.16), transparent 48%), radial-gradient(circle at 88% 85%, rgba(134, 146, 178, 0.16), transparent 46%), #171922;
+}
+.scene-windirstat {
   --section-accent: #EDB872;
   background: radial-gradient(circle at 15% 20%, rgba(237, 184, 114, 0.20), transparent 46%), radial-gradient(circle at 85% 82%, rgba(194, 112, 66, 0.18), transparent 48%), #27180C;
+}
+.scene-ser {
+  --section-accent: #F4C95D;
+  background: radial-gradient(circle at 14% 22%, rgba(244, 201, 93, 0.20), transparent 46%), radial-gradient(circle at 88% 82%, rgba(218, 152, 54, 0.16), transparent 46%), #2A1D06;
 }
 
 .scene-copy {
@@ -3471,12 +3527,29 @@ body.is-light-chapter .footer-bottom a:hover {
   letter-spacing: -0.035em;
 }
 
+.project-drawer.has-demo {
+  width: min(640px, 96vw);
+}
+
 .project-drawer-visual {
   width: 100%;
   aspect-ratio: 3 / 2;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(245, 242, 235, 0.16);
+}
+
+.project-drawer-visual.is-interactive-demo {
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 14px;
+  background: rgba(12, 16, 26, 0.92);
+}
+
+.project-drawer-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .project-drawer-detail {

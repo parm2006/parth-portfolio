@@ -134,7 +134,7 @@ export function mount(el) {
         <button type="button" class="w-btn is-active" data-pilot-toggle>Start Camera Demo</button>
         <button type="button" class="w-btn pilot-fallback-recenter" data-pilot-recenter>Recenter</button>
       </div>
-      <span class="pilot-voice-badge" data-pilot-status>Loading tracker…</span>
+      <span class="pilot-voice-badge" data-pilot-status role="status" aria-live="polite" aria-atomic="true">Loading tracker…</span>
     </div>
   `;
 

@@ -256,27 +256,21 @@ export function initMotion() {
     }
 
     const winH = metrics.winHeight;
-    const termEl = document.getElementById('terminal');
     const researchEl = document.getElementById('research') || document.getElementById('now');
     const projectsEl = document.getElementById('projects');
     const timelineEl = document.getElementById('timeline');
-    const galleryEl = document.getElementById('gallery');
     const contactEl = document.getElementById('contact');
 
-    const termTop = termEl ? termEl.getBoundingClientRect().top + sy : winH;
-    metrics.termTop = termTop;
+    const researchTop = researchEl ? researchEl.getBoundingClientRect().top + sy : winH;
+    metrics.termTop = researchTop;
     metrics.runwayEnd = metrics.runwayTop + metrics.runwayHeight;
-    const researchTop = researchEl ? researchEl.getBoundingClientRect().top + sy : termTop + winH * 0.65;
     const projectsTop = projectsEl ? projectsEl.getBoundingClientRect().top + sy : metrics.runwayEnd;
     const timelineTop = timelineEl ? timelineEl.getBoundingClientRect().top + sy : projectsTop + winH;
-    const galleryTop = galleryEl ? galleryEl.getBoundingClientRect().top + sy : timelineTop + winH;
-    const contactTop = contactEl ? contactEl.getBoundingClientRect().top + sy : galleryTop + winH;
+    const contactTop = contactEl ? contactEl.getBoundingClientRect().top + sy : timelineTop + winH;
 
-    const termY = Math.max(1, termTop - winH * 0.45);
-    const resY = Math.max(termY + 40, researchTop - winH * 0.4);
+    const resY = Math.max(1, researchTop - winH * 0.42);
     const stops = [
       { y: 0, bg: hexToRgb('#06060B'), accent: hexToRgb('#F5F2EB'), light: 0 },
-      { y: termY, bg: hexToRgb('#0B0B14'), accent: hexToRgb('#5AC8FA'), light: 0 },
       { y: resY, bg: hexToRgb('#0E111B'), accent: hexToRgb('#7AB4FF'), light: 0 },
     ];
 
@@ -312,12 +306,10 @@ export function initMotion() {
 
     const projY = Math.max(startLightY + 80, projectsTop - winH * 0.35);
     const timeY = Math.max(projY + 60, timelineTop - winH * 0.35);
-    const galY = Math.max(timeY + 60, galleryTop - winH * 0.45);
-    const conY = Math.max(galY + 60, contactTop - winH * 0.45);
+    const conY = Math.max(timeY + 60, contactTop - winH * 0.45);
 
     stops.push({ y: projY, bg: hexToRgb('#141219'), accent: hexToRgb('#7AB4FF'), light: 0 });
     stops.push({ y: timeY, bg: hexToRgb('#111015'), accent: hexToRgb('#FF5A36'), light: 0 });
-    stops.push({ y: galY, bg: hexToRgb('#0A0B12'), accent: hexToRgb('#C6F432'), light: 0 });
     stops.push({ y: conY, bg: hexToRgb('#06060B'), accent: hexToRgb('#C6F432'), light: 0 });
 
     bgStops = stops;
@@ -985,8 +977,6 @@ export function initMotion() {
   if (!prefersReduced) {
     initSplitHeadlines();
     initMagneticButtons();
-    initProjectMarquee(lenis);
-    initGalleryParallax(lenis);
     initPrimitivesBlobs();
   }
 }

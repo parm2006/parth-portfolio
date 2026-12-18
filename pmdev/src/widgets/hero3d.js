@@ -2,61 +2,61 @@ import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
 import { runtime, exposeForWebdriver } from '../runtime.js';
 
 const ATMO_THEMES = {
-  conduit: {
-    tint: '#291404',
-    glow: 'rgba(255, 184, 62, 0.92)',
-    cloud1: 'rgba(255, 234, 164, 0.92)',
-    cloud2: 'rgba(255, 126, 36, 0.82)',
+  'featured-overview': {
+    tint: '#0A1D42',
+    glow: 'rgba(255, 184, 62, 0.88)',
+    cloud1: 'rgba(255, 234, 164, 0.88)',
+    cloud2: 'rgba(255, 126, 36, 0.78)',
   },
-  neuralnetworksrust: {
+  pilot: {
     tint: '#171922',
     glow: 'rgba(196, 204, 224, 0.86)',
     cloud1: 'rgba(232, 236, 246, 0.92)',
     cloud2: 'rgba(134, 142, 164, 0.80)',
   },
-  pilot: {
-    tint: '#2A1D06',
+  'archlab-research': {
+    tint: '#0E111B',
     glow: 'rgba(244, 204, 102, 0.88)',
     cloud1: 'rgba(255, 242, 192, 0.92)',
     cloud2: 'rgba(218, 166, 62, 0.82)',
   },
-  'windirstat-companion': {
+  conduit: {
     tint: '#0A1D42',
     glow: 'rgba(84, 174, 255, 0.88)',
     cloud1: 'rgba(224, 244, 255, 0.92)',
     cloud2: 'rgba(56, 152, 236, 0.82)',
   },
-  simpleenglishrag: {
+  neuralnetworksrust: {
     tint: '#2E100B',
     glow: 'rgba(236, 98, 66, 0.88)',
     cloud1: 'rgba(255, 208, 186, 0.90)',
     cloud2: 'rgba(198, 72, 42, 0.82)',
   },
-  'terraria-pixel-converter': {
+  'windirstat-companion': {
     tint: '#27180C',
     glow: 'rgba(232, 172, 110, 0.86)',
     cloud1: 'rgba(248, 228, 198, 0.92)',
     cloud2: 'rgba(194, 122, 74, 0.82)',
   },
-  freezlit: {
-    tint: '#141219',
+  simpleenglishrag: {
+    tint: '#2A1D06',
     glow: 'rgba(235, 206, 132, 0.86)',
     cloud1: 'rgba(252, 240, 202, 0.92)',
     cloud2: 'rgba(208, 174, 96, 0.80)',
   },
-  'scholarly-search-engine': {
+  'terraria-pixel-converter': {
     tint: '#141219',
     glow: 'rgba(124, 224, 230, 0.88)',
     cloud1: 'rgba(216, 250, 252, 0.92)',
     cloud2: 'rgba(92, 196, 212, 0.82)',
   },
-  ideaqueue: {
+  freezlit: {
     tint: '#141219',
     glow: 'rgba(66, 122, 245, 0.88)',
     cloud1: 'rgba(186, 214, 255, 0.92)',
     cloud2: 'rgba(42, 88, 212, 0.84)',
   },
-  clashofclanker: {
+  'scholarly-search-engine': {
     tint: '#141219',
     glow: 'rgba(210, 194, 176, 0.84)',
     cloud1: 'rgba(240, 232, 222, 0.90)',
@@ -65,27 +65,27 @@ const ATMO_THEMES = {
 };
 
 const SONAR_TAGS = {
-  neuralnetworksrust: 'Neural Networks in Rust',
   pilot: 'Pilot',
-  simpleenglishrag: 'Simple English RAG',
+  'archlab-research': 'ArchLab Research',
+  conduit: 'Conduit',
+  neuralnetworksrust: 'Neural Networks in Rust',
   'windirstat-companion': 'WinDirStat AI',
+  simpleenglishrag: 'Simple English RAG',
   'terraria-pixel-converter': 'Terraria Pixel Art',
   freezlit: 'Freezlit',
-  ideaqueue: 'Idea Queue',
-  'scholarly-search-engine': 'Scholarly',
-  clashofclanker: 'Clash of Clanker',
+  'scholarly-search-engine': 'Scholarly Search',
 };
 
 const PLANET_SPEC = [
-  { id: 'neuralnetworksrust', planet: 'Mercury', radius: 0.09, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
-  { id: 'pilot', planet: 'Venus', radius: 0.13, orbit: 1.42, kind: 'venus', color: '#EED68A', speed: 0.0038 },
-  { id: 'windirstat-companion', planet: 'Earth', radius: 0.14, orbit: 1.82, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
-  { id: 'simpleenglishrag', planet: 'Mars', radius: 0.11, orbit: 2.16, kind: 'mars', color: '#E26346', speed: 0.0026 },
-  { id: 'terraria-pixel-converter', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
-  { id: 'freezlit', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
-  { id: 'scholarly-search-engine', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
-  { id: 'ideaqueue', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
-  { id: 'clashofclanker', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
+  { id: 'pilot', planet: 'Mercury', radius: 0.135, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
+  { id: 'archlab-research', planet: 'Venus', radius: 0.17, orbit: 1.44, kind: 'venus', color: '#EED68A', speed: 0.0038 },
+  { id: 'conduit', planet: 'Earth', radius: 0.185, orbit: 1.86, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
+  { id: 'neuralnetworksrust', planet: 'Mars', radius: 0.155, orbit: 2.22, kind: 'mars', color: '#E26346', speed: 0.0026 },
+  { id: 'windirstat-companion', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
+  { id: 'simpleenglishrag', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
+  { id: 'terraria-pixel-converter', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
+  { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
+  { id: 'scholarly-search-engine', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
 ];
 
 function makePlanetTexture(THREE, kind) {
@@ -280,23 +280,38 @@ function makePlanetTexture(THREE, kind) {
   return tex;
 }
 
-export async function mount(el) {
+export async function mount(el, options = {}) {
+  const variant = options.variant || el.dataset.heroVariant || 'toned';
+  const isToned = variant !== 'original';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tooltip = el.querySelector('#hero-node-tooltip');
-  const cursorTip = el.querySelector('#hero-cursor-tooltip');
-  const projects = readProjectsFromDOM();
+  const tooltip = el.querySelector('#hero-node-tooltip, .hero-node-tooltip');
+  const cursorTip = el.querySelector('#hero-cursor-tooltip, .hero-cursor-tooltip');
+  const rawProjects = Array.isArray(options.projects) ? options.projects : readProjectsFromDOM();
+  const projects = rawProjects.length ? rawProjects : [];
+
+  const SYNTHETIC_TARGETS = [
+    {
+      id: 'archlab-research',
+      name: 'UCSB ArchLab Research',
+      category: 'ML Systems · Mar 2026–Present',
+      domId: 'research',
+      featuredId: 'research',
+    },
+  ];
+  const allTargets = [...projects, ...SYNTHETIC_TARGETS];
 
   const fallbackSvgEl = el.querySelector('.hero-stage-fallback');
-  if (prefersReduced || !projects.length) {
+  if (prefersReduced || (!allTargets.length && !projects.length)) {
     if (fallbackSvgEl) fallbackSvgEl.style.opacity = '1';
     if (tooltip) {
       tooltip.textContent = 'Scroll down or open Search (Ctrl K) to jump to any build.';
     }
-    return;
+    return () => {};
   }
 
   const THREE = await import('three');
-  const projectMap = new Map(projects.map((p) => [p.id, p]));
+  if (!el.isConnected) return () => {};
+  const projectMap = new Map(allTargets.map((p) => [p.id, p]));
 
   const container = document.createElement('div');
   container.className = 'hero-stage-canvas';
@@ -378,7 +393,7 @@ export async function mount(el) {
     vertexColors: true,
     transparent: true,
     depthWrite: false,
-    opacity: 0.88,
+    opacity: isToned ? 0.76 : 0.88,
   });
   const stars = new THREE.Points(starGeo, starMat);
   scene.add(stars);
@@ -402,7 +417,7 @@ export async function mount(el) {
       blending: THREE.AdditiveBlending,
       transparent: true,
       depthWrite: false,
-      opacity: 0.55,
+      opacity: isToned ? 0.40 : 0.55,
     }),
   );
   nebSprite.scale.set(16, 11, 1);
@@ -416,33 +431,37 @@ export async function mount(el) {
   solarSystem.rotation.z = -0.07;
   scene.add(solarSystem);
 
-  const ambient = new THREE.AmbientLight(0xffffff, 0.52);
-  const sunLight = new THREE.PointLight(0xffd27a, 3.6, 45, 1.0);
+  const ambient = new THREE.AmbientLight(0xffffff, isToned ? 0.56 : 0.52);
+  const sunLight = new THREE.PointLight(0xffd27a, isToned ? 3.05 : 3.6, 45, 1.0);
   const rimLight = new THREE.DirectionalLight(0x5ac8fa, 0.55);
   rimLight.position.set(-5, 4, -5);
   scene.add(ambient, sunLight, rimLight);
 
-  // Central Sun = Conduit
-  const conduitProj = projectMap.get('conduit') || {
-    id: 'conduit',
-    name: 'Conduit',
-    category: 'Systems',
-    domId: 'project-conduit',
-    featuredId: 'scene-conduit',
+  // Central Sun = Featured Builds overview
+  const sunProj = {
+    id: 'featured-overview',
+    name: 'Featured Builds',
+    category: 'Parth Mohnot · 5 Flagships',
+    domId: 'featured',
+    featuredId: 'featured',
   };
   const SUN_SCALE = Math.cbrt(0.9);
-  const SUN_RADIUS = 0.58 * SUN_SCALE;
+  const SUN_RADIUS = 0.48 * SUN_SCALE;
   const sunGeo = new THREE.SphereGeometry(SUN_RADIUS, 32, 32);
   const sunTex = makePlanetTexture(THREE, 'sun');
   sunTex.wrapS = THREE.RepeatWrapping;
-  const sunMat = new THREE.MeshBasicMaterial({ map: sunTex });
+  const sunMat = new THREE.MeshBasicMaterial({
+    map: sunTex,
+    color: isToned ? new THREE.Color('#F2D8AE') : 0xffffff,
+  });
   const sunMesh = new THREE.Mesh(sunGeo, sunMat);
   sunMesh.userData = {
     isSun: true,
+    planetName: 'Sun',
     radius: SUN_RADIUS,
-    proj: conduitProj,
-    tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(conduitProj.name)}</strong> · ${escapeHtml(conduitProj.category)}`,
-    target: conduitProj.featuredId || 'scene-conduit',
+    proj: sunProj,
+    tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(sunProj.name)}</strong> · ${escapeHtml(sunProj.category)}`,
+    target: sunProj.featuredId || 'featured',
   };
   solarSystem.add(sunMesh);
 
@@ -459,10 +478,17 @@ export async function mount(el) {
   gctx.fillStyle = grad;
   gctx.fillRect(0, 0, 128, 128);
   const glowTex = new THREE.CanvasTexture(glowCanvas);
+  const glowBaseScale = (isToned ? 2.82 : 3.1) * SUN_SCALE;
   const glowSprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }),
+    new THREE.SpriteMaterial({
+      map: glowTex,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+      opacity: isToned ? 0.72 : 1.0,
+    }),
   );
-  glowSprite.scale.set(3.1 * SUN_SCALE, 3.1 * SUN_SCALE, 1);
+  glowSprite.scale.set(glowBaseScale, glowBaseScale, 1);
   sunMesh.add(glowSprite);
 
   // 9 Planets (Mercury -> Pluto) with dotted neutral orbital lines and procedural CanvasTextures
@@ -473,7 +499,7 @@ export async function mount(el) {
     dashSize: 0.06,
     gapSize: 0.1,
     transparent: true,
-    opacity: 0.13,
+    opacity: isToned ? 0.115 : 0.13,
   });
 
   PLANET_SPEC.forEach((spec, idx) => {
@@ -589,7 +615,7 @@ export async function mount(el) {
   };
 
   for (let i = 0; i < beltCount; i++) {
-    const r0 = 2.40 + beltRand() * 0.16;
+    const r0 = 2.46 + beltRand() * 0.16;
     const angle = (i / beltCount) * Math.PI * 2 + (beltRand() - 0.5) * 0.14;
     const y0 = (beltRand() - 0.5) * 0.13;
     const baseOmega = (0.0082 / Math.pow(r0, 1.5)) * (0.85 + beltRand() * 0.3);
@@ -671,21 +697,21 @@ export async function mount(el) {
   };
 
   const beltColliders = [
-    { x: 0, y: 0, z: 0, safeR: 0.72 * SUN_SCALE, planet: null },
+    { x: 0, y: 0, z: 0, safeR: 0.60 * SUN_SCALE, planet: null },
     ...planetOrbits.map((p) => ({ x: 0, y: 0, z: 0, safeR: p.userData.safeR, planet: p })),
   ];
 
   // Fiery Red Solar Flare CME: pool of 4 turbulent plasma waves + 140 coronal ember particles + 9 non-overwriting HUD labels
   const FLARE_TAG_DURATION = {
     pilot: 4.4,
+    'archlab-research': 4.4,
+    conduit: 4.4,
     neuralnetworksrust: 4.4,
-    simpleenglishrag: 4.4,
     'windirstat-companion': 4.4,
-    'terraria-pixel-converter': 4.4,
+    simpleenglishrag: 4.4,
+    'terraria-pixel-converter': 3.6,
     freezlit: 3.4,
-    ideaqueue: 3.4,
     'scholarly-search-engine': 3.4,
-    clashofclanker: 1.5,
   };
 
   const sonarGeo = new THREE.RingGeometry(0.76, 1.0, 128, 1);
@@ -843,7 +869,7 @@ export async function mount(el) {
     cmeGeo.attributes.position.needsUpdate = true;
   };
 
-  window.addEventListener('astro:radar-ping', (e) => {
+  const onRadarPing = (e) => {
     if (diveState || !isVisible) return;
     const detail = e.detail || {};
     if (detail.isDouble) return; // Double pings belong to the same set
@@ -853,7 +879,8 @@ export async function mount(el) {
       nextFlareThreshold = 3 + Math.floor(Math.random() * 3);
       spawnSolarFlare(false);
     }
-  });
+  };
+  window.addEventListener('astro:radar-ping', onRadarPing);
   const tmpColliderPos = new THREE.Vector3();
   const updateBeltColliders = () => {
     for (let c = 1; c < beltColliders.length; c++) {
@@ -901,17 +928,14 @@ export async function mount(el) {
   let camTargetX = 0;
   let camTargetY = 3.4;
 
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (hoveredMesh && !hoveredMesh.userData.isSun && !isDragging) return;
-      const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
-      const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
-      camTargetX = nx * 0.85;
-      camTargetY = 3.4 - ny * 0.65;
-    },
-    { passive: true },
-  );
+  const onWindowPointerMove = (e) => {
+    if (hoveredMesh && !hoveredMesh.userData.isSun && !isDragging) return;
+    const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+    const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+    camTargetX = nx * 0.85;
+    camTargetY = 3.4 - ny * 0.65;
+  };
+  window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
 
   // Mobile/touch: single-finger touches inside the solar system ALWAYS orbit only (never scroll page)
   renderer.domElement.addEventListener(
@@ -1054,7 +1078,7 @@ export async function mount(el) {
     updateFlashOrigin();
 
     const proj = mesh.userData.proj || {};
-    const theme = ATMO_THEMES[proj.id] || ATMO_THEMES.conduit;
+    const theme = ATMO_THEMES[proj.id] || ATMO_THEMES['featured-overview'];
     overlay.style.setProperty('--atmo-tint', theme.tint);
     overlay.style.setProperty('--atmo-glow', theme.glow);
     overlay.style.setProperty('--atmo-cloud-1', theme.cloud1);
@@ -1228,9 +1252,10 @@ export async function mount(el) {
   );
   observer.observe(el);
 
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && isVisible && !rafId) loop();
-  });
+  const onVisChange = () => {
+    if (!document.hidden && isVisible && !rafId && !disposed) loop();
+  };
+  document.addEventListener('visibilitychange', onVisChange);
 
   const resizeObserver = new ResizeObserver(() => {
     const w = el.clientWidth || 520;
@@ -1246,13 +1271,14 @@ export async function mount(el) {
   });
   resizeObserver.observe(el);
 
+  let disposed = false;
   let clock = 0;
   let lastNow = 0;
   let hasPrevBeltHit = false;
   let prevHitX = 0;
   let prevHitZ = 0;
   function loop() {
-    if (!isVisible || document.hidden || diveState) {
+    if (disposed || !isVisible || document.hidden || diveState) {
       rafId = 0;
       lastNow = 0;
       return;
@@ -1300,7 +1326,7 @@ export async function mount(el) {
       Math.sin(solarSystem.rotation.y) * 0.42,
       Math.max(-0.03, Math.min(0.03, rotVelY * 0.045)),
     );
-    starMat.opacity = 0.72 + Math.sin(clock * 1.4) * 0.15;
+    starMat.opacity = isToned ? 0.64 + Math.sin(clock * 1.4) * 0.12 : 0.72 + Math.sin(clock * 1.4) * 0.15;
 
     if (!freezeOnPlanet) {
       sunMesh.rotation.y += 0.0022;
@@ -1320,11 +1346,11 @@ export async function mount(el) {
 
     if (sunFlarePulse > 0) {
       sunFlarePulse = Math.max(0, sunFlarePulse - dt * 1.15);
-      const s = 3.1 * SUN_SCALE * (1 + sunFlarePulse * 0.28);
+      const s = glowBaseScale * (1 + sunFlarePulse * (isToned ? 0.22 : 0.28));
       glowSprite.scale.set(s, s, 1);
       glowSprite.material.color.setRGB(1.0, 1.0 - sunFlarePulse * 0.62, 1.0 - sunFlarePulse * 0.82);
     } else {
-      glowSprite.scale.set(3.1 * SUN_SCALE, 3.1 * SUN_SCALE, 1);
+      glowSprite.scale.set(glowBaseScale, glowBaseScale, 1);
       glowSprite.material.color.setRGB(1, 1, 1);
     }
 
@@ -1683,8 +1709,45 @@ export async function mount(el) {
     renderer.render(scene, camera);
   }
 
-  runtime.hero3dDebug = {
+  // Focus-revealed keyboard planet jump controls (zero visual clutter for mouse users)
+  let planetNav = null;
+  if (!options.disableKeyboardNav) {
+    planetNav = document.createElement('nav');
+    planetNav.className = 'hero-planet-nav';
+    planetNav.setAttribute('aria-label', 'Jump to solar system destinations');
+    pickables.forEach((mesh) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hero-planet-jump-btn';
+      const pName = mesh.userData.planetName || (mesh.userData.isSun ? 'Sun' : 'Planet');
+      const dName = mesh.userData.proj?.name || 'Project';
+      btn.textContent = `${pName}: ${dName}`;
+      btn.addEventListener('click', () => {
+        if (options.onBodySelect) {
+          options.onBodySelect(mesh.userData);
+          return;
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          scrollToTarget(mesh.userData.target);
+        } else {
+          startPlanetDive(mesh);
+        }
+      });
+      planetNav.append(btn);
+    });
+    el.append(planetNav);
+  }
+
+  const debugApi = {
     isDiving: () => Boolean(diveState),
+    getVariant: () => variant,
+    getBodies: () =>
+      pickables.map((m) => ({
+        planet: m.userData.planetName || (m.userData.isSun ? 'Sun' : ''),
+        id: m.userData.proj?.id || '',
+        name: m.userData.proj?.name || '',
+        target: m.userData.target || '',
+      })),
     getAtmoThemeCount: () => Object.keys(ATMO_THEMES).length,
     getSunRadius: () => SUN_RADIUS,
     getAngles: () => planetOrbits.map((p) => p.userData.angle),
@@ -1781,11 +1844,36 @@ export async function mount(el) {
       };
     },
   };
-  exposeForWebdriver('__hero3dDebug', runtime.hero3dDebug);
+  if (!options.skipGlobalDebug) {
+    runtime.hero3dDebug = debugApi;
+    exposeForWebdriver('__hero3dDebug', runtime.hero3dDebug);
+  }
 
   renderer.render(scene, camera);
   if (fallbackSvg) fallbackSvg.style.opacity = '0';
   loop();
+
+  return () => {
+    disposed = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    diveState = null;
+    observer.disconnect();
+    resizeObserver.disconnect();
+    document.removeEventListener('visibilitychange', onVisChange);
+    window.removeEventListener('pointermove', onWindowPointerMove);
+    window.removeEventListener('astro:radar-ping', onRadarPing);
+    sonarHud.remove();
+    planetNav?.remove();
+    container.remove();
+    try {
+      renderer.dispose();
+    } catch {
+      // Ignore WebGL disposal errors
+    }
+  };
 }
 
 function escapeHtml(str) {

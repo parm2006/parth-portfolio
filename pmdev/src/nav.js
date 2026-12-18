@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { runtime } from './runtime.js';
+import { trapFocusKeydown } from './focus-trap.js';
 
 export function readProjectsFromDOM() {
   const tpl = document.getElementById('featured-project-data');
@@ -126,12 +127,14 @@ export function initNavDrawer() {
   let isOpen = false;
   let animGen = 0;
   let sMode = 'idle'; // 'idle' | 'undecided' | 'swipe' | 'vertical'
+  let lastFocused = null;
   let sStartX = 0;
   let sStartY = 0;
   let sDx = 0;
 
   const open = () => {
     if (isOpen) return;
+    lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     runtime.openOverlay?.('nav-drawer');
     const gen = ++animGen;
     isOpen = true;
@@ -157,6 +160,7 @@ export function initNavDrawer() {
         gsap.to(curvePath, { attr: { d: FLAT_PATH }, duration: 0.78, ease: 'power3.out' });
       }
     }
+    requestAnimationFrame(() => closeBtn?.focus({ preventScroll: true }));
     return gen;
   };
 
@@ -177,7 +181,11 @@ export function initNavDrawer() {
       backdrop.setAttribute('aria-hidden', 'true');
       runtime.lenis?.start();
       runtime.lenis?.scrollTo(window.scrollY, { immediate: true });
-      if (restoreFocus) fab.focus();
+      if (restoreFocus) {
+        const targetFocus = fab || lastFocused;
+        targetFocus?.focus({ preventScroll: true });
+      }
+      lastFocused = null;
     };
 
     if (prefersReduced || immediate) {
@@ -270,9 +278,9 @@ export function initNavDrawer() {
     else open();
   });
 
-  closeBtn?.addEventListener('click', close);
+  closeBtn?.addEventListener('click', () => close({ restoreFocus: true }));
   backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) close();
+    if (e.target === backdrop) close({ restoreFocus: true });
   });
 
   drawer.addEventListener('click', (e) => {
@@ -293,6 +301,8 @@ export function initNavDrawer() {
       if (e.key === 'Escape' && isOpen) {
         e.preventDefault();
         close({ restoreFocus: true });
+      } else if (e.key === 'Tab' && isOpen) {
+        trapFocusKeydown(e, drawer);
       }
     },
     true,

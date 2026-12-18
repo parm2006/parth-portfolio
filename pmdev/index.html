@@ -70,15 +70,9 @@
         <a href="/resume">Resume</a>
       </nav>
       <div class="nav-right">
-        <button type="button" class="nav-sound-btn is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound" title="Sound: Muted">
-          <span class="nav-sound-label">Sound</span>
-          <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>
-          <svg class="sound-icon-off" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 6l3.4 4"/><path d="M14.4 6 11 10"/></svg>
-        </button>
-        <a class="nav-resume-btn" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf" aria-label="Download Resume (PDF)" title="Download Resume (PDF)"><span class="nav-resume-full">Download Resume</span><span class="nav-resume-short" aria-hidden="true">Resume</span> <svg class="dl-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M4.8 7.2 8 10.4l3.2-3.2"/><path d="M2.5 11.5v2h11v-2"/></svg></a>
-        <button type="button" class="nav-cmd-btn" id="open-palette" aria-label="Search sections and projects">
+        <button type="button" class="nav-cmd-btn" id="open-palette">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14" stroke-linecap="round"/></svg>
-          <span>Search<span aria-hidden="true">…</span></span>
+          <span>Search<span class="sr-only"> sections and projects</span><span aria-hidden="true">…</span></span>
           <kbd id="palette-nav-kbd" aria-hidden="true">Ctrl K</kbd>
         </button>
       </div>
@@ -96,12 +90,12 @@
 
   <main id="main-content" tabindex="-1">
     <!-- HERO (Full-Bleed 3D Solar System Canvas) -->
-    <section class="hero" id="top" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#F5F2EB" aria-labelledby="hero-title">
+    <section class="hero is-toned-hero" id="top" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#F5F2EB" aria-labelledby="hero-title">
       <div class="hero-ambient" id="hero-ambient" aria-hidden="true">
         <div class="hero-ambient-orb"></div>
       </div>
 
-      <div class="hero-stage" data-widget="hero3d" data-loading aria-label="Interactive 3D project solar system">
+      <div class="hero-stage" role="region" data-widget="hero3d" data-loading aria-label="Interactive 3D project solar system">
         <svg class="hero-stage-fallback" viewBox="0 0 1200 640" aria-hidden="true">
           <g fill="none" stroke="rgba(245,242,235,0.12)" stroke-width="1">
             <ellipse cx="820" cy="320" rx="125" ry="62" transform="rotate(-12 820 320)" />
@@ -124,7 +118,7 @@
 
       <div class="wrap hero-content">
         <div class="hero-copy-col">
-          <p class="hero-kicker">CS &amp; Applied Math '28 · UCSB</p>
+          <p class="hero-kicker">CS &amp; Applied Math '28 · UCSB · 3.96 GPA · ArchLab</p>
           <p class="hero-availability">Seeking Summer 2027 ML Systems / Infrastructure Internships &amp; Research</p>
           <h1 class="hero-title" id="hero-title" data-split>
             Parth Mohnot building <span class="accent-coral">AI systems,</span> low-latency tools &amp; hands-free software.
@@ -134,9 +128,10 @@
               <span class="btn-liquid-fill" aria-hidden="true"></span>
               <span class="btn-liquid-label">Explore featured builds <span aria-hidden="true">↓</span></span>
             </a>
+            <a class="btn btn-magnetic" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
             <a class="btn btn-magnetic" href="mailto:hello@parthmohnot.dev?subject=Reaching%20out%20from%20parthmohnot.dev" data-mail-smart>hello@parthmohnot.dev <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-magnetic" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-magnetic" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> profile (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-location-pill">
             <span>Located in Santa Barbara</span>
@@ -149,63 +144,6 @@
               </svg>
             </span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCROLL-VELOCITY PROJECT MARQUEE -->
-    <div class="project-marquee" aria-label="Project shortcuts" data-lenis-prevent-wheel>
-      <button type="button" class="motion-pause-btn" id="marquee-pause-btn" aria-label="Pause scrolling project marquee">Pause <span aria-hidden="true">⏸</span></button>
-      <div class="project-marquee-track" id="project-marquee-track">
-        <span class="marquee-name">Parth Mohnot</span><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-conduit">Conduit</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-nnrust">Neural Networks in Rust</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-pilot">Pilot</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-windirstat">WinDirStat AI Companion</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-ser">Simple English RAG</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#scene-terraria">Terraria Pixel Art Converter</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#project-freezlit">Freezlit</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#project-scholarly-search-engine">Scholarly Search Engine</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#project-ideaqueue">Idea Queue</a><span class="marquee-sep" aria-hidden="true">✦</span>
-        <a href="#project-clashofclanker">Clash of Clanker</a><span class="marquee-sep" aria-hidden="true">✦</span>
-      </div>
-    </div>
-
-    <!-- SER SEARCH TERMINAL -->
-    <section class="terminal-section" id="terminal" data-bg="#0B0B14" data-fg="#F5F2EB" data-accent="#5AC8FA" aria-labelledby="terminal-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title" id="terminal-heading" data-split>Search the site with SER.</h2>
-        </div>
-
-        <div class="terminal-shell" data-widget="terminal" data-loading>
-          <div class="terminal-bar">
-            <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>ser@parth — workspace</span>
-            <span class="terminal-badge">SER · local index</span>
-          </div>
-          <div class="terminal-chips" aria-label="Quick SER commands">
-            <button type="button" class="terminal-chip" data-cmd="ser bench">ser bench</button>
-            <button type="button" class="terminal-chip" data-cmd="ser search rust autograd">ser search rust autograd</button>
-            <button type="button" class="terminal-chip" data-cmd="ser ask wireless kvm">ser ask wireless kvm</button>
-            <button type="button" class="terminal-chip" data-cmd="ser stats">ser stats</button>
-            <button type="button" class="terminal-chip" data-cmd="ser projects">ser projects</button>
-            <button type="button" class="terminal-chip" data-cmd="ser research">ser research</button>
-            <button type="button" class="terminal-chip" data-cmd="ser help">ser help</button>
-          </div>
-          <div class="terminal-log" id="terminal-log" aria-live="polite">
-            <div class="term-entry-out">SER retrieval &amp; benchmark harness: run <code>ser bench</code> for recorded benchmarks or <code>ser &lt;query&gt;</code> for BM25 project search.</div>
-          </div>
-          <form class="terminal-form" id="terminal-form">
-            <label for="terminal-input" class="terminal-prompt">ser@parth:~$</label>
-            <div class="terminal-input-wrap" id="terminal-input-wrap">
-              <div class="terminal-input-mirror" id="terminal-input-mirror" aria-hidden="true">
-                <span class="terminal-mirror-before"></span><span class="terminal-block-cursor"></span><span class="terminal-mirror-after"></span>
-              </div>
-              <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="try: ser help" aria-label="SER command input">
-            </div>
-            <button type="submit" class="terminal-run-btn">Run ↵</button>
-          </form>
         </div>
       </div>
     </section>
@@ -224,9 +162,9 @@
             <p class="research-sub">Undergraduate researcher in UCSB's Computer Architecture Lab (ArchLab), working on memory-efficient machine learning systems, reproducible PyTorch evaluation tooling, and numerical stability for resource-constrained hardware.</p>
             <p class="research-note">Current work is under peer review—quantitative results are withheld until publication.</p>
             <div class="research-links">
-              <a class="research-link" href="https://www.arch.cs.ucsb.edu/" target="_blank" rel="noopener noreferrer">UCSB ArchLab <span aria-hidden="true">↗</span></a>
-              <a class="research-link" href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab People <span aria-hidden="true">↗</span></a>
-              <a class="research-link" href="https://cs.ucsb.edu/" target="_blank" rel="noopener noreferrer">UCSB CS Department <span aria-hidden="true">↗</span></a>
+              <a class="research-link" href="https://www.arch.cs.ucsb.edu/" target="_blank" rel="noopener noreferrer">UCSB ArchLab<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+              <a class="research-link" href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">ArchLab People<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+              <a class="research-link" href="https://cs.ucsb.edu/" target="_blank" rel="noopener noreferrer">UCSB CS Department<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
@@ -266,23 +204,22 @@
     </section>
 
     <!-- FEATURED BUILDS -->
-    <section class="featured-section" id="featured" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="featured-heading">
+    <section class="featured-section" id="featured" data-bg="#0A1D42" data-fg="#F5F2EB" data-accent="#6EB5FF" aria-labelledby="featured-heading">
       <div class="featured-runway" id="featured-runway">
         <div class="featured-pin">
           <div class="wrap featured-pin-inner">
             <div class="featured-intro">
               <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
               <div class="featured-wheel-controls">
-                <div class="featured-wheel-nav" role="tablist" aria-label="Featured builds wheel">
+                <nav class="featured-wheel-nav" aria-label="Jump to featured build">
                   <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Conduit</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="1">02 NNRust</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="2">03 Pilot</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="3">04 WinDirStat AI</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="4">05 SER</button>
-                  <button type="button" class="wheel-pill" data-wheel-idx="5">06 Terraria Art</button>
-                </div>
+                </nav>
                 <div class="featured-wheel-meta">
-                  <span class="wheel-counter" id="wheel-counter">01 / 06</span>
+                  <span class="wheel-counter" id="wheel-counter">01 / 05</span>
                   <span class="wheel-progress-track" aria-hidden="true"><span class="wheel-progress-fill" id="wheel-progress-fill"></span></span>
                 </div>
               </div>
@@ -290,7 +227,7 @@
 
             <div class="featured-scenes">
           <!-- 01 CONDUIT -->
-          <article class="scene scene-conduit" id="scene-conduit" data-bg="#291404" data-fg="#F5F2EB" data-accent="#FFB84D" aria-labelledby="scene-conduit-title">
+          <article class="scene scene-conduit" id="scene-conduit" data-bg="#0A1D42" data-fg="#F5F2EB" data-accent="#6EB5FF" aria-labelledby="scene-conduit-title">
             <div class="scene-copy">
               <span class="scene-num">01 / C++ · PYTHON · HARDWARE VIDEO</span>
               <h3 class="scene-title" id="scene-conduit-title">Conduit</h3>
@@ -306,8 +243,8 @@
                 <span class="chip">13.2 MiB/s Wi-Fi Paste</span>
               </div>
               <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a class="btn" href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a class="btn" href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="scene-stage" data-widget="conduit" data-loading>
@@ -320,7 +257,7 @@
           </article>
 
           <!-- 02 NEURAL NETWORKS IN RUST -->
-          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#171922" data-fg="#F5F2EB" data-accent="#C9D1E4" aria-labelledby="scene-nnrust-title">
+          <article class="scene scene-nnrust" id="scene-nnrust" data-bg="#2E100B" data-fg="#F5F2EB" data-accent="#FF6B4A" aria-labelledby="scene-nnrust-title">
             <div class="scene-copy">
               <span class="scene-num">02 / DEEP LEARNING · RUST · AUTOGRAD</span>
               <h3 class="scene-title" id="scene-nnrust-title">Neural Networks in Rust</h3>
@@ -336,7 +273,7 @@
                 <span class="chip">Zero-Dep Rust Autograd</span>
               </div>
               <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="scene-stage" data-widget="nnrust" data-loading>
@@ -349,7 +286,7 @@
           </article>
 
           <!-- 03 PILOT -->
-          <article class="scene scene-pilot" id="scene-pilot" data-bg="#2A1D06" data-fg="#F5F2EB" data-accent="#F4C95D" aria-labelledby="scene-pilot-title">
+          <article class="scene scene-pilot" id="scene-pilot" data-bg="#171922" data-fg="#F5F2EB" data-accent="#C9D1E4" aria-labelledby="scene-pilot-title">
             <div class="scene-copy">
               <span class="scene-num">03 / PYTHON · MEDIAPIPE · WHISPER</span>
               <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
@@ -365,8 +302,8 @@
                 <span class="chip">Offline Whisper Voice</span>
               </div>
               <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a class="btn" href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a class="btn" href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="scene-stage" data-widget="pilot" data-loading>
@@ -379,7 +316,7 @@
           </article>
 
           <!-- 04 WINDIRSTAT AI COMPANION -->
-          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#0A1D42" data-fg="#F5F2EB" data-accent="#6EB5FF" aria-labelledby="scene-windirstat-title">
+          <article class="scene scene-windirstat" id="scene-windirstat" data-bg="#27180C" data-fg="#F5F2EB" data-accent="#EDB872" aria-labelledby="scene-windirstat-title">
             <div class="scene-copy">
               <span class="scene-num">04 / LOCAL LLM · C++ / MFC · C# / .NET</span>
               <h3 class="scene-title" id="scene-windirstat-title">WinDirStat AI Companion</h3>
@@ -395,7 +332,7 @@
                 <span class="chip">Offline Ollama AI</span>
               </div>
               <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="scene-stage" data-widget="windirstat" data-loading>
@@ -408,7 +345,7 @@
           </article>
 
           <!-- 05 SIMPLE ENGLISH RAG -->
-          <article class="scene scene-ser" id="scene-ser" data-bg="#2E100B" data-fg="#F5F2EB" data-accent="#FF6B4A" aria-labelledby="scene-ser-title">
+          <article class="scene scene-ser" id="scene-ser" data-bg="#2A1D06" data-fg="#F5F2EB" data-accent="#F4C95D" aria-labelledby="scene-ser-title">
             <div class="scene-copy">
               <span class="scene-num">05 / PYTHON · QDRANT · ONNX · MCP</span>
               <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
@@ -416,7 +353,7 @@
                 Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers.
               </p>
               <p class="scene-tech">
-                Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search over ~238k Simple English Wikipedia articles via reciprocal rank fusion with INT8 scalar quantization (1,536 B → 384 B/vector). Adds local LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a 0–1 cosine-similarity anti-hallucination guardrail. Try the compact in-browser index in this panel (or search this site in the <a href="#terminal" style="color:var(--section-accent);text-decoration:underline;text-underline-offset:3px">SER terminal <span aria-hidden="true">↑</span></a>).
+                Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search over ~238k Simple English Wikipedia articles via reciprocal rank fusion with INT8 scalar quantization (1,536 B → 384 B/vector). Adds local LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a 0–1 cosine-similarity anti-hallucination guardrail. Try the compact in-browser index in this panel.
               </p>
               <div class="scene-chips">
                 <span class="chip">48.9 ms Local Search</span>
@@ -424,7 +361,7 @@
                 <span class="chip">≥0.40 Cosine Guard</span>
               </div>
               <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="scene-stage" data-widget="ser" data-loading>
@@ -433,35 +370,6 @@
                 <span class="widget-disclaimer">Same SER engine · 56-topic in-browser subset demo</span>
               </div>
               <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
-            </div>
-          </article>
-
-          <!-- 06 TERRARIA PIXEL ART CONVERTER -->
-          <article class="scene scene-terraria" id="scene-terraria" data-bg="#27180C" data-fg="#F5F2EB" data-accent="#EDB872" aria-labelledby="scene-terraria-title">
-            <div class="scene-copy">
-              <span class="scene-num">06 / IMAGE PROCESSING · CIE LAB · WEB APP</span>
-              <h3 class="scene-title" id="scene-terraria-title">Terraria Pixel Art Converter</h3>
-              <p class="scene-summary">
-                Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list.
-              </p>
-              <p class="scene-tech">
-                Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches game blocks and walls using uniform color distance so builds stay faithful in-game and exports categorized material lists.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">Perceptual CIE Lab</span>
-                <span class="chip">544 Blocks &amp; Walls</span>
-                <span class="chip">Auto Grid Cleanup</span>
-              </div>
-              <div class="scene-links">
-                <a class="btn btn-primary btn-magnetic" href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website <span aria-hidden="true">↗</span></a>
-                <a class="btn" href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <div class="scene-stage" data-widget="terraria" data-loading>
-              <div class="widget-header">
-                <span class="widget-title">PIXEL-TO-BLOCK QUANTIZER</span>
-                <span class="widget-disclaimer">Runs locally in browser · 16×16 preview · 16-block CIE Lab palette</span>
-              </div>
             </div>
           </article>
             </div>
@@ -478,11 +386,42 @@
         </div>
 
         <div class="projects-grid">
-          <!-- 01. Freezlit -->
-          <article class="project-card project-row" id="project-freezlit" tabindex="0" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="0" data-short="Free, offline-first study app for Windows and Mac with flashcards, spaced review, and zero tracking." data-detail="Free, offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero tracking or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#3DF5C8">
+          <!-- 01. Terraria Pixel Art Converter -->
+          <article class="project-card project-row" id="project-terraria-pixel-converter" tabindex="0" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Image Processing" data-color="#7CE0E6" data-preview-idx="0" data-has-demo="terraria" data-short="Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list." data-detail="Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game and exports categorized block and wall counts." style="--card-color:#7CE0E6">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">01</span>
+                <div class="project-visual" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="4" y="4" width="32" height="32" rx="9" fill="#0E1C1A" stroke="#7CE0E6" stroke-width="1.4"/>
+                    <g transform="translate(9 9)">
+                      <rect x="0" y="0" width="7" height="7" fill="#3A82F6"/><rect x="7.5" y="0" width="7" height="7" fill="#7AC4FF"/><rect x="15" y="0" width="7" height="7" fill="#2EC46B"/>
+                      <rect x="0" y="7.5" width="7" height="7" fill="#E8B838"/><rect x="7.5" y="7.5" width="7" height="7" fill="#DC3B46"/><rect x="15" y="7.5" width="7" height="7" fill="#F39C38"/>
+                      <rect x="0" y="15" width="7" height="7" fill="#976B4B"/><rect x="7.5" y="15" width="7" height="7" fill="#382B4B"/><rect x="15" y="15" width="7" height="7" fill="#D6E4F0"/>
+                    </g>
+                  </svg>
+                </div>
+                <h3>Terraria Pixel Art Converter</h3>
+              </div>
+              <p class="project-summary">Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list. Open for the interactive quantizer demo.</p>
+            </div>
+            <div class="project-row-meta">
+              <div class="project-row-meta-top">
+                <span class="project-cat">Interactive Demo</span>
+                <span class="project-row-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="project-card-links">
+                <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website<span class="sr-only"> — Terraria Pixel Art Converter (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Terraria Pixel Art Converter (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. Freezlit -->
+          <article class="project-card project-row" id="project-freezlit" tabindex="0" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="1" data-short="Free, offline-first study app for Windows and Mac with flashcards, spaced review, and zero tracking." data-detail="Free, offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero tracking or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#3DF5C8">
+            <div class="project-row-main">
+              <div class="project-row-head">
+                <span class="project-row-num" aria-hidden="true">02</span>
                 <div class="project-visual">
                   <img src="/assets/freezlit-icon.svg" alt="Freezlit app icon: splayed deck of flashcards" width="52" height="52" loading="lazy">
                 </div>
@@ -496,18 +435,18 @@
                 <span class="project-row-arrow" aria-hidden="true">↗</span>
               </div>
               <div class="project-card-links">
-                <a href="https://parm2006.github.io/freezlit/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/parm2006/freezlit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release <span aria-hidden="true">↗</span></a>
+                <a href="https://parm2006.github.io/freezlit/" target="_blank" rel="noopener noreferrer">Live website<span class="sr-only"> — Freezlit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/parm2006/freezlit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Freezlit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/parm2006/freezlit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Freezlit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <!-- 02. Scholarly Search Engine (Particle) -->
-          <article class="project-card project-row" id="project-scholarly-search-engine" tabindex="0" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF6E4A" data-preview-idx="1" data-short="Search engine foundation for Particle—a YouTube-style feed for scholarly papers where you follow researchers, explore related papers, and spotlight underrepresented scholars." data-detail="Search and indexing engine powering Particle, a YouTube-style discovery platform for scholarly papers where readers follow researchers, browse related papers, and discover work from women and underrepresented scholars—built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion." style="--card-color:#FF6E4A">
+          <!-- 03. Scholarly Search Engine (Particle) -->
+          <article class="project-card project-row" id="project-scholarly-search-engine" tabindex="0" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF6E4A" data-preview-idx="2" data-short="Search engine foundation for Particle—a YouTube-style feed for scholarly papers where you follow researchers, explore related papers, and spotlight underrepresented scholars." data-detail="Search and indexing engine powering Particle, a YouTube-style discovery platform for scholarly papers where readers follow researchers, browse related papers, and discover work from women and underrepresented scholars—built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion." style="--card-color:#FF6E4A">
             <div class="project-row-main">
               <div class="project-row-head">
-                <span class="project-row-num" aria-hidden="true">02</span>
+                <span class="project-row-num" aria-hidden="true">03</span>
                 <div class="project-visual" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="none">
                     <rect x="4" y="4" width="32" height="32" rx="9" fill="#15171D" stroke="#FF5A36" stroke-width="1.4"/>
@@ -527,16 +466,16 @@
                 <span class="project-row-arrow" aria-hidden="true">↗</span>
               </div>
               <div class="project-card-links">
-                <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/parm2006/Scholarly-Search-Engine" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Scholarly Search Engine (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <!-- 03. Idea Queue -->
-          <article class="project-card project-row" id="project-ideaqueue" tabindex="0" data-project="ideaqueue" data-name="Idea Queue" data-category="Web Apps" data-color="#7AB4FF" data-preview-idx="2" data-short="Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth." data-detail="Spiral-notebook-inspired priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration." style="--card-color:#7AB4FF">
+          <!-- 04. Idea Queue -->
+          <article class="project-card project-row" id="project-ideaqueue" tabindex="0" data-project="ideaqueue" data-name="Idea Queue" data-category="Web Apps" data-color="#7AB4FF" data-preview-idx="3" data-short="Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth." data-detail="Spiral-notebook-inspired priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration." style="--card-color:#7AB4FF">
             <div class="project-row-main">
               <div class="project-row-head">
-                <span class="project-row-num" aria-hidden="true">03</span>
+                <span class="project-row-num" aria-hidden="true">04</span>
                 <div class="project-visual is-note">
                   <img src="/assets/ideaqueue-note.png" alt="Idea Queue sticky note" width="52" height="52" loading="lazy">
                 </div>
@@ -550,97 +489,54 @@
                 <span class="project-row-arrow" aria-hidden="true">↗</span>
               </div>
               <div class="project-card-links">
-                <a href="https://ideaqueue.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="https://www.icloud.com/shortcuts/893e0a8928bf45df9fd9c9e8bec8a7ea" target="_blank" rel="noopener noreferrer">iPhone Shortcut <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04. Clash of Clanker -->
-          <article class="project-card project-row" id="project-clashofclanker" tabindex="0" data-project="clashofclanker" data-name="Clash of Clanker" data-category="Games &amp; Creativity" data-color="#F7C948" data-preview-idx="3" data-short="Automates Clash of Clans battles, resource collection, and upgrades without locking up your PC." data-detail="Automates Clash of Clans battles, resource collection, and upgrades without locking up your PC. AutoHotkey v2 coordinates ADB input and framebuffer capture, OCR reads loot and game state, and Python template matching identifies suggested upgrades." style="--card-color:#F7C948">
-            <div class="project-row-main">
-              <div class="project-row-head">
-                <span class="project-row-num" aria-hidden="true">04</span>
-                <div class="project-visual" aria-hidden="true">
-                  <svg viewBox="0 0 40 40" fill="none">
-                    <rect x="4" y="4" width="32" height="32" rx="9" fill="#141821" stroke="#D99B16" stroke-width="1.4"/>
-                    <line x1="20" y1="7.5" x2="20" y2="11" stroke="#F7C948" stroke-width="1.6" stroke-linecap="round"/>
-                    <circle cx="20" cy="6.8" r="1.5" fill="#FF5A36"/>
-                    <rect x="10.5" y="11" width="19" height="17" rx="4.5" fill="#202636" stroke="#F7C948" stroke-width="1.5"/>
-                    <rect x="7.8" y="16.5" width="2.7" height="6" rx="1.2" fill="#D99B16"/>
-                    <rect x="29.5" y="16.5" width="2.7" height="6" rx="1.2" fill="#D99B16"/>
-                    <circle cx="15.8" cy="18.2" r="2.1" fill="#3DF5C8"/>
-                    <circle cx="24.2" cy="18.2" r="2.1" fill="#3DF5C8"/>
-                    <rect x="14.5" y="23" width="11" height="2.4" rx="1.2" fill="#F7C948"/>
-                  </svg>
-                </div>
-                <h3>Clash of Clanker</h3>
-              </div>
-              <p class="project-summary">Automates Clash of Clans battles, resource collection, and upgrades without locking up your PC.</p>
-            </div>
-            <div class="project-row-meta">
-              <div class="project-row-meta-top">
-                <span class="project-cat">Games &amp; Creativity</span>
-                <span class="project-row-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="project-card-links">
-                <a href="https://parm2006.github.io/ClashofClanker/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/parm2006/ClashofClanker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://ideaqueue.vercel.app/" target="_blank" rel="noopener noreferrer">Live website<span class="sr-only"> — Idea Queue (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/parm2006/IdeaQueue" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Idea Queue (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://www.icloud.com/shortcuts/893e0a8928bf45df9fd9c9e8bec8a7ea" target="_blank" rel="noopener noreferrer">iPhone Shortcut<span class="sr-only"> — Idea Queue (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
         </div>
 
         <template id="featured-project-data">
-          <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#FFB84D" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#FFB84D">
+          <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#6EB5FF" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#6EB5FF">
             <h3>Conduit</h3>
             <p class="project-summary">Combines a native C++ DXGI/H.264 streamer with a Python control plane to stream 60 FPS desktop video over encrypted AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode/render with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, 17.6 MiB/s peak).</p>
             <div class="project-card-links">
-              <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
+              <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
+              <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#C9D1E4" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#C9D1E4">
+          <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
             <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, neural layers, SGD/AdamW optimizers, and binary checkpoints using only std + rand. Reaches 96.69% MNIST accuracy on a 784→128→64→10 MLP at 32.5 µs single-sample (b=1) inference (3.87× faster than NumPy, 4.6× vs. 1-thread PyTorch, 89× vs. pure Python), while BLAS leads large batches.</p>
             <div class="project-card-links">
-              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#F4C95D" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#F4C95D">
+          <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
             <h3>Pilot</h3>
             <p class="project-summary">Stabilizes raw MediaPipe webcam gaze with 9-point Ridge calibration and a 1-Euro adaptive filter running in 83.6 µs/frame (post-landmark smoothing pass)—cutting jitter by 99.6% and dwell error by 88.5%. Combines wink-to-click and right-eye drag gestures with offline Whisper dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.</p>
             <div class="project-card-links">
-              <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
+              <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
+              <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#6EB5FF" data-featured="scene-windirstat" data-short="Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM." style="--card-color:#6EB5FF">
+          <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#EDB872" data-featured="scene-windirstat" data-short="Adds a local AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the LLM." style="--card-color:#EDB872">
             <h3>WinDirStat AI Companion</h3>
             <p class="project-summary">Streams bounded v1 JSON scan snapshots (20-child cap) from the native C++/MFC scanner to an isolated C#/.NET Ollama UI in 2.0 ms (median) without serializing the full file tree. A deterministic safety classifier scans 372k paths/s to separate AI explanations from NTFS delete controls.</p>
             <div class="project-card-links">
-              <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> ↗</a>
             </div>
           </article>
 
-          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers." style="--card-color:#FF6B4A">
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
             <p class="project-summary">Pairs 384-d ONNX embeddings (BAAI/bge-small-en-v1.5) and BM25 keyword search over ~238k Simple English Wikipedia articles via reciprocal rank fusion (RRF) for 48.9 ms local search and 4× less vector RAM with INT8 quantization (1,536 B → 384 B/vector). Adds LiteParse/OCRia-nano-1 PDF ingestion, streaming XML chunking (143k chunks/s), and a ≥0.40 cosine-similarity (0–1 scale) citation guardrail.</p>
             <div class="project-card-links">
-              <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Games &amp; Creativity" data-color="#EDB872" data-featured="scene-terraria" data-short="Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list." style="--card-color:#EDB872">
-            <h3>Terraria Pixel Art Converter</h3>
-            <p class="project-summary">Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game and exports categorized block and wall counts.</p>
-            <div class="project-card-links">
-              <a href="https://terraria-pixel-art-converter.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
-              <a href="https://github.com/parm2006/terraria-pixel-converter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>
           </article>
         </template>
@@ -666,7 +562,7 @@
                   <div>
                     <time class="timeline-date" datetime="2026-03">Mar 2026–present</time>
                     <h3 class="timeline-place">
-                      <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">UCSB ArchLab</a>
+                      <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">UCSB ArchLab<span class="sr-only"> (opens in new tab)</span></a>
                     </h3>
                     <p class="timeline-role">Undergraduate researcher</p>
                   </div>
@@ -762,90 +658,6 @@
       </div>
     </section>
 
-    <!-- TWO-ROW COUNTER-SCROLLING ENGINEERING GALLERY -->
-    <section class="gallery-section" id="gallery" data-bg="#0A0B12" data-fg="#F5F2EB" data-accent="#C6F432" aria-labelledby="gallery-heading">
-      <h2 class="sr-only" id="gallery-heading">Engineering Showcase</h2>
-      <button type="button" class="motion-pause-btn" id="gallery-pause-btn" aria-label="Pause scrolling engineering showcase">Pause <span aria-hidden="true">⏸</span></button>
-      <div class="gallery-row" data-gallery-dir="1">
-        <figure class="gallery-card">
-          <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
-            <rect width="310" height="196" fill="#0B1210"/>
-            <g stroke="#1E3326" stroke-width="1">
-              <line x1="0" y1="49" x2="310" y2="49"/><line x1="0" y1="98" x2="310" y2="98"/><line x1="0" y1="147" x2="310" y2="147"/>
-              <line x1="77" y1="0" x2="77" y2="196"/><line x1="155" y1="0" x2="155" y2="196"/><line x1="232" y1="0" x2="232" y2="196"/>
-            </g>
-            <ellipse cx="155" cy="96" rx="74" ry="38" stroke="#C6F432" stroke-width="1.8" fill="#132218"/>
-            <circle cx="155" cy="96" r="22" stroke="#3DF5C8" stroke-width="2" fill="#0A1612"/>
-            <circle cx="155" cy="96" r="8" fill="#C6F432"/>
-            <path d="M52 54 L104 96 L52 138 M258 54 L206 96 L258 138" stroke="#C6F432" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 4"/>
-          </svg>
-          <figcaption class="gallery-caption">Pilot · Eye-Gaze Canvas</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
-            <rect width="310" height="196" fill="#0A111D"/>
-            <rect x="26" y="42" width="106" height="96" rx="10" fill="#111C2E" stroke="#38BDF8" stroke-width="1.6"/>
-            <rect x="178" y="42" width="106" height="96" rx="10" fill="#111C2E" stroke="#3DF5C8" stroke-width="1.6"/>
-            <line x1="132" y1="90" x2="178" y2="90" stroke="#C6F432" stroke-width="2" stroke-dasharray="5 4"/>
-            <circle cx="155" cy="90" r="10" fill="#0A111D" stroke="#C6F432" stroke-width="1.8"/>
-            <path d="M54 78 L86 78 M54 96 L98 96 M204 78 L244 78 M204 96 L254 96" stroke="#8FA8D0" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <figcaption class="gallery-caption">Conduit · Dual-PC KVM Relay</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
-            <rect width="310" height="196" fill="#0B1312"/>
-            <g transform="translate(59 24)">
-              <rect x="0" y="0" width="36" height="36" fill="#2A9D8F"/><rect x="38" y="0" width="36" height="36" fill="#3DF5C8"/>
-              <rect x="76" y="0" width="36" height="36" fill="#52B788"/><rect x="114" y="0" width="36" height="36" fill="#74C69D"/>
-              <rect x="152" y="0" width="36" height="36" fill="#2D6A4F"/>
-              <rect x="0" y="38" width="36" height="36" fill="#457B9D"/><rect x="38" y="38" width="36" height="36" fill="#E9C46A"/>
-              <rect x="76" y="38" width="36" height="36" fill="#F4A261"/><rect x="114" y="38" width="36" height="36" fill="#E76F51"/>
-              <rect x="152" y="38" width="36" height="36" fill="#A8DADC"/>
-              <rect x="0" y="76" width="36" height="36" fill="#264653"/><rect x="38" y="76" width="36" height="36" fill="#C6F432"/>
-              <rect x="76" y="76" width="36" height="36" fill="#5AC8FA"/><rect x="114" y="76" width="36" height="36" fill="#D93D1E"/>
-              <rect x="152" y="76" width="36" height="36" fill="#6D597A"/>
-            </g>
-          </svg>
-          <figcaption class="gallery-caption">Terraria · CIE Lab ΔE76 Grid</figcaption>
-        </figure>
-      </div>
-      <div class="gallery-row" data-gallery-dir="-1">
-        <figure class="gallery-card">
-          <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
-            <rect width="310" height="196" fill="#160D0B"/>
-            <line x1="66" y1="54" x2="155" y2="92" stroke="#FF5A36" stroke-width="1.8"/>
-            <line x1="66" y1="130" x2="155" y2="92" stroke="#FF5A36" stroke-width="1.8"/>
-            <line x1="155" y1="92" x2="244" y2="92" stroke="#F7C948" stroke-width="2.2"/>
-            <circle cx="66" cy="54" r="18" fill="#26130E" stroke="#FF5A36" stroke-width="1.8"/>
-            <circle cx="66" cy="130" r="18" fill="#26130E" stroke="#FF5A36" stroke-width="1.8"/>
-            <circle cx="155" cy="92" r="22" fill="#2A1610" stroke="#F7C948" stroke-width="2"/>
-            <circle cx="244" cy="92" r="20" fill="#182012" stroke="#C6F432" stroke-width="2"/>
-            <text x="66" y="58" text-anchor="middle" fill="#F5F2EB" font-family="monospace" font-size="11">w₀</text>
-            <text x="66" y="134" text-anchor="middle" fill="#F5F2EB" font-family="monospace" font-size="11">x₀</text>
-            <text x="155" y="96" text-anchor="middle" fill="#F7C948" font-family="monospace" font-size="11">mul</text>
-            <text x="244" y="96" text-anchor="middle" fill="#C6F432" font-family="monospace" font-size="11">∇L</text>
-          </svg>
-          <figcaption class="gallery-caption">NNRust · Autograd DAG</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <svg viewBox="0 0 310 196" fill="none" aria-hidden="true">
-            <rect width="310" height="196" fill="#F6F5EF"/>
-            <rect width="78" height="196" fill="#E8ECE3"/>
-            <rect x="98" y="28" width="184" height="114" rx="12" fill="#FFFFFF" stroke="#1E5A42" stroke-width="1.8"/>
-            <rect x="116" y="52" width="120" height="10" rx="5" fill="#1E5A42"/>
-            <rect x="116" y="74" width="146" height="8" rx="4" fill="#9BB3A4"/>
-            <rect x="116" y="98" width="64" height="22" rx="6" fill="#236349"/>
-            <rect x="190" y="98" width="64" height="22" rx="6" fill="#E4ECE6"/>
-          </svg>
-          <figcaption class="gallery-caption">Freezlit · Flashcard UI</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="/assets/ideaqueue-site.webp" alt="Idea Queue spiral-notebook web interface" loading="lazy">
-          <figcaption class="gallery-caption">Idea Queue · Spiral Web UI</figcaption>
-        </figure>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer" id="contact" data-bg="#06060B" data-fg="#F5F2EB" data-accent="#C6F432">
@@ -874,9 +686,9 @@
 
       <div class="footer-links">
         <button type="button" class="btn btn-magnetic" data-copy-email>Copy hello@parthmohnot.dev</button>
-        <a class="btn btn-magnetic" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-magnetic" href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Portfolio Repo <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-magnetic" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> profile (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-magnetic" href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Portfolio Repo<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
       </div>
 
       <div class="footer-bottom">
@@ -898,7 +710,29 @@
   <!-- Cursor-Following Project UI Previews for More Projects (outside main) -->
   <div class="project-hover-preview" id="project-hover-preview" aria-hidden="true">
     <div class="project-hover-strip" id="project-hover-strip">
-      <!-- 0: Freezlit (authentic warm-paper + forest-green study workspace from freezlit/DESIGN.md) -->
+      <!-- 0: Terraria Pixel Art Converter (16x16 CIE Lab block palette grid) -->
+      <div class="hover-slide" style="--slide-accent:#7CE0E6;background:#0C1718;">
+        <svg viewBox="0 0 360 240" width="360" height="240" fill="none">
+          <rect width="360" height="240" fill="#0C1718"/>
+          <g transform="translate(88 28)">
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#3A82F6"/><rect x="37" y="0" width="36" height="36" rx="4" fill="#7AC4FF"/>
+            <rect x="74" y="0" width="36" height="36" rx="4" fill="#2EC46B"/><rect x="111" y="0" width="36" height="36" rx="4" fill="#4FA84B"/>
+            <rect x="148" y="0" width="36" height="36" rx="4" fill="#D6E4F0"/>
+            <rect x="0" y="37" width="36" height="36" rx="4" fill="#E8B838"/><rect x="37" y="37" width="36" height="36" rx="4" fill="#F39C38"/>
+            <rect x="74" y="37" width="36" height="36" rx="4" fill="#DC3B46"/><rect x="111" y="37" width="36" height="36" rx="4" fill="#8F3122"/>
+            <rect x="148" y="37" width="36" height="36" rx="4" fill="#D8BD7A"/>
+            <rect x="0" y="74" width="36" height="36" rx="4" fill="#976B4B"/><rect x="37" y="74" width="36" height="36" rx="4" fill="#A5754A"/>
+            <rect x="74" y="74" width="36" height="36" rx="4" fill="#382B4B"/><rect x="111" y="74" width="36" height="36" rx="4" fill="#2957A4"/>
+            <rect x="148" y="74" width="36" height="36" rx="4" fill="#43464E"/>
+            <rect x="0" y="111" width="184" height="36" rx="6" fill="rgba(124,224,230,0.12)" stroke="#7CE0E6" stroke-width="1"/>
+            <text x="92" y="133" text-anchor="middle" fill="#E8F8FA" font-family="monospace" font-size="11" font-weight="700">CIE Lab · 544 Blocks &amp; Walls</text>
+          </g>
+          <text x="180" y="210" text-anchor="middle" fill="#9EDEE3" font-family="monospace" font-size="10">Click row for interactive 16×16 quantizer</text>
+        </svg>
+        <span class="hover-slide-label"><span class="hover-slide-dot"></span>Terraria Pixel Art</span>
+      </div>
+
+      <!-- 1: Freezlit (authentic warm-paper + forest-green study workspace from freezlit/DESIGN.md) -->
       <div class="hover-slide" style="--slide-accent:#3DF5C8;background:#F6F5EF;">
         <svg viewBox="0 0 360 240" width="360" height="240" fill="none">
           <!-- Warm paper ground & left deck sidebar -->
@@ -992,11 +826,6 @@
         <span class="hover-slide-label"><span class="hover-slide-dot"></span>Idea Queue</span>
       </div>
 
-      <!-- 3: Clash of Clanker (animated ADB village + OCR loot scan + 4-side troop deployment + inward-shifted spells) -->
-      <div class="hover-slide" style="--slide-accent:#F7C948;background:#10151C;">
-        <img src="/assets/clash-of-clanker-demo.gif" alt="Clash of Clanker automated ADB troop deployment and spell placement" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-        <span class="hover-slide-label"><span class="hover-slide-dot"></span>Clash of Clanker</span>
-      </div>
     </div>
   </div>
 
@@ -1019,21 +848,20 @@
         </button>
 
         <nav class="nav-drawer-links" aria-label="Drawer links">
-          <a href="#terminal"><span>01</span>SER Terminal</a>
-          <a href="#research"><span>02</span>ArchLab Research</a>
-          <a href="#featured"><span>03</span>Featured Builds</a>
-          <a href="#projects"><span>04</span>More Projects</a>
-          <a href="#timeline"><span>05</span>Timeline &amp; Stack</a>
-          <a href="#contact"><span>06</span>Contact</a>
+          <a href="#research"><span>01</span>ArchLab Research</a>
+          <a href="#featured"><span>02</span>Featured Builds</a>
+          <a href="#projects"><span>03</span>More Projects</a>
+          <a href="#timeline"><span>04</span>Timeline &amp; Stack</a>
+          <a href="#contact"><span>05</span>Contact</a>
         </nav>
 
         <div class="nav-drawer-foot">
           <div class="nav-drawer-socials">
             <a href="/resume">Resume</a>
             <a href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-            <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> profile (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/parm2006/parth-portfolio" target="_blank" rel="noopener noreferrer">Repo<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             <button type="button" class="nav-sound-btn nav-drawer-sound is-muted" data-sound-toggle aria-pressed="false" aria-label="Sound" title="Sound: Muted">
               <span class="nav-sound-label">Sound</span>
               <svg class="sound-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.9v9.4L5.1 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8"/><path d="M12.9 3.8a6 6 0 0 1 0 8.4"/></svg>

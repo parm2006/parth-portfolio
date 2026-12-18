@@ -16,13 +16,11 @@ import { runtime } from './runtime.js';
 
 const widgetLoaders = {
   hero3d: () => import('./widgets/hero3d.js'),
-  terminal: () => import('./widgets/terminal.js'),
   pilot: () => import('./widgets/pilot.js'),
   conduit: () => import('./widgets/conduit.js'),
   ser: () => import('./widgets/ser.js'),
   nnrust: () => import('./widgets/nnrust.js'),
   windirstat: () => import('./widgets/windirstat.js'),
-  terraria: () => import('./widgets/terraria.js'),
 };
 
 function scheduleIdle(cb, timeout = 2000) {

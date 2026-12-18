@@ -1,5 +1,6 @@
 import { readProjectsFromDOM, scrollToTarget } from './nav.js';
 import { runtime } from './runtime.js';
+import { trapFocusKeydown } from './focus-trap.js';
 
 const SVG_SECTION = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5 6h6M5 9.5h4"/></svg>';
 const SVG_LINK = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 9.5l3-3M7 4.5l1.5-1.5a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.5 1.5a2.5 2.5 0 01-3.5-3.5L5.5 8"/></svg>';
@@ -70,12 +71,11 @@ export function initCommandPalette() {
   if (openKbd) openKbd.textContent = isMac ? '⌘↵' : 'Ctrl+↵';
 
   const sections = [
-    { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with Conduit as the sun and 9 project planets.' },
-    { group: 'Sections', kind: 'section', label: 'SER Site Search', target: 'terminal', meta: 'section', desc: 'Search Parth\'s projects, research, skills, and benchmarks via SER commands.' },
+    { group: 'Sections', kind: 'section', label: 'Top / Hero Solar System', target: 'top', meta: 'section', desc: 'Interactive 3D solar system with ArchLab Research, Conduit, NNRust, and more.' },
     { group: 'Sections', kind: 'section', label: 'UCSB ArchLab Research', target: 'research', meta: 'section', desc: 'Undergraduate research in UCSB ArchLab on memory-efficient machine learning systems.' },
-    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Six interactive project explainers led by Conduit, Neural Networks in Rust, Pilot, and Simple English RAG.' },
+    { group: 'Sections', kind: 'section', label: 'Featured Builds', target: 'featured', meta: 'section', desc: 'Five interactive ML & systems explainers led by Conduit, Neural Networks in Rust, Pilot, WinDirStat AI, and Simple English RAG.' },
     { group: 'Sections', kind: 'section', label: 'Projects', target: 'projects', meta: 'section', desc: 'Other open-source projects beyond the featured builds.' },
-    { group: 'Sections', kind: 'section', label: 'Timeline', target: 'timeline', meta: 'section', desc: 'The Coder School, UCSB ArchLab, and UC Santa Barbara.' },
+    { group: 'Sections', kind: 'section', label: 'Timeline', target: 'timeline', meta: 'section', desc: 'UCSB ArchLab, The Coder School, and UC Santa Barbara.' },
   ];
 
   const externalLinks = [
@@ -147,16 +147,6 @@ export function initCommandPalette() {
         })
         .filter(Boolean)
         .sort((a, b) => b.score - a.score);
-
-      matched.push({
-        group: 'Actions',
-        kind: 'action-ser',
-        label: `Search with SER: '${q}'`,
-        query: q,
-        meta: 'run ser',
-        desc: `Scroll to SER and run keyword search for "${q}" across all project summaries.`,
-        matchIndices: [],
-      });
     }
 
     return matched;
@@ -164,7 +154,7 @@ export function initCommandPalette() {
 
   function executeItem(item) {
     if (!item) return;
-    close();
+    close({ restoreFocus: false });
     if (item.kind === 'link' && item.url) {
       window.open(item.url, '_blank', 'noopener,noreferrer');
     } else if (item.kind === 'action-pilot') {
@@ -172,13 +162,6 @@ export function initCommandPalette() {
       setTimeout(() => {
         document.querySelector('[data-pilot-toggle]')?.focus();
       }, 450);
-    } else if (item.kind === 'action-ser') {
-      scrollToTarget('terminal');
-      setTimeout(() => {
-        if (typeof runtime.serRun === 'function') {
-          runtime.serRun(`ser ${item.query}`);
-        }
-      }, 300);
     } else if (item.target) {
       scrollToTarget(item.target);
     }
@@ -219,7 +202,7 @@ export function initCommandPalette() {
     const jumpBtn = document.createElement('button');
     jumpBtn.type = 'button';
     jumpBtn.className = 'w-btn is-active';
-    jumpBtn.textContent = item.kind === 'link' ? 'Open ↗' : item.kind === 'action-ser' ? 'Run SER' : 'Jump';
+    jumpBtn.textContent = item.kind === 'link' ? 'Open ↗' : 'Jump';
     jumpBtn.addEventListener('click', () => executeItem(item));
     actionsRow.append(jumpBtn);
 
@@ -343,6 +326,7 @@ export function initCommandPalette() {
   let sStartY = 0;
   let sDx = 0;
   let clearSwipeTimer = 0;
+  let lastFocused = null;
 
   const resetSwipeStyle = () => {
     clearTimeout(clearSwipeTimer);
@@ -352,6 +336,7 @@ export function initCommandPalette() {
   };
 
   function open() {
+    lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : openBtn;
     runtime.openOverlay?.('palette');
     resetSwipeStyle();
     sMode = 'idle';
@@ -367,7 +352,7 @@ export function initCommandPalette() {
     requestAnimationFrame(() => input.focus());
   }
 
-  function close({ immediate = false } = {}) {
+  function close({ immediate = false, restoreFocus = false } = {}) {
     if (!backdrop.classList.contains('is-open')) return;
     sMode = 'idle';
     sDx = 0;
@@ -376,6 +361,10 @@ export function initCommandPalette() {
     backdrop.setAttribute('aria-hidden', 'true');
     runtime.lenis?.start();
     if (!immediate) runtime.sfx?.playTransition();
+    if (restoreFocus && lastFocused && document.contains(lastFocused)) {
+      lastFocused.focus({ preventScroll: true });
+    }
+    lastFocused = null;
   }
 
   runtime.registerOverlay?.('palette', close);
@@ -455,7 +444,7 @@ export function initCommandPalette() {
   runtime.openPalette = open;
   document.getElementById('fab-search')?.addEventListener('click', open);
   backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) close();
+    if (e.target === backdrop) close({ restoreFocus: true });
   });
 
   backdrop.addEventListener(
@@ -472,7 +461,7 @@ export function initCommandPalette() {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       e.preventDefault();
-      close();
+      close({ restoreFocus: true });
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (activeItems.length) {
@@ -501,11 +490,13 @@ export function initCommandPalette() {
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (backdrop.classList.contains('is-open')) close();
+      if (backdrop.classList.contains('is-open')) close({ restoreFocus: true });
       else open();
     } else if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
       e.preventDefault();
-      close();
+      close({ restoreFocus: true });
+    } else if (e.key === 'Tab' && backdrop.classList.contains('is-open')) {
+      trapFocusKeydown(e, dialog);
     }
   });
 }

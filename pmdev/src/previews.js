@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { runtime } from './runtime.js';
+import { trapFocusKeydown } from './focus-trap.js';
 
 export function initHeroAmbient() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -210,6 +211,8 @@ export function initProjectDrawer() {
   let sStartY = 0;
   let sDx = 0;
   let clearSwipeTimer = 0;
+  let lastFocused = null;
+  let terrariaModPromise = null;
 
   const resetSwipeStyle = () => {
     clearTimeout(clearSwipeTimer);
@@ -218,6 +221,7 @@ export function initProjectDrawer() {
   };
 
   const openForRow = (row) => {
+    lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : row;
     runtime.openOverlay?.('project-drawer');
     resetSwipeStyle();
     sMode = 'idle';
@@ -227,6 +231,7 @@ export function initProjectDrawer() {
     const color = row.dataset.color || '#2541FF';
     const detail = row.dataset.detail || row.querySelector('.project-summary')?.textContent?.trim() || '';
     const idx = Number(row.dataset.previewIdx || 0);
+    const hasDemo = row.dataset.hasDemo || '';
 
     if (titleEl) titleEl.textContent = name;
     if (catEl) {
@@ -235,13 +240,41 @@ export function initProjectDrawer() {
     }
     if (detailEl) detailEl.textContent = detail;
 
+    drawer.classList.toggle('has-demo', Boolean(hasDemo));
+
     if (visualEl) {
       visualEl.innerHTML = '';
-      const slide = slides[idx];
-      if (slide) {
-        const clone = slide.cloneNode(true);
-        clone.querySelector('.hover-slide-label')?.remove();
-        visualEl.append(clone);
+      if (hasDemo === 'terraria') {
+        visualEl.classList.add('is-interactive-demo');
+        visualEl.removeAttribute('aria-hidden');
+        const demoBox = document.createElement('div');
+        demoBox.className = 'project-drawer-demo';
+        demoBox.innerHTML = `
+          <div class="widget-header">
+            <span class="widget-title">PIXEL-TO-BLOCK QUANTIZER</span>
+            <span class="widget-disclaimer">Runs locally · 16×16 CIE Lab palette</span>
+          </div>
+        `;
+        visualEl.append(demoBox);
+        terrariaModPromise = terrariaModPromise || import('./widgets/terraria.js');
+        terrariaModPromise
+          .then((mod) => {
+            if (demoBox.isConnected && typeof mod.mount === 'function') {
+              mod.mount(demoBox);
+            }
+          })
+          .catch((err) => {
+            console.error('Failed to mount Terraria demo in drawer:', err);
+          });
+      } else {
+        visualEl.classList.remove('is-interactive-demo');
+        visualEl.setAttribute('aria-hidden', 'true');
+        const slide = slides[idx];
+        if (slide) {
+          const clone = slide.cloneNode(true);
+          clone.querySelector('.hover-slide-label')?.remove();
+          visualEl.append(clone);
+        }
       }
     }
 
@@ -254,7 +287,7 @@ export function initProjectDrawer() {
         clone.href = a.href;
         clone.target = '_blank';
         clone.rel = 'noopener noreferrer';
-        clone.textContent = a.textContent;
+        clone.innerHTML = a.innerHTML;
         linksEl.append(clone);
       });
     }
@@ -264,9 +297,10 @@ export function initProjectDrawer() {
     backdrop.setAttribute('aria-hidden', 'false');
     runtime.lenis?.stop();
     runtime.sfx?.playTransition();
+    requestAnimationFrame(() => closeBtn?.focus({ preventScroll: true }));
   };
 
-  const close = ({ immediate = false } = {}) => {
+  const close = ({ immediate = false, restoreFocus = false } = {}) => {
     if (!isOpen) return;
     isOpen = false;
     sMode = 'idle';
@@ -274,8 +308,13 @@ export function initProjectDrawer() {
     resetSwipeStyle();
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
+    drawer.classList.remove('has-demo');
     runtime.lenis?.start();
     if (!immediate) runtime.sfx?.playTransition();
+    if (restoreFocus && lastFocused && document.contains(lastFocused)) {
+      lastFocused.focus({ preventScroll: true });
+    }
+    lastFocused = null;
   };
 
   runtime.registerOverlay?.('project-drawer', close);
@@ -362,11 +401,17 @@ export function initProjectDrawer() {
     });
   });
 
-  closeBtn?.addEventListener('click', close);
+  closeBtn?.addEventListener('click', () => close({ restoreFocus: true }));
   backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) close();
+    if (e.target === backdrop) close({ restoreFocus: true });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) close();
+    if (!isOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close({ restoreFocus: true });
+    } else if (e.key === 'Tab') {
+      trapFocusKeydown(e, drawer);
+    }
   });
 }

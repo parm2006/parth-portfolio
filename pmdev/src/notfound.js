@@ -43,9 +43,9 @@ function findClosestRoute(rawPath) {
 
   const aliases = [
     { tokens: ['resume', 'brief', 'cv', 'pdf', 'download'], route: routeByPath('/resume') },
-    { tokens: ['featured', 'pilot', 'conduit', 'nnrust', 'ser', 'windirstat', 'terraria'], route: routeByPath('/#featured') },
+    { tokens: ['featured', 'pilot', 'conduit', 'nnrust', 'ser', 'windirstat'], route: routeByPath('/#featured') },
     { tokens: ['research', 'archlab'], route: routeByPath('/#research') },
-    { tokens: ['projects', 'freezlit', 'ideaqueue', 'scholarly', 'clash'], route: routeByPath('/#projects') },
+    { tokens: ['projects', 'terraria', 'freezlit', 'ideaqueue', 'scholarly'], route: routeByPath('/#projects') },
     { tokens: ['timeline', 'experience', 'stack', 'skills'], route: routeByPath('/#timeline') },
   ];
 

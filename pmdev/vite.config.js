@@ -19,8 +19,6 @@ function routeRewrites() {
       }
       if (pathname === '/resume' || pathname === '/resume/') {
         req.url = `/resume/index.html${query}`;
-      } else if (pathname === '/blog' || pathname === '/blog/') {
-        req.url = `/blog/index.html${query}`;
       } else if (pathname === '/conduit-phone' || pathname === '/conduit-phone/') {
         req.url = `/conduit-phone/index.html${query}`;
       } else if (pathname === '/conduit-portal' || pathname === '/conduit-portal/') {
@@ -60,7 +58,6 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         resume: resolve(__dirname, 'resume/index.html'),
-        blog: resolve(__dirname, 'blog/index.html'),
         'conduit-phone': resolve(__dirname, 'conduit-phone/index.html'),
         '404': resolve(__dirname, '404.html'),
       },
