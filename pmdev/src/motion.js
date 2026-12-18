@@ -1132,7 +1132,10 @@ function initProjectMarquee(lenis) {
     track.append(clone);
   });
 
-  let x = 0;
+  let halfWidth = Math.max(1, track.scrollWidth / 2);
+  const startOffset = Math.round((band.clientWidth || window.innerWidth || 1200) * 0.2);
+  let x = startOffset < halfWidth ? startOffset - halfWidth : 0;
+  track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
   let dir = -1;
   let hovered = false;
   let userPaused = false;
@@ -1141,7 +1144,6 @@ function initProjectMarquee(lenis) {
   let inView = true;
   let prevScrollY = window.scrollY;
   let smoothVel = 0;
-  let halfWidth = Math.max(1, track.scrollWidth / 2);
 
   pauseBtn?.addEventListener('click', () => {
     userPaused = !userPaused;
@@ -1171,7 +1173,15 @@ function initProjectMarquee(lenis) {
   }
 
   const updateHalf = () => {
-    halfWidth = Math.max(1, track.scrollWidth / 2);
+    const prevHalf = halfWidth;
+    const nextHalf = Math.max(1, track.scrollWidth / 2);
+    if (prevHalf > 1 && nextHalf !== prevHalf) {
+      x *= nextHalf / prevHalf;
+    }
+    halfWidth = nextHalf;
+    while (x <= -halfWidth) x += halfWidth;
+    while (x > 0) x -= halfWidth;
+    track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
   };
   window.addEventListener('resize', updateHalf);
   if (document.fonts?.ready) document.fonts.ready.then(updateHalf);
