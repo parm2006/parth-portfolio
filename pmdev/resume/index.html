@@ -118,7 +118,7 @@
             <h3>Neural Networks in Rust</h3>
             <span class="resume-tag">Rust std-only · Autograd</span>
           </div>
-          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, thread-local no_grad (-29.0% heap allocs, 62→44), SGD/AdamW, and state_dict checkpoints. Reaches 96.69% MNIST accuracy (784→128→64→10 MLP) at 32.3 µs b=1 sparse vs. 110.5 µs dense on native x64 (C++ AVX2 9.5 µs, NumPy 1T 20.0 µs; WASM 233.6 µs p50 in V8). Direct matmul backward cuts dense b=1 fwd_bwd/fwd 5.06×→1.33×; zero-skip gives 3.6–4.2× on MNIST while BLAS leads large batches.</p>
+          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, thread-local no_grad (-29.0% forward heap allocs, 62→44), in-place SGD/AdamW (0 allocs/step), and state_dict checkpoints. Reaches 96.69% MNIST accuracy (784→128→64→10 MLP). At e675631 (Surface ARM64 x64-emu, CrossEntropyLoss), direct matmul backward cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (602.1→115.8 µs) and keeping the aval == 0.0 guard gives 2.4–3.9× faster 81%-zero MNIST forward (36.1 µs vs. 87.1 µs dense at b=1); native x64 baseline (0e28e61, MSELoss) runs 110.5 µs dense b=1 (C++ AVX2 9.5 µs, NumPy 1T 20.0 µs; WASM 233.6 µs p50 in V8), with BLAS leading large batches.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
