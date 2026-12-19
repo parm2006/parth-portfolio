@@ -239,7 +239,7 @@
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
               <p class="scene-tech">
-                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM encryption in 0.8 µs per 1,280 B packet</strong> (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a <strong>0.74 ms median decode-to-display</strong> loopback path (1.17 ms over Wi-Fi; 0 drops over 2.2 s loopback, not glass-to-glass) and <strong>forward error correction</strong> that lifts frame delivery under 3% packet loss from <strong>73.1% to 97.9%</strong> (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 ms cursor handoffs</strong>, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
+                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM encryption in 0.8 / 1.3 / 1.4 µs per 1,280 B packet</strong> (p50/p95/p99; &lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a <strong>0.74 ms median decode-to-display</strong> loopback path (0 drops over 2.2 s loopback; <strong>1.17 / 9.54 ms</strong> p50/p95 over Wi-Fi, not glass-to-glass) and <strong>forward error correction</strong> that lifts frame delivery under 3% uniform packet loss from <strong>73.1% to 97.9%</strong> (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 / 29.4 ms</strong> (p50/p95) cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
               </p>
               <div class="scene-chips">
                 <span class="chip">0.74 ms first_rx→present (loopback)</span>
@@ -258,14 +258,14 @@
                         <tr><td>Encode / Send (1080p)</td><td>11.40 ms / 0.06 ms p50</td><td>i5-9400 · UHD 630 · QSV loopback</td></tr>
                         <tr><td>Decode / Present</td><td>0.27 ms / 0.45 ms p50</td><td>i5-9400 · UHD 630 · 2.2 s, 0 drops</td></tr>
                         <tr><td>first_rx → present</td><td>0.74 ms p50</td><td>i5-9400 loopback (2b5ce6b)</td></tr>
-                        <tr><td>AES-256-GCM Enc / Dec</td><td>0.8 µs / 0.7 µs p50 (1.4 / 1.3 p99)</td><td>BCrypt · 20k × 1,280 B · ARM64 idle</td></tr>
-                        <tr><td>XOR FEC · P-frame (3% / 5% loss)</td><td>73.1%→97.9% / 59.0%→92.4%</td><td>20% parity · 9.1 µs enc / 5.1 µs asm p50 · 0 corrupt</td></tr>
-                        <tr><td>XOR FEC · IDR (3% / 5% / 10% loss)</td><td>13.5%→86.6% / 3.0%→69.8% / 0.4%→26.2%</td><td>24.6% parity · 60.2 µs enc / 48.7 µs asm p50 · 6.4×–65.5×</td></tr>
+                        <tr><td>AES-256-GCM Enc / Dec</td><td>0.8/1.3/1.4 µs · 0.7/1.2/1.3 µs (p50/p95/p99)</td><td>BCrypt · 20k × 1,280 B · ARM64 idle</td></tr>
+                        <tr><td>XOR FEC · P-frame (3% / 5% loss)</td><td>73.1%→97.9% / 59.0%→92.4%</td><td>20% parity · 9.1 µs enc / 5.1 µs asm p50 · uniform loss</td></tr>
+                        <tr><td>XOR FEC · IDR (3% / 5% / 10% loss)</td><td>13.5%→86.6% / 3.0%→69.8% / 0.4%→26.2%</td><td>24.6% parity · 60.2 µs enc / 48.7 µs asm p50 · uniform loss</td></tr>
                         <tr><td>Multi-PC Wi-Fi Logs</td><td>10.9 / 29.4 ms switch · 1.17 / 9.54 ms rx→present</td><td>p50 / p95 · 13.2 med / 17.6 peak MiB/s</td></tr>
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Testbeds: Lenovo Win 11 Home (26300), i5-9400 (6C/6T), 11.89 GiB DDR4, Intel UHD 630; Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM. Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md), and loopback runs span 2.2 s on mixed hardware—kept separate from unmeasured raw iperf3 Wi-Fi throughput and physical camera glass-to-glass latency. XOR FEC sweep: 1,000 frames/cell (0 corrupted across 20,000 frames; ARM64 prod C++). Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget. Source: <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">parm2006/Conduit<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                  <p class="scene-bench-note">Testbeds: Lenovo Win 11 Home (26300), i5-9400 (6C/6T), 11.89 GiB DDR4, Intel UHD 630; Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM. Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md); loopback stage numbers span a 2.2 s run (p50 only), and XOR FEC used uniform random loss (1,000 frames/cell, 0 corrupted across 20,000 frames, ARM64 prod C++). Live 2-PC 60s+ Wi-Fi soak (p50/p95/p99), burst-loss FEC, raw iperf3 baseline, and physical camera glass-to-glass latency are pending. Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget. Source: <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">parm2006/Conduit<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -291,12 +291,12 @@
                 A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
               </p>
               <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut <code>b=1</code> training heap traffic by <strong>98.5%</strong> (932.6 KB → 14.0 KB, <code>MSELoss</code>) and sped up the backward pass by <strong>5.1×–5.9×</strong> on dense inputs (<code>176.0 µs</code> <code>fwd+bwd</code> at <code>b=1</code> on native i5-9400 x64 vs. <code>580.1 µs</code> published baseline / <code>297.1 µs</code> 1-thread NumPy; <strong>1.33×–1.69×</strong> net A/B gain), while <code>SGD::step</code> (<code>19.1 µs</code>, <strong>2.60× faster</strong>) and <code>AdamW::step</code> make <strong>0 heap allocations</strong> (down from 875.1 KB/step). Explicit <code>no_grad</code> trims forward allocations by <strong>29%</strong> (62 → 44, saving 197 KB at <code>b=256</code>), and keeping the <code>aval == 0.0</code> guard makes 81%-zero MNIST inference <strong>3.9×–4.1× faster</strong> than dense at <code>b=32..256</code> (<strong>37.0 µs</strong> <code>b=1</code> native i5-9400 x64; <strong>233.6 µs</strong> compiled to WebAssembly in Node V8).
+                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut <code>b=1</code> training heap traffic by <strong>98.5%</strong> (932.6 KB → 14.0 KB, <code>MSELoss</code>) and sped up the backward pass by <strong>5.1×–5.9×</strong> on dense inputs (<code>176.0 µs</code> <code>fwd+bwd</code> at <code>b=1</code> on native i5-9400 x64 vs. <code>580.1 µs</code> published baseline / <code>297.1 µs</code> 1-thread NumPy; <strong>1.33×–1.69×</strong> net A/B gain, because input <code>x</code> has <code>requires_grad=false</code>, skipping Layer 1's <code>dL/dx</code>), while <code>SGD::step</code> (<code>19.1 µs</code>, <strong>2.60× faster</strong>) and <code>AdamW::step</code> make <strong>0 heap allocations</strong> (down from 875.1 KB/step). Explicit <code>no_grad</code> trims forward allocations by <strong>29%</strong> (62 → 44, saving 197 KB at <code>b=256</code>), and keeping the <code>aval == 0.0</code> guard makes 81%-zero MNIST inference <strong>3.9×–4.1× faster</strong> than dense at <code>b=32..256</code> (<strong>37.0 µs</strong> <code>b=1</code> native i5-9400 x64; <strong>51.8 / 62.7 / 225.9 µs</strong> MNIST and <strong>151.4 / 244.3 / 589.7 µs</strong> dense p50/p95/p99 in idle Node v20 V8 WASM).
               </p>
               <div class="scene-chips">
                 <span class="chip">96.69% Handwritten Digit Accuracy</span>
                 <span class="chip">5.9× Faster Backward · -98.5% b=1 Heap (x64)</span>
-                <span class="chip">37.0 µs MNIST x64 · 233.6 µs WASM (V8)</span>
+                <span class="chip">37.0 µs x64 · 51.8 µs MNIST WASM (V8)</span>
               </div>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
@@ -304,12 +304,14 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Native x64 Dense [-1,1] (i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust e675631 (no_grad / fb)</th><th>Rust 0e28e61</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
+                        <tr><th>Native x64 Dense [-1,1] (i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust e675631</th><th>Rust 0e28e61 (p50/p95/p99)</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>b = 1</td><td>142.1 / 176.0</td><td>110.5 / 580.1</td><td>14.5 / 43.3</td><td>9.5 / 36.4</td><td>20.0 / 297.1</td></tr>
-                        <tr><td>b = 32</td><td>4,523 / 5,220</td><td>3,523 / 7,596</td><td>479 / 1,216</td><td>299 / 898</td><td>154 / 351</td></tr>
-                        <tr><td>b = 256</td><td>35,914 / 41,427</td><td>28,103 / 58,706</td><td>4,006 / 9,434</td><td>2,387 / 7,079</td><td>641 / 2,140</td></tr>
+                        <tr><td>b = 1 fwd</td><td>142.1</td><td>110.5 / 150.3 / 202.7</td><td>14.5 / 14.9 / 22.2</td><td>9.5 / 10.9 / 20.7</td><td>20.0 / 21.5 / 30.3</td></tr>
+                        <tr><td>b = 32 fwd</td><td>4,523</td><td>3,523 / 3,644 / 3,694</td><td>479 / 574 / 659</td><td>299 / 377 / 482</td><td>154 / 209 / 279</td></tr>
+                        <tr><td>b = 256 fwd</td><td>35,914</td><td>28,103 / 28,630 / 28,952</td><td>4,006 / 5,190 / 8,415</td><td>2,387 / 2,812 / 3,435</td><td>641 / 769 / 865</td></tr>
+                        <tr><td>b = 1 fwd+bwd</td><td>176.0</td><td>580.1 / 689.4 / 816.6</td><td>43.3 / 55.9 / 152.5</td><td>36.4 / 46.3 / 101.6</td><td>297.1 / 391.0 / 437.9</td></tr>
+                        <tr><td>b = 256 fwd+bwd</td><td>41,427</td><td>58,706 / 59,384 / 60,991</td><td>9,434 / 9,615 / 9,674</td><td>7,079 / 7,488 / 7,935</td><td>2,140 / 2,442 / 2,590</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -326,7 +328,18 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6, 5.4%–8.0% idle background CPU; MSVC cl 19.51 and 1-thread NumPy 2.5.1 baselines from 0e28e61). At e675631, no_grad cuts forward heap allocs -29.0% (62→44, saving up to 197 KB at b=256), SGD::step (49.6→19.1 µs, 2.60× faster) and AdamW::step (614.2 vs. 489.8 µs) allocate 0 B (down from 12 allocs / 875.1 KB). Caveat caught by the A/B check: on MSVC LLVM 22.1.6, standalone e675631 forward is ~1.28×–1.34× slower than 0e28e61 despite an unchanged forward loop (codegen/inlining shift around expanded Mul::mul), yet the 5.1×–5.9× dense (2.6×–4.6× MNIST) backward speedup delivers a net 1.33×–1.69× (dense) and 1.29×–2.19× (81%-zero MNIST) win on fwd_bwd. Separate Surface ARM64 x64-emu A/B ablation confirmed dropping the aval == 0.0 guard gave 0% dense forward gain while slowing 81%-zero MNIST 3.6×–4.2×. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8, 5,000 iters). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Idle e675631 x64-emu (CrossEntropy, p50/p95/p99 µs)</th><th>no_grad Forward</th><th>fwd + bwd (ratio)</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Dense [-1,1] · b = 1 / b = 256</td><td>125.0/320.6/1,059 · 44.5/57.3/65.3 ms</td><td>162.4/374.3/1,306 (1.30×) · 54.4/64.8/66.2 ms (1.22×)</td></tr>
+                        <tr><td>MNIST 81%-zero · b = 1 / b = 256</td><td>49.4/53.6/110.4 · 10.4/14.7/15.1 ms</td><td>54.4/85.0/247.7 (1.10×) · 15.6/21.8/31.2 ms (1.50×)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6; MSVC cl 19.51 and 1-thread NumPy 2.5.1 baselines from 0e28e61). Why <code>fwd_bwd / forward</code> is 1.09×–1.50× instead of ~3×: input <code>x</code> has <code>requires_grad = false</code>, so Layer 1 (<code>784×128</code>, ~92% of layer FLOPs) skips <code>dL/dx</code> while <code>dL/dW</code> accumulates directly in-place into <code>_grad</code> with zero temporary clones and skips ReLU/input zeros. At e675631, no_grad cuts forward heap allocs -29.0% (62→44, saving up to 197 KB at b=256), SGD::step (49.6→19.1 µs, 2.60× faster) and AdamW::step (614.2 vs. 489.8 µs) allocate 0 B (down from 12 allocs / 875.1 KB). Caveat caught by the A/B check: on MSVC LLVM 22.1.6, standalone e675631 forward is ~1.28×–1.34× slower than 0e28e61 despite an unchanged forward loop (codegen/inlining shift around expanded Mul::mul), yet the 5.1×–5.9× dense (2.6×–4.6× MNIST) backward speedup delivers a net 1.33×–1.69× (dense) and 1.29×–2.19× (81%-zero MNIST) win on fwd_bwd. Separate Surface ARM64 x64-emu A/B ablation confirmed dropping the aval == 0.0 guard gave 0% dense forward gain while slowing 81%-zero MNIST 3.6×–4.2×. Idle <code>nnrust.wasm</code> in Node v20.18.0 ARM64 V8 (N=5,000, b=1): 81%-zero MNIST p50 51.8 / p95 62.7 / p99 225.9 µs (max 6,294 µs); dense [-1,1] p50 151.4 / p95 244.3 / p99 589.7 µs (max 7,878 µs). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -367,8 +380,8 @@
                         <tr><th>End-to-End Pipeline (Snapdragon X Elite CPU)</th><th>Latency / Accuracy</th><th>Memory / Notes</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>MediaPipe FaceLandmarker 640×480</td><td>p50 12.25 / p95 15.01 ms (79.4 FPS)</td><td>145.7 MB peak RSS · 100% det (N=200)</td></tr>
-                        <tr><td>MediaPipe FaceLandmarker 1280×720</td><td>p50 12.08 / p95 16.17 ms (78.5 FPS)</td><td>154.4 MB peak RSS · 100% det (N=100)</td></tr>
+                        <tr><td>MediaPipe FaceLandmarker 640×480</td><td>p50 12.25 / p95 15.01 / p99 17.28 ms (79.4 FPS)</td><td>145.7 MB peak RSS · 100% det (N=200)</td></tr>
+                        <tr><td>MediaPipe FaceLandmarker 1280×720</td><td>p50 12.08 / p95 16.17 / p99 16.90 ms (78.5 FPS)</td><td>154.4 MB peak RSS · 100% det (N=100)</td></tr>
                         <tr><td>9-pt Ridge CV (100 trials, σ=0.015/√10)</td><td>31.5 px (0.83°) test · 62.4 px p95</td><td>LOOCV mean 46.3 px (1.23°)</td></tr>
                         <tr><td>WinkDetector (4/11/18 f vs 3–6 f blinks)</td><td>0.0% sym FP · 0.6–0.8% asym FP</td><td>Mid-wink dip 0%→100% (WinkDetector)</td></tr>
                       </tbody>
@@ -412,12 +425,12 @@
                 Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI.
               </p>
               <p class="scene-tech">
-                A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (<strong>0.20 ms</strong> median response, rejecting unauthenticated requests). Bounded folder snapshots parse in <strong>77 µs</strong> (all tested oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at <strong>157k–474k paths/second</strong> and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, <strong>50,000/50,000 leak-free privacy redaction</strong> round-trips, a <strong>500-path cross-PC safety audit (250/250 vital paths blocked, 0/250 false positives)</strong>, <strong>13/13 dangerous commands blocked</strong>, and Recycle-Bin-only cleanup.
+                A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (<strong>0.29 / 0.80 / 5.58 ms</strong> p50/p95/p99 idle ARM64, rejecting unauthenticated requests). Bounded folder snapshots parse in <strong>77 / 100 / 205 µs</strong> idle x64 (all 5/5 oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at <strong>157k–226k paths/second</strong> idle and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, <strong>50,000/50,000 lossless privacy redaction round-trips</strong>, a <strong>500-path cross-PC safety audit (250/250 vital paths blocked, 0/250 false positives)</strong>, <strong>13/13 dangerous commands blocked</strong>, and Recycle-Bin-only cleanup.
               </p>
               <div class="scene-chips">
-                <span class="chip">77 µs Snapshot Parsing</span>
-                <span class="chip">157k–474k Paths/sec Classifier</span>
-                <span class="chip">Recycle-Bin · 50k/50k Redact</span>
+                <span class="chip">77 µs x64 Parse (p99 205 µs)</span>
+                <span class="chip">500-Path Guard (250/250 · 0 FP)</span>
+                <span class="chip">50k/50k Lossless Round-Trips</span>
               </div>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
@@ -425,20 +438,20 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Component (.NET 10 Release)</th><th>x64 i5-9400 (10.0.401)</th><th>ARM64 X Elite (10.0.405)</th></tr>
+                        <tr><th>Component (.NET 10 Release, idle p50/p95/p99)</th><th>x64 i5-9400 (10.0.401)</th><th>ARM64 X Elite (10.0.405, 39a36018)</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>FileSystemItemClassifier (50k)</td><td>157,190/s · p50 5.9 / p99 12.0 µs</td><td>474,363/s · p50 2.0 / p99 3.5 µs</td></tr>
-                        <tr><td>KnownPathKnowledgeBase (50k)</td><td>138,661/s · p50 5.9 µs (56.7% hit)</td><td>159,525/s · p50 2.4 / p99 11.8 µs (25% hit)</td></tr>
-                        <tr><td>ParseJson IPC (20-child valid)</td><td>p50 77.0 / p99 204.7 µs (4,953 B)</td><td>p50 85.9 / p99 202.3 µs (116 µs w/ cls)</td></tr>
-                        <tr><td>MetadataRedactor (50k round-trips)</td><td>—</td><td>142,950/s · p50 4.5 µs · 50k/50k restore</td></tr>
-                        <tr><td>AgentHttpServer /api/state (200)</td><td>—</td><td>401 unauth · 200 X-Wds-Token p50 0.20 ms</td></tr>
-                        <tr><td>Live NTFS Collect (2,000 files)</td><td>—</td><td>9,815/s · p50 84.4 µs · 73.7 MB WS</td></tr>
+                        <tr><td>FileSystemItemClassifier (50k)</td><td>157,190/s · 5.9 / 7.1 / 12.0 µs</td><td>226,029/s · 3.3 / 7.8 / 8.6 µs</td></tr>
+                        <tr><td>KnownPathKnowledgeBase (50k)</td><td>138,661/s · 5.9 / 17.3 / 23.8 µs (56.7% hit)</td><td>48,123/s · 4.6 / 15.2 / 35.1 µs (25.0% hit)</td></tr>
+                        <tr><td>ParseJson IPC (20-child valid)</td><td>77.0 / 99.5 / 204.7 µs (4,953 B)</td><td>158.6 / 344.2 / 3,233.3 µs (5,229 B, N=5k)</td></tr>
+                        <tr><td>MetadataRedactor (50k round-trips)</td><td>—</td><td>60,003/s · 6.5 / 9.3 / 16.6 µs · 50k/50k restore</td></tr>
+                        <tr><td>AgentHttpServer /api/state (200)</td><td>—</td><td>401 unauth · 200: 0.285 / 0.801 / 5.577 ms</td></tr>
+                        <tr><td>Live NTFS Collect (2,000 files)</td><td>—</td><td>2,300/s · 173.7 / 2,200.1 / 5,427.5 µs · 81.4 MB WS</td></tr>
                         <tr><td>SafeFileActionExecutor (500-path PC corpus)</td><td>—</td><td>250/250 vital · 0/250 FP · p50 5.1 / p99 11.3 µs</td></tr>
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Testbeds: i5-9400 / 11.89 GiB / Win 11 Home (26300), .NET 10.0.401 (idle) vs. X1E80100 / 31.6 GB / Win 11 Home (26300), .NET 10.0.405. Oversized IPC (21–2,000 items): all tested payloads rejected (2.19 ms @ 2,000 idle). Post-fix audit (ARM64 column = post-fix ca1b254b Pass 1, 66–100% host load; 500-path row = V5.3.2 39a36018) caught 104 real missed vital cross-PC paths (dual-boot Windows/Program Files, EFI/Boot/Recovery, System Volume Information, $MFT/$WinREAgent, ProgramData, profile/AppData roots, NTUSER/UsrClass hives, DPAPI/SSH creds) and hardened IsProtectedPath from 144/248 → 250/250 vital paths blocked with 0/250 false positives (180,875 checks/s; 282 ms median headless .NET 10 server startup on 86770d04), alongside 13/13 catastrophic commands (incl. C:\Windows\System32) and 50,000/50,000 MetadataRedactor literal + JSON-escaped restore with 0 PII leaks; dedicated symlink/junction/reparse-point test coverage is not yet recorded. Dead pre-V5 WPF UI &amp; &lt;UseWPF&gt; dependency removed in 86770d04 (-5,563 net lines). Source: <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">parm2006/windirstat_companion<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                  <p class="scene-bench-note">Testbeds: both idle — i5-9400 / 11.89 GiB / Win 11 Home (26300), .NET 10.0.401 vs. Snapdragon X Elite X1E80100 / 31.6 GB / Win 11 Home (26300), .NET 10.0.405 (commit <code>39a36018</code>). Oversized IPC (21, 50, 200, 1,000, 2,000 items): 5/5 rejected (<code>InvalidDataException</code>). Cross-PC 500-path audit (V5.3.2 <code>39a36018</code>) hardened IsProtectedPath from 144/248 → 250/250 vital paths blocked with 0/250 false positives (dual-boot, EFI/Boot/Recovery, hives, DPAPI/SSH creds, NTFS meta; 180,875 checks/s; 282 ms median server startup on <code>86770d04</code>), plus 13/13 catastrophic commands (incl. <code>C:\Windows\System32</code>). <code>MetadataRedactor</code> achieved 50,000/50,000 literal + JSON-escaped <code>\u003c…\u003e</code> lossless round-trips with 0 leaks on tested user/host tokens. Real NTFS junction dry-run (<code>mklink /J</code> → <code>C:\Windows\System32</code>): <code>FileSystemMetadataCollector</code> flags <code>ReparsePoint</code>, while <code>IsProtectedPath</code> evaluates lexical paths only (false on junction alias, true after <code>ResolveLinkTarget</code>). Dead pre-V5 WPF UI &amp; <code>&lt;UseWPF&gt;</code> removed in <code>86770d04</code> (-5,563 net lines). Source: <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">parm2006/windirstat_companion<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -476,7 +489,7 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Mode (476,536 chunks, k=5, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>Latency p50</th></tr>
+                        <tr><th>Full Corpus (476,536 chunks, k=5, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>Latency p50</th></tr>
                       </thead>
                       <tbody>
                         <tr><td>Dense Only (bge-small-en-v1.5)</td><td>71.9% / 90.6%</td><td>0.795</td><td>91 ms</td></tr>
@@ -485,7 +498,20 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Full-corpus table: retrieval-only N=32 zero-keyword conceptual queries (small sample; ±3.1 pp per query) on the 476,536-chunk Qdrant Cloud snapshot (pre-re-index); Hybrid is default, and the removed INT8 cross-encoder trailed Dense by -6.3 pp Hit@1 (24.8× slower) and Hybrid by -3.2 pp Hit@1 (19.8× slower). Local testbed (i5-9400 / 11.89 GiB / Win 11 Home 26300, Python 3.12, FastEmbed 0.8.0, ONNX Runtime 1.30.0): 793-chunk subset stage split (embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; exact INT8 vs. FP32 overlap Recall@5 1.000 / Recall@10 0.997) and solo pre-fix stream (2,251 chunks/s). Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks, 515,678 (66.40%) with section breadcrumbs, 0 heading-line leaks (71 inline/malformed <code>==</code>, 0.009%), projected FP32→INT8 1,137.6→284.4 MiB. Uncapped post-fix dump subset (55 articles, 469 chunks, 82.1% breadcrumbs): Hybrid &amp; Dense 93.8% Hit@1 / 96.9% Hit@5 / 0.9531 MRR; <code>is_confident()</code> gated on <code>max(_dense_score)</code> blocks 32/32 OOD at 0.65 (90.6% recall, 0.0% FPR; 0.62 → 100% recall, 3.1% FPR), whereas old 0.40 leaked 32/32 and un-gated hybrid leaked 5/32 (OOD max 0.7459). Full-corpus re-index pending to unify snapshot counts and re-tune 0.65 against 776k+ distractors. The widget below is a precomputed 56-topic browser simulator. Source: <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">parm2006/SimpleEnglishRag<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Post-Fix Dump Subset (858d986, 465 ch, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>p50 / p95 / p99 (ms)</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>BM25-Only</td><td>96.9% / 100.0%</td><td>0.984</td><td>1.13 / 3.35 / 45.10</td></tr>
+                        <tr><td>Dense-Only FP32</td><td>96.9% / 100.0%</td><td>0.984</td><td>64.63 / 154.17 / 291.12</td></tr>
+                        <tr><td>Hybrid (Dense + BM25 + RRF) FP32</td><td>100.0% / 100.0%</td><td>1.000</td><td>39.39 / 76.56 / 89.00</td></tr>
+                        <tr><td>Hybrid (Dense + BM25 + RRF) INT8</td><td>100.0% / 100.0%</td><td>1.000</td><td>54.68 / 112.82 / 252.69</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">Full-corpus table: retrieval-only N=32 zero-keyword conceptual queries (small sample; ±3.1 pp per query) on the 476,536-chunk Qdrant Cloud snapshot (p50 only logged; pre-re-index); Hybrid is default, and the removed INT8 cross-encoder trailed Dense by -6.3 pp Hit@1 (24.8× slower) and Hybrid by -3.2 pp Hit@1 (19.8× slower). Post-fix dump subset (<code>858d986</code>, Snapdragon X Elite CPU idle, 77 matched + 60 distractor articles = 465 section-labeled chunks): exact INT8 vs. FP32 overlap Recall@5 0.975 / Recall@10 0.956; OOD sweep (32 in vs. 32 OOD) — <code>0.40</code> blocks 0/32 (100% FPR), <code>0.55</code> blocks 22/32 (31.2% FPR), <code>0.60</code> blocks 32/32 (100% recall, 0.0% FPR), <code>0.65</code> blocks 32/32 (96.9% recall, 0.0% FPR). Local i5-9400 793-chunk stage split (embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; Recall@10 0.997) and solo pre-fix stream (2,251 chunks/s). Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks (66.40% breadcrumbs, 0 heading-line leaks), projected FP32→INT8 1,137.6→284.4 MiB. Full-corpus re-index (with p95/p99 and N≥200 queries) is pending to unify snapshot counts and re-tune 0.65 against 776k+ distractors. The widget below is a precomputed 56-topic browser simulator. Source: <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">parm2006/SimpleEnglishRag<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -628,7 +654,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#6EB5FF" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#6EB5FF">
             <h3>Conduit</h3>
-            <p class="project-summary">Pairs a native C++ hardware H.264 screen streamer with a Python control plane over certificate-pinned encrypted channels, adding AES-256-GCM packet encryption in 0.8 µs (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a 0.74 ms median decode-to-display loopback path (1.17 ms over Wi-Fi; 0 drops over 2.2 s loopback, not glass-to-glass) and forward error correction that lifts frame delivery under 3% packet loss from 73.1% to 97.9% (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from 791 ms to 65 ms, alongside 10.9 ms cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to 17.6 MiB/s.</p>
+            <p class="project-summary">Pairs a native C++ hardware H.264 screen streamer with a Python control plane over certificate-pinned encrypted channels, adding AES-256-GCM encryption in 0.8 / 1.3 / 1.4 µs per 1,280 B packet (p50/p95/p99; &lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a 0.74 ms median decode-to-display loopback path (0 drops over 2.2 s loopback; 1.17 / 9.54 ms p50/p95 over Wi-Fi, not glass-to-glass) and forward error correction that lifts frame delivery under 3% uniform packet loss from 73.1% to 97.9% (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from 791 ms to 65 ms, alongside 10.9 / 29.4 ms (p50/p95) cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to 17.6 MiB/s.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
@@ -637,7 +663,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut b=1 training heap traffic by 98.5% (932.6 KB → 14.0 KB, MSELoss) and sped up backward by 5.1×–5.9× on dense inputs (176.0 µs fwd+bwd at b=1 on native i5-9400 x64 vs. 580.1 µs baseline / 297.1 µs 1-thread NumPy; 1.33×–1.69× net A/B gain), while SGD::step (19.1 µs, 2.60× faster) and AdamW::step make 0 heap allocations (down from 875.1 KB/step). Explicit no_grad trims forward allocations by 29% (62 → 44, saving 197 KB at b=256), and keeping the aval == 0.0 guard makes 81%-zero MNIST inference 3.9×–4.1× faster than dense at b=32..256 (37.0 µs b=1 native i5-9400 x64; 233.6 µs compiled to WebAssembly in Node V8).</p>
+            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut b=1 training heap traffic by 98.5% (932.6 KB → 14.0 KB, MSELoss) and sped up the backward pass by 5.1×–5.9× on dense inputs (176.0 µs fwd+bwd at b=1 on native i5-9400 x64 vs. 580.1 µs baseline / 297.1 µs 1-thread NumPy; 1.33×–1.69× net A/B gain, because input x has requires_grad=false, skipping Layer 1's dL/dx), while SGD::step (19.1 µs, 2.60× faster) and AdamW::step make 0 heap allocations (down from 875.1 KB/step). Explicit no_grad trims forward allocations by 29% (62 → 44, saving 197 KB at b=256), and keeping the aval == 0.0 guard makes 81%-zero MNIST inference 3.9×–4.1× faster than dense at b=32..256 (37.0 µs b=1 native i5-9400 x64; 51.8 / 62.7 / 225.9 µs MNIST and 151.4 / 244.3 / 589.7 µs dense p50/p95/p99 in idle Node v20 V8 WASM).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>
@@ -654,7 +680,7 @@
 
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#EDB872" data-featured="scene-windirstat" data-short="Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI." style="--card-color:#EDB872">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (0.20 ms median response, rejecting unauthenticated requests). Bounded folder snapshots parse in 77 µs (all tested oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at 157k–474k paths/second and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, 50,000/50,000 leak-free privacy redaction round-trips, a 500-path cross-PC safety audit (250/250 vital paths blocked, 0/250 false positives), 13/13 dangerous commands blocked, and Recycle-Bin-only cleanup.</p>
+            <p class="project-summary">A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (0.29 / 0.80 / 5.58 ms p50/p95/p99 idle ARM64, rejecting unauthenticated requests). Bounded folder snapshots parse in 77 / 100 / 205 µs idle x64 (all 5/5 oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at 157k–226k paths/second idle and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, 50,000/50,000 lossless privacy redaction round-trips, a 500-path cross-PC safety audit (250/250 vital paths blocked, 0/250 false positives), 13/13 dangerous commands blocked, and Recycle-Bin-only cleanup.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> ↗</a>
             </div>
@@ -679,60 +705,70 @@
         </div>
 
         <div class="timeline-layout">
-          <ol class="timeline-list" id="timeline-list" aria-label="Timeline">
-            <li class="timeline-item is-primary">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="archlab">
-                    <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2026-03">Mar 2026–present</time>
-                    <h3 class="timeline-place">
-                      <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">UCSB ArchLab<span class="sr-only"> (opens in new tab)</span></a>
-                    </h3>
-                    <p class="timeline-role">Undergraduate researcher</p>
+          <div class="timeline-groups">
+            <div class="timeline-group">
+              <h3 class="timeline-group-title">Experience</h3>
+              <ol class="timeline-list" id="timeline-list" aria-label="Experience">
+                <li class="timeline-item is-primary">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-card">
+                    <div class="timeline-identity">
+                      <span class="timeline-mark" data-mark="archlab">
+                        <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" loading="eager">
+                      </span>
+                      <div>
+                        <time class="timeline-date" datetime="2026-03">Mar 2026–present</time>
+                        <h4 class="timeline-place">
+                          <a href="https://www.arch.cs.ucsb.edu/people/index.html" target="_blank" rel="noopener noreferrer">UCSB ArchLab<span class="sr-only"> (opens in new tab)</span></a>
+                        </h4>
+                        <p class="timeline-role">Undergraduate researcher</p>
+                      </div>
+                    </div>
+                    <p class="timeline-detail">Researching memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
                   </div>
-                </div>
-                <p class="timeline-detail">Researching memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
-              </div>
-            </li>
+                </li>
 
-            <li class="timeline-item is-secondary">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="coder">
-                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
-                    <h3 class="timeline-place">The Coder School</h3>
-                    <p class="timeline-role">Coding instructor</p>
+                <li class="timeline-item is-secondary">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-card">
+                    <div class="timeline-identity">
+                      <span class="timeline-mark" data-mark="coder">
+                        <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
+                      </span>
+                      <div>
+                        <time class="timeline-date" datetime="2026-05">May 2026–present</time>
+                        <h4 class="timeline-place">The Coder School</h4>
+                        <p class="timeline-role">Coding instructor</p>
+                      </div>
+                    </div>
+                    <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
                   </div>
-                </div>
-                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
-              </div>
-            </li>
+                </li>
+              </ol>
+            </div>
 
-            <li class="timeline-item">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="ucsb">
-                    <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2024-09">2024–2028 (expected)</time>
-                    <h3 class="timeline-place">UC Santa Barbara</h3>
-                    <p class="timeline-role">B.S. Computer Science + Applied Mathematics · 3.96/4.00 GPA</p>
+            <div class="timeline-group">
+              <h3 class="timeline-group-title">Education</h3>
+              <ol class="timeline-list timeline-list-edu" aria-label="Education">
+                <li class="timeline-item">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-card">
+                    <div class="timeline-identity">
+                      <span class="timeline-mark" data-mark="ucsb">
+                        <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" loading="eager">
+                      </span>
+                      <div>
+                        <time class="timeline-date" datetime="2024-09">2024–2028 (expected)</time>
+                        <h4 class="timeline-place">UC Santa Barbara</h4>
+                        <p class="timeline-role">B.S. Computer Science + Applied Mathematics · 3.96/4.00 GPA</p>
+                      </div>
+                    </div>
+                    <p class="timeline-detail">Dean's Honors (Fall 2024–Spring 2026); studying systems, algorithms, and applied math foundations.</p>
                   </div>
-                </div>
-                <p class="timeline-detail">Dean's Honors (Fall 2024–Spring 2026); studying systems, algorithms, and applied math foundations.</p>
-              </div>
-            </li>
-          </ol>
+                </li>
+              </ol>
+            </div>
+          </div>
 
           <aside class="primitives-card" aria-labelledby="primitives-heading">
             <div class="primitives-blobs" aria-hidden="true">

@@ -320,11 +320,11 @@ export function mount(el) {
 
   function printBenchmarks() {
     const rows = [
-      ['Conduit', '0.74 ms p50 loopback first_rx→present (i5-9400 QSV, 0 drops) · 0.8 µs AES-256-GCM · XOR FEC 3% loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6% · 65 ms startup diagnostic (was 791 ms) · Wi-Fi logs: 1.17/9.54 ms rx→present, 10.9/29.4 ms switch, 13.2 med / 17.6 peak MiB/s paste'],
-      ['NNRust', '96.69% MNIST accuracy · e675631 (i5-9400 x64): 37.0 µs MNIST / 141.2 µs dense b=1 · -98.5% b=1 fb heap & 5.9× faster backward (176 µs dense MSE fb vs 297 µs NumPy 1T) · 0-alloc SGD/AdamW · 233.6 µs V8 WASM · BLAS leads batches'],
-      ['Pilot', '79.4 FPS @ 640×480 (12.25 ms p50, 145.7 MB RSS) · 12.1 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
-      ['WinDirStat AI', '77 µs p50 x64 parse / 85.9 µs ARM64 (20-child, 1 MiB cap) · 157k–474k paths/s classifier · 50k/50k zero-leak & exact PII restore · 500-path cross-PC guard (250/250 vital, 0/250 FP) · 13/13 cmd guards · 401/200 X-Wds-Token loopback · Recycle-Bin only'],
-      ['SER', '96.9% Hit@5 · 114 ms p50 Hybrid (476,536 cloud chunks; cross-encoder removed) · i5-9400 local hybrid 27.26 ms p50 (793 ch) · 242,710 articles → 776,617 post-fix chunks (66.4% breadcrumbs, 0 heading leaks) · 4× INT8 (Recall@10 0.997) · ≥0.65 pure-dense guard (0.0% FPR subset)'],
+      ['Conduit', '0.74 ms p50 loopback first_rx→present (i5-9400 QSV, 2.2 s, 0 drops) · 0.8/1.3/1.4 µs AES-256-GCM enc (p50/p95/p99) · XOR FEC 3% uniform loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6% · 65 ms startup diagnostic (was 791 ms) · Wi-Fi logs: 1.17/9.54 ms rx→present, 10.9/29.4 ms switch, 13.2 med / 17.6 peak MiB/s paste'],
+      ['NNRust', '96.69% MNIST accuracy · e675631 (native i5-9400 x64): 37.0 µs MNIST / 141.2 µs dense b=1 · -98.5% b=1 fb heap & 5.9× faster backward (176 µs dense MSE fb vs 297 µs NumPy 1T) · 0-alloc SGD/AdamW · Node v20 V8 WASM (p50/p95/p99): 51.8/62.7/225.9 µs MNIST, 151.4/244.3/589.7 µs dense · BLAS leads batches'],
+      ['Pilot', '79.4 FPS @ 640×480 (12.25/15.01/17.28 ms p50/p95/p99, 145.7 MB RSS) · 12.1/20.1/83.8 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
+      ['WinDirStat AI', '77/100/205 µs x64 parse / 159/344/3,233 µs idle ARM64 (20-child, 1 MiB cap) · 157k–226k paths/s idle classifier · 50k/50k lossless PII round-trips · 500-path cross-PC guard (250/250 vital, 0/250 FP) · 13/13 cmd guards · 401/200 X-Wds-Token loopback (0.29/0.80/5.58 ms) · Recycle-Bin only'],
+      ['SER', '96.9% Hit@5 · 114 ms p50 Hybrid (476,536 cloud chunks; cross-encoder removed) · post-fix 465-ch subset (N=32): Hybrid FP32 100%/100% Hit@1/5, 39.4/76.6/89.0 ms p50/p95/p99; BM25 1.13/3.35/45.10 ms · 242,710 articles → 776,617 chunks (66.4% breadcrumbs, 0 heading leaks) · 4× INT8 · ≥0.65 pure-dense guard'],
       ['Terraria', '544 CIE Lab blocks & walls · consensus grid reconstruction & exported material lists'],
     ]
       .map(
