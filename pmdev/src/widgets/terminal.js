@@ -324,7 +324,7 @@ export function mount(el) {
       ['NNRust', '96.69% MNIST accuracy · e675631 (native i5-9400 x64): 37.0 µs MNIST / 141.2 µs dense b=1 · -98.5% b=1 fb heap & 5.9× faster backward (176 µs dense MSE fb vs 297 µs NumPy 1T) · 0-alloc SGD/AdamW · Node v20 V8 WASM (p50/p95/p99): 51.8/62.7/225.9 µs MNIST, 151.4/244.3/589.7 µs dense · BLAS leads batches'],
       ['Pilot', '79.4 FPS @ 640×480 (12.25/15.01/17.28 ms p50/p95/p99, 145.7 MB RSS) · 12.1/20.1/83.8 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
       ['WinDirStat AI', '77/100/205 µs x64 parse / 159/344/3,233 µs idle ARM64 (20-child, 1 MiB cap) · 157k–226k paths/s idle classifier · 50k/50k lossless PII round-trips · 500-path cross-PC guard (250/250 vital, 0/250 FP) · 13/13 cmd guards · 401/200 X-Wds-Token loopback (0.29/0.80/5.58 ms) · Recycle-Bin only'],
-      ['SER', '96.9% Hit@5 · 114 ms p50 Hybrid (476,536 cloud chunks; cross-encoder removed) · post-fix 465-ch subset (N=32): Hybrid FP32 100%/100% Hit@1/5, 39.4/76.6/89.0 ms p50/p95/p99; BM25 1.13/3.35/45.10 ms · 242,710 articles → 776,617 chunks (66.4% breadcrumbs, 0 heading leaks) · 4× INT8 · ≥0.65 pure-dense guard'],
+      ['SER', '96.9% Hit@5 · 114 ms p50 Hybrid (476,536 cloud chunks; cross-encoder removed) · post-fix 465-ch subset (N=32): Hybrid FP32 100%/100% Hit@1/5, 39.4/76.6/89.0 ms p50/p95/p99; BM25 1.13/3.35/45.10 ms · 242,710 articles → 776,617 chunks (66.4% breadcrumbs, 0 heading leaks) · LiteParse + OCRia-nano-1 PDF (2-pg mixed: 47/47 & 48/48 tokens, 664.5 ms warm p50) · 4× INT8 · ≥0.65 pure-dense guard'],
       ['Terraria', '544 CIE Lab blocks & walls · consensus grid reconstruction & exported material lists'],
     ]
       .map(
@@ -397,7 +397,7 @@ export function mount(el) {
       const featCount = projects.filter((p) => p.featuredId).length;
       const otherCount = projects.length - featCount;
       appendLine(
-        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) + ${SITE_DOCS.length} site guides · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX (BAAI/bge-small-en-v1.5) + Qdrant/bm25 RRF (114 ms p50 on 476,536 cloud chunks; 27.26 ms local i5-9400) · 4× INT8 quantization · ≥0.65 pure-dense guardrail.`,
+        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) + ${SITE_DOCS.length} site guides · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX (BAAI/bge-small-en-v1.5) + Qdrant/bm25 RRF (114 ms p50 on 476,536 cloud chunks; 27.26 ms local i5-9400) · LiteParse + OCRia-nano-1 local PDF · 4× INT8 quantization · ≥0.65 pure-dense guardrail.`,
       );
       return;
     }
