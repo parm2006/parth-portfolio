@@ -1,4 +1,32 @@
 const activeOverlays = new Map();
+const inertedEls = new Set();
+
+export function setBackgroundInert(active, modalEl = null) {
+  if (!active) {
+    for (const el of inertedEls) {
+      el.inert = false;
+    }
+    inertedEls.clear();
+    return;
+  }
+  setBackgroundInert(false);
+  if (!modalEl || !document.body.contains(modalEl)) return;
+
+  let cur = modalEl;
+  while (cur && cur !== document.body) {
+    const parent = cur.parentElement;
+    if (!parent) break;
+    for (const sib of parent.children) {
+      if (sib === cur) continue;
+      if (sib.tagName === 'SCRIPT' || sib.id === 'copy-live-region') continue;
+      if (!sib.inert) {
+        sib.inert = true;
+        inertedEls.add(sib);
+      }
+    }
+    cur = parent;
+  }
+}
 
 /**
  * Module-scoped shared runtime state (keeps `window` clean for normal visitors).

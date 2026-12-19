@@ -297,3 +297,42 @@ div[id] {
     animation: none !important;
   }
 }
+
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .btn,
+  .chip,
+  .wheel-pill,
+  .site-nav,
+  .scene,
+  .research-row,
+  .timeline-card,
+  .project-row,
+  .palette-dialog,
+  .nav-drawer,
+  .project-drawer,
+  .hero-kicker,
+  .hero-location-pill {
+    border: 1px solid CanvasText;
+  }
+
+  .btn-primary,
+  .wheel-pill.is-active,
+  .nav-links a.is-active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}

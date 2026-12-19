@@ -203,6 +203,18 @@ export function initBg3D() {
   const drawFrame = () => {
     ctx.clearRect(0, 0, w, h);
 
+    // Keep hero solar system clean by fading wireframes in only after scrolling past the hero
+    const hasHero = Boolean(document.querySelector('.hero'));
+    const heroFade = hasHero
+      ? Math.max(0, Math.min(1, ((window.scrollY || 0) - h * 0.35) / (h * 0.45)))
+      : 1;
+    if (heroFade <= 0.01) {
+      frameTick += 1;
+      return;
+    }
+    ctx.save();
+    ctx.globalAlpha = heroFade * 0.8;
+
     if (frameTick % 16 === 0) {
       accentRgb = parseColorToRgb(getComputedStyle(document.documentElement).getPropertyValue('--scroll-accent'));
       isLightChapter = document.body.classList.contains('is-light-chapter');
@@ -345,6 +357,7 @@ export function initBg3D() {
         ctx.stroke();
       }
     }
+    ctx.restore();
   };
 
   // Paint initial frame synchronously so canvas is immediately populated

@@ -130,19 +130,23 @@
             </a>
             <a class="btn btn-magnetic" href="/Parth_Mohnot_Resume.pdf" download="Parth_Mohnot_Resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
             <a class="btn btn-magnetic" href="mailto:hello@parthmohnot.dev?subject=Reaching%20out%20from%20parthmohnot.dev" data-mail-smart title="Email hello@parthmohnot.dev">Get in touch <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-magnetic" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> profile (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-magnetic" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-location-pill">
-            <span>Located in Santa Barbara</span>
-            <span class="hero-globe-wrap" aria-hidden="true">
-              <svg class="hero-globe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="12" r="9"/>
-                <ellipse cx="12" cy="12" rx="4.2" ry="9"/>
-                <line x1="3.5" y1="9" x2="20.5" y2="9"/>
-                <line x1="3.5" y1="15" x2="20.5" y2="15"/>
-              </svg>
-            </span>
+          <div class="hero-meta-row">
+            <a class="hero-meta-link" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> profile (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <a class="hero-meta-link" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <div class="hero-location-pill">
+              <span>Located in Santa Barbara</span>
+              <span class="hero-globe-wrap" aria-hidden="true">
+                <svg class="hero-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9"/>
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9"/>
+                  <line x1="3.5" y1="9" x2="20.5" y2="9"/>
+                  <line x1="3.5" y1="15" x2="20.5" y2="15"/>
+                </svg>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -191,11 +195,11 @@
 
             <article class="research-row">
               <div class="research-row-head">
-                <h3>From Rust Internals to ML Systems</h3>
-                <span class="research-tag">UCSB CS + Applied Math</span>
+                <h3>Independent Systems Foundation</h3>
+                <span class="research-tag">Personal Project</span>
               </div>
               <p>
-                Connecting first-principles tensor layout, finite-difference verification, and autograd internals in <a href="#scene-nnrust">Neural Networks in Rust</a> with research in scalable ML systems.
+                Separately from ArchLab, built tensor layout, finite-difference verification, and autograd internals from scratch in <a href="#scene-nnrust">Neural Networks in Rust</a> as a foundation for ML systems work.
               </p>
             </article>
           </div>
@@ -261,7 +265,7 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md), kept separate from raw iperf3 Wi-Fi throughput and camera glass-to-glass latency. XOR FEC sweep: 1,000 frames/cell (0 corrupted across 20,000 frames; ARM64 prod C++). Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget.</p>
+                  <p class="scene-bench-note">Testbeds: Lenovo Win 11 Home (26300), i5-9400 (6C/6T), 11.89 GiB DDR4, Intel UHD 630; Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM. Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md), and loopback runs span 2.2 s on mixed hardware—kept separate from unmeasured raw iperf3 Wi-Fi throughput and physical camera glass-to-glass latency. XOR FEC sweep: 1,000 frames/cell (0 corrupted across 20,000 frames; ARM64 prod C++). Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget. Source: <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">parm2006/Conduit<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -322,7 +326,7 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">784→128→64→10 ReLU MLP. Native x64 table measures pre-fix baseline 0e28e61 (MSELoss, no optimizer step) on i5-9400 MSVC; Surface table measures CrossEntropyLoss + zero_grad under Windows ARM64 x64 emulation (rustc 1.100.1, x86_64-pc-windows-gnu). At e675631, no_grad cuts forward heap allocs -29.0% (62→44; -12.2% to -13.9% bytes) while compute-bound scalar forward latency stays flat (87.1 vs. 86.9 µs dense b=1); direct matmul backward cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (602.1→115.8 µs), dense b=256 from 2.14×→1.27× (74.53→40.54 ms), and MNIST b=1 from 4.52×→1.73× (146.1→61.8 µs), with 0-alloc in-place SGD/AdamW steps. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8).</p>
+                  <p class="scene-bench-note">784→128→64→10 ReLU MLP. Native x64 table measures pre-fix baseline 0e28e61 (MSELoss, no optimizer step) on i5-9400 / 11.89 GiB / Win 11 Home (26300) with rustc 1.97.1, MSVC cl 19.51, and 1-thread NumPy 2.5.1 (post-fix native x64 re-run pending); Surface table measures CrossEntropyLoss + zero_grad on X1E80100 / 31.6 GB under ARM64 x64 emulation (rustc 1.100.1, x86_64-pc-windows-gnu). At e675631, no_grad cuts forward heap allocs -29.0% (62→44; -12.2% to -13.9% bytes) while compute-bound scalar forward latency stays flat (87.1 vs. 86.9 µs dense b=1); direct matmul backward cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (602.1→115.8 µs), dense b=256 from 2.14×→1.27× (74.53→40.54 ms), and MNIST b=1 from 4.52×→1.73× (146.1→61.8 µs), with 0-alloc in-place SGD/AdamW steps. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8, 5,000 iters). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -382,7 +386,7 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Post-landmark Ridge (5×2) + 1-Euro pass (5,000 frames): p50 12.10 µs / p95 20.10 µs / p99 83.82 µs. Real MediaPipe XNNPACK runs comfortably above 30 FPS webcam cadence.</p>
+                  <p class="scene-bench-note">Testbed: Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM. MediaPipe XNNPACK runs on CPU above 30 FPS webcam cadence (200 frames @ 640×480, 100 @ 1280×720); OneEuro is a synthetic N=200 @ 30 Hz jitter sweep, and Ridge (5×2) + 1-Euro post-landmark pass (5,000 frames) runs in p50 12.10 µs / p95 20.10 µs / p99 83.82 µs. End-to-end physical camera-to-cursor lag is not yet measured. Source: <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">parm2006/Pilot<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -433,7 +437,7 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Oversized IPC (21–2,000 items): 100% rejected (2.19 ms @ 2,000 idle). Post-fix audit (ARM64 column = post-fix ca1b254b Pass 1, 66–100% host load) blocked 13/13 protected paths (incl. UNC, \\?\UNC\, and relative/rooted traversal), 13/13 catastrophic commands (incl. C:\Windows\System32), and achieved 50,000/50,000 MetadataRedactor literal + JSON-escaped restore with 0 PII leaks; dead pre-V5 WPF UI &amp; &lt;UseWPF&gt; dependency removed in 86770d04 (-5,563 net lines).</p>
+                  <p class="scene-bench-note">Testbeds: i5-9400 / 11.89 GiB / Win 11 Home (26300), .NET 10.0.401 (idle) vs. X1E80100 / 31.6 GB / Win 11 Home (26300), .NET 10.0.405. Oversized IPC (21–2,000 items): 100% rejected (2.19 ms @ 2,000 idle). Post-fix audit (ARM64 column = post-fix ca1b254b Pass 1, 66–100% host load) blocked 13/13 protected paths (incl. UNC, \\?\UNC\, and relative/rooted traversal), 13/13 catastrophic commands (incl. C:\Windows\System32), and achieved 50,000/50,000 MetadataRedactor literal + JSON-escaped restore with 0 PII leaks; dedicated symlink/junction/reparse-point test coverage is not yet recorded. Dead pre-V5 WPF UI &amp; &lt;UseWPF&gt; dependency removed in 86770d04 (-5,563 net lines). Source: <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">parm2006/windirstat_companion<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -458,12 +462,12 @@
                 Local-first hybrid search engine and MCP server for Simple English Wikipedia, local PDFs (LiteParse + OCRia-nano-1), code, and web pages with cited answers.
               </p>
               <p class="scene-tech">
-                Federated local + cloud search combining BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default, with 4× scalar INT8 quantization, Python AST code chunking, SSRF-guarded web ingest, and Ollama citations. Deleted the INT8 cross-encoder after zero-keyword evals showed topical distraction (-6.3% Hit@1, 25× slower). Fixed dump.py heading stripping (66.4% of 776,617 full-dump chunks carry section breadcrumbs; 0 heading leaks) and raised the guardrail 0.40 → 0.65 gated on pure dense score so BM25 term overlap cannot leak out-of-domain queries.
+                Federated local + cloud search combining BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default, with 4× scalar INT8 quantization, Python AST code chunking, SSRF-guarded web ingest, and Ollama citations. Deleted the INT8 cross-encoder after zero-keyword evals showed topical distraction (-6.3 pp Hit@1 / 24.8× slower vs. Dense; -3.2 pp / 19.8× vs. Hybrid). Fixed dump.py heading stripping (66.4% of 776,617 full-dump chunks carry section breadcrumbs; 0 heading leaks) and raised the guardrail 0.40 → 0.65 gated on pure dense score so BM25 term overlap cannot leak out-of-domain queries.
               </p>
               <div class="scene-chips">
-                <span class="chip">96.9% Hit@5 · 114 ms p50</span>
-                <span class="chip">4× INT8 (Recall@10 0.997)</span>
-                <span class="chip">0.0% OOD FPR @ 0.65</span>
+                <span class="chip">96.9% Hit@5 · 114 ms (476k cloud)</span>
+                <span class="chip">4× INT8 (0.997 R@10, 793-chunk)</span>
+                <span class="chip">0.0% OOD FPR @ 0.65 (469-chunk)</span>
               </div>
               <details class="scene-bench-details">
                 <summary>Verified benchmarks &amp; methodology</summary>
@@ -471,7 +475,7 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Mode (476,536 chunks, k=5)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>Latency p50</th></tr>
+                        <tr><th>Mode (476,536 chunks, k=5, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>Latency p50</th></tr>
                       </thead>
                       <tbody>
                         <tr><td>Dense Only (bge-small-en-v1.5)</td><td>71.9% / 90.6%</td><td>0.795</td><td>91 ms</td></tr>
@@ -480,7 +484,7 @@
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">Full-corpus table: 32 zero-keyword conceptual queries on the 476,536-chunk Qdrant Cloud index (pre-re-index snapshot); Hybrid is now default and the cross-encoder was removed. Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks, 515,678 (66.40%) with section breadcrumbs, 0 heading-line leaks (71 inline/malformed <code>==</code>, 0.009%), projected FP32→INT8 1,137.6→284.4 MiB (solo pre-fix i5-9400 stream: 2,251 chunks/s; local i5-9400 793-chunk stage split: embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; Recall@5 1.000 / Recall@10 0.997). Uncapped post-fix dump subset (55 articles, 469 chunks, 82.1% breadcrumbs): Hybrid &amp; Dense 93.8% Hit@1 / 96.9% Hit@5 / 0.9531 MRR; <code>is_confident()</code> gated on <code>max(_dense_score)</code> blocks 32/32 OOD at 0.65 (90.6% recall, 0.0% FPR; 0.62 → 100% recall, 3.1% FPR), whereas old 0.40 leaked 32/32 and un-gated hybrid calibrated leaked 5/32 (OOD max 0.7459). Full-corpus re-index on Colab GPU/desktop pending to unify snapshot counts and re-tune 0.65 against 776k+ distractors.</p>
+                  <p class="scene-bench-note">Full-corpus table: N=32 zero-keyword conceptual queries (small sample; ±3.1 pp per query) on the 476,536-chunk Qdrant Cloud snapshot (pre-re-index); Hybrid is default, and the removed INT8 cross-encoder trailed Dense by -6.3 pp Hit@1 (24.8× slower) and Hybrid by -3.2 pp Hit@1 (19.8× slower). Local testbed (i5-9400 / 11.89 GiB / Win 11 Home 26300, Python 3.12, FastEmbed 0.8.0, ONNX Runtime 1.30.0): 793-chunk subset stage split (embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; exact INT8 vs. FP32 overlap Recall@5 1.000 / Recall@10 0.997) and solo pre-fix stream (2,251 chunks/s). Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks, 515,678 (66.40%) with section breadcrumbs, 0 heading-line leaks (71 inline/malformed <code>==</code>, 0.009%), projected FP32→INT8 1,137.6→284.4 MiB. Uncapped post-fix dump subset (55 articles, 469 chunks, 82.1% breadcrumbs): Hybrid &amp; Dense 93.8% Hit@1 / 96.9% Hit@5 / 0.9531 MRR; <code>is_confident()</code> gated on <code>max(_dense_score)</code> blocks 32/32 OOD at 0.65 (90.6% recall, 0.0% FPR; 0.62 → 100% recall, 3.1% FPR), whereas old 0.40 leaked 32/32 and un-gated hybrid leaked 5/32 (OOD max 0.7459). Full-corpus re-index pending to unify snapshot counts and re-tune 0.65 against 776k+ distractors. Source: <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">parm2006/SimpleEnglishRag<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -657,7 +661,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Local-first hybrid search engine and MCP server for Simple English Wikipedia, local PDFs (LiteParse + OCRia-nano-1), code, and web pages with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Federated local + cloud search combining BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default, with 4× scalar INT8 quantization (Recall@10 0.997 on 793-chunk subset), LiteParse + OCRia-nano-1 local PDF parsing, Python AST code chunking, SSRF-guarded web ingest, MCP server, and Ollama citations. Full-dump post-fix audit (242,710 articles → 776,617 chunks): 66.4% section breadcrumbs, 0 heading leaks; uncapped 469-chunk subset guardrail raised 0.40 → 0.65 on pure dense score (0.0% FPR, 90.6% recall; removed cross-encoder after -6.3% Hit@1 &amp; 25× slowdown). Cloud snapshot (476,536 chunks): Hybrid 96.9% Hit@5 at 114 ms p50.</p>
+            <p class="project-summary">Federated local + cloud search combining BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default, with 4× scalar INT8 quantization (Recall@10 0.997 on 793-chunk subset), LiteParse + OCRia-nano-1 local PDF parsing, Python AST code chunking, SSRF-guarded web ingest, MCP server, and Ollama citations. Full-dump post-fix audit (242,710 articles → 776,617 chunks): 66.4% section breadcrumbs, 0 heading leaks; uncapped 469-chunk subset guardrail raised 0.40 → 0.65 on pure dense score (0.0% FPR, 90.6% recall; removed cross-encoder after -6.3 pp Hit@1 / 24.8× vs. Dense and -3.2 pp / 19.8× vs. Hybrid). Cloud snapshot (476,536 chunks, N=32): Hybrid 96.9% Hit@5 at 114 ms p50.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>
@@ -675,6 +679,23 @@
 
         <div class="timeline-layout">
           <ol class="timeline-list" id="timeline-list" aria-label="Timeline">
+            <li class="timeline-item is-secondary">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-identity">
+                  <span class="timeline-mark" data-mark="coder">
+                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
+                  </span>
+                  <div>
+                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
+                    <h3 class="timeline-place">The Coder School</h3>
+                    <p class="timeline-role">Coding instructor</p>
+                  </div>
+                </div>
+                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
+              </div>
+            </li>
+
             <li class="timeline-item is-primary">
               <span class="timeline-node" aria-hidden="true"></span>
               <div class="timeline-card">
@@ -691,23 +712,6 @@
                   </div>
                 </div>
                 <p class="timeline-detail">Researching memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
-              </div>
-            </li>
-
-            <li class="timeline-item is-secondary">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <div class="timeline-card">
-                <div class="timeline-identity">
-                  <span class="timeline-mark" data-mark="coder">
-                    <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
-                  </span>
-                  <div>
-                    <time class="timeline-date" datetime="2026-05">May 2026–present</time>
-                    <h3 class="timeline-place">The Coder School</h3>
-                    <p class="timeline-role">Coding instructor</p>
-                  </div>
-                </div>
-                <p class="timeline-detail">Teaching Python and Scratch, helping students turn ideas into projects and debug them along the way.</p>
               </div>
             </li>
 

@@ -1,4 +1,4 @@
-import { runtime } from '../runtime.js';
+import { runtime, setBackgroundInert } from '../runtime.js';
 import { copyTextWithFeedback } from '../contact.js';
 import { trapFocusKeydown } from '../focus-trap.js';
 
@@ -600,6 +600,7 @@ export function mount(el) {
       qrOverlay.classList.remove('is-open');
       qrOverlay.setAttribute('aria-hidden', 'true');
     }
+    setBackgroundInert(false);
     if (shouldRestore) {
       const targetFocus = qrLastFocused && document.contains(qrLastFocused) ? qrLastFocused : pairPhoneBtn;
       targetFocus?.focus({ preventScroll: true });
@@ -978,6 +979,12 @@ export function mount(el) {
       if (stEl) stEl.textContent = 'Pop-up blocked — use link above';
       return;
     }
+    // Sever opener reference without passing 'noopener' (which forces window.open to return null and breaks popup-block detection / close())
+    try {
+      portalWin.opener = null;
+    } catch {
+      // Ignore cross-context opener guard errors
+    }
     setPopupFallback(false);
     updatePortalButtonLabel();
     setTimeout(() => sendToPortal({ type: 'clipboard', text: clipIn?.value || '' }), 350);
@@ -995,6 +1002,7 @@ export function mount(el) {
     runtime.openOverlay?.('conduit-qr');
     qrOverlay?.classList.add('is-open');
     qrOverlay?.setAttribute('aria-hidden', 'false');
+    setBackgroundInert(true, qrOverlay);
     qrCloseBtn?.focus();
     if (phonePill && !phoneConnected) phonePill.textContent = 'Generating QR…';
 

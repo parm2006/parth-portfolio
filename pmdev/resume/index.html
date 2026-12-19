@@ -152,7 +152,7 @@
             <h3>Simple English RAG</h3>
             <span class="resume-tag">Python · Qdrant · ONNX · MCP</span>
           </div>
-          <p>Local-first hybrid search &amp; MCP server over Simple English Wikipedia (post-fix full dump: 242,710 articles → 776,617 chunks, 66.4% breadcrumbs, 0 heading leaks), PDFs, code, and web using bge-small-en-v1.5 (384-d ONNX) + BM25 RRF and 4× INT8 (Recall@10 0.997). Cloud eval (476,536 chunks, 32 queries): Hybrid hits 96.9% Hit@5 (114 ms p50) vs. removed INT8 cross-encoder 90.6% (2,257 ms) and dense-only 90.6% (91 ms); guardrail raised 0.40→0.65 on pure dense score (subset 0.0% FPR, 90.6% recall).</p>
+          <p>Local-first hybrid search &amp; MCP server over Simple English Wikipedia (post-fix full dump: 242,710 articles → 776,617 chunks, 66.4% breadcrumbs, 0 heading leaks), PDFs, code, and web using bge-small-en-v1.5 (384-d ONNX) + BM25 RRF and 4× INT8 (Recall@10 0.997, 793-chunk subset). Cloud eval (476,536 chunks, N=32): Hybrid hits 96.9% Hit@5 (114 ms p50) vs. removed INT8 cross-encoder 90.6% (2,257 ms; -6.3 pp Hit@1 / 24.8× vs. Dense, -3.2 pp / 19.8× vs. Hybrid) and dense-only 90.6% (91 ms); guardrail raised 0.40→0.65 on pure dense score (469-chunk subset 0.0% FPR, 90.6% recall).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>

@@ -1,4 +1,4 @@
-import { getLandmarker, warmPilot } from '../pilot-engine.js';
+import { getLandmarker } from '../pilot-engine.js';
 
 const MIRROR_X = -1;
 
@@ -134,7 +134,7 @@ export function mount(el) {
         <button type="button" class="w-btn is-active" data-pilot-toggle>Start Camera Demo</button>
         <button type="button" class="w-btn pilot-fallback-recenter" data-pilot-recenter>Recenter</button>
       </div>
-      <span class="pilot-voice-badge" data-pilot-status role="status" aria-live="polite" aria-atomic="true">Loading tracker…</span>
+      <span class="pilot-voice-badge" data-pilot-status role="status" aria-live="polite" aria-atomic="true">Camera off — click Start Camera Demo</span>
     </div>
   `;
 
@@ -184,19 +184,8 @@ export function mount(el) {
     statusEl.textContent = msg;
   }
 
-  // Track background warm-up status without touching camera/mic
-  if (!navigator.webdriver) {
-    warmPilot()
-      .then(() => {
-        trackerReady = true;
-        if (!running) setStatus('Tracker ready — click Start Camera Demo');
-      })
-      .catch(() => {
-        if (!running) setStatus('Camera off — click Start Camera Demo');
-      });
-  } else {
-    setStatus('Camera off — click Start Camera Demo');
-  }
+  // Load MediaPipe assets strictly on explicit user interaction (Start Camera Demo)
+  setStatus('Camera off — click Start Camera Demo');
 
   function clickTargetAt(normX, normY) {
     const ar = arena.getBoundingClientRect();

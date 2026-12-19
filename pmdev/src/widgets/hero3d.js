@@ -339,7 +339,7 @@ export async function mount(el, options = {}) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 160);
-  let baseCamZ = width >= 960 ? 11.2 : 13.8;
+  let baseCamZ = width >= 960 ? 12.6 : 13.8;
   camera.position.set(0, 3.4, baseCamZ);
   camera.lookAt(0, 0, 0);
 
@@ -348,6 +348,38 @@ export async function mount(el, options = {}) {
   container.append(renderer.domElement);
 
   const fallbackSvg = el.querySelector('.hero-stage-fallback');
+  let contextLost = false;
+
+  const onContextLost = (e) => {
+    e.preventDefault();
+    contextLost = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    diveState = null;
+    renderer.domElement.style.visibility = 'hidden';
+    if (fallbackSvg) fallbackSvg.style.opacity = '1';
+    if (tooltip) {
+      tooltip.textContent = 'WebGL context lost — showing static diagram.';
+    }
+  };
+
+  const onContextRestored = () => {
+    contextLost = false;
+    renderer.domElement.style.visibility = '';
+    if (fallbackSvg) fallbackSvg.style.opacity = '0';
+    if (tooltip) {
+      tooltip.textContent = 'Drag to orbit · click any planet to jump.';
+    }
+    if (!disposed) {
+      renderer.render(scene, camera);
+      if (isVisible && !document.hidden && !rafId) loop();
+    }
+  };
+
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
 
   // Background twinkling starfield
   const starCount = 900;
@@ -420,13 +452,14 @@ export async function mount(el, options = {}) {
       opacity: isToned ? 0.40 : 0.55,
     }),
   );
+  const getDesktopOffsetX = (w) => (w >= 1200 ? 4.35 : w >= 960 ? 3.85 : 0);
   nebSprite.scale.set(16, 11, 1);
-  nebSprite.position.set(width >= 960 ? 2.85 : 0, -0.2, -5);
+  nebSprite.position.set(getDesktopOffsetX(width), -0.2, -5);
   scene.add(nebSprite);
 
   // Orbitable solar system root
   const solarSystem = new THREE.Group();
-  solarSystem.position.x = width >= 960 ? 2.85 : 0;
+  solarSystem.position.x = getDesktopOffsetX(width);
   solarSystem.rotation.x = 0.26;
   solarSystem.rotation.z = -0.07;
   scene.add(solarSystem);
@@ -1253,7 +1286,7 @@ export async function mount(el, options = {}) {
   observer.observe(el);
 
   const onVisChange = () => {
-    if (!document.hidden && isVisible && !rafId && !disposed) loop();
+    if (!document.hidden && isVisible && !rafId && !disposed && !contextLost) loop();
   };
   document.addEventListener('visibilitychange', onVisChange);
 
@@ -1263,11 +1296,11 @@ export async function mount(el, options = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    baseCamZ = w >= 960 ? 11.2 : 13.8;
-    const offsetX = w >= 960 ? 2.85 : 0;
+    baseCamZ = w >= 960 ? 12.6 : 13.8;
+    const offsetX = getDesktopOffsetX(w);
     solarSystem.position.x = offsetX;
     nebSprite.position.x = offsetX;
-    if (!diveState) renderer.render(scene, camera);
+    if (!diveState && !contextLost) renderer.render(scene, camera);
   });
   resizeObserver.observe(el);
 
@@ -1278,7 +1311,7 @@ export async function mount(el, options = {}) {
   let prevHitX = 0;
   let prevHitZ = 0;
   function loop() {
-    if (disposed || !isVisible || document.hidden || diveState) {
+    if (disposed || contextLost || !isVisible || document.hidden || diveState) {
       rafId = 0;
       lastNow = 0;
       return;
@@ -1342,7 +1375,7 @@ export async function mount(el, options = {}) {
     // Update Fiery Red Solar Flare CME wave, coronal sparks, Sun corona pulse, and non-swapping HUD tags
     const stageW = renderer.domElement.clientWidth || width;
     const stageH = renderer.domElement.clientHeight || height;
-    const minTagX = stageW >= 960 ? Math.min(stageW * 0.42, 460) : 56;
+    const minTagX = stageW >= 960 ? Math.min(stageW * 0.46, 590) : 56;
 
     if (sunFlarePulse > 0) {
       sunFlarePulse = Math.max(0, sunFlarePulse - dt * 1.15);
@@ -1865,6 +1898,8 @@ export async function mount(el, options = {}) {
     document.removeEventListener('visibilitychange', onVisChange);
     window.removeEventListener('pointermove', onWindowPointerMove);
     window.removeEventListener('astro:radar-ping', onRadarPing);
+    renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+    renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored, false);
     sonarHud.remove();
     planetNav?.remove();
     container.remove();

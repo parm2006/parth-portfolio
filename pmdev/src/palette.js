@@ -1,5 +1,5 @@
 import { readProjectsFromDOM, scrollToTarget } from './nav.js';
-import { runtime } from './runtime.js';
+import { runtime, setBackgroundInert } from './runtime.js';
 import { trapFocusKeydown } from './focus-trap.js';
 
 const SVG_SECTION = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5 6h6M5 9.5h4"/></svg>';
@@ -345,6 +345,7 @@ export function initCommandPalette() {
     lastPointerY = null;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
+    setBackgroundInert(true, backdrop);
     runtime.lenis?.stop();
     runtime.sfx?.playTransition();
     input.value = '';
@@ -359,6 +360,7 @@ export function initCommandPalette() {
     resetSwipeStyle();
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
+    setBackgroundInert(false);
     runtime.lenis?.start();
     if (!immediate) runtime.sfx?.playTransition();
     if (restoreFocus && lastFocused && document.contains(lastFocused)) {

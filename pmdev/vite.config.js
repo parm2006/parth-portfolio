@@ -1,11 +1,44 @@
+import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+const PREVIEW_SECURITY_HEADERS = {
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=()',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+};
+
+function applySecurityHeaders(res) {
+  for (const [key, value] of Object.entries(PREVIEW_SECURITY_HEADERS)) {
+    res.setHeader(key, value);
+  }
+}
+
+function sendNotFound(res, next, req, query) {
+  try {
+    const html = readFileSync(resolve(__dirname, 'dist/404.html'), 'utf-8');
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(html);
+  } catch {
+    res.statusCode = 404;
+    req.url = `/404.html${query}`;
+    next();
+  }
+}
+
 function routeRewrites() {
   const rewrite = (isPreview) => (req, res, next) => {
+    if (isPreview) {
+      applySecurityHeaders(res);
+    }
     if (req.url) {
       const qIdx = req.url.indexOf('?');
       const pathname = qIdx === -1 ? req.url : req.url.slice(0, qIdx);
@@ -24,6 +57,10 @@ function routeRewrites() {
       } else if (pathname === '/conduit-portal' || pathname === '/conduit-portal/') {
         req.url = `/conduit-portal.html${query}`;
       } else if (pathname === '/404' || pathname === '/404/') {
+        if (isPreview) {
+          sendNotFound(res, next, req, query);
+          return;
+        }
         req.url = `/404.html${query}`;
       } else if (
         isPreview &&
@@ -33,7 +70,8 @@ function routeRewrites() {
         !pathname.startsWith('/assets/') &&
         !pathname.startsWith('/mediapipe/')
       ) {
-        req.url = `/404.html${query}`;
+        sendNotFound(res, next, req, query);
+        return;
       }
     }
     next();

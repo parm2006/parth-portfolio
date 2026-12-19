@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { runtime } from './runtime.js';
+import { runtime, setBackgroundInert } from './runtime.js';
 import { trapFocusKeydown } from './focus-trap.js';
 
 export function initHeroAmbient() {
@@ -295,6 +295,7 @@ export function initProjectDrawer() {
     isOpen = true;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
+    setBackgroundInert(true, backdrop);
     runtime.lenis?.stop();
     runtime.sfx?.playTransition();
     requestAnimationFrame(() => closeBtn?.focus({ preventScroll: true }));
@@ -308,6 +309,7 @@ export function initProjectDrawer() {
     resetSwipeStyle();
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
+    setBackgroundInert(false);
     drawer.classList.remove('has-demo');
     runtime.lenis?.start();
     if (!immediate) runtime.sfx?.playTransition();

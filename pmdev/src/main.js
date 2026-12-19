@@ -23,15 +23,7 @@ const widgetLoaders = {
   windirstat: () => import('./widgets/windirstat.js'),
 };
 
-function scheduleIdle(cb, timeout = 2000) {
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(cb, { timeout });
-  } else {
-    setTimeout(cb, Math.min(timeout, 1200));
-  }
-}
-
-function mountAllWidgetsEagerly() {
+function mountWidgetsLazily() {
   const nodes = [...document.querySelectorAll('[data-widget]')];
   runtime.preloaderDone = true;
   window.dispatchEvent(new CustomEvent('preloader:done'));
@@ -57,26 +49,29 @@ function mountAllWidgetsEagerly() {
     }
   };
 
-  Promise.allSettled(nodes.map(mountOne));
-}
+  // Mount above-the-fold hero immediately; lazy-mount below-the-fold widgets on approach
+  const deferred = [];
+  for (const el of nodes) {
+    if (el.dataset.widget === 'hero3d') mountOne(el);
+    else deferred.push(el);
+  }
 
-// Background-warm MediaPipe vision WASM + face_landmarker.task on idle without delaying first paint
-function warmPilotAssetsOnIdle() {
-  if (navigator.webdriver) return; // keep headless verification deterministic
-  window.addEventListener(
-    'load',
-    () => {
-      scheduleIdle(async () => {
-        try {
-          const mod = await import('./pilot-engine.js');
-          await mod.warmPilot();
-        } catch (err) {
-          console.warn('Pilot background preload deferred:', err?.message || err);
-        }
-      }, 2500);
+  if (!('IntersectionObserver' in window)) {
+    deferred.forEach(mountOne);
+    return;
+  }
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        obs.unobserve(entry.target);
+        mountOne(entry.target);
+      }
     },
-    { once: true },
+    { rootMargin: '300px 0px', threshold: 0.01 },
   );
+  deferred.forEach((el) => obs.observe(el));
 }
 
 initAudio();
@@ -89,5 +84,4 @@ initProjectDrawer();
 initLiveClock();
 initCommandPalette();
 bindMailLinks();
-mountAllWidgetsEagerly();
-warmPilotAssetsOnIdle();
+mountWidgetsLazily();

@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { runtime } from './runtime.js';
+import { runtime, setBackgroundInert } from './runtime.js';
 import { trapFocusKeydown } from './focus-trap.js';
 
 export function readProjectsFromDOM() {
@@ -142,6 +142,7 @@ export function initNavDrawer() {
     sDx = 0;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
+    setBackgroundInert(true, backdrop);
     fab.classList.add('is-open');
     fab.setAttribute('aria-expanded', 'true');
     document.body.classList.add('drawer-open');
@@ -179,6 +180,7 @@ export function initNavDrawer() {
       if (gen !== animGen) return;
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
+      setBackgroundInert(false);
       runtime.lenis?.start();
       runtime.lenis?.scrollTo(window.scrollY, { immediate: true });
       if (restoreFocus) {
