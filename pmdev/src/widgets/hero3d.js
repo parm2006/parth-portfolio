@@ -453,13 +453,15 @@ export async function mount(el, options = {}) {
     }),
   );
   const getDesktopOffsetX = (w) => (w >= 1200 ? 4.35 : w >= 960 ? 3.85 : 0);
+  const getDesktopOffsetY = (w) => (w >= 960 ? 0.35 : 0);
   nebSprite.scale.set(16, 11, 1);
-  nebSprite.position.set(getDesktopOffsetX(width), -0.2, -5);
+  nebSprite.position.set(getDesktopOffsetX(width), width >= 960 ? 0.15 : -0.2, -5);
   scene.add(nebSprite);
 
   // Orbitable solar system root
   const solarSystem = new THREE.Group();
   solarSystem.position.x = getDesktopOffsetX(width);
+  solarSystem.position.y = getDesktopOffsetY(width);
   solarSystem.rotation.x = 0.26;
   solarSystem.rotation.z = -0.07;
   scene.add(solarSystem);
@@ -1299,7 +1301,9 @@ export async function mount(el, options = {}) {
     baseCamZ = w >= 960 ? 12.6 : 13.8;
     const offsetX = getDesktopOffsetX(w);
     solarSystem.position.x = offsetX;
+    solarSystem.position.y = getDesktopOffsetY(w);
     nebSprite.position.x = offsetX;
+    nebSprite.position.y = w >= 960 ? 0.15 : -0.2;
     if (!diveState && !contextLost) renderer.render(scene, camera);
   });
   resizeObserver.observe(el);
