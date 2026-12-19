@@ -321,7 +321,7 @@ export function mount(el) {
   function printBenchmarks() {
     const rows = [
       ['Conduit', '0.74 ms p50 loopback first_rx→present (i5-9400 QSV, 0 drops) · 0.8 µs AES-256-GCM · XOR FEC 3% loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6% · 65 ms startup diagnostic (was 791 ms) · Wi-Fi logs: 1.17/9.54 ms rx→present, 10.9/29.4 ms switch, 13.2 med / 17.6 peak MiB/s paste'],
-      ['NNRust', '96.69% MNIST accuracy · 32.5 µs b=1 784→128→64→10 MLP (3.87× NumPy · 4.6× PyTorch 1T · BLAS leads larger batches)'],
+      ['NNRust', '96.69% MNIST accuracy · e675631 (x64-emu): 36.1 µs MNIST / 87.1 µs dense b=1 · no_grad -29.0% allocs · dense fwd_bwd/fwd 5.06×→1.33× · 233.6 µs V8 WASM · BLAS leads batches'],
       ['Pilot', '79.4 FPS @ 640×480 (12.25 ms p50, 145.7 MB RSS) · 12.1 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
       ['WinDirStat AI', '77 µs p50 x64 parse / 85.9 µs ARM64 (20-child, 1 MiB cap) · 157k–474k paths/s classifier · 50k/50k zero-leak & exact PII restore · 13/13 path/command guards · 401/200 X-Wds-Token loopback · Recycle-Bin only'],
       ['SER', '48.9 ms local ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF over ~238k Simple English Wikipedia articles · 4× INT8 vector RAM (1,536 B → 384 B) · ≥0.40 cosine guard'],

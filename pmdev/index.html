@@ -287,11 +287,11 @@
                 A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
               </p>
               <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode autograd, thread-local no_grad, neural layers, SGD/AdamW, and dotted state_dict checkpoints using only std + rand (Rust 2024). Benchmarked on dense [-1,1] and MNIST (81% zero-valued pixels) vs. MSVC C++ (/O2, /arch:AVX2) and 1-thread NumPy; post-fix no_grad cuts heap allocs -29.0% (62→44) and direct matmul backward cuts dense b=1 fwd_bwd/fwd from 5.06×→1.33×.
+                Implements strided broadcasting tensors, dynamic reverse-mode autograd, panic-safe thread-local no_grad, neural layers, in-place SGD/AdamW, and dotted state_dict checkpoints using only std + rand (Rust 2024). Backward matmul previously allocated transposed copies, temporary Tensors, and nested autograd closures on every step—accumulating gradients directly into parent buffers cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (with 0 allocs per optimizer step). Explicit no_grad stops inference from building throwaway autograd graphs (-29.0% forward heap allocs, 62→44), while an A/B ablation showed dropping the aval == 0.0 guard in matmul gave 0% dense forward gain and slowed 81%-zero MNIST by 3.6–4.2×.
               </p>
               <div class="scene-chips">
                 <span class="chip">96.69% MNIST Accuracy</span>
-                <span class="chip">32.3 µs MNIST / 110.5 µs Dense</span>
+                <span class="chip">36.1 µs MNIST / 87.1 µs Dense (b=1, x64-emu)</span>
                 <span class="chip">233.6 µs b=1 WASM (V8)</span>
               </div>
               <details class="scene-bench-details">
@@ -300,7 +300,7 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Native x64 Dense (fwd / fb p50 µs)</th><th>Rust --release</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
+                        <tr><th>Native x64 Dense Baseline (0e28e61, i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust --release</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
                       </thead>
                       <tbody>
                         <tr><td>b = 1</td><td>110.5 / 580.1</td><td>14.5 / 43.3</td><td>9.5 / 36.4</td><td>20.0 / 297.1</td></tr>
@@ -312,16 +312,17 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>A/B Ablation (b=1 / b=256 fwd p50, Surface x64-emu)</th><th>Dense [-1,1]</th><th>MNIST (81% zeros)</th></tr>
+                        <tr><th>Surface ARM64 x64-emu (CrossEntropyLoss, b=1 / b=256 fwd p50)</th><th>Dense [-1,1]</th><th>MNIST (81% zeros)</th></tr>
                       </thead>
                       <tbody>
                         <tr><td>A: Baseline (0e28e61)</td><td>119.1 µs / 34.77 ms</td><td>32.3 µs / 7.77 ms</td></tr>
                         <tr><td>B: Skip closure box (!req_grad)</td><td>116.7 µs / 31.84 ms</td><td>33.2 µs / 7.57 ms</td></tr>
-                        <tr><td>C: B + drop zero-skip (tensor.rs:829)</td><td>116.9 µs / 31.80 ms</td><td>116.3 µs / 32.67 ms</td></tr>
+                        <tr><td>C: B + drop aval == 0.0 guard</td><td>116.9 µs / 31.80 ms</td><td>116.3 µs / 32.67 ms</td></tr>
+                        <tr><td>D: Post-fix (e675631, no_grad)</td><td>87.1 µs / 33.31 ms</td><td>36.1 µs / 8.68 ms</td></tr>
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (i5-9400 native x64 table; Surface ARM64 x64-emu ablation). Dropping tensor.rs:829 did not speed dense forward up, yet made MNIST 3.6–4.2× slower — explaining the ~32.5 µs MNIST result. Post-fix: panic-safe thread-local no_grad cuts forward heap allocs -29.0% (62→44; -12.2% to -13.9% bytes) and direct matmul grad accumulation drops fwd_bwd/forward from 5.06×→1.33× (dense b=1), 2.14×→1.42× (dense b=256), and 4.52×→1.95× (MNIST b=1). nnrust.wasm runs p50 233.6 µs / p95 630.3 µs in Node v20 V8.</p>
+                  <p class="scene-bench-note">784→128→64→10 ReLU MLP. Native x64 table measures pre-fix baseline 0e28e61 (MSELoss, no optimizer step) on i5-9400 MSVC; Surface table measures CrossEntropyLoss + zero_grad under Windows ARM64 x64 emulation (rustc 1.100.1, x86_64-pc-windows-gnu). At e675631, no_grad cuts forward heap allocs -29.0% (62→44; -12.2% to -13.9% bytes) while compute-bound scalar forward latency stays flat (87.1 vs. 86.9 µs dense b=1); direct matmul backward cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (602.1→115.8 µs), dense b=256 from 2.14×→1.27× (74.53→40.54 ms), and MNIST b=1 from 4.52×→1.73× (146.1→61.8 µs), with 0-alloc in-place SGD/AdamW steps. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8).</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -631,7 +632,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, thread-local no_grad (-29.0% heap allocs, 62→44), neural layers, SGD/AdamW, and dotted state_dict checkpoints using only std + rand (Rust 2024). Reaches 96.69% MNIST accuracy (784→128→64→10 ReLU MLP) at 32.3 µs b=1 forward on sparse MNIST (81% zeros) vs. 110.5 µs dense on native x64 (C++ /O2 14.5 µs, AVX2 9.5 µs, 1-thread NumPy 20.0 µs; nnrust.wasm 233.6 µs p50 in V8). Direct matmul backward cuts dense b=1 fwd_bwd/fwd 5.06×→1.33× while zero-skip delivers 3.6–4.2× on MNIST.</p>
+            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode autograd, thread-local no_grad (-29.0% forward heap allocs, 62→44), neural layers, in-place SGD/AdamW (0 allocs/step), and dotted state_dict checkpoints using only std + rand (Rust 2024). Reaches 96.69% MNIST accuracy (784→128→64→10 ReLU MLP). At e675631 (Surface ARM64 x64-emu, CrossEntropyLoss), direct matmul backward cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (602.1→115.8 µs) and keeping the aval == 0.0 guard delivers 2.4–3.9× faster 81%-zero MNIST forward (36.1 µs vs. 87.1 µs dense at b=1); native x64 baseline (0e28e61, MSELoss) runs 110.5 µs dense b=1 (C++ /O2 14.5 µs, AVX2 9.5 µs, NumPy 1T 20.0 µs; nnrust.wasm 233.6 µs p50 in V8).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>
