@@ -44,7 +44,7 @@ const CORPUS = [
   { id: 'rl', title: 'Reinforcement Learning & Policy Gradients', cat: 'Machine Learning', text: 'Optimizes sequential action policies against scalar reward signals balancing exploration with value estimation.' },
   { id: 'diffusion', title: 'Denoising Diffusion Models', cat: 'Generative AI', text: 'Learns iterative score matching gradients to reverse Gaussian corruption schedules back into coherent signals and images.' },
   { id: 'lora', title: 'Low-Rank Adaptation (LoRA)', cat: 'ML Systems', text: 'Freezes pretrained transformer weights and trains compact low-rank A·B adapter matrices, slashing optimizer state footprint.' },
-  { id: 'flashattn', title: 'FlashAttention & SRAM Tiling', cat: 'GPU Systems', text: 'Reorders attention softmax passes inside fast GPU on-chip SRAM to avoid materializing quadratic N×N matrices in HBM.' },
+  { id: 'flashattn', title: 'FlashAttention & SRAM Tiling', cat: 'GPU Systems', text: 'Reorders flash attention softmax passes inside fast GPU on-chip SRAM to avoid materializing quadratic N×N matrices in HBM.' },
   { id: 'kvcache', title: 'Transformer KV Cache Management', cat: 'Inference Systems', text: 'Stores prior key and value tensors across autoregressive decoding steps, trading VRAM bandwidth for linear token latency.' },
   { id: 'fp16', title: 'IEEE-754 & Mixed-Precision Arithmetic', cat: 'Computer Architecture', text: 'Balances exponent dynamic range against mantissa precision across FP32, BF16, FP16, and INT8 tensor formats.' },
   { id: 'cache', title: 'CPU Cache Lines & Strided Locality', cat: 'Computer Architecture', text: 'Sequential strides saturate 64-byte L1 cache lines, whereas transposed row walks suffer cache misses and TLB thrashing.' },
@@ -274,7 +274,7 @@ export function mount(el) {
       <div class="ser-term-bar">
         <span class="ser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>ser@wiki — science &amp; CS</span>
-        <span class="ser-term-badge">${CORPUS.length}-topic in-browser subset demo</span>
+        <span class="ser-term-badge">${CORPUS.length}-topic RRF &amp; guardrail simulator</span>
       </div>
 
       <div class="ser-term-body">
@@ -294,8 +294,8 @@ export function mount(el) {
 
         <div class="ser-meta-bar">
           <label class="ser-thresh-wrap">
-            <span>Confidence guardrail: <strong data-ser-thresh-val>0.40</strong></span>
-            <input type="range" min="0.15" max="0.75" step="0.05" value="0.40" data-ser-thresh aria-label="Confidence guardrail threshold">
+            <span>Confidence guardrail: <strong data-ser-thresh-val>0.65</strong></span>
+            <input type="range" min="0.25" max="0.85" step="0.05" value="0.65" data-ser-thresh aria-label="Confidence guardrail threshold">
           </label>
           <span data-ser-timing>0.0 ms</span>
         </div>
@@ -351,7 +351,7 @@ export function mount(el) {
 
     const bestBm25 = bm25Ranked[0]?.score || 0;
     const bestDense = denseRanked[0]?.score || 0;
-    const threshold = parseFloat(threshInp?.value || '0.40') || 0.4;
+    const threshold = parseFloat(threshInp?.value || '0.65') || 0.65;
     if (threshVal) threshVal.textContent = threshold.toFixed(2);
 
     const uniqueQ = [...new Set(qTokens)];

@@ -455,15 +455,15 @@
               <span class="scene-num">05 / PYTHON · QDRANT · ONNX · MCP</span>
               <h3 class="scene-title" id="scene-ser-title">Simple English RAG</h3>
               <p class="scene-summary">
-                Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers.
+                Local-first hybrid search engine and MCP server for Simple English Wikipedia, local PDFs (LiteParse + OCRia-nano-1), code, and web pages with cited answers.
               </p>
               <p class="scene-tech">
-                Constant-memory streaming parser over 237,811 Simple English Wikipedia articles (481,432 chunks in 213.88 s, 2,251 chunks/s), pairing BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default with 4× scalar INT8 quantization (705 → 176 MiB, Recall@5 = 1.000, Recall@10 = 0.997), FastMCP server, and Ollama citations. Fixed dump.py heading stripping (breadcrumbs 5.0% → 82.6%), raised the cosine guardrail 0.40 → 0.65 gated on pure dense score, and removed the slower cross-encoder (96.9% vs. 90.6% Hit@5, 114 ms vs. 2,257 ms p50).
+                Federated local + cloud search combining BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default, with 4× scalar INT8 quantization, Python AST code chunking, SSRF-guarded web ingest, and Ollama citations. Deleted the INT8 cross-encoder after zero-keyword evals showed topical distraction (-6.3% Hit@1, 25× slower). Fixed dump.py heading stripping (66.4% of 776,617 full-dump chunks carry section breadcrumbs; 0 heading leaks) and raised the guardrail 0.40 → 0.65 gated on pure dense score so BM25 term overlap cannot leak out-of-domain queries.
               </p>
               <div class="scene-chips">
                 <span class="chip">96.9% Hit@5 · 114 ms p50</span>
                 <span class="chip">4× INT8 (Recall@10 0.997)</span>
-                <span class="chip">2,251 chunks/s XML Stream</span>
+                <span class="chip">0.0% OOD FPR @ 0.65</span>
               </div>
               <details class="scene-bench-details">
                 <summary>Verified benchmarks &amp; methodology</summary>
@@ -476,11 +476,11 @@
                       <tbody>
                         <tr><td>Dense Only (bge-small-en-v1.5)</td><td>71.9% / 90.6%</td><td>0.795</td><td>91 ms</td></tr>
                         <tr><td>Hybrid (Dense + BM25 + RRF)</td><td>68.8% / 96.9%</td><td>0.802</td><td>114 ms</td></tr>
-                        <tr><td>Cross-Encoder (INT8 ONNX)</td><td>65.6% / 90.6%</td><td>0.759</td><td>2,257 ms</td></tr>
+                        <tr><td>Cross-Encoder (removed)</td><td>65.6% / 90.6%</td><td>0.759</td><td>2,257 ms</td></tr>
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">32 adversarial zero-keyword queries (handoff-2026-09-21-0110.md); INT8 cross-encoder removed (-100 LOC, +198/-419 total) and Hybrid made default. Local i5-9400 stage split (793 chunks): embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; CPU ingest 3.5 chunks/s (~38.2 h full dump → Colab GPU). Post-fix audit (60 raw-wikitext articles): dump.py breadcrumbs 18/357 (5.0%) → 436/528 (82.6%, 0 stray ==); is_confident() now gates on max(_dense_score) (BM25 leaked 3/32 OOD even at 0.65), hitting 0.0% FPR / 100% precision / 84.4% recall at 0.65 (subset lower bound; 0.60/0.62 → 3.1% FPR, 100% recall).</p>
+                  <p class="scene-bench-note">Full-corpus table: 32 zero-keyword conceptual queries on the 476,536-chunk Qdrant Cloud index (pre-re-index snapshot); Hybrid is now default and the cross-encoder was removed. Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks, 515,678 (66.40%) with section breadcrumbs, 0 heading-line leaks (71 inline/malformed <code>==</code>, 0.009%), projected FP32→INT8 1,137.6→284.4 MiB (solo pre-fix i5-9400 stream: 2,251 chunks/s; local i5-9400 793-chunk stage split: embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; Recall@5 1.000 / Recall@10 0.997). Uncapped post-fix dump subset (55 articles, 469 chunks, 82.1% breadcrumbs): Hybrid &amp; Dense 93.8% Hit@1 / 96.9% Hit@5 / 0.9531 MRR; <code>is_confident()</code> gated on <code>max(_dense_score)</code> blocks 32/32 OOD at 0.65 (90.6% recall, 0.0% FPR; 0.62 → 100% recall, 3.1% FPR), whereas old 0.40 leaked 32/32 and un-gated hybrid calibrated leaked 5/32 (OOD max 0.7459). Full-corpus re-index on Colab GPU/desktop pending to unify snapshot counts and re-tune 0.65 against 776k+ distractors.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -490,7 +490,7 @@
             <div class="scene-stage" data-widget="ser" data-loading>
               <div class="widget-header">
                 <span class="widget-title">SER · SCIENTIFIC &amp; CS INDEX</span>
-                <span class="widget-disclaimer">Same SER engine · 56-topic in-browser subset demo</span>
+                <span class="widget-disclaimer">Interactive Hybrid RRF &amp; guardrail simulator · 56-topic browser subset</span>
               </div>
               <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
             </div>
@@ -655,9 +655,9 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Fast, offline knowledge engine and MCP server that lets AI tools search Simple English Wikipedia and local PDFs with cited answers." style="--card-color:#F4C95D">
+          <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Local-first hybrid search engine and MCP server for Simple English Wikipedia, local PDFs (LiteParse + OCRia-nano-1), code, and web pages with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Constant-memory streaming parser over 237,811 Simple English Wikipedia articles (481,432 chunks in 213.88 s, 2,251 chunks/s; dump.py heading fix: 5.0%→82.6% breadcrumbs), pairing BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default with 4× scalar INT8 quantization (705 → 176 MiB, Recall@5 1.000, Recall@10 0.997), FastMCP server, and Ollama citations. Guardrail raised 0.40→0.65 gated on pure dense score (0% FPR subset); full-corpus eval (476,536 chunks): Hybrid 96.9% Hit@5 at 114 ms p50 vs. removed INT8 cross-encoder 90.6% at 2,257 ms.</p>
+            <p class="project-summary">Federated local + cloud search combining BAAI/bge-small-en-v1.5 (384-d ONNX) and Qdrant/bm25 via RRF by default, with 4× scalar INT8 quantization (Recall@10 0.997 on 793-chunk subset), LiteParse + OCRia-nano-1 local PDF parsing, Python AST code chunking, SSRF-guarded web ingest, MCP server, and Ollama citations. Full-dump post-fix audit (242,710 articles → 776,617 chunks): 66.4% section breadcrumbs, 0 heading leaks; uncapped 469-chunk subset guardrail raised 0.40 → 0.65 on pure dense score (0.0% FPR, 90.6% recall; removed cross-encoder after -6.3% Hit@1 &amp; 25× slowdown). Cloud snapshot (476,536 chunks): Hybrid 96.9% Hit@5 at 114 ms p50.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>
