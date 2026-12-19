@@ -166,7 +166,7 @@ export function mount(el) {
       }
       .nn-stats {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         font-family: var(--font-mono);
         font-size: 0.72rem;
@@ -183,12 +183,14 @@ export function mount(el) {
         min-width: 0;
       }
       .nn-stat-pill span { color: #C8C4D8; font-size: 0.65rem; }
-      .nn-stat-pill strong { color: #F5F2EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nn-stat-pill strong { color: #F5F2EB; line-height: 1.35; overflow-wrap: anywhere; }
       .nn-stat-pill strong.is-hi { color: #C6F432; }
       @media (max-width: 680px) {
         .nn-grid { grid-template-columns: 1fr; }
         .nn-draw { width: 164px; height: 164px; }
-        .nn-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 420px) {
+        .nn-stats { grid-template-columns: 1fr; }
       }
     </style>
 

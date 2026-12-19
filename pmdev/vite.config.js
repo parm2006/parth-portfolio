@@ -1,9 +1,28 @@
-import { readFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const DIST_DIR = resolve(__dirname, 'dist');
+
+function distFileExists(pathname) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return false;
+  }
+  const candidate = resolve(DIST_DIR, `.${decoded}`);
+  if (candidate !== DIST_DIR && !candidate.startsWith(DIST_DIR + sep)) {
+    return false;
+  }
+  if (!existsSync(candidate)) return false;
+  const st = statSync(candidate);
+  if (st.isFile()) return true;
+  if (st.isDirectory()) return existsSync(resolve(candidate, 'index.html'));
+  return false;
+}
 
 const PREVIEW_SECURITY_HEADERS = {
   'Content-Security-Policy':
@@ -66,9 +85,7 @@ function routeRewrites() {
         isPreview &&
         pathname !== '/' &&
         pathname !== '/index.html' &&
-        !pathname.includes('.') &&
-        !pathname.startsWith('/assets/') &&
-        !pathname.startsWith('/mediapipe/')
+        !distFileExists(pathname)
       ) {
         sendNotFound(res, next, req, query);
         return;
