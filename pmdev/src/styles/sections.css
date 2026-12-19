@@ -2250,7 +2250,7 @@ body.is-light-chapter .timeline-item.is-primary .timeline-card {
 .footer-head {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.5vw, 28px);
+  gap: clamp(20px, 3vw, 40px);
 }
 
 .footer-monogram {
@@ -2270,8 +2270,8 @@ body.is-light-chapter .timeline-item.is-primary .timeline-card {
 }
 
 .footer-avatar {
-  width: clamp(72px, 8vw, 96px);
-  height: clamp(72px, 8vw, 96px);
+  width: clamp(92px, 12vw, 170px);
+  height: clamp(92px, 12vw, 170px);
   border-radius: 50%;
   object-fit: cover;
   object-position: center center;
@@ -2510,11 +2510,11 @@ body.is-light-chapter .footer-bottom a:hover {
   .footer-head {
     flex-direction: row;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
   }
   .footer-avatar {
-    width: 60px;
-    height: 60px;
+    width: 76px;
+    height: 76px;
   }
   .footer-headline {
     font-size: clamp(1.9rem, 7.6vw, 2.3rem);
