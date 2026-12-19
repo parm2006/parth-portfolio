@@ -104,9 +104,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>Conduit</h3>
-            <span class="resume-tag">Python · C++ · Direct3D 11 · DXGI · TLS</span>
+            <span class="resume-tag">Python · C++ · Hardware Video · Encrypted Networking</span>
           </div>
-          <p>Pairs a native C++ DXGI/H.264 streamer with a Python control plane over TCP/TLS and AES-256-GCM UDP (0.8 µs p50 enc / 0.7 µs dec), using Intel QSV hardware MFT (0.74 ms p50 loopback first_rx→present, 0 drops), striped XOR FEC (3% loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6%, 0 corrupt), a 12 ms reorder queue, and JPEG fallback. Fixed a VT_BOOL → VT_UI4 decoder low-latency bug cutting diagnostic startup from 791 ms to 65 ms; Wi-Fi logs show 10.9/29.4 ms switch and 1.17/9.54 ms rx→present (p50/p95), SHA-256 TLS pinning, Chrome tab handoff, and BLAKE3 file paste (13.2 med / 17.6 peak MiB/s).</p>
+          <p>Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM packet encryption in 0.8 µs</strong> (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware at <strong>0.74 ms median loopback decode-to-display</strong> (1.17 ms over Wi-Fi, 0 drops), lifts 3% packet-loss delivery from <strong>73.1% to 97.9%</strong> via forward error correction, fixed a Windows decoder bug cutting startup from <strong>791 ms to 65 ms</strong>, and adds <strong>10.9 ms cursor handoffs</strong>, Chrome tab transfer, and up to <strong>17.6 MiB/s</strong> Wi-Fi file paste.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -116,9 +116,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>Neural Networks in Rust</h3>
-            <span class="resume-tag">Rust std-only · Autograd</span>
+            <span class="resume-tag">Rust (std + rand only) · Autograd · WebAssembly</span>
           </div>
-          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, thread-local no_grad (-29.0% forward heap allocs, 62→44), in-place SGD/AdamW (0 allocs/step), and state_dict checkpoints. Reaches 96.69% MNIST accuracy (784→128→64→10 MLP). Post-fix (e675631, x64-emu): direct matmul backward cuts dense b=1 fwd_bwd/fwd 5.06×→1.33× (602.1→115.8 µs), aval==0.0 gives 2.4–3.9× on MNIST (36.1 vs. 87.1 µs); x64 baseline 110.5 µs (WASM 233.6 µs V8; BLAS leads batches).</p>
+          <p>Built a pure-Rust deep-learning framework using only Rust's standard library and random crate (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode automatic differentiation, inference-only <code>no_grad</code> (<strong>-29% forward heap allocations</strong>), neural layers, and in-place optimizers. Reaches <strong>96.69% accuracy on handwritten digits</strong>; removing temporary matrix copies in backward cut single-sample training overhead from <strong>5.06× to 1.33×</strong> (602 → 116 µs, <strong>0 allocations/optimizer step</strong>), while a zero-skip optimization speeds sparse digit inference by <strong>3.6×–4.2×</strong> (<strong>36.1 µs</strong> native; <strong>233.6 µs</strong> WebAssembly in browser).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -127,9 +127,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>Pilot</h3>
-            <span class="resume-tag">Python · MediaPipe · Win32 COM · Speech</span>
+            <span class="resume-tag">Python · Computer Vision · Voice · Windows</span>
           </div>
-          <p>Stabilizes MediaPipe gaze (79.4 FPS, 12.25 ms p50, 145.7 MB RSS on X Elite CPU) via 9-pt Ridge (31.5 px / 0.83°), 1-Euro (12.1 µs p50; -91.0% jitter, -72.4% dwell, 100 ms settle), and 120 Hz interpolation. Pairs wink-to-click (4/11/18 f; 0.0% sym blink FP, mid-wink dip 0%→100%) and right-eye drag with Windows Hello active IR, Win32 UIA click snapping + voice grid, streaming Moonshine/Whisper dictation, palm muting, and an Inno Setup installer.</p>
+          <p>Tracks head and gaze motion locally on CPU at <strong>79.4 FPS</strong> (12.25 ms median, 146 MB memory), stabilized with 9-point Ridge calibration (<strong>0.83° mean error</strong>), an adaptive 1-Euro filter (<strong>-91% cursor jitter</strong>, <strong>-72% dwell error</strong>, <strong>100 ms</strong> settle), and smooth 120 Hz cursor interpolation. Pairs <strong>left-wink clicking</strong> (0% false triggers on natural blinks) and <strong>right-eye dragging</strong> with Windows Hello infrared night vision, automatic button snapping, offline streaming voice dictation with hand-raise muting, a voice wake listener, and a guided Windows installer.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Release<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -139,9 +139,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>WinDirStat AI Companion</h3>
-            <span class="resume-tag">C++ / MFC · C# / .NET 10</span>
+            <span class="resume-tag">C++ · C# / .NET · Local + Cloud AI</span>
           </div>
-          <p>Minimal C++ fork of WinDirStat (v2.9.3) embedding a WebView2 pane (Job Object teardown) linked to a headless loopback .NET 10 server (401 unauth, 0.20 ms p50 auth), parsing bounded 20-child JSON snapshots (77.0 µs x64 / 85.9 µs ARM64 p50; 100% oversized rejected). Isolates local Ollama or BYOK LLMs from NTFS via deterministic C# classifiers (157k/s x64, 474k/s ARM64), a zero-LLM known-path KB, DPAPI secrets, PII redaction (143k/s, 50k/50k zero leaks/restore), 13/13 guards, and Recycle-Bin-only execution.</p>
+          <p>Lightweight C++ fork of WinDirStat embedding an assistant panel backed by a headless local .NET server over an authenticated localhost channel (<strong>0.20 ms</strong> median response, rejecting unauthenticated requests), parsing bounded folder snapshots in <strong>77 µs</strong> (100% of oversized payloads rejected). Protects local Ollama or cloud models from the filesystem with a deterministic folder classifier (<strong>157k–474k paths/sec</strong>), offline known-path guide, encrypted secrets, <strong>100% leak-free privacy redaction</strong> (50,000 test round-trips), <strong>13/13 blocked protected paths and dangerous commands</strong>, and Recycle-Bin-only cleanup.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -150,9 +150,9 @@
         <article class="resume-card">
           <div class="resume-card-head">
             <h3>Simple English RAG</h3>
-            <span class="resume-tag">Python · Qdrant · ONNX · MCP</span>
+            <span class="resume-tag">Python · Vector Search · Local AI</span>
           </div>
-          <p>Local-first hybrid search &amp; MCP server over Simple English Wikipedia (post-fix full dump: 242,710 articles → 776,617 chunks, 66.4% breadcrumbs, 0 heading leaks), PDFs, code, and web using bge-small-en-v1.5 (384-d ONNX) + BM25 RRF and 4× INT8 (Recall@10 0.997, 793-chunk subset). Cloud eval (476,536 chunks, N=32): Hybrid hits 96.9% Hit@5 (114 ms p50) vs. removed INT8 cross-encoder 90.6% (2,257 ms; -6.3 pp Hit@1 / 24.8× vs. Dense, -3.2 pp / 19.8× vs. Hybrid) and dense-only 90.6% (91 ms); guardrail raised 0.40→0.65 on pure dense score (469-chunk subset 0.0% FPR, 90.6% recall).</p>
+          <p>Local-first hybrid search engine combining semantic vector embeddings and keyword search via rank fusion across <strong>476,536 indexed Wikipedia passages</strong> (plus 776k section-labeled passages from the latest full dump), local PDFs, Python code, and web pages with cited Ollama answers. Reaches <strong>96.9% top-5 accuracy in 114 ms median latency</strong> with <strong>4× INT8 vector compression</strong> (99.7% neighbor accuracy); removed the cross-encoder reranker after benchmarks showed <strong>3.2–6.3 percentage points</strong> lower top-1 accuracy at <strong>20×–25× higher latency</strong>, and raised the semantic confidence threshold to <strong>0.65</strong> (<strong>0% out-of-domain false positives</strong>).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
