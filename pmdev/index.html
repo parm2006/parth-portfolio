@@ -288,18 +288,18 @@
           <!-- 03 PILOT -->
           <article class="scene scene-pilot" id="scene-pilot" data-bg="#171922" data-fg="#F5F2EB" data-accent="#C9D1E4" aria-labelledby="scene-pilot-title">
             <div class="scene-copy">
-              <span class="scene-num">03 / PYTHON · MEDIAPIPE · WHISPER</span>
+              <span class="scene-num">03 / PYTHON · MEDIAPIPE · WIN32 COM · SHERPA-ONNX</span>
               <h3 class="scene-title" id="scene-pilot-title">Pilot</h3>
               <p class="scene-summary">
                 Control a Windows PC hands-free using just a standard webcam and your voice.
               </p>
               <p class="scene-tech">
-                Stabilizes raw MediaPipe webcam gaze with 9-point Ridge calibration and a 1-Euro adaptive filter running in 83.6 µs/frame (post-landmark smoothing pass) so you can click small UI buttons reliably. Pairs wink-to-click and right-eye drag gestures with local speech dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.
+                Stabilizes raw MediaPipe webcam gaze (79.4 FPS at 640×480, 12.25 ms p50, 145.7 MB peak RSS on Snapdragon X Elite CPU) with 9-point Ridge calibration (31.5 px / 0.83° held-out mean), a 1-Euro adaptive low-pass filter (12.1 µs p50 post-landmark pass), and 120 Hz sub-frame bubble-glide interpolation. Pairs wink-to-click (4/11/18 f; 0.0% symmetric blink FP, mid-wink dip survival 0%→100%) and right-eye drag with zero-dep Windows Hello active IR night vision (Media Foundation COM), Win32 UI Automation click snapping (36 px radius) + numbered voice overlay, streaming LocalAgreement-2 Moonshine/Whisper dictation, 2D palm-gap voice muting (0.7 s resume hold), a PowerShell 5.1 wake listener, and a calibration-gated Windows installer.
               </p>
               <div class="scene-chips">
-                <span class="chip">-99.6% Gaze Jitter</span>
-                <span class="chip">-88.5% Dwell Error</span>
-                <span class="chip">Offline Whisper Voice</span>
+                <span class="chip">79.4 FPS · -91.0% Jitter</span>
+                <span class="chip">-72.4% Dwell · 100 ms Settle</span>
+                <span class="chip">Active IR · Win32 UIA Snap</span>
               </div>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -517,7 +517,7 @@
 
           <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
             <h3>Pilot</h3>
-            <p class="project-summary">Stabilizes raw MediaPipe webcam gaze with 9-point Ridge calibration and a 1-Euro adaptive filter running in 83.6 µs/frame (post-landmark smoothing pass)—cutting jitter by 99.6% and dwell error by 88.5%. Combines wink-to-click and right-eye drag gestures with offline Whisper dictation, palm-gesture muting, emergency-stop hotkeys, and a Windows installer.</p>
+            <p class="project-summary">Stabilizes MediaPipe webcam gaze (79.4 FPS at 640×480 / 78.5 FPS at 1280×720, 12.25 ms p50, 145.7 MB peak RSS on Snapdragon X Elite CPU) with 9-point Ridge calibration (31.5 px / 0.83° held-out mean, 62.4 px p95, 46.3 px LOOCV), a 1-Euro adaptive filter (12.1 µs p50 post-landmark pass)—cutting jitter by 91.0% (35.96→3.25 px) and dwell error by 72.4% (22.55→6.23 px, 100.0 ms settle, 26.5 px lag)—and 120 Hz sub-frame bubble-glide interpolation. Pairs wink-to-click (4/11/18 f; 0.0% sym blink FP, 0.6–0.8% asym FP, mid-wink dip fix 0%→100%) and right-eye drag with Windows Hello active IR night vision, Win32 UIA click snapping + voice number grid, streaming LocalAgreement-2 Moonshine/Whisper dictation, 2D palm-gap muting, a PowerShell 5.1 wake listener, and a calibration-gated Windows installer.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
