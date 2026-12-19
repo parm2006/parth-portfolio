@@ -326,7 +326,12 @@ export function initMotion() {
       s.classList.remove('is-wheel-active');
       delete s.dataset.peekSide;
     });
-    pills.forEach((p, idx) => p.classList.toggle('is-active', idx === 0));
+    pills.forEach((p, idx) => {
+      const active = idx === 0;
+      p.classList.toggle('is-active', active);
+      if (active) p.setAttribute('aria-current', 'location');
+      else p.removeAttribute('aria-current');
+    });
     if (wheelCounterEl) wheelCounterEl.textContent = `01 / ${String(scenes.length).padStart(2, '0')}`;
     if (wheelProgressFill) wheelProgressFill.style.setProperty('--wheel-progress', '0');
   }
@@ -428,7 +433,12 @@ export function initMotion() {
     }
 
     currentActiveIdx = Math.max(0, Math.min(scenes.length - 1, Math.round(clampedP)));
-    pills.forEach((pill, i) => pill.classList.toggle('is-active', i === currentActiveIdx));
+    pills.forEach((pill, i) => {
+      const active = i === currentActiveIdx;
+      pill.classList.toggle('is-active', active);
+      if (active) pill.setAttribute('aria-current', 'location');
+      else pill.removeAttribute('aria-current');
+    });
     if (isMobileWheel && wheelNav && currentActiveIdx !== lastScrolledPillIdx) {
       lastScrolledPillIdx = currentActiveIdx;
       const activePill = pills[currentActiveIdx];
@@ -518,7 +528,12 @@ export function initMotion() {
       }
       if (activeIdx !== currentActiveIdx || wheelCounterEl) {
         currentActiveIdx = activeIdx;
-        pills.forEach((pill, i) => pill.classList.toggle('is-active', i === activeIdx));
+        pills.forEach((pill, i) => {
+          const active = i === activeIdx;
+          pill.classList.toggle('is-active', active);
+          if (active) pill.setAttribute('aria-current', 'location');
+          else pill.removeAttribute('aria-current');
+        });
         if (wheelCounterEl) {
           wheelCounterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
         }
@@ -583,7 +598,12 @@ export function initMotion() {
     });
 
     currentActiveIdx = mobileIdx;
-    pills.forEach((pill, i) => pill.classList.toggle('is-active', i === mobileIdx));
+    pills.forEach((pill, i) => {
+      const active = i === mobileIdx;
+      pill.classList.toggle('is-active', active);
+      if (active) pill.setAttribute('aria-current', 'location');
+      else pill.removeAttribute('aria-current');
+    });
     if (wheelNav && mobileIdx !== lastScrolledPillIdx) {
       lastScrolledPillIdx = mobileIdx;
       const activePill = pills[mobileIdx];

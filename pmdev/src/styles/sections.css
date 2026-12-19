@@ -1259,6 +1259,108 @@ body.wheel-active .scene-stage {
   gap: 7px;
 }
 
+.scene-bench-details {
+  border: 1px solid rgba(245, 242, 235, 0.16);
+  border-radius: 12px;
+  background: rgba(6, 6, 11, 0.48);
+  color: rgba(245, 242, 235, 0.92);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.scene-bench-details summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 9px 13px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: rgba(245, 242, 235, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.scene-bench-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.scene-bench-details summary::after {
+  content: '+';
+  font-size: 0.95rem;
+  line-height: 1;
+  color: rgba(245, 242, 235, 0.78);
+}
+
+.scene-bench-details[open] summary::after {
+  content: '−';
+}
+
+.scene-bench-details summary:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+
+.scene-bench-details[open] summary {
+  border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+}
+
+.scene-bench-body {
+  padding: 10px 12px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scene-bench-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scene-bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.73rem;
+  line-height: 1.38;
+  color: rgba(245, 242, 235, 0.92);
+}
+
+.scene-bench-table th,
+.scene-bench-table td {
+  padding: 5px 8px 5px 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+  vertical-align: top;
+}
+
+.scene-bench-table th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(245, 242, 235, 0.8);
+}
+
+.scene-bench-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.scene-bench-note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(245, 242, 235, 0.82);
+}
+
+.scene-bench-note a {
+  color: #F5F2EB;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .scene-links {
   display: flex;
   flex-wrap: wrap;

@@ -407,7 +407,7 @@ export function mount(el) {
   async function startDemo() {
     toggleBtn.disabled = true;
     toggleBtn.setAttribute('aria-busy', 'true');
-    setStatus(trackerReady ? 'Starting camera…' : 'Loading face tracker…');
+    setStatus(trackerReady ? 'Starting camera…' : 'Loading face tracker (~18 MB download)…');
     try {
       landmarker = await getLandmarker();
       trackerReady = true;

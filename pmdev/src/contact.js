@@ -99,10 +99,17 @@ export async function copyTextWithFeedback(btn, text, { copiedLabel = 'Copied âœ
   const prevTimer = Number(btn.dataset.copyTimer || 0);
   if (prevTimer) clearTimeout(prevTimer);
 
-  const feedbackText = copied ? copiedLabel : failedLabel || `Copy: ${text}`;
-  btn.textContent = feedbackText;
+  const rawFeedback = copied ? copiedLabel : failedLabel || `Copy: ${text}`;
+  const cleanFeedback = copied ? rawFeedback.replace(/\s*âœ“$/, '') : rawFeedback;
+  btn.textContent = cleanFeedback;
+  if (copied) {
+    const check = document.createElement('span');
+    check.setAttribute('aria-hidden', 'true');
+    check.textContent = ' âœ“';
+    btn.appendChild(check);
+  }
   btn.classList.toggle('is-copied', copied);
-  announceCopy(feedbackText);
+  announceCopy(cleanFeedback);
 
   const timer = window.setTimeout(() => {
     btn.textContent = defaultLabel;
@@ -114,7 +121,7 @@ export async function copyTextWithFeedback(btn, text, { copiedLabel = 'Copied âœ
 
 async function copyEmailAddress(btn) {
   return copyTextWithFeedback(btn, CONTACT_ADDR, {
-    copiedLabel: `Copied ${CONTACT_ADDR} âœ“`,
+    copiedLabel: `Copied ${CONTACT_ADDR}`,
     failedLabel: `Email: ${CONTACT_ADDR}`,
   });
 }

@@ -216,7 +216,7 @@
               <h2 class="section-title" id="featured-heading" data-split>Featured Builds</h2>
               <div class="featured-wheel-controls">
                 <nav class="featured-wheel-nav" aria-label="Jump to featured build">
-                  <button type="button" class="wheel-pill is-active" data-wheel-idx="0">01 Conduit</button>
+                  <button type="button" class="wheel-pill is-active" data-wheel-idx="0" aria-current="location">01 Conduit</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="1">02 NNRust</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="2">03 Pilot</button>
                   <button type="button" class="wheel-pill" data-wheel-idx="3">04 WinDirStat AI</button>
@@ -239,13 +239,35 @@
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
               <p class="scene-tech">
-                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM packet encryption in 0.8 µs</strong> (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a <strong>0.74 ms median decode-to-display</strong> loopback path (1.17 ms over Wi-Fi, zero dropped frames) and <strong>forward error correction</strong> that lifts frame delivery under 3% packet loss from <strong>73.1% to 97.9%</strong> (keyframes from 13.5% to 86.6%, zero corruption). Fixing a silent Windows decoder flag bug cut startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 ms cursor handoffs</strong>, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
+                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM packet encryption in 0.8 µs</strong> (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a <strong>0.74 ms median decode-to-display</strong> loopback path (1.17 ms over Wi-Fi; 0 drops over 2.2 s loopback, not glass-to-glass) and <strong>forward error correction</strong> that lifts frame delivery under 3% packet loss from <strong>73.1% to 97.9%</strong> (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 ms cursor handoffs</strong>, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
               </p>
               <div class="scene-chips">
                 <span class="chip">0.74 ms Decode-to-Display</span>
                 <span class="chip">791 ms → 65 ms Startup Fix</span>
                 <span class="chip">97.9% Delivery at 3% Loss</span>
               </div>
+              <details class="scene-bench-details">
+                <summary>Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body">
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Measurement</th><th>Result</th><th>Host / Context</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Encode / Send (1080p)</td><td>11.40 ms / 0.06 ms p50</td><td>i5-9400 · UHD 630 · QSV loopback</td></tr>
+                        <tr><td>Decode / Present</td><td>0.27 ms / 0.45 ms p50</td><td>i5-9400 · UHD 630 · 2.2 s, 0 drops</td></tr>
+                        <tr><td>first_rx → present</td><td>0.74 ms p50</td><td>i5-9400 loopback (2b5ce6b)</td></tr>
+                        <tr><td>AES-256-GCM Enc / Dec</td><td>0.8 µs / 0.7 µs p50 (1.4 / 1.3 p99)</td><td>BCrypt · 20k × 1,280 B · ARM64 idle</td></tr>
+                        <tr><td>XOR FEC · P-frame (3% / 5% loss)</td><td>73.1%→97.9% / 59.0%→92.4%</td><td>20% parity · 9.1 µs enc / 5.1 µs asm p50 · 0 corrupt</td></tr>
+                        <tr><td>XOR FEC · IDR (3% / 5% / 10% loss)</td><td>13.5%→86.6% / 3.0%→69.8% / 0.4%→26.2%</td><td>24.6% parity · 60.2 µs enc / 48.7 µs asm p50 · 6.4×–65.5×</td></tr>
+                        <tr><td>Multi-PC Wi-Fi Logs</td><td>10.9 / 29.4 ms switch · 1.17 / 9.54 ms rx→present</td><td>p50 / p95 · 13.2 med / 17.6 peak MiB/s</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">Testbeds: Lenovo Win 11 Home (26300), i5-9400 (6C/6T), 11.89 GiB DDR4, Intel UHD 630; Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM. Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md), and loopback runs span 2.2 s on mixed hardware—kept separate from unmeasured raw iperf3 Wi-Fi throughput and physical camera glass-to-glass latency. XOR FEC sweep: 1,000 frames/cell (0 corrupted across 20,000 frames; ARM64 prod C++). Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget. Source: <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">parm2006/Conduit<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                </div>
+              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -269,13 +291,44 @@
                 A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
               </p>
               <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut single-sample training overhead from <strong>5.06× down to 1.33×</strong> (602 µs → 116 µs) with <strong>zero heap allocations per optimizer step</strong>, while <code>no_grad</code> trims forward allocations by <strong>29%</strong>. Keeping a zero-skip optimization in matrix multiplication makes sparse digit inference <strong>3.6×–4.2× faster</strong> (<strong>36.1 µs</strong> native; <strong>233.6 µs</strong> compiled to WebAssembly in the browser).
+                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut single-sample dense <code>fwd_bwd / forward</code> overhead from <strong>5.06× (602.1 / 119.1 µs) down to 1.33× (115.8 / 87.1 µs)</strong> on Surface ARM64 x64-emu with <strong>0 heap allocations per optimizer step</strong>, while <code>no_grad</code> trims forward allocations by <strong>29%</strong> (62 → 44). Keeping a zero-skip optimization in matrix multiplication makes sparse digit inference <strong>3.6×–4.2× faster</strong> (<strong>36.1 µs</strong> x64-emu; <strong>233.6 µs</strong> compiled to WebAssembly in Node V8).
               </p>
               <div class="scene-chips">
                 <span class="chip">96.69% Handwritten Digit Accuracy</span>
                 <span class="chip">5.06× → 1.33× Backward Overhead</span>
                 <span class="chip">233.6 µs Browser WebAssembly</span>
               </div>
+              <details class="scene-bench-details">
+                <summary>Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body">
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Native x64 Dense Baseline (0e28e61, i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust --release</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>b = 1</td><td>110.5 / 580.1</td><td>14.5 / 43.3</td><td>9.5 / 36.4</td><td>20.0 / 297.1</td></tr>
+                        <tr><td>b = 32</td><td>3,523 / 7,596</td><td>479 / 1,216</td><td>299 / 898</td><td>154 / 351</td></tr>
+                        <tr><td>b = 256</td><td>28,103 / 58,706</td><td>4,006 / 9,434</td><td>2,387 / 7,079</td><td>641 / 2,140</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Surface ARM64 x64-emu (CrossEntropyLoss, b=1 / b=256 fwd p50)</th><th>Dense [-1,1]</th><th>MNIST (81% zeros)</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>A: Baseline (0e28e61)</td><td>119.1 µs / 34.77 ms</td><td>32.3 µs / 7.77 ms</td></tr>
+                        <tr><td>B: Skip closure box (!req_grad)</td><td>116.7 µs / 31.84 ms</td><td>33.2 µs / 7.57 ms</td></tr>
+                        <tr><td>C: B + drop aval == 0.0 guard</td><td>116.9 µs / 31.80 ms</td><td>116.3 µs / 32.67 ms</td></tr>
+                        <tr><td>D: Post-fix (e675631, no_grad)</td><td>87.1 µs / 33.31 ms</td><td>36.1 µs / 8.68 ms</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">784→128→64→10 ReLU MLP. Native x64 table measures pre-fix baseline 0e28e61 (MSELoss, no optimizer step) on i5-9400 / 11.89 GiB / Win 11 Home (26300) with rustc 1.97.1, MSVC cl 19.51, and 1-thread NumPy 2.5.1 (post-fix native x64 re-run pending); Surface table measures CrossEntropyLoss + zero_grad on X1E80100 / 31.6 GB under ARM64 x64 emulation (rustc 1.100.1, x86_64-pc-windows-gnu). At e675631, no_grad cuts forward heap allocs -29.0% (62→44; -12.2% to -13.9% bytes) while compute-bound scalar forward latency stays flat (87.1 vs. 86.9 µs dense b=1); direct matmul backward cuts dense b=1 fwd_bwd / forward from 5.06× (602.1 / 119.1 µs) → 1.33× (115.8 / 87.1 µs), dense b=256 from 2.14× → 1.27× (74.53 → 40.54 ms), and MNIST b=1 from 4.52× → 1.73× (146.1 → 61.8 µs), with 0-alloc in-place SGD/AdamW steps. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8, 5,000 iters). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                </div>
+              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
@@ -298,13 +351,44 @@
                 Control a Windows PC hands-free using just a standard webcam and your voice.
               </p>
               <p class="scene-tech">
-                Tracks head and gaze motion locally on CPU at <strong>79.4 FPS</strong> (12.25 ms median frame time, 146 MB memory), stabilized with 9-point Ridge calibration (<strong>0.83° mean error</strong>), an adaptive 1-Euro filter that cuts <strong>cursor jitter by 91%</strong> and <strong>dwell error by 72%</strong> with a <strong>100 ms</strong> settle time, and smooth 120 Hz cursor interpolation. Pairs <strong>left-wink clicking</strong> (0% false triggers on natural blinks) and <strong>right-eye dragging</strong> with Windows Hello infrared night vision, automatic Windows button snapping, offline streaming voice dictation with hand-raise muting, a voice wake listener, and a guided Windows installer.
+                Tracks head and gaze motion locally on CPU at <strong>79.4 FPS</strong> (12.25 ms median frame time, 146 MB memory), stabilized with 9-point Ridge calibration (<strong>0.83° mean error</strong>), an adaptive 1-Euro filter that cuts <strong>cursor jitter by 91%</strong> and <strong>dwell error by 72%</strong> with a <strong>100 ms</strong> settle time, and smooth 120 Hz cursor interpolation. Pairs <strong>left-wink clicking</strong> (0.0% false positives on synthetic symmetric blinks; 0.6–0.8% asymmetric) and <strong>right-eye dragging</strong> with Windows Hello infrared night vision, automatic Windows button snapping, offline streaming voice dictation with hand-raise muting, a voice wake listener, and a guided Windows installer.
               </p>
               <div class="scene-chips">
                 <span class="chip">79.4 FPS Local CPU Tracking</span>
                 <span class="chip">-91% Cursor Jitter · -72% Dwell Error</span>
                 <span class="chip">Infrared Night Vision &amp; Voice</span>
               </div>
+              <details class="scene-bench-details">
+                <summary>Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body">
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>End-to-End Pipeline (Snapdragon X Elite CPU)</th><th>Latency / Accuracy</th><th>Memory / Notes</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>MediaPipe FaceLandmarker 640×480</td><td>p50 12.25 / p95 15.01 ms (79.4 FPS)</td><td>145.7 MB peak RSS · 100% det (N=200)</td></tr>
+                        <tr><td>MediaPipe FaceLandmarker 1280×720</td><td>p50 12.08 / p95 16.17 ms (78.5 FPS)</td><td>154.4 MB peak RSS · 100% det (N=100)</td></tr>
+                        <tr><td>9-pt Ridge CV (100 trials, σ=0.015/√10)</td><td>31.5 px (0.83°) test · 62.4 px p95</td><td>LOOCV mean 46.3 px (1.23°)</td></tr>
+                        <tr><td>WinkDetector (4/11/18 f vs 3–6 f blinks)</td><td>0.0% sym FP · 0.6–0.8% asym FP</td><td>Mid-wink dip 0%→100% (WinkDetector)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>OneEuro Config (N=200 @ 30 Hz, 37.8 px/deg)</th><th>Jitter (px / deg)</th><th>Dwell Error</th><th>Settle / Lag</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Smooth (fc=0.25, β=1.5)</td><td>1.90 px / 0.050° (-94.7%)</td><td>4.87 px (-78.4%)</td><td>166.7 ms / 38.9 px</td></tr>
+                        <tr><td>Default-like (fc=0.45, β=2.8)</td><td>3.25 px / 0.086° (-91.0%)</td><td>6.23 px (-72.4%, p95 12.56)</td><td>100.0 ms / 26.5 px</td></tr>
+                        <tr><td>Responsive (fc=1.80, β=4.0)</td><td>8.34 px / 0.221° (-76.8%)</td><td>9.73 px (-57.0%)</td><td>66.7 ms / 15.3 px</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">Testbed: Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM. MediaPipe XNNPACK runs on CPU above 30 FPS webcam cadence (200 frames @ 640×480, 100 @ 1280×720); OneEuro is a synthetic N=200 @ 30 Hz jitter sweep, and Ridge (5×2) + 1-Euro post-landmark pass (5,000 frames) runs in p50 12.10 µs / p95 20.10 µs / p99 83.82 µs. End-to-end physical camera-to-cursor lag is not yet measured. Source: <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">parm2006/Pilot<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                </div>
+              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -328,13 +412,34 @@
                 Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI.
               </p>
               <p class="scene-tech">
-                A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (<strong>0.20 ms</strong> median response, rejecting unauthenticated requests). Bounded folder snapshots parse in <strong>77 µs</strong> (100% of oversized payloads rejected) into a deterministic folder classifier running at <strong>157k–474k paths/second</strong> and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, <strong>100% leak-free privacy redaction</strong> across 50,000 test round-trips, <strong>13/13 blocked protected paths and dangerous commands</strong>, and Recycle-Bin-only cleanup.
+                A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (<strong>0.20 ms</strong> median response, rejecting unauthenticated requests). Bounded folder snapshots parse in <strong>77 µs</strong> (all tested oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at <strong>157k–474k paths/second</strong> and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, <strong>50,000/50,000 leak-free privacy redaction</strong> round-trips, <strong>13/13 blocked protected paths and dangerous commands</strong>, and Recycle-Bin-only cleanup.
               </p>
               <div class="scene-chips">
                 <span class="chip">77 µs Snapshot Parsing</span>
                 <span class="chip">157k–474k Paths/sec Classifier</span>
-                <span class="chip">Recycle-Bin Only · 0 Privacy Leaks</span>
+                <span class="chip">Recycle-Bin Only · 0/50k Leaks</span>
               </div>
+              <details class="scene-bench-details">
+                <summary>Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body">
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Component (.NET 10 Release)</th><th>x64 i5-9400 (10.0.401)</th><th>ARM64 X Elite (10.0.405)</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>FileSystemItemClassifier (50k)</td><td>157,190/s · p50 5.9 / p99 12.0 µs</td><td>474,363/s · p50 2.0 / p99 3.5 µs</td></tr>
+                        <tr><td>KnownPathKnowledgeBase (50k)</td><td>138,661/s · p50 5.9 µs (56.7% hit)</td><td>159,525/s · p50 2.4 / p99 11.8 µs (25% hit)</td></tr>
+                        <tr><td>ParseJson IPC (20-child valid)</td><td>p50 77.0 / p99 204.7 µs (4,953 B)</td><td>p50 85.9 / p99 202.3 µs (116 µs w/ cls)</td></tr>
+                        <tr><td>MetadataRedactor (50k round-trips)</td><td>—</td><td>142,950/s · p50 4.5 µs · 50k/50k restore</td></tr>
+                        <tr><td>AgentHttpServer /api/state (200)</td><td>—</td><td>401 unauth · 200 X-Wds-Token p50 0.20 ms</td></tr>
+                        <tr><td>Live NTFS Collect (2,000 files)</td><td>—</td><td>9,815/s · p50 84.4 µs · 73.7 MB WS</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">Testbeds: i5-9400 / 11.89 GiB / Win 11 Home (26300), .NET 10.0.401 (idle) vs. X1E80100 / 31.6 GB / Win 11 Home (26300), .NET 10.0.405. Oversized IPC (21–2,000 items): all tested payloads rejected (2.19 ms @ 2,000 idle). Post-fix audit (ARM64 column = post-fix ca1b254b Pass 1, 66–100% host load) blocked 13/13 protected paths (incl. UNC, \\?\UNC\, and relative/rooted traversal), 13/13 catastrophic commands (incl. C:\Windows\System32), and achieved 50,000/50,000 MetadataRedactor literal + JSON-escaped restore with 0 PII leaks; dedicated symlink/junction/reparse-point test coverage is not yet recorded. Dead pre-V5 WPF UI &amp; &lt;UseWPF&gt; dependency removed in 86770d04 (-5,563 net lines). Source: <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">parm2006/windirstat_companion<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                </div>
+              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
@@ -357,13 +462,31 @@
                 Local-first hybrid search engine for Simple English Wikipedia, local PDFs, code, and web pages with cited answers.
               </p>
               <p class="scene-tech">
-                Combines semantic vector embeddings with keyword search via rank fusion across <strong>476,536 indexed Wikipedia passages</strong> (plus 776k section-labeled passages from the latest full dump), reaching <strong>96.9% top-5 accuracy in 114 ms median latency</strong>—with local PDF, Python code, and web ingestion plus cited Ollama answers. Uses <strong>4× INT8 vector compression</strong> while keeping <strong>99.7% neighbor accuracy</strong>. Removed the cross-encoder reranker after benchmarks showed it lowered top-1 accuracy by <strong>3.2–6.3 percentage points</strong> while running <strong>20×–25× slower</strong>, and tightened the confidence threshold to <strong>0.65</strong> on semantic similarity so out-of-domain queries trigger <strong>0% false answers</strong>.
+                Combines semantic vector embeddings with keyword search via rank fusion across a <strong>476,536-chunk Qdrant Wikipedia snapshot</strong> (776,617 section-labeled chunks prepared from the latest dump, re-index pending), reaching <strong>96.9% Hit@5 in 114 ms median retrieval latency</strong> on an N=32 query set—with local PDF, Python code, and web ingestion plus cited Ollama answers. Uses <strong>4× INT8 vector compression</strong> while keeping <strong>99.7% Recall@10 overlap</strong>. Removed the cross-encoder reranker after benchmarks showed it lowered Hit@1 by <strong>3.2–6.3 percentage points</strong> while running <strong>20×–25× slower</strong>, and tightened the confidence threshold to <strong>0.65</strong> on dense similarity to block <strong>32/32 tested out-of-domain queries</strong>.
               </p>
               <div class="scene-chips">
-                <span class="chip">96.9% Top-5 Accuracy · 114 ms</span>
+                <span class="chip">96.9% Hit@5 · 114 ms (N=32)</span>
                 <span class="chip">4× INT8 Compression (99.7% Recall)</span>
-                <span class="chip">0% Out-of-Domain False Positives</span>
+                <span class="chip">32/32 OOD Blocked @ 0.65</span>
               </div>
+              <details class="scene-bench-details">
+                <summary>Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body">
+                  <div class="scene-bench-table-wrap">
+                    <table class="scene-bench-table">
+                      <thead>
+                        <tr><th>Mode (476,536 chunks, k=5, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>Latency p50</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Dense Only (bge-small-en-v1.5)</td><td>71.9% / 90.6%</td><td>0.795</td><td>91 ms</td></tr>
+                        <tr><td>Hybrid (Dense + BM25 + RRF)</td><td>68.8% / 96.9%</td><td>0.802</td><td>114 ms</td></tr>
+                        <tr><td>Cross-Encoder (removed)</td><td>65.6% / 90.6%</td><td>0.759</td><td>2,257 ms</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="scene-bench-note">Full-corpus table: retrieval-only N=32 zero-keyword conceptual queries (small sample; ±3.1 pp per query) on the 476,536-chunk Qdrant Cloud snapshot (pre-re-index); Hybrid is default, and the removed INT8 cross-encoder trailed Dense by -6.3 pp Hit@1 (24.8× slower) and Hybrid by -3.2 pp Hit@1 (19.8× slower). Local testbed (i5-9400 / 11.89 GiB / Win 11 Home 26300, Python 3.12, FastEmbed 0.8.0, ONNX Runtime 1.30.0): 793-chunk subset stage split (embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; exact INT8 vs. FP32 overlap Recall@5 1.000 / Recall@10 0.997) and solo pre-fix stream (2,251 chunks/s). Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks, 515,678 (66.40%) with section breadcrumbs, 0 heading-line leaks (71 inline/malformed <code>==</code>, 0.009%), projected FP32→INT8 1,137.6→284.4 MiB. Uncapped post-fix dump subset (55 articles, 469 chunks, 82.1% breadcrumbs): Hybrid &amp; Dense 93.8% Hit@1 / 96.9% Hit@5 / 0.9531 MRR; <code>is_confident()</code> gated on <code>max(_dense_score)</code> blocks 32/32 OOD at 0.65 (90.6% recall, 0.0% FPR; 0.62 → 100% recall, 3.1% FPR), whereas old 0.40 leaked 32/32 and un-gated hybrid leaked 5/32 (OOD max 0.7459). Full-corpus re-index pending to unify snapshot counts and re-tune 0.65 against 776k+ distractors. The widget below is a precomputed 56-topic browser simulator. Source: <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">parm2006/SimpleEnglishRag<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                </div>
+              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>

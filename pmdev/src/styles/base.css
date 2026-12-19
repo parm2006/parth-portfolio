@@ -146,7 +146,7 @@ textarea:focus-visible,
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  top: 12px;
+  top: calc(var(--nav-h, 66px) + 18px);
 }
 
 .is-copied {
