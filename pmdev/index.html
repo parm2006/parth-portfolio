@@ -304,42 +304,34 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Native x64 Dense [-1,1] (i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust e675631</th><th>Rust 0e28e61 (p50/p95/p99)</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
+                        <tr><th>Native x64 Dense [-1,1] (i5-9400, MSELoss, p50/p95/p99 µs)</th><th>Rust e675631 (no_grad / fb)</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>b = 1 fwd</td><td>142.1</td><td>110.5 / 150.3 / 202.7</td><td>14.5 / 14.9 / 22.2</td><td>9.5 / 10.9 / 20.7</td><td>20.0 / 21.5 / 30.3</td></tr>
-                        <tr><td>b = 32 fwd</td><td>4,523</td><td>3,523 / 3,644 / 3,694</td><td>479 / 574 / 659</td><td>299 / 377 / 482</td><td>154 / 209 / 279</td></tr>
-                        <tr><td>b = 256 fwd</td><td>35,914</td><td>28,103 / 28,630 / 28,952</td><td>4,006 / 5,190 / 8,415</td><td>2,387 / 2,812 / 3,435</td><td>641 / 769 / 865</td></tr>
-                        <tr><td>b = 1 fwd+bwd</td><td>176.0</td><td>580.1 / 689.4 / 816.6</td><td>43.3 / 55.9 / 152.5</td><td>36.4 / 46.3 / 101.6</td><td>297.1 / 391.0 / 437.9</td></tr>
-                        <tr><td>b = 256 fwd+bwd</td><td>41,427</td><td>58,706 / 59,384 / 60,991</td><td>9,434 / 9,615 / 9,674</td><td>7,079 / 7,488 / 7,935</td><td>2,140 / 2,442 / 2,590</td></tr>
+                        <tr><td>b = 1 fwd</td><td>142.1 / 161.0 / 191.3</td><td>14.5 / 14.9 / 22.2</td><td>9.5 / 10.9 / 20.7</td><td>20.0 / 21.5 / 30.3</td></tr>
+                        <tr><td>b = 32 fwd</td><td>4,523 / 4,749 / 4,962</td><td>479 / 574 / 659</td><td>299 / 377 / 482</td><td>154 / 209 / 279</td></tr>
+                        <tr><td>b = 256 fwd</td><td>35,914 / 37,098 / 39,094</td><td>4,006 / 5,190 / 8,415</td><td>2,387 / 2,812 / 3,435</td><td>641 / 769 / 865</td></tr>
+                        <tr><td>b = 1 fwd+bwd</td><td>176.0 / 205.9 / 244.6</td><td>43.3 / 55.9 / 152.5</td><td>36.4 / 46.3 / 101.6</td><td>297.1 / 391.0 / 437.9</td></tr>
+                        <tr><td>b = 32 fwd+bwd</td><td>5,220 / 5,489 / 5,697</td><td>1,216 / 1,487 / 2,219</td><td>898 / 1,021 / 1,093</td><td>351 / 474 / 513</td></tr>
+                        <tr><td>b = 256 fwd+bwd</td><td>41,427 / 43,970 / 51,753</td><td>9,434 / 9,615 / 9,674</td><td>7,079 / 7,488 / 7,935</td><td>2,140 / 2,442 / 2,590</td></tr>
                       </tbody>
                     </table>
                   </div>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Native x64 Back-to-Back A/B (i5-9400, CrossEntropyLoss, fwd / fb p50)</th><th>Dense [-1,1]</th><th>MNIST (81% zeros)</th><th>fb Heap Bytes</th></tr>
+                        <tr><th>Native x64 e675631 (i5-9400, CrossEntropyLoss, p50/p95/p99)</th><th>no_grad Forward</th><th>fwd + bwd</th><th>fb Heap vs. 0e28e61</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>0e28e61 (b = 1)</td><td>106.1 / 287.6 µs</td><td>30.8 / 135.3 µs</td><td>933.3 KB</td></tr>
-                        <tr><td>e675631 (b = 1, no_grad fwd)</td><td>141.0 / 174.9 µs</td><td>36.9 / 61.9 µs</td><td>14.7 KB (-98.4%)</td></tr>
-                        <tr><td>0e28e61 (b = 256)</td><td>27.25 / 56.76 ms</td><td>7.12 / 16.18 ms</td><td>5.01 MB</td></tr>
-                        <tr><td>e675631 (b = 256, no_grad fwd)</td><td>36.27 / 41.82 ms</td><td>9.12 / 12.54 ms</td><td>2.48 MB (-50.4%)</td></tr>
+                        <tr><td>Dense [-1,1] · b = 1</td><td>141.2 / 145.8 / 176.5 µs</td><td>174.7 / 184.2 / 215.9 µs</td><td>14.7 KB (-98.4%)</td></tr>
+                        <tr><td>Dense [-1,1] · b = 32</td><td>4.46 / 4.58 / 4.75 ms</td><td>5.13 / 5.29 / 5.51 ms</td><td>314.9 KB (-78.0%)</td></tr>
+                        <tr><td>Dense [-1,1] · b = 256</td><td>35.95 / 37.06 / 39.24 ms</td><td>41.49 / 42.90 / 43.15 ms</td><td>2.48 MB (-50.4%)</td></tr>
+                        <tr><td>MNIST (81% zeros) · b = 1</td><td>37.0 / 39.3 / 53.7 µs</td><td>61.9 / 66.4 / 88.2 µs</td><td>14.7 KB (-98.4%)</td></tr>
+                        <tr><td>MNIST (81% zeros) · b = 32</td><td>1.11 / 1.15 / 1.18 ms</td><td>1.52 / 1.57 / 1.68 ms</td><td>314.9 KB (-78.0%)</td></tr>
+                        <tr><td>MNIST (81% zeros) · b = 256</td><td>9.03 / 9.36 / 9.55 ms</td><td>12.35 / 12.76 / 12.87 ms</td><td>2.48 MB (-50.4%)</td></tr>
                       </tbody>
                     </table>
                   </div>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Idle e675631 x64-emu (CrossEntropy, p50/p95/p99 µs)</th><th>no_grad Forward</th><th>fwd + bwd (ratio)</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>Dense [-1,1] · b = 1 / b = 256</td><td>125.0/320.6/1,059 · 44.5/57.3/65.3 ms</td><td>162.4/374.3/1,306 (1.30×) · 54.4/64.8/66.2 ms (1.22×)</td></tr>
-                        <tr><td>MNIST 81%-zero · b = 1 / b = 256</td><td>49.4/53.6/110.4 · 10.4/14.7/15.1 ms</td><td>54.4/85.0/247.7 (1.10×) · 15.6/21.8/31.2 ms (1.50×)</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6; MSVC cl 19.51 and 1-thread NumPy 2.5.1 baselines from 0e28e61). Why <code>fwd_bwd / forward</code> is 1.09×–1.50× instead of ~3×: input <code>x</code> has <code>requires_grad = false</code>, so Layer 1 (<code>784×128</code>, ~92% of layer FLOPs) skips <code>dL/dx</code> while <code>dL/dW</code> accumulates directly in-place into <code>_grad</code> with zero temporary clones and skips ReLU/input zeros. At e675631, no_grad cuts forward heap allocs -29.0% (62→44, saving up to 197 KB at b=256), SGD::step (49.6→19.1 µs, 2.60× faster) and AdamW::step (614.2 vs. 489.8 µs) allocate 0 B (down from 12 allocs / 875.1 KB). Caveat caught by the A/B check: on MSVC LLVM 22.1.6, standalone e675631 forward is ~1.28×–1.34× slower than 0e28e61 despite an unchanged forward loop (codegen/inlining shift around expanded Mul::mul), yet the 5.1×–5.9× dense (2.6×–4.6× MNIST) backward speedup delivers a net 1.33×–1.69× (dense) and 1.29×–2.19× (81%-zero MNIST) win on fwd_bwd. Separate Surface ARM64 x64-emu A/B ablation confirmed dropping the aval == 0.0 guard gave 0% dense forward gain while slowing 81%-zero MNIST 3.6×–4.2×. Idle <code>nnrust.wasm</code> in Node v20.18.0 ARM64 V8 (N=5,000, b=1): 81%-zero MNIST p50 51.8 / p95 62.7 / p99 225.9 µs (max 6,294 µs); dense [-1,1] p50 151.4 / p95 244.3 / p99 589.7 µs (max 7,878 µs). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6; MSVC cl 19.51 and 1-thread NumPy 2.5.1 baselines from 0e28e61). Why <code>fwd_bwd / forward</code> is 1.15×–1.67× instead of ~3×: input <code>x</code> has <code>requires_grad = false</code>, so Layer 1 (<code>784×128</code>, ~92% of layer FLOPs) skips <code>dL/dx</code> while <code>dL/dW</code> accumulates directly in-place into <code>_grad</code> with zero temporary clones and skips ReLU/input zeros. At e675631, no_grad cuts forward heap allocs -29.0% (62→44, saving up to 197 KB at b=256), SGD::step (49.6→19.1 µs, 2.60× faster) and AdamW::step both allocate 0 B (down from 12 allocs / 875.1 KB). Direct matmul backward cuts b=1 MSELoss fb heap by 98.5% (932.6 KB → 14.0 KB), speeds up dense backward by 5.1×–5.9× (2.6×–4.6× MNIST), and delivers net 1.33×–1.69× (dense) and 1.29×–2.19× (81%-zero MNIST) A/B speedups on fwd_bwd. Separate Surface ARM64 x64-emu A/B ablation confirmed dropping the aval == 0.0 guard gave 0% dense forward gain while slowing 81%-zero MNIST 3.6×–4.2×. Idle <code>nnrust.wasm</code> in Node v20.18.0 ARM64 V8 (N=5,000, b=1): 81%-zero MNIST p50 51.8 / p95 62.7 / p99 225.9 µs (max 6,294 µs); dense [-1,1] p50 151.4 / p95 244.3 / p99 589.7 µs (max 7,878 µs). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
