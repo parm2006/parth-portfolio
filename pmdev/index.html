@@ -291,12 +291,12 @@
                 A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
               </p>
               <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut single-sample dense <code>fwd_bwd / forward</code> overhead from <strong>5.06× (602.1 / 119.1 µs) down to 1.33× (115.8 / 87.1 µs)</strong> on Surface ARM64 x64-emu with <strong>0 heap allocations per optimizer step</strong>, while <code>no_grad</code> trims forward allocations by <strong>29%</strong> (62 → 44). Keeping a zero-skip optimization in matrix multiplication makes 81%-zero MNIST digit inference <strong>3.6×–4.2× faster</strong> (<strong>36.1 µs</strong> x64-emu; <strong>233.6 µs</strong> compiled to WebAssembly in Node V8).
+                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut <code>b=1</code> training heap traffic by <strong>98.5%</strong> (932.6 KB → 14.0 KB, <code>MSELoss</code>) and sped up the backward pass by <strong>5.1×–5.9×</strong> on dense inputs (<code>176.0 µs</code> <code>fwd+bwd</code> at <code>b=1</code> on native i5-9400 x64 vs. <code>580.1 µs</code> published baseline / <code>297.1 µs</code> 1-thread NumPy; <strong>1.33×–1.69×</strong> net A/B gain), while <code>SGD::step</code> (<code>19.1 µs</code>, <strong>2.60× faster</strong>) and <code>AdamW::step</code> make <strong>0 heap allocations</strong> (down from 875.1 KB/step). Explicit <code>no_grad</code> trims forward allocations by <strong>29%</strong> (62 → 44, saving 197 KB at <code>b=256</code>), and keeping the <code>aval == 0.0</code> guard makes 81%-zero MNIST inference <strong>3.9×–4.1× faster</strong> than dense at <code>b=32..256</code> (<strong>37.0 µs</strong> <code>b=1</code> native i5-9400 x64; <strong>233.6 µs</strong> compiled to WebAssembly in Node V8).
               </p>
               <div class="scene-chips">
                 <span class="chip">96.69% Handwritten Digit Accuracy</span>
-                <span class="chip">5.06× → 1.33× b=1 Overhead (x64-emu)</span>
-                <span class="chip">233.6 µs WASM (Node V8)</span>
+                <span class="chip">5.9× Faster Backward · -98.5% b=1 Heap (x64)</span>
+                <span class="chip">37.0 µs MNIST x64 · 233.6 µs WASM (V8)</span>
               </div>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
@@ -304,29 +304,29 @@
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Native x64 Dense Baseline (0e28e61, i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust --release</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
+                        <tr><th>Native x64 Dense [-1,1] (i5-9400, MSELoss, fwd / fb p50 µs)</th><th>Rust e675631 (no_grad / fb)</th><th>Rust 0e28e61</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>b = 1</td><td>110.5 / 580.1</td><td>14.5 / 43.3</td><td>9.5 / 36.4</td><td>20.0 / 297.1</td></tr>
-                        <tr><td>b = 32</td><td>3,523 / 7,596</td><td>479 / 1,216</td><td>299 / 898</td><td>154 / 351</td></tr>
-                        <tr><td>b = 256</td><td>28,103 / 58,706</td><td>4,006 / 9,434</td><td>2,387 / 7,079</td><td>641 / 2,140</td></tr>
+                        <tr><td>b = 1</td><td>142.1 / 176.0</td><td>110.5 / 580.1</td><td>14.5 / 43.3</td><td>9.5 / 36.4</td><td>20.0 / 297.1</td></tr>
+                        <tr><td>b = 32</td><td>4,523 / 5,220</td><td>3,523 / 7,596</td><td>479 / 1,216</td><td>299 / 898</td><td>154 / 351</td></tr>
+                        <tr><td>b = 256</td><td>35,914 / 41,427</td><td>28,103 / 58,706</td><td>4,006 / 9,434</td><td>2,387 / 7,079</td><td>641 / 2,140</td></tr>
                       </tbody>
                     </table>
                   </div>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
-                        <tr><th>Surface ARM64 x64-emu (CrossEntropyLoss, b=1 / b=256 fwd p50)</th><th>Dense [-1,1]</th><th>MNIST (81% zeros)</th></tr>
+                        <tr><th>Native x64 Back-to-Back A/B (i5-9400, CrossEntropyLoss, fwd / fb p50)</th><th>Dense [-1,1]</th><th>MNIST (81% zeros)</th><th>fb Heap Bytes</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>A: Baseline (0e28e61)</td><td>119.1 µs / 34.77 ms</td><td>32.3 µs / 7.77 ms</td></tr>
-                        <tr><td>B: Skip closure box (!req_grad)</td><td>116.7 µs / 31.84 ms</td><td>33.2 µs / 7.57 ms</td></tr>
-                        <tr><td>C: B + drop aval == 0.0 guard</td><td>116.9 µs / 31.80 ms</td><td>116.3 µs / 32.67 ms</td></tr>
-                        <tr><td>D: Post-fix (e675631, no_grad)</td><td>87.1 µs / 33.31 ms</td><td>36.1 µs / 8.68 ms</td></tr>
+                        <tr><td>0e28e61 (b = 1)</td><td>106.1 / 287.6 µs</td><td>30.8 / 135.3 µs</td><td>933.3 KB</td></tr>
+                        <tr><td>e675631 (b = 1, no_grad fwd)</td><td>141.0 / 174.9 µs</td><td>36.9 / 61.9 µs</td><td>14.7 KB (-98.4%)</td></tr>
+                        <tr><td>0e28e61 (b = 256)</td><td>27.25 / 56.76 ms</td><td>7.12 / 16.18 ms</td><td>5.01 MB</td></tr>
+                        <tr><td>e675631 (b = 256, no_grad fwd)</td><td>36.27 / 41.82 ms</td><td>9.12 / 12.54 ms</td><td>2.48 MB (-50.4%)</td></tr>
                       </tbody>
                     </table>
                   </div>
-                  <p class="scene-bench-note">784→128→64→10 ReLU MLP. Native x64 table measures pre-fix baseline 0e28e61 (MSELoss, no optimizer step) on i5-9400 / 11.89 GiB / Win 11 Home (26300) with rustc 1.97.1, MSVC cl 19.51, and 1-thread NumPy 2.5.1 (post-fix native x64 re-run pending); Surface table measures CrossEntropyLoss + zero_grad on X1E80100 / 31.6 GB under ARM64 x64 emulation (rustc 1.100.1, x86_64-pc-windows-gnu). At e675631, no_grad cuts forward heap allocs -29.0% (62→44; -12.2% to -13.9% bytes) while compute-bound scalar forward latency stays flat (87.1 vs. 86.9 µs dense b=1); direct matmul backward cuts dense b=1 fwd_bwd / forward from 5.06× (602.1 / 119.1 µs) → 1.33× (115.8 / 87.1 µs), dense b=256 from 2.14× → 1.27× (74.53 → 40.54 ms), and MNIST b=1 from 4.52× → 1.73× (146.1 → 61.8 µs), with 0-alloc in-place SGD/AdamW steps. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8, 5,000 iters). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6, 5.4%–8.0% idle background CPU; MSVC cl 19.51 and 1-thread NumPy 2.5.1 baselines from 0e28e61). At e675631, no_grad cuts forward heap allocs -29.0% (62→44, saving up to 197 KB at b=256), SGD::step (49.6→19.1 µs, 2.60× faster) and AdamW::step (614.2 vs. 489.8 µs) allocate 0 B (down from 12 allocs / 875.1 KB). Caveat caught by the A/B check: on MSVC LLVM 22.1.6, standalone e675631 forward is ~1.28×–1.34× slower than 0e28e61 despite an unchanged forward loop (codegen/inlining shift around expanded Mul::mul), yet the 5.1×–5.9× dense (2.6×–4.6× MNIST) backward speedup delivers a net 1.33×–1.69× (dense) and 1.29×–2.19× (81%-zero MNIST) win on fwd_bwd. Separate Surface ARM64 x64-emu A/B ablation confirmed dropping the aval == 0.0 guard gave 0% dense forward gain while slowing 81%-zero MNIST 3.6×–4.2×. Pure scalar Vec&lt;f32&gt; loops trail SIMD/BLAS on large batches by design, keeping the core readable, std + rand only, and WASM-friendly (nnrust.wasm p50 233.6 µs / p95 630.3 µs in Node v20 V8, 5,000 iters). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 </div>
               </details>
               <div class="scene-links">
@@ -637,7 +637,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut single-sample dense fwd_bwd / forward overhead from 5.06× (602.1 / 119.1 µs) down to 1.33× (115.8 / 87.1 µs) on Surface ARM64 x64-emu with 0 heap allocations per optimizer step, while no_grad trims forward allocations by 29% (62 → 44). Keeping a zero-skip optimization in matrix multiplication makes 81%-zero MNIST digit inference 3.6×–4.2× faster (36.1 µs x64-emu; 233.6 µs compiled to WebAssembly in Node V8).</p>
+            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut b=1 training heap traffic by 98.5% (932.6 KB → 14.0 KB, MSELoss) and sped up backward by 5.1×–5.9× on dense inputs (176.0 µs fwd+bwd at b=1 on native i5-9400 x64 vs. 580.1 µs baseline / 297.1 µs 1-thread NumPy; 1.33×–1.69× net A/B gain), while SGD::step (19.1 µs, 2.60× faster) and AdamW::step make 0 heap allocations (down from 875.1 KB/step). Explicit no_grad trims forward allocations by 29% (62 → 44, saving 197 KB at b=256), and keeping the aval == 0.0 guard makes 81%-zero MNIST inference 3.9×–4.1× faster than dense at b=32..256 (37.0 µs b=1 native i5-9400 x64; 233.6 µs compiled to WebAssembly in Node V8).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>

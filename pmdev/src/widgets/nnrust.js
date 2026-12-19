@@ -231,7 +231,7 @@ export function mount(el) {
 
     <div class="nn-stats" aria-label="Measured MNIST benchmarks">
       <div class="nn-stat-pill"><span>MNIST Accuracy (MLP)</span><strong class="is-hi">96.69%</strong></div>
-      <div class="nn-stat-pill"><span>b=1 (Surface x64-emu)</span><strong class="is-hi">36.1 µs MNIST · 87.1 µs dense</strong></div>
+      <div class="nn-stat-pill"><span>b=1 (i5-9400 x64)</span><strong class="is-hi">37.0 µs MNIST · 141.2 µs dense</strong></div>
       <div class="nn-stat-pill"><span>WASM / Large Batch</span><strong>233.6 µs V8 · BLAS leads batches</strong></div>
       <div class="nn-stat-pill"><span>Dependencies</span><strong>std + rand only</strong></div>
     </div>
