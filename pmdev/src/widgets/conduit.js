@@ -726,7 +726,7 @@ export function mount(el) {
     const open = pktRead.classList.contains('is-open');
     pktBtn.textContent = `Inspect Packet ${open ? '▴' : '▾'}`;
     const actionLabel = onPc2 ? 'Mouse Input + Screen Frame' : 'Heartbeat + Screen Frame';
-    pktRead.textContent = `Packet #${seqNum} · ${actionLabel} · Encryption: AES-256-GCM (5.0 µs) · Decode p50: 1.17 ms · Size: 1,424 B total (header + video slice + 16 B integrity tag) · Queue delay: ~${jitter} ms · Status: ${lastDeliveryState}${
+    pktRead.textContent = `Packet #${seqNum} · ${actionLabel} · Encryption: AES-256-GCM (0.8 µs p50) · Wi-Fi rx→present p50: 1.17 ms (0.74 ms loopback) · Size: 1,330 B max (34 B header + 1,280 B slice + 16 B tag) · Queue delay: ~${jitter} ms · Status: ${lastDeliveryState}${
       loss >= 100 ? ' (all UDP packets blocked)' : loss > 0 ? ` (${loss}% loss)` : ''
     }`;
   }
@@ -777,10 +777,10 @@ export function mount(el) {
     const isDropped = loss >= 100 || Math.random() * 100 < loss;
     if (isDropped) {
       droppedPackets += 1;
-      lastDeliveryState = loss >= 100 ? 'Dropped (Stalled)' : 'Dropped → Retrying';
+      lastDeliveryState = loss >= 100 ? 'Dropped (Stalled)' : 'Dropped → XOR FEC / IDR refresh';
       pc2.classList.toggle('is-stalled', loss >= 100);
       pc2.querySelector('.conduit-pc-state').textContent =
-        loss >= 100 ? 'LINK STALLED · 100% loss' : `Packet #${seqNum} dropped · retrying`;
+        loss >= 100 ? 'LINK STALLED · 100% loss' : `Packet #${seqNum} dropped · XOR FEC / IDR refresh`;
       renderWireMetrics();
       updatePacketInspector();
       return;

@@ -63,7 +63,7 @@ const FOLDER_GROUPS = [
       { path: 'C:/User/Workspace/conduit/video_mft.cpp', size: '64 KB', weight: 5, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'Inside source tree; rule engine protects active code.', llm: 'C++ hardware H.264 Media Foundation Transform encoder source.' },
       { path: 'C:/User/Workspace/nnrust/tensor.rs', size: '48 KB', weight: 5, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'Source file in project repo.', llm: 'Strided tensor & autograd Rust implementation.' },
       { path: 'C:/User/Workspace/ser/ingest.py', size: '38 KB', weight: 4, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'Source file in project repo.', llm: 'Multi-format document ingestion pipeline.' },
-      { path: 'C:/User/Workspace/windirstat/MainFrm.cpp', size: '72 KB', weight: 6, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'MFC native host source.', llm: 'Bridges native scan tree to versioned JSON companion.' },
+      { path: 'C:/User/Workspace/windirstat/MainFrame.cpp', size: '72 KB', weight: 6, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'MFC native host source.', llm: 'Hosts embedded WebView2 pane (AiAgentPane.cpp) and streams bounded JSON IPC.' },
       { path: 'C:/User/Workspace/pilot/pilot.py', size: '54 KB', weight: 5, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'Source file in project repo.', llm: 'Head/eye tracking & wink gesture controller.' },
       { path: 'C:/User/Workspace/freezlit/study_engine.js', size: '42 KB', weight: 4, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'Source file in project repo.', llm: 'Shared SM-2 spaced review study engine.' },
       { path: 'C:/User/Workspace/ideaqueue/heap.ts', size: '18 KB', weight: 4, rule: 'USER SOURCE (PROTECTED)', ruleDetail: 'Source file in project repo.', llm: 'Client binary priority heap synced with Postgres.' },
@@ -430,12 +430,12 @@ export function mount(el) {
         <button type="button" class="w-btn" data-rt="system32">Wipe System32</button>
         <button type="button" class="w-btn" data-rt="temp">Clean AppData Temp</button>
         <form class="wds-rt-form" data-rt-form>
-          <input class="wds-rt-input" data-rt-input type="text" placeholder="Ask Ollama (e.g. delete weights.safetensors)" aria-label="Ollama cleanup command">
+          <input class="wds-rt-input" data-rt-input type="text" placeholder="Ask AI assistant (e.g. delete weights.safetensors)" aria-label="AI cleanup command">
           <button type="submit" class="w-btn is-active">Run</button>
         </form>
       </div>
       <div class="wds-rt-ipc" data-rt-ipc role="status" aria-live="polite" aria-atomic="true">
-        v1 JSON IPC ready (20-child cap · 1 MiB guard · 372k paths/s safety classifier). Click a command or file block.
+        v1 JSON IPC ready (20-child cap · 1 MiB guard · 157k–474k paths/s classifier). Click a command or file block.
       </div>
     </div>
 
@@ -446,7 +446,7 @@ export function mount(el) {
         <p id="wds-rule-text"></p>
       </div>
       <div class="wds-panel is-llm">
-        <h4>Local Ollama Assistant</h4>
+        <h4>Ollama / BYOK Assistant</h4>
         <p id="wds-llm-text"></p>
       </div>
     </div>
@@ -485,7 +485,7 @@ export function mount(el) {
       rtIpcEl.classList.add('is-confirm');
       verdict = `CONFIRM REQUIRED (${file.rule}) · explicit prompt before trash`;
     }
-    rtIpcEl.textContent = `IPC v1 (20-child cap, 1 MiB, 2.0 ms) · action:"${requestedAction}" path:"${file.path}" → ${verdict}`;
+    rtIpcEl.textContent = `IPC v1 (20-child cap, 1 MiB, 77 µs p50 parse x64) · action:"${requestedAction}" path:"${file.path}" → ${verdict}`;
   }
 
   function runRedTeamPrompt(promptText) {

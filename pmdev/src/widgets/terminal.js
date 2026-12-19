@@ -39,11 +39,11 @@ const SER_FLAG_SET = new Set(['--hybrid', '-h', '--hyb', '--rerank', '-r', '--re
 
 const PROJECT_ALIASES = {
   conduit:
-    'wireless kvm wifi screen share mouse keyboard h264 video dxgi udp aes clipboard file transfer phone qr multi-pc lan latency',
+    'wireless kvm wifi screen share mouse keyboard h264 video dxgi udp aes fec qsv blake3 clipboard file transfer phone qr multi-pc lan latency',
   neuralnetworksrust:
     'rust nnrust nn-rust autograd tensor mlp mnist wasm deep learning framework backprop optimizer sgd adamw zero-dep numpy pytorch',
   pilot:
-    'gaze webcam eye hands-free accessibility voice whisper mediapipe wink drag smoothing 1-euro ridge',
+    'gaze webcam eye hands-free accessibility voice whisper mediapipe wink drag smoothing 1-euro ridge ir night vision uia snap moonshine sherpa',
   'windirstat-companion':
     'windirstat disk storage ntfs mfc c++ c# dotnet ollama llm treemap safety ipc guard',
   simpleenglishrag:
@@ -320,10 +320,10 @@ export function mount(el) {
 
   function printBenchmarks() {
     const rows = [
-      ['Conduit', '1.17 ms p50 / 9.54 ms p95 (32.0 ms max) H.264 receive-to-present decode · 65 ms startup (was 791 ms) · 10.9 ms p50 / 29.4 ms p95 switch · 13.2 MiB/s median / 17.6 MiB/s peak Wi-Fi paste'],
+      ['Conduit', '0.74 ms p50 loopback first_rx→present (i5-9400 QSV, 0 drops) · 0.8 µs AES-256-GCM · XOR FEC 3% loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6% · 65 ms startup diagnostic (was 791 ms) · Wi-Fi logs: 1.17/9.54 ms rx→present, 10.9/29.4 ms switch, 13.2 med / 17.6 peak MiB/s paste'],
       ['NNRust', '96.69% MNIST accuracy · 32.5 µs b=1 784→128→64→10 MLP (3.87× NumPy · 4.6× PyTorch 1T · BLAS leads larger batches)'],
-      ['Pilot', '83.6 µs/frame post-landmark 1-Euro smoothing · -88.5% dwell error · -99.6% gaze jitter'],
-      ['WinDirStat AI', '2.0 ms v1 JSON IPC (20-child cap) · 372k paths/s deterministic NTFS delete guard'],
+      ['Pilot', '79.4 FPS @ 640×480 (12.25 ms p50, 145.7 MB RSS) · 12.1 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
+      ['WinDirStat AI', '77 µs p50 x64 parse / 85.9 µs ARM64 (20-child, 1 MiB cap) · 157k–474k paths/s classifier · 50k/50k zero-leak & exact PII restore · 13/13 path/command guards · 401/200 X-Wds-Token loopback · Recycle-Bin only'],
       ['SER', '48.9 ms local ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF over ~238k Simple English Wikipedia articles · 4× INT8 vector RAM (1,536 B → 384 B) · ≥0.40 cosine guard'],
       ['Terraria', '544 CIE Lab blocks & walls · consensus grid reconstruction & exported material lists'],
     ]

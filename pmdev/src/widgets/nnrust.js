@@ -193,8 +193,8 @@ export function mount(el) {
 
     <div class="nn-stats" aria-label="Measured MNIST benchmarks">
       <div class="nn-stat-pill"><span>MNIST Accuracy (MLP)</span><strong class="is-hi">96.69%</strong></div>
-      <div class="nn-stat-pill"><span>Single-Sample (b=1)</span><strong class="is-hi">32.5 µs · 4.6× PyTorch 1T</strong></div>
-      <div class="nn-stat-pill"><span>b=1 Dispatch Regime</span><strong>3.87× NumPy · BLAS leads batches</strong></div>
+      <div class="nn-stat-pill"><span>Single-Sample (b=1)</span><strong class="is-hi">32.3 µs MNIST · 110.5 µs dense</strong></div>
+      <div class="nn-stat-pill"><span>WASM / Large Batch</span><strong>233.6 µs V8 · BLAS leads batches</strong></div>
       <div class="nn-stat-pill"><span>Dependencies</span><strong>std + rand only</strong></div>
     </div>
   `;

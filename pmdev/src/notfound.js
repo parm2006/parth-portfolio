@@ -236,11 +236,11 @@ function initNotFoundScene() {
   const CARDS_DATA = [
     { tag: 'ME · HOME', title: 'Parth Mohnot', desc: 'UCSB CS + Math · Solar System', accent: '#FF5A36', href: '/' },
     { tag: 'SYSTEMS · SUN', title: 'Conduit', desc: '1.17 ms p50 H.264 · Wireless KVM', accent: '#3DF5C8', href: '/#scene-conduit' },
-    { tag: 'ACCESSIBILITY', title: 'Pilot', desc: 'Eye-gaze control · 83.6 µs', accent: '#C6F432', href: '/#scene-pilot' },
+    { tag: 'ACCESSIBILITY', title: 'Pilot', desc: '79.4 FPS · 12.1 µs 1-Euro', accent: '#C6F432', href: '/#scene-pilot' },
     { tag: 'UCSB ARCHLAB', title: 'ArchLab Research', desc: 'Memory-efficient ML systems', accent: '#5AC8FA', href: '/#research' },
-    { tag: 'RUST AUTOGRAD', title: 'NNRust', desc: '3.87× vs NumPy · std-only', accent: '#FF7A3D', href: '/#scene-nnrust' },
+    { tag: 'RUST AUTOGRAD', title: 'NNRust', desc: '32.3 µs MNIST · std-only', accent: '#FF7A3D', href: '/#scene-nnrust' },
     { tag: 'DIRECT OVERVIEW', title: 'Resume', desc: 'View & download PDF', accent: '#C6F432', href: '/resume' },
-    { tag: 'WIN32 / OLLAMA', title: 'WinDirStat AI', desc: '2.0 ms JSON IPC companion', accent: '#7CA8FF', href: '/#scene-windirstat' },
+    { tag: 'WIN32 / .NET 10', title: 'WinDirStat AI', desc: '77 µs JSON IPC · Recycle-Bin guard', accent: '#7CA8FF', href: '/#scene-windirstat' },
   ];
 
   const getBounds = () => {
