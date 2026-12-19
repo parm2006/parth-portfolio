@@ -8,7 +8,7 @@ const STOPWORDS = new Set([
 ]);
 
 const SER_COMMAND_DOCS = [
-  { cmd: 'ser <question> [--hybrid] [--rerank]', desc: 'Ask/search using SER retrieval over project index', web: true },
+  { cmd: 'ser <question> [--hybrid|--dense]', desc: 'Ask/search using SER retrieval over project index', web: true },
   { cmd: 'ser bench | /bench', desc: 'Print recorded system & ML benchmark table', web: true },
   { cmd: 'ser ask <question> | /ask', desc: 'Project index retrieval (local Ollama RAG on desktop)', web: true },
   { cmd: 'ser search <query> | /search', desc: 'Keyword BM25 search over indexed items', web: true },
@@ -19,7 +19,7 @@ const SER_COMMAND_DOCS = [
   { cmd: '/exit, /quit', desc: 'Exit REPL (stays open in web terminal)', web: true },
   { cmd: 'ser add <target> | /add', desc: 'Ingest file, folder, PDF, URL, or Wikipedia title', web: false },
   { cmd: 'ser ingest-wiki <title> | /ingest-wiki', desc: 'Crawl and index a live Wikipedia article by title', web: false },
-  { cmd: 'ser download-dump | /download-dump', desc: 'Download Simple Wikipedia compressed dump (339 MB)', web: false },
+  { cmd: 'ser download-dump | /download-dump', desc: 'Download Simple Wikipedia compressed dump (345.5 MiB)', web: false },
   { cmd: 'ser ingest-dump [N] | /ingest-dump', desc: 'Stream-ingest N articles from downloaded dump', web: false },
   { cmd: 'ser transfer [c2l|l2c] [-y] [--keep-source]', desc: 'Transfer Qdrant database between Cloud & Local SSD', web: false },
   { cmd: 'ser eval [k] | benchmark | /eval', desc: 'Run Hit Rate & latency evaluation benchmark', web: false },
@@ -35,7 +35,7 @@ const DESKTOP_ONLY_SER = new Set([
   'benchmark',
 ]);
 
-const SER_FLAG_SET = new Set(['--hybrid', '-h', '--hyb', '--rerank', '-r', '--re-rank']);
+const SER_FLAG_SET = new Set(['--hybrid', '-h', '--hyb', '--dense', '-d']);
 
 const PROJECT_ALIASES = {
   conduit:
@@ -324,7 +324,7 @@ export function mount(el) {
       ['NNRust', '96.69% MNIST accuracy · 32.5 µs b=1 784→128→64→10 MLP (3.87× NumPy · 4.6× PyTorch 1T · BLAS leads larger batches)'],
       ['Pilot', '79.4 FPS @ 640×480 (12.25 ms p50, 145.7 MB RSS) · 12.1 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
       ['WinDirStat AI', '77 µs p50 x64 parse / 85.9 µs ARM64 (20-child, 1 MiB cap) · 157k–474k paths/s classifier · 50k/50k zero-leak & exact PII restore · 13/13 path/command guards · 401/200 X-Wds-Token loopback · Recycle-Bin only'],
-      ['SER', '48.9 ms local ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF over ~238k Simple English Wikipedia articles · 4× INT8 vector RAM (1,536 B → 384 B) · ≥0.40 cosine guard'],
+      ['SER', '96.9% Hit@5 · 114 ms p50 Hybrid (476,536 cloud chunks; cross-encoder removed) · i5-9400 local hybrid 27.26 ms p50 (793 ch) · 242,710 articles → 776,617 post-fix chunks (66.4% breadcrumbs, 0 heading leaks) · 4× INT8 (Recall@10 0.997) · ≥0.65 pure-dense guard (0.0% FPR subset)'],
       ['Terraria', '544 CIE Lab blocks & walls · consensus grid reconstruction & exported material lists'],
     ]
       .map(
@@ -397,7 +397,7 @@ export function mount(el) {
       const featCount = projects.filter((p) => p.featuredId).length;
       const otherCount = projects.length - featCount;
       appendLine(
-        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) + ${SITE_DOCS.length} site guides · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX (BAAI/bge-small-en-v1.5) + BM25 RRF (48.9 ms local search) · 4× INT8 vector RAM reduction.`,
+        `SER website index: ${projects.length} projects (${featCount} featured, ${otherCount} more) + ${SITE_DOCS.length} site guides · ${vocab.size} unique BM25 terms.\nSER production engine: Simple English Wikipedia hybrid ONNX (BAAI/bge-small-en-v1.5) + Qdrant/bm25 RRF (114 ms p50 on 476,536 cloud chunks; 27.26 ms local i5-9400) · 4× INT8 quantization · ≥0.65 pure-dense guardrail.`,
       );
       return;
     }
