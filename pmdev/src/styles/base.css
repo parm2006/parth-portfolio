@@ -243,6 +243,10 @@ div[id] {
   scroll-margin-top: calc(var(--nav-h) + 18px);
 }
 
+.scene[id] {
+  scroll-margin-top: calc(var(--nav-h) + 84px);
+}
+
 @media (max-width: 959px) {
   input[type="text"],
   input[type="search"],

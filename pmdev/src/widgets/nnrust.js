@@ -205,7 +205,7 @@ export function mount(el) {
     <div class="nn-box">
       <div class="nn-grid">
         <div class="nn-pad-col">
-          <canvas class="nn-draw" width="224" height="224" tabindex="0" role="img" aria-label="MNIST digit drawing canvas. Draw with a pointer or press Space or Enter to test a hand-drawn sample digit."></canvas>
+          <canvas class="nn-draw" width="224" height="224" tabindex="0" role="img" aria-label="MNIST digit drawing canvas. Draw with a pointer, press Space or Enter to load a sample digit, or use the 0–9 preset buttons below."></canvas>
           <div class="nn-mini-row">
             <div class="nn-mini-item">
               <canvas class="nn-mini-canvas" data-canvas="in28" width="28" height="28" style="width:42px;height:42px"></canvas>

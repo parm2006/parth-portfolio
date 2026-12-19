@@ -239,11 +239,11 @@
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
               <p class="scene-tech">
-                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM packet encryption in 0.8 µs</strong> (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a <strong>0.74 ms median decode-to-display</strong> loopback path (1.17 ms over Wi-Fi; 0 drops over 2.2 s loopback, not glass-to-glass) and <strong>forward error correction</strong> that lifts frame delivery under 3% packet loss from <strong>73.1% to 97.9%</strong> (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 ms cursor handoffs</strong>, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
+                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM encryption in 0.8 µs per 1,280 B packet</strong> (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a <strong>0.74 ms median decode-to-display</strong> loopback path (1.17 ms over Wi-Fi; 0 drops over 2.2 s loopback, not glass-to-glass) and <strong>forward error correction</strong> that lifts frame delivery under 3% packet loss from <strong>73.1% to 97.9%</strong> (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 ms cursor handoffs</strong>, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
               </p>
               <div class="scene-chips">
-                <span class="chip">0.74 ms Decode-to-Display</span>
-                <span class="chip">791 ms → 65 ms Startup Fix</span>
+                <span class="chip">0.74 ms first_rx→present (loopback)</span>
+                <span class="chip">791 → 65 ms Startup (receiver-local)</span>
                 <span class="chip">97.9% Delivery at 3% Loss</span>
               </div>
               <details class="scene-bench-details">
@@ -295,8 +295,8 @@
               </p>
               <div class="scene-chips">
                 <span class="chip">96.69% Handwritten Digit Accuracy</span>
-                <span class="chip">5.06× → 1.33× Backward Overhead</span>
-                <span class="chip">233.6 µs Browser WebAssembly</span>
+                <span class="chip">5.06× → 1.33× b=1 Overhead (x64-emu)</span>
+                <span class="chip">233.6 µs WASM (Node V8)</span>
               </div>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
@@ -417,7 +417,7 @@
               <div class="scene-chips">
                 <span class="chip">77 µs Snapshot Parsing</span>
                 <span class="chip">157k–474k Paths/sec Classifier</span>
-                <span class="chip">Recycle-Bin Only · 0/50k Leaks</span>
+                <span class="chip">Recycle-Bin · 50k/50k Redact</span>
               </div>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
@@ -467,7 +467,7 @@
               <div class="scene-chips">
                 <span class="chip">96.9% Hit@5 · 114 ms (N=32)</span>
                 <span class="chip">4× INT8 Compression (99.7% Recall)</span>
-                <span class="chip">32/32 OOD Blocked @ 0.65</span>
+                <span class="chip">32/32 OOD Blocked (N=32)</span>
               </div>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
