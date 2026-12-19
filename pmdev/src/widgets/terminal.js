@@ -321,7 +321,7 @@ export function mount(el) {
   function printBenchmarks() {
     const rows = [
       ['Conduit', '0.74 ms p50 loopback first_rx→present (i5-9400 QSV, 0 drops) · 0.8 µs AES-256-GCM · XOR FEC 3% loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6% · 65 ms startup diagnostic (was 791 ms) · Wi-Fi logs: 1.17/9.54 ms rx→present, 10.9/29.4 ms switch, 13.2 med / 17.6 peak MiB/s paste'],
-      ['NNRust', '96.69% MNIST accuracy · e675631 (x64-emu): 36.1 µs MNIST / 87.1 µs dense b=1 · no_grad -29.0% allocs · dense fwd_bwd/fwd 5.06×→1.33× · 233.6 µs V8 WASM · BLAS leads batches'],
+      ['NNRust', '96.69% MNIST accuracy · e675631 (i5-9400 x64): 37.0 µs MNIST / 141.2 µs dense b=1 · -98.5% b=1 fb heap & 5.9× faster backward (176 µs dense MSE fb vs 297 µs NumPy 1T) · 0-alloc SGD/AdamW · 233.6 µs V8 WASM · BLAS leads batches'],
       ['Pilot', '79.4 FPS @ 640×480 (12.25 ms p50, 145.7 MB RSS) · 12.1 µs Ridge+1-Euro · -91.0% jitter · -72.4% dwell · 0.0% sym blink FP (mid-wink dip 0%→100%)'],
       ['WinDirStat AI', '77 µs p50 x64 parse / 85.9 µs ARM64 (20-child, 1 MiB cap) · 157k–474k paths/s classifier · 50k/50k zero-leak & exact PII restore · 500-path cross-PC guard (250/250 vital, 0/250 FP) · 13/13 cmd guards · 401/200 X-Wds-Token loopback · Recycle-Bin only'],
       ['SER', '96.9% Hit@5 · 114 ms p50 Hybrid (476,536 cloud chunks; cross-encoder removed) · i5-9400 local hybrid 27.26 ms p50 (793 ch) · 242,710 articles → 776,617 post-fix chunks (66.4% breadcrumbs, 0 heading leaks) · 4× INT8 (Recall@10 0.997) · ≥0.65 pure-dense guard (0.0% FPR subset)'],
