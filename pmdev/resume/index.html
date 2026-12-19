@@ -118,7 +118,7 @@
             <h3>Neural Networks in Rust</h3>
             <span class="resume-tag">Rust std-only · Autograd</span>
           </div>
-          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, thread-local no_grad (-29.0% forward heap allocs, 62→44), in-place SGD/AdamW (0 allocs/step), and state_dict checkpoints. Reaches 96.69% MNIST accuracy (784→128→64→10 MLP). At e675631 (Surface ARM64 x64-emu, CrossEntropyLoss), direct matmul backward cuts dense b=1 fwd_bwd/forward from 5.06×→1.33× (602.1→115.8 µs) and keeping the aval == 0.0 guard gives 2.4–3.9× faster 81%-zero MNIST forward (36.1 µs vs. 87.1 µs dense at b=1); native x64 baseline (0e28e61, MSELoss) runs 110.5 µs dense b=1 (C++ AVX2 9.5 µs, NumPy 1T 20.0 µs; WASM 233.6 µs p50 in V8), with BLAS leading large batches.</p>
+          <p>Pure-Rust deep-learning framework using only std + rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, thread-local no_grad (-29.0% forward heap allocs, 62→44), in-place SGD/AdamW (0 allocs/step), and state_dict checkpoints. Reaches 96.69% MNIST accuracy (784→128→64→10 MLP). Post-fix (e675631, x64-emu): direct matmul backward cuts dense b=1 fwd_bwd/fwd 5.06×→1.33× (602.1→115.8 µs), aval==0.0 gives 2.4–3.9× on MNIST (36.1 vs. 87.1 µs); x64 baseline 110.5 µs (WASM 233.6 µs V8; BLAS leads batches).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -141,7 +141,7 @@
             <h3>WinDirStat AI Companion</h3>
             <span class="resume-tag">C++ / MFC · C# / .NET 10</span>
           </div>
-          <p>Minimal C++ fork of WinDirStat (v2.9.3) embedding a WebView2 pane (Job Object teardown) linked to a loopback .NET 10 server (401 unauth, 0.20 ms p50 auth), parsing bounded 20-child JSON snapshots (77.0 µs x64 / 85.9 µs ARM64 p50; 100% oversized rejected). Isolates local Ollama or BYOK LLMs from NTFS via deterministic C# classifiers (157k/s x64, 474k/s ARM64), a zero-LLM known-path KB, DPAPI secrets, PII redaction (143k/s, 50k/50k zero leaks/restore), 13/13 guards, and Recycle-Bin-only execution.</p>
+          <p>Minimal C++ fork of WinDirStat (v2.9.3) embedding a WebView2 pane (Job Object teardown) linked to a headless loopback .NET 10 server (401 unauth, 0.20 ms p50 auth), parsing bounded 20-child JSON snapshots (77.0 µs x64 / 85.9 µs ARM64 p50; 100% oversized rejected). Isolates local Ollama or BYOK LLMs from NTFS via deterministic C# classifiers (157k/s x64, 474k/s ARM64), a zero-LLM known-path KB, DPAPI secrets, PII redaction (143k/s, 50k/50k zero leaks/restore), 13/13 guards, and Recycle-Bin-only execution.</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -152,7 +152,7 @@
             <h3>Simple English RAG</h3>
             <span class="resume-tag">Python · Qdrant · ONNX · MCP</span>
           </div>
-          <p>Streams 237,811 Simple English Wikipedia articles (481,432 chunks in 213.88 s, 2,251 chunks/s; dump.py fix: 5.0%→82.6% breadcrumbs), pairing bge-small-en-v1.5 (384-d ONNX) and BM25 via RRF by default with 4× scalar INT8 quantization (705→176 MiB, Recall@5 1.000, Recall@10 0.997), FastMCP server, and Ollama citations. Full-corpus eval (476,536 chunks, 32 queries): Hybrid hits 96.9% Hit@5 (114 ms p50) vs. removed INT8 cross-encoder 90.6% (2,257 ms) and dense-only 90.6% (91 ms); guardrail raised 0.40→0.65 gated on pure dense score (subset 0% FPR).</p>
+          <p>Local-first hybrid search &amp; MCP server over Simple English Wikipedia (post-fix full dump: 242,710 articles → 776,617 chunks, 66.4% breadcrumbs, 0 heading leaks), PDFs, code, and web using bge-small-en-v1.5 (384-d ONNX) + BM25 RRF and 4× INT8 (Recall@10 0.997). Cloud eval (476,536 chunks, 32 queries): Hybrid hits 96.9% Hit@5 (114 ms p50) vs. removed INT8 cross-encoder 90.6% (2,257 ms) and dense-only 90.6% (91 ms); guardrail raised 0.40→0.65 on pure dense score (subset 0.0% FPR, 90.6% recall).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -200,10 +200,10 @@
           <p><strong>Languages &amp; ML:</strong> Python, Rust, C, C++, C#, Java, TypeScript, SQL, PyTorch, Hugging Face, MediaPipe, FastEmbed ONNX</p>
         </div>
         <div class="resume-row">
-          <p><strong>Systems &amp; Infra:</strong> TCP/TLS/UDP, AES-256-GCM, DXGI/D3D11, H.264 MFT, MFC, .NET WPF, Linux, Docker, PostgreSQL</p>
+          <p><strong>Systems &amp; Infra:</strong> TCP/TLS/UDP, AES-256-GCM, DXGI/D3D11, H.264 MFT, MFC, .NET 10, Linux, Docker, PostgreSQL</p>
         </div>
         <div class="resume-row">
-          <p><strong>Engineering:</strong> Qdrant, BM25/RRF, FastAPI, React, Next.js, REST, WebSockets, MCP, SQLite, Git, automated testing, NSIS, Inno Setup</p>
+          <p><strong>Engineering:</strong> Qdrant, BM25/RRF, FastAPI, React, Next.js, REST, WebSockets, MCP, SQLite, Git, testing, NSIS, Inno Setup</p>
         </div>
       </div>
     </section>
