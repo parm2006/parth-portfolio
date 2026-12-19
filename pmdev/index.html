@@ -247,8 +247,8 @@
                 <span class="chip">97.9% Delivery at 3% Loss</span>
               </div>
               <details class="scene-bench-details">
-                <summary>Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body">
+                <summary>More info · Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body" data-lenis-prevent>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
@@ -299,8 +299,8 @@
                 <span class="chip">233.6 µs Browser WebAssembly</span>
               </div>
               <details class="scene-bench-details">
-                <summary>Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body">
+                <summary>More info · Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body" data-lenis-prevent>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
@@ -359,8 +359,8 @@
                 <span class="chip">Infrared Night Vision &amp; Voice</span>
               </div>
               <details class="scene-bench-details">
-                <summary>Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body">
+                <summary>More info · Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body" data-lenis-prevent>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
@@ -420,8 +420,8 @@
                 <span class="chip">Recycle-Bin Only · 0/50k Leaks</span>
               </div>
               <details class="scene-bench-details">
-                <summary>Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body">
+                <summary>More info · Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body" data-lenis-prevent>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
@@ -470,8 +470,8 @@
                 <span class="chip">32/32 OOD Blocked @ 0.65</span>
               </div>
               <details class="scene-bench-details">
-                <summary>Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body">
+                <summary>More info · Verified benchmarks &amp; methodology</summary>
+                <div class="scene-bench-body" data-lenis-prevent>
                   <div class="scene-bench-table-wrap">
                     <table class="scene-bench-table">
                       <thead>
@@ -494,7 +494,7 @@
             <div class="scene-stage" data-widget="ser" data-loading>
               <div class="widget-header">
                 <span class="widget-title">SER · SCIENTIFIC &amp; CS INDEX</span>
-                <span class="widget-disclaimer">Interactive Hybrid RRF &amp; guardrail simulator · 56-topic browser subset</span>
+                <span class="widget-disclaimer">Precomputed 56-topic browser simulator · Hybrid RRF &amp; guardrail</span>
               </div>
               <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
             </div>
@@ -627,7 +627,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#6EB5FF" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#6EB5FF">
             <h3>Conduit</h3>
-            <p class="project-summary">Pairs a native C++ hardware H.264 screen streamer with a Python control plane over certificate-pinned encrypted channels, adding AES-256-GCM packet encryption in 0.8 µs (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a 0.74 ms median decode-to-display loopback path (1.17 ms over Wi-Fi, zero dropped frames) and forward error correction that lifts frame delivery under 3% packet loss from 73.1% to 97.9% (keyframes from 13.5% to 86.6%, zero corruption). Fixing a silent Windows decoder flag bug cut startup latency from 791 ms to 65 ms, alongside 10.9 ms cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to 17.6 MiB/s.</p>
+            <p class="project-summary">Pairs a native C++ hardware H.264 screen streamer with a Python control plane over certificate-pinned encrypted channels, adding AES-256-GCM packet encryption in 0.8 µs (&lt;0.1% of a 60 FPS frame budget). Runs on Intel Quick Sync hardware with a 0.74 ms median decode-to-display loopback path (1.17 ms over Wi-Fi; 0 drops over 2.2 s loopback, not glass-to-glass) and forward error correction that lifts frame delivery under 3% packet loss from 73.1% to 97.9% (keyframes from 13.5% to 86.6%, 0/20,000 frames corrupted). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from 791 ms to 65 ms, alongside 10.9 ms cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to 17.6 MiB/s.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
@@ -636,7 +636,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut single-sample training overhead from 5.06× down to 1.33× (602 µs → 116 µs) with zero heap allocations per optimizer step, while no_grad trims forward allocations by 29%. Keeping a zero-skip optimization in matrix multiplication makes sparse digit inference 3.6×–4.2× faster (36.1 µs native; 233.6 µs compiled to WebAssembly in the browser).</p>
+            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut single-sample dense fwd_bwd / forward overhead from 5.06× (602.1 / 119.1 µs) down to 1.33× (115.8 / 87.1 µs) on Surface ARM64 x64-emu with 0 heap allocations per optimizer step, while no_grad trims forward allocations by 29% (62 → 44). Keeping a zero-skip optimization in matrix multiplication makes sparse digit inference 3.6×–4.2× faster (36.1 µs x64-emu; 233.6 µs compiled to WebAssembly in Node V8).</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>
@@ -644,7 +644,7 @@
 
           <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
             <h3>Pilot</h3>
-            <p class="project-summary">Tracks head and gaze motion locally on CPU at 79.4 FPS (12.25 ms median frame time, 146 MB memory), stabilized with 9-point Ridge calibration (0.83° mean error), an adaptive 1-Euro filter that cuts cursor jitter by 91% and dwell error by 72% with a 100 ms settle time, and smooth 120 Hz cursor interpolation. Pairs left-wink clicking (0% false triggers on natural blinks) and right-eye dragging with Windows Hello infrared night vision, automatic Windows button snapping, offline streaming voice dictation with hand-raise muting, a voice wake listener, and a guided Windows installer.</p>
+            <p class="project-summary">Tracks head and gaze motion locally on CPU at 79.4 FPS (12.25 ms median frame time, 146 MB memory), stabilized with 9-point Ridge calibration (0.83° mean error), an adaptive 1-Euro filter that cuts cursor jitter by 91% and dwell error by 72% with a 100 ms settle time, and smooth 120 Hz cursor interpolation. Pairs left-wink clicking (0.0% false positives on synthetic symmetric blinks; 0.6–0.8% asymmetric) and right-eye dragging with Windows Hello infrared night vision, automatic Windows button snapping, offline streaming voice dictation with hand-raise muting, a voice wake listener, and a guided Windows installer.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
@@ -653,7 +653,7 @@
 
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#EDB872" data-featured="scene-windirstat" data-short="Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI." style="--card-color:#EDB872">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (0.20 ms median response, rejecting unauthenticated requests). Bounded folder snapshots parse in 77 µs (100% of oversized payloads rejected) into a deterministic folder classifier running at 157k–474k paths/second and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, 100% leak-free privacy redaction across 50,000 test round-trips, 13/13 blocked protected paths and dangerous commands, and Recycle-Bin-only cleanup.</p>
+            <p class="project-summary">A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (0.20 ms median response, rejecting unauthenticated requests). Bounded folder snapshots parse in 77 µs (all tested oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at 157k–474k paths/second and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, 50,000/50,000 leak-free privacy redaction round-trips, 13/13 blocked protected paths and dangerous commands, and Recycle-Bin-only cleanup.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> ↗</a>
             </div>
@@ -661,7 +661,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Local-first hybrid search engine for Simple English Wikipedia, local PDFs, code, and web pages with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Combines semantic vector embeddings with keyword search via rank fusion across 476,536 indexed Wikipedia passages (plus 776k section-labeled passages from the latest full dump), reaching 96.9% top-5 accuracy in 114 ms median latency—with local PDF, Python code, and web ingestion plus cited Ollama answers. Uses 4× INT8 vector compression while keeping 99.7% neighbor accuracy. Removed the cross-encoder reranker after benchmarks showed it lowered top-1 accuracy by 3.2–6.3 percentage points while running 20×–25× slower, and tightened the confidence threshold to 0.65 on semantic similarity so out-of-domain queries trigger 0% false answers.</p>
+            <p class="project-summary">Combines semantic vector embeddings with keyword search via rank fusion across a 476,536-chunk Qdrant Wikipedia snapshot (776,617 section-labeled chunks prepared from the latest dump, re-index pending), reaching 96.9% Hit@5 in 114 ms median retrieval latency on an N=32 query set—with local PDF, Python code, and web ingestion plus cited Ollama answers. Uses 4× INT8 vector compression while keeping 99.7% Recall@10 overlap. Removed the cross-encoder reranker after benchmarks showed it lowered Hit@1 by 3.2–6.3 percentage points while running 20×–25× slower, and tightened the confidence threshold to 0.65 on dense similarity to block 32/32 tested out-of-domain queries.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>

@@ -291,26 +291,41 @@ export function mount(el) {
         max-height: 76px;
         overflow-y: auto;
       }
-      .conduit-qr-overlay {
-        position: absolute;
+      .conduit-qr-backdrop {
+        position: fixed;
         inset: 0;
-        z-index: 20;
-        overflow: hidden;
+        z-index: 92;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(5, 6, 12, 0.78);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .conduit-qr-backdrop.is-open { display: flex; }
+      .conduit-qr-overlay {
+        position: relative;
+        width: min(480px, calc(100vw - 32px));
+        max-height: calc(100vh - 36px);
+        overflow: auto;
         display: none;
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
-        gap: 10px;
-        padding: 14px 16px;
+        gap: 14px;
+        padding: 18px 20px;
         box-sizing: border-box;
-        border-radius: 10px;
+        border-radius: 14px;
         background: #140C06;
-        border: 1px solid rgba(255, 184, 77, 0.42);
+        border: 1px solid rgba(255, 184, 77, 0.48);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       }
       .conduit-qr-overlay.is-open { display: flex; }
       .conduit-qr-hdr {
         width: 100%;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
@@ -319,14 +334,16 @@ export function mount(el) {
         color: #3DF5C8;
         flex: none;
       }
-      .conduit-qr-hdr-right { display: flex; align-items: center; gap: 6px; }
+      .conduit-qr-hdr strong { white-space: nowrap; }
+      .conduit-qr-hdr-right { display: flex; align-items: center; gap: 6px; flex: none; }
       .conduit-phone-pill {
-        padding: 3px 8px;
+        padding: 3px 9px;
         border-radius: 999px;
         border: 1px solid rgba(245,242,235,0.22);
         background: rgba(255,255,255,0.06);
         color: #C8C4D8;
         font-size: 0.66rem;
+        white-space: nowrap;
       }
       .conduit-phone-pill.is-live {
         border-color: rgba(61,245,200,0.75);
@@ -335,13 +352,15 @@ export function mount(el) {
       }
       .conduit-qr-close,
       .conduit-qr-copy {
-        padding: 4px 9px;
+        padding: 5px 11px;
         border-radius: 7px;
         border: 1px solid rgba(61,245,200,0.4);
         background: rgba(61,245,200,0.1);
         color: #3DF5C8;
         font-family: var(--font-mono);
         font-size: 0.67rem;
+        white-space: nowrap;
+        flex: none;
         cursor: pointer;
       }
       .conduit-qr-frame {
@@ -367,7 +386,7 @@ export function mount(el) {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 12px;
         font-family: var(--font-mono);
         font-size: 0.68rem;
         flex: none;
@@ -375,9 +394,7 @@ export function mount(el) {
       .conduit-qr-hint {
         color: #C8C4D8;
         font-size: 0.66rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        line-height: 1.35;
       }
       @media (max-width: 640px) {
         .conduit-wire-top { grid-template-columns: 1fr; }
@@ -505,11 +522,20 @@ export function mount(el) {
   const pairPhoneBtn = root.querySelector('[data-pair-phone]');
   const sendFileBtn = root.querySelector('[data-send-file]');
   const qrOverlay = root.querySelector('[data-qr-overlay]');
-  const qrCloseBtn = root.querySelector('[data-qr-close]');
-  const qrCanvas = root.querySelector('[data-conduit-qr-canvas]');
-  const phonePill = root.querySelector('[data-phone-pill]');
-  const qrHint = root.querySelector('[data-qr-hint]');
-  const copyPhoneUrlBtn = root.querySelector('[data-copy-phone-url]');
+  // Portal QR modal to document.body so setBackgroundInert cleanly inerts <header>, <main>, <footer>, and #fab-menu
+  const qrBackdrop = document.createElement('div');
+  qrBackdrop.className = 'conduit-qr-backdrop';
+  qrBackdrop.setAttribute('aria-hidden', 'true');
+  qrBackdrop.setAttribute('data-lenis-prevent', '');
+  if (qrOverlay) {
+    qrBackdrop.appendChild(qrOverlay);
+    document.body.appendChild(qrBackdrop);
+  }
+  const qrCloseBtn = qrBackdrop.querySelector('[data-qr-close]');
+  const qrCanvas = qrBackdrop.querySelector('[data-conduit-qr-canvas]');
+  const phonePill = qrBackdrop.querySelector('[data-phone-pill]');
+  const qrHint = qrBackdrop.querySelector('[data-qr-hint]');
+  const copyPhoneUrlBtn = qrBackdrop.querySelector('[data-copy-phone-url]');
   const lossInp = root.querySelector('[data-conduit-loss]');
   const jitterInp = root.querySelector('[data-conduit-jitter]');
   const lossVal = root.querySelector('[data-conduit-loss-val]');
@@ -596,11 +622,14 @@ export function mount(el) {
       qrDestroy();
       qrDestroy = null;
     }
+    qrBackdrop.classList.remove('is-open');
+    qrBackdrop.setAttribute('aria-hidden', 'true');
     if (qrOverlay) {
       qrOverlay.classList.remove('is-open');
       qrOverlay.setAttribute('aria-hidden', 'true');
     }
     setBackgroundInert(false);
+    runtime.lenis?.start();
     if (shouldRestore) {
       const targetFocus = qrLastFocused && document.contains(qrLastFocused) ? qrLastFocused : pairPhoneBtn;
       targetFocus?.focus({ preventScroll: true });
@@ -1000,9 +1029,12 @@ export function mount(el) {
     }
     qrLastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : pairPhoneBtn;
     runtime.openOverlay?.('conduit-qr');
+    qrBackdrop.classList.add('is-open');
+    qrBackdrop.setAttribute('aria-hidden', 'false');
     qrOverlay?.classList.add('is-open');
     qrOverlay?.setAttribute('aria-hidden', 'false');
-    setBackgroundInert(true, qrOverlay);
+    setBackgroundInert(true, qrBackdrop);
+    runtime.lenis?.stop();
     qrCloseBtn?.focus();
     if (phonePill && !phoneConnected) phonePill.textContent = 'Generating QR…';
 
@@ -1152,6 +1184,9 @@ export function mount(el) {
 
   qrCloseBtn?.addEventListener('click', () => {
     closeQrOverlay();
+  });
+  qrBackdrop.addEventListener('click', (e) => {
+    if (e.target === qrBackdrop) closeQrOverlay();
   });
 
   runtime.registerOverlay?.('conduit-qr', () => closeQrOverlay({ restoreFocus: false }));

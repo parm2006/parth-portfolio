@@ -131,10 +131,10 @@ export function mount(el) {
 
     <div class="pilot-bar">
       <div class="w-controls">
-        <button type="button" class="w-btn is-active" data-pilot-toggle>Start Camera Demo</button>
+        <button type="button" class="w-btn is-active" data-pilot-toggle>Start Camera Demo (~19 MB)</button>
         <button type="button" class="w-btn pilot-fallback-recenter" data-pilot-recenter>Recenter</button>
       </div>
-      <span class="pilot-voice-badge" data-pilot-status role="status" aria-live="polite" aria-atomic="true">Camera off — click Start Camera Demo</span>
+      <span class="pilot-voice-badge" data-pilot-status role="status" aria-live="polite" aria-atomic="true">Camera off — downloads ~19 MB local tracker on click</span>
     </div>
   `;
 
@@ -185,7 +185,7 @@ export function mount(el) {
   }
 
   // Load MediaPipe assets strictly on explicit user interaction (Start Camera Demo)
-  setStatus('Camera off — click Start Camera Demo');
+  setStatus('Camera off — downloads ~19 MB local tracker on click');
 
   function clickTargetAt(normX, normY) {
     const ar = arena.getBoundingClientRect();
@@ -407,7 +407,7 @@ export function mount(el) {
   async function startDemo() {
     toggleBtn.disabled = true;
     toggleBtn.setAttribute('aria-busy', 'true');
-    setStatus(trackerReady ? 'Starting camera…' : 'Loading face tracker (~18 MB download)…');
+    setStatus(trackerReady ? 'Starting camera…' : 'Loading face tracker (~19 MB download)…');
     try {
       landmarker = await getLandmarker();
       trackerReady = true;
@@ -429,7 +429,7 @@ export function mount(el) {
       rafId = requestAnimationFrame(processFrame);
     } catch (err) {
       running = false;
-      toggleBtn.textContent = 'Start Camera Demo';
+      toggleBtn.textContent = 'Start Camera Demo (~19 MB)';
       setStatus(`Camera unavailable: ${err?.message || 'permission denied'}`);
     } finally {
       toggleBtn.disabled = false;
@@ -459,8 +459,8 @@ export function mount(el) {
     }
     pip.classList.remove('is-live');
     recenterFallbackBtn?.classList.remove('is-shown');
-    toggleBtn.textContent = 'Start Camera Demo';
-    setStatus(customStatus || (trackerReady ? 'Tracker ready — click Start Camera Demo' : 'Camera off — click Start Camera Demo'));
+    toggleBtn.textContent = 'Start Camera Demo (~19 MB)';
+    setStatus(customStatus || (trackerReady ? 'Tracker ready — click Start Camera Demo (~19 MB)' : 'Camera off — downloads ~19 MB local tracker on click'));
   }
 
   toggleBtn?.addEventListener('click', () => {

@@ -132,6 +132,38 @@ export function mount(el) {
       }
       .nn-prob-pct { text-align: right; color: #C8C4D8; }
       .nn-prob-row.is-top .nn-prob-pct { color: #C6F432; }
+      .nn-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+      }
+      .nn-preset-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: #C8C4D8;
+        margin-right: 3px;
+      }
+      .nn-preset-btn {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 7px;
+        border-radius: 7px;
+        border: 1px solid rgba(255,122,61,0.34);
+        background: rgba(255,122,61,0.1);
+        color: #F5F2EB;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color .14s, border-color .14s, color .14s;
+      }
+      .nn-preset-btn:hover,
+      .nn-preset-btn.is-active {
+        background: #FF7A3D;
+        border-color: #FF7A3D;
+        color: #08080D;
+      }
       .nn-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -189,6 +221,10 @@ export function mount(el) {
         </div>
         <div class="nn-probs" role="list" aria-label="Digit probabilities"></div>
       </div>
+    </div>
+
+    <div class="nn-presets" data-nn-presets role="group" aria-label="Sample digit presets">
+      <span class="nn-preset-label">Presets:</span>
     </div>
 
     <div class="nn-stats" aria-label="Measured MNIST benchmarks">
@@ -433,12 +469,21 @@ export function mount(el) {
     }
   }
 
+  function updateActivePreset(key) {
+    presetsWrap?.querySelectorAll('.nn-preset-btn').forEach((btn) => {
+      const active = btn.dataset.digit === String(key);
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
   function drawSampleDigit(digitKey, animate = true) {
     stopSampleAnimation();
     const strokes = parthDigits?.digits?.[digitKey];
     if (!Array.isArray(strokes) || strokes.length === 0) return;
     lastSampleKey = String(digitKey);
     isDefaultSample = true;
+    updateActivePreset(lastSampleKey);
 
     if (!animate || prefersReducedMotion()) {
       drawStrokesProgress(strokes, 1);
@@ -532,6 +577,23 @@ export function mount(el) {
     }
   });
 
+  const presetsWrap = root.querySelector('[data-nn-presets]');
+  const sortedPresetKeys = getAvailableDigitKeys().sort((a, b) => Number(a) - Number(b));
+  sortedPresetKeys.forEach((k) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nn-preset-btn';
+    btn.dataset.digit = String(k);
+    btn.textContent = String(k);
+    btn.setAttribute('aria-label', `Test handwritten digit ${k}`);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      userInteracted = true;
+      drawSampleDigit(k, true);
+    });
+    presetsWrap?.append(btn);
+  });
+
   root.querySelector('[data-action="draw-sample"]')?.addEventListener('click', () => {
     userInteracted = true;
     drawNextSample();
@@ -541,6 +603,7 @@ export function mount(el) {
     stopSampleAnimation();
     userInteracted = true;
     isDefaultSample = false;
+    updateActivePreset(null);
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;

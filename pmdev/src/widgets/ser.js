@@ -274,7 +274,7 @@ export function mount(el) {
       <div class="ser-term-bar">
         <span class="ser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>ser@wiki — science &amp; CS</span>
-        <span class="ser-term-badge">${CORPUS.length}-topic RRF &amp; guardrail simulator</span>
+        <span class="ser-term-badge">Precomputed ${CORPUS.length}-topic simulator</span>
       </div>
 
       <div class="ser-term-body">
