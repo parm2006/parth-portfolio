@@ -106,7 +106,7 @@
             <h3>Conduit</h3>
             <span class="resume-tag">Python · C++ · Direct3D 11 · DXGI · TLS</span>
           </div>
-          <p>Combines a native C++ DXGI/H.264 streamer with a Python control plane to stream 60 FPS desktop video over AES-256-GCM UDP at 1.17 ms p50 / 9.54 ms p95 (32.0 ms max) receive-to-present decode/render with 65 ms first-frame startup (down from 791 ms), and switches cursors across PCs in 10.9 ms p50 / 29.4 ms p95. Includes TLS/RSA pairing, Chrome tab handoff, and Wi-Fi Explorer file paste (13.2 MiB/s median, 17.6 MiB/s peak).</p>
+          <p>Pairs a native C++ DXGI/H.264 streamer with a Python control plane over TCP/TLS and AES-256-GCM UDP (0.8 µs p50 enc / 0.7 µs dec), using Intel QSV hardware MFT (0.74 ms p50 loopback first_rx→present, 0 drops), striped XOR FEC (3% loss: P-frame 73.1%→97.9%, IDR 13.5%→86.6%, 0 corrupt), a 12 ms reorder queue, and JPEG fallback. Fixed a VT_BOOL → VT_UI4 decoder low-latency bug cutting diagnostic startup from 791 ms to 65 ms; Wi-Fi logs show 10.9/29.4 ms switch and 1.17/9.54 ms rx→present (p50/p95), SHA-256 TLS pinning, Chrome tab handoff, and BLAKE3 file paste (13.2 med / 17.6 peak MiB/s).</p>
           <div class="resume-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
