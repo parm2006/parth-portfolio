@@ -30,7 +30,7 @@ export function initMotion() {
   const pageBackdrop = document.getElementById('page-backdrop');
   const track = document.getElementById('custom-scrollbar');
   const thumb = document.getElementById('custom-scrollbar-thumb');
-  const timelineList = document.getElementById('timeline-list');
+  const timelineLists = [...document.querySelectorAll('.timeline-list')];
   const runway = document.getElementById('featured-runway');
   const pin = runway?.querySelector('.featured-pin');
   const featuredSection = document.getElementById('featured');
@@ -56,8 +56,7 @@ export function initMotion() {
     runwayTravel: 1,
     runwayEnd: 1,
     termTop: 900,
-    timelineTop: 0,
-    timelineHeight: 1,
+    timelines: [],
   };
 
   let wheelActive = false;
@@ -249,11 +248,10 @@ export function initMotion() {
       metrics.runwayTravel = Math.max(1, metrics.runwayHeight - metrics.winHeight);
     }
 
-    if (timelineList) {
-      const tb = timelineList.getBoundingClientRect();
-      metrics.timelineTop = tb.top + sy;
-      metrics.timelineHeight = tb.height || 1;
-    }
+    metrics.timelines = timelineLists.map((el) => {
+      const tb = el.getBoundingClientRect();
+      return { el, top: tb.top + sy, height: Math.max(1, tb.height) };
+    });
 
     const winH = metrics.winHeight;
     const researchEl = document.getElementById('research') || document.getElementById('now');
@@ -506,11 +504,13 @@ export function initMotion() {
     }
 
     // 3. Timeline progress
-    if (timelineList) {
-      const start = metrics.timelineTop - metrics.winHeight * 0.55;
-      const end = Math.min(metrics.timelineTop + metrics.timelineHeight - metrics.winHeight * 0.55, metrics.maxScroll);
+    for (const item of metrics.timelines) {
+      const rawStart = item.top - metrics.winHeight * 0.55;
+      const rawEnd = item.top + item.height - metrics.winHeight * 0.55;
+      const end = Math.min(rawEnd, metrics.maxScroll);
+      const start = Math.min(rawStart, end - Math.min(item.height, Math.max(1, end)));
       const prog = Math.max(0, Math.min(1, (sy - start) / Math.max(1, end - start)));
-      timelineList.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
+      item.el.style.setProperty('--line-progress', `${(prog * 100).toFixed(1)}%`);
     }
 
     // 4. Update active pill + continuous Featured progress + page backdrop morph

@@ -2008,6 +2008,7 @@ body.is-light-chapter .timeline-item.is-primary .timeline-card {
 
 .timeline-list::after {
   height: calc(var(--line-progress) * 0.96);
+  max-height: calc(100% - 16px);
   background: #FF5A36;
   transition: height 0.12s linear;
 }
@@ -2128,10 +2129,6 @@ body.is-light-chapter .timeline-item.is-primary .timeline-card {
   color: var(--page-muted);
   font-size: 0.95rem;
   line-height: 1.56;
-}
-
-.timeline-list-edu::after {
-  display: none;
 }
 
 @keyframes blob-drift-a {
