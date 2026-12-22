@@ -238,14 +238,20 @@
               <p class="scene-summary">
                 Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed.
               </p>
-              <p class="scene-tech">
-                Pairs a native <strong>C++ hardware H.264 screen streamer</strong> with a Python control plane over certificate-pinned encrypted channels, adding <strong>AES-256-GCM encryption in 0.8 / 1.3 / 1.4 µs per 1,280 B packet</strong> (p50/p95/p99; &lt;0.1% of a 60 FPS frame budget). Streams on Qualcomm Snapdragon X Elite and Intel Quick Sync hardware with a <strong>0.67 / 1.48 / 2.95 ms decode-to-display loopback</strong> (4.45 / 7.12 / 11.68 ms encode, 0 drops; 0.74 ms p50 Intel QSV) and sustains a <strong>65 s live 2-PC Wi-Fi soak</strong>: <strong>13.68 / 20.59 / 23.54 ms QSV encode</strong> and <strong>0.50 / 2.01 / 8.23 ms send</strong> on the sender (<strong>2,684 frames</strong>, 41.3 FPS, 0 drops/errors), paired with <strong>0.41 / 1.17 / 3.06 ms decode</strong> and <strong>0.32 / 0.69 / 1.75 ms present</strong> on the receiver (35,973/35,973 packets authenticated, <strong>1,004 lost packets / 302 complete frames recovered live</strong> by striped XOR FEC). Across a 36,000-frame production-C++ sweep (0 corrupted), XOR FEC lifts 3% uniform loss delivery from <strong>74.4% to 97.2%</strong> (P-frame) and <strong>15.3% to 87.6%</strong> (IDR), and lifts 3% Gilbert-Elliott burst loss (L=3) on IDR keyframes from <strong>49.7% to 93.3%</strong> (<strong>1.0 / 1.0 / 2.0 µs</strong> P-frame, <strong>5.0 / 7.0 / 12.0 µs</strong> IDR parity encode). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from <strong>791 ms to 65 ms</strong>, alongside <strong>10.9 / 29.4 ms</strong> (p50/p95) cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to <strong>17.6 MiB/s</strong>.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">0.67/1.48/2.95 ms rx→present (loopback)</span>
-                <span class="chip">302 Frames Live-Recovered (65s Wi-Fi FEC)</span>
-                <span class="chip">93.3% IDR Recovery (3% Burst Loss)</span>
-              </div>
+              <dl class="scene-spec">
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Architecture</dt>
+                  <dd class="scene-spec-val">Native <strong>C++ DXGI + hardware H.264</strong> streamer paired with a Python control plane over certificate-pinned <strong>AES-256-GCM UDP</strong> (0.8 µs median/packet).</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Reliability</dt>
+                  <dd class="scene-spec-val">Striped XOR forward error correction recovers lost Wi-Fi packets live (<strong>93.3% IDR recovery</strong> under 3% burst loss; <strong>302 frames</strong> recovered in a 65s 2-PC soak).</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Performance</dt>
+                  <dd class="scene-spec-val"><strong>0.67 ms</strong> median loopback display (<strong>2.95 ms p99</strong>, 0 drops), <strong>0.41 ms</strong> Wi-Fi decode, and up to <strong>17.6 MiB/s</strong> LAN file paste.</dd>
+                </div>
+              </dl>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
                 <div class="scene-bench-body" data-lenis-prevent>
@@ -303,14 +309,20 @@
               <p class="scene-summary">
                 A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies.
               </p>
-              <p class="scene-tech">
-                Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only <code>no_grad</code> mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching <strong>96.69% accuracy on handwritten digits</strong>. Eliminating temporary matrix copies in the backward pass cut <code>b=1</code> training heap traffic by <strong>98.5%</strong> (932.6 KB → 14.0 KB, <code>MSELoss</code>) and sped up the backward pass by <strong>5.1×–5.9×</strong> on dense inputs (<code>176.0 µs</code> <code>fwd+bwd</code> at <code>b=1</code> on native i5-9400 x64 vs. <code>580.1 µs</code> published baseline / <code>297.1 µs</code> 1-thread NumPy; <strong>1.33×–1.69×</strong> net A/B gain, because input <code>x</code> has <code>requires_grad=false</code>, skipping Layer 1's <code>dL/dx</code>), while <code>SGD::step</code> (<strong>18.0 / 18.1 / 20.9 µs</strong> p50/p95/p99, <strong>2.60× faster</strong>) and <code>AdamW::step</code> (<strong>866.4 / 959.8 / 1,039.4 µs</strong>) make <strong>0 heap allocations</strong> (down from 875.1 KB/step). Explicit <code>no_grad</code> trims forward allocations by <strong>29%</strong> (62 → 44, saving 197 KB at <code>b=256</code>), and keeping the <code>aval == 0.0</code> guard makes 81%-zero MNIST inference <strong>3.9×–4.1× faster</strong> than dense at <code>b=32..256</code> (<strong>37.0 µs</strong> <code>b=1</code> native i5-9400 x64; <strong>51.8 / 62.7 / 225.9 µs</strong> MNIST and <strong>151.4 / 244.3 / 589.7 µs</strong> dense p50/p95/p99 in idle Node v20 V8 WASM).
-              </p>
-              <div class="scene-chips">
-                <span class="chip">96.69% Handwritten Digit Accuracy</span>
-                <span class="chip">5.9× Faster Backward · -98.5% b=1 Heap (x64)</span>
-                <span class="chip">37.0 µs x64 · 51.8 µs MNIST WASM (V8)</span>
-              </div>
+              <dl class="scene-spec">
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Core</dt>
+                  <dd class="scene-spec-val">Pure Rust using only <code>std</code> and <code>rand</code> (zero C/C++, PyTorch, or BLAS): strided broadcasting tensors, reverse-mode autograd, <code>no_grad</code> mode, and zero-alloc <code>SGD</code>/<code>AdamW</code> optimizers.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Training</dt>
+                  <dd class="scene-spec-val">Reaches <strong>96.69% MNIST accuracy</strong>; direct matrix-multiply backward cut <code>b=1</code> heap traffic <strong>98.5%</strong> (<strong>176 µs</strong> median x64 vs. 297 µs 1-thread NumPy) with <strong>18 µs</strong> median <code>SGD</code> steps.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Inference</dt>
+                  <dd class="scene-spec-val">Compiles to native x64 (<strong>37.0 µs</strong> median MNIST) and browser WebAssembly (<strong>51.8 µs</strong> median MNIST on Node V8) with zero-skipping enabled.</dd>
+                </div>
+              </dl>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
                 <div class="scene-bench-body" data-lenis-prevent>
@@ -368,14 +380,20 @@
               <p class="scene-summary">
                 Control a Windows PC hands-free using just a standard webcam and your voice.
               </p>
-              <p class="scene-tech">
-                Verified on live human webcam and dark-room <strong>Windows Hello Active IR</strong> sessions (with automatic Ambient Light Sensor IR→RGB return once room lighting returns): <strong>100% face detection</strong> in both RGB (luma ~133) and dark-room Active IR (luma ~43), <strong>10/10 (100%) left-wink click</strong> and <strong>5/5 (100%) right-eye drag start+drop</strong> recall with <strong>0 cross-talk</strong> in both modes, and <strong>100% aim-freeze engagement</strong> during real blinks (30 RGB / 25 IR). Live software compute runs in <strong>11.05 / 26.60 / 33.20 ms</strong> (p50/p95/p99, 29.7 FPS RGB) and <strong>14.55 / 22.64 / 31.25 ms</strong> (29.9 FPS Active IR, <strong>-53.4% dwell jitter reduction</strong>), delivering <strong>3.25% mean / 2.94% p50 screen-diagonal</strong> 5-target aiming accuracy in RGB (5.64% / 4.30% in dark-room IR). Backed by a <strong>79.4 FPS</strong> local CPU landmark ceiling (145.7 MB RSS), 120 Hz cursor interpolation, Win32 button snapping, offline streaming voice dictation with palm muting, a wake listener, and a guided Windows installer.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">100% Face Det · Live RGB &amp; Active IR</span>
-                <span class="chip">10/10 Wink · 5/5 Drag (0 Cross-Talk)</span>
-                <span class="chip">3.25% Diag Aiming · 11.1 ms p50 Compute</span>
-              </div>
+              <dl class="scene-spec">
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Lighting</dt>
+                  <dd class="scene-spec-val">Runs on standard RGB webcams and dark-room <strong>Windows Hello Active IR</strong>, automatically switching back to RGB via the Windows Ambient Light Sensor when room light returns.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Controls</dt>
+                  <dd class="scene-spec-val"><strong>100% face detection</strong>, <strong>10/10 left-wink clicks</strong>, <strong>5/5 right-eye drags</strong> (<strong>0 cross-talk</strong>), and <strong>100% blink aim-freeze</strong> across live RGB and IR sessions, plus offline voice dictation and Win32 button snapping.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Compute</dt>
+                  <dd class="scene-spec-val"><strong>11.1 ms</strong> median RGB (<strong>14.6 ms</strong> IR) software compute at <strong>~30 FPS</strong> (<strong>79 FPS</strong> offline CPU ceiling), <strong>3.25% screen-diagonal</strong> mean aiming error, and <strong>-53.4%</strong> IR dwell jitter reduction.</dd>
+                </div>
+              </dl>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
                 <div class="scene-bench-body" data-lenis-prevent>
@@ -436,14 +454,20 @@
               <p class="scene-summary">
                 Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI.
               </p>
-              <p class="scene-tech">
-                A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (<strong>0.29 / 0.80 / 5.58 ms</strong> p50/p95/p99 idle ARM64, rejecting unauthenticated requests). Bounded folder snapshots parse in <strong>77 / 100 / 205 µs</strong> idle x64 (all 5/5 oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at <strong>157k–226k paths/second</strong> idle and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, <strong>50,000/50,000 lossless privacy redaction round-trips</strong>, a <strong>500-path cross-PC safety audit (250/250 vital paths blocked, 0/250 false positives)</strong> with <strong>NTFS junction &amp; reparse-point resolution</strong>, <strong>13/13 dangerous commands blocked</strong>, and Recycle-Bin-only cleanup.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">77 µs x64 Parse (p99 205 µs)</span>
-                <span class="chip">500-Path Guard (250/250 · 0 FP)</span>
-                <span class="chip">50k/50k Lossless Round-Trips</span>
-              </div>
+              <dl class="scene-spec">
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Architecture</dt>
+                  <dd class="scene-spec-val">Lightweight C++ fork of WinDirStat embedding an assistant pane backed by a local <strong>.NET 10</strong> server over an authenticated localhost channel for Ollama or cloud models.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Safety</dt>
+                  <dd class="scene-spec-val">Locks deletion behind a deterministic guard blocking <strong>250/250 vital paths</strong> (<strong>0 false positives</strong>) with <strong>NTFS junction &amp; reparse-point resolution</strong>, <strong>13/13 dangerous commands</strong> blocked, <strong>50,000/50,000 lossless redaction round-trips</strong>, and Recycle-Bin-only cleanup.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Speed</dt>
+                  <dd class="scene-spec-val">Parses bounded folder snapshots in <strong>77 µs</strong> median (<strong>205 µs p99</strong>, idle x64) and classifies paths at <strong>157k–226k paths/sec</strong>.</dd>
+                </div>
+              </dl>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
                 <div class="scene-bench-body" data-lenis-prevent>
@@ -488,14 +512,16 @@
               <p class="scene-summary">
                 Local-first hybrid search engine for Simple English Wikipedia, local PDFs, code, and web pages with cited answers.
               </p>
-              <p class="scene-tech">
-                Combines semantic vector embeddings with keyword search via rank fusion across a <strong>476,536-chunk Qdrant Wikipedia snapshot</strong> (776,617 section-labeled chunks from the latest dump), reaching <strong>96.9% Hit@5 in 114 ms median retrieval latency</strong> on an N=32 query set—with local <strong>LiteParse + OCRia-nano-1 PDF</strong> (digital &amp; scanned, no Ollama), Python AST code, and SSRF-guarded web ingestion plus cited Ollama answers. Uses <strong>4× INT8 vector compression</strong> while keeping <strong>99.7% Recall@10 overlap</strong>. Removed the cross-encoder reranker after benchmarks showed it lowered Hit@1 by <strong>3.2–6.3 percentage points</strong> while running <strong>20×–25× slower</strong>, and tightened the confidence threshold to <strong>0.65</strong> on dense similarity to block <strong>32/32 tested out-of-domain queries</strong>.
-              </p>
-              <div class="scene-chips">
-                <span class="chip">96.9% Hit@5 · 114 ms (N=32)</span>
-                <span class="chip">4× INT8 Compression (99.7% Recall)</span>
-                <span class="chip">32/32 OOD Blocked (N=32)</span>
-              </div>
+              <dl class="scene-spec">
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Pipeline</dt>
+                  <dd class="scene-spec-val">Local-first hybrid search (dense embeddings + BM25 + reciprocal rank fusion) and MCP server over <strong>476,536 Wikipedia passages</strong>, local PDFs (with lightweight OCR), Python code, and web pages with cited Ollama answers.</dd>
+                </div>
+                <div class="scene-spec-row">
+                  <dt class="scene-spec-key">Retrieval</dt>
+                  <dd class="scene-spec-val"><strong>96.9% top-5 accuracy</strong> in <strong>114 ms</strong> median latency (32-query eval) with <strong>4× INT8 vector compression</strong> (<strong>99.7% Recall@10</strong> overlap) and a <strong>0.65 dense similarity guardrail</strong> blocking <strong>32/32</strong> out-of-domain queries.</dd>
+                </div>
+              </dl>
               <details class="scene-bench-details">
                 <summary>More info · Verified benchmarks &amp; methodology</summary>
                 <div class="scene-bench-body" data-lenis-prevent>
@@ -667,7 +693,7 @@
         <template id="featured-project-data">
           <article class="project-card" id="project-conduit" data-project="conduit" data-name="Conduit" data-category="Systems" data-color="#6EB5FF" data-featured="scene-conduit" data-short="Share one mouse, keyboard, clipboard, files, and 60 FPS screen across nearby Windows PCs over Wi-Fi—no cables needed." style="--card-color:#6EB5FF">
             <h3>Conduit</h3>
-            <p class="project-summary">Pairs a native C++ hardware H.264 screen streamer with a Python control plane over certificate-pinned encrypted channels, adding AES-256-GCM encryption in 0.8 / 1.3 / 1.4 µs per 1,280 B packet (p50/p95/p99; &lt;0.1% of a 60 FPS frame budget). Streams on Qualcomm Snapdragon X Elite and Intel Quick Sync hardware with a 0.67 / 1.48 / 2.95 ms decode-to-display loopback (4.45 / 7.12 / 11.68 ms encode, 0 drops; 0.74 ms p50 Intel QSV) and sustains a 65 s live 2-PC Wi-Fi soak: 13.68 / 20.59 / 23.54 ms QSV encode and 0.50 / 2.01 / 8.23 ms send on the sender (2,684 frames, 41.3 FPS, 0 drops/errors), paired with 0.41 / 1.17 / 3.06 ms decode and 0.32 / 0.69 / 1.75 ms present on the receiver (35,973/35,973 packets authenticated, 1,004 lost packets / 302 complete frames recovered live by striped XOR FEC). Across a 36,000-frame production-C++ sweep (0 corrupted), XOR FEC lifts 3% uniform loss delivery from 74.4% to 97.2% (P-frame) and 15.3% to 87.6% (IDR), and lifts 3% Gilbert-Elliott burst loss (L=3) on IDR keyframes from 49.7% to 93.3% (1.0 / 1.0 / 2.0 µs P-frame, 5.0 / 7.0 / 12.0 µs IDR parity encode). Fixing a silent Windows decoder flag bug cut receiver-local startup latency from 791 ms to 65 ms, alongside 10.9 / 29.4 ms (p50/p95) cursor handoffs, Chrome tab transfer, and verified Wi-Fi file paste up to 17.6 MiB/s.</p>
+            <p class="project-summary">Pairs a native C++ DXGI and hardware H.264 screen streamer with a Python control plane over certificate-pinned AES-256-GCM UDP (0.8 µs median/packet), with striped XOR FEC recovering 302 lost frames live during a 65s 2-PC Wi-Fi soak. Delivers 0.67 ms median loopback display (2.95 ms p99, 0 drops), 0.41 ms Wi-Fi decode, and up to 17.6 MiB/s LAN file paste.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> ↗</a>
@@ -676,7 +702,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Implements strided broadcasting tensors, dynamic reverse-mode automatic differentiation, inference-only no_grad mode, neural layers, and in-place optimizers using only Rust's standard library and random crate—reaching 96.69% accuracy on handwritten digits. Eliminating temporary matrix copies in the backward pass cut b=1 training heap traffic by 98.5% (932.6 KB → 14.0 KB, MSELoss) and sped up the backward pass by 5.1×–5.9× on dense inputs (176.0 µs fwd+bwd at b=1 on native i5-9400 x64 vs. 580.1 µs baseline / 297.1 µs 1-thread NumPy; 1.33×–1.69× net A/B gain, because input x has requires_grad=false, skipping Layer 1's dL/dx), while SGD::step (18.0 / 18.1 / 20.9 µs p50/p95/p99, 2.60× faster) and AdamW::step (866.4 / 959.8 / 1,039.4 µs) make 0 heap allocations (down from 875.1 KB/step). Explicit no_grad trims forward allocations by 29% (62 → 44, saving 197 KB at b=256), and keeping the aval == 0.0 guard makes 81%-zero MNIST inference 3.9×–4.1× faster than dense at b=32..256 (37.0 µs b=1 native i5-9400 x64; 51.8 / 62.7 / 225.9 µs MNIST and 151.4 / 244.3 / 589.7 µs dense p50/p95/p99 in idle Node v20 V8 WASM).</p>
+            <p class="project-summary">Pure-Rust deep-learning framework using only std and rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, no_grad mode, and zero-alloc SGD/AdamW optimizers reaching 96.69% MNIST accuracy. Direct matrix-multiply backward cuts b=1 heap traffic by 98.5% (176 µs median x64 vs. 297 µs 1-thread NumPy), running MNIST inference in 37.0 µs native x64 and 51.8 µs Node V8 WebAssembly.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>
@@ -684,7 +710,7 @@
 
           <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
             <h3>Pilot</h3>
-            <p class="project-summary">Verified on live human webcam and dark-room Windows Hello Active IR sessions (with automatic Ambient Light Sensor IR→RGB return once room lighting returns): 100% face detection in both RGB (luma ~133) and dark-room Active IR (luma ~43), 10/10 (100%) left-wink click and 5/5 (100%) right-eye drag start+drop recall with 0 cross-talk in both modes, and 100% aim-freeze engagement during real blinks (30 RGB / 25 IR). Live software compute runs in 11.05 / 26.60 / 33.20 ms (p50/p95/p99, 29.7 FPS RGB) and 14.55 / 22.64 / 31.25 ms (29.9 FPS Active IR, -53.4% dwell jitter reduction), delivering 3.25% mean / 2.94% p50 screen-diagonal 5-target aiming accuracy in RGB (5.64% / 4.30% in dark-room IR). Backed by a 79.4 FPS local CPU landmark ceiling (145.7 MB RSS), 120 Hz cursor interpolation, Win32 button snapping, offline streaming voice dictation with palm muting, a wake listener, and a guided Windows installer.</p>
+            <p class="project-summary">Hands-free Windows mouse and voice control for standard RGB webcams and dark-room Windows Hello Active IR, automatically returning to RGB via the Windows Ambient Light Sensor. Verified live with 100% face detection, 10/10 left-wink clicks, 5/5 right-eye drags (0 cross-talk), 100% blink aim-freeze, 11.1 ms median RGB compute, and 3.25% mean screen-diagonal aiming error.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
@@ -693,7 +719,7 @@
 
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#EDB872" data-featured="scene-windirstat" data-short="Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI." style="--card-color:#EDB872">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">A lightweight C++ fork of WinDirStat that embeds an assistant panel backed by a headless local .NET server over an authenticated localhost channel (0.29 / 0.80 / 5.58 ms p50/p95/p99 idle ARM64, rejecting unauthenticated requests). Bounded folder snapshots parse in 77 / 100 / 205 µs idle x64 (all 5/5 oversized payloads 21–2,000 items rejected) into a deterministic folder classifier running at 157k–226k paths/second idle and an offline known-path guide. Protects local Ollama or cloud models from the filesystem with encrypted secrets, 50,000/50,000 lossless privacy redaction round-trips, a 500-path cross-PC safety audit (250/250 vital paths blocked, 0/250 false positives) with NTFS junction &amp; reparse-point resolution, 13/13 dangerous commands blocked, and Recycle-Bin-only cleanup.</p>
+            <p class="project-summary">Lightweight C++ fork of WinDirStat embedding an assistant pane backed by a local .NET 10 server for Ollama or cloud models, keeping deletion behind deterministic Recycle-Bin-only guards. Parses folder snapshots in 77 µs median (205 µs p99, idle x64), completes 50,000/50,000 lossless redaction round-trips, and blocks 250/250 vital paths (0 false positives) with NTFS junction resolution.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> ↗</a>
             </div>
@@ -701,7 +727,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Local-first hybrid search engine for Simple English Wikipedia, local PDFs, code, and web pages with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Combines semantic vector embeddings with keyword search via rank fusion across a 476,536-chunk Qdrant Wikipedia snapshot (776,617 section-labeled chunks from the latest dump), reaching 96.9% Hit@5 in 114 ms median retrieval latency on an N=32 query set—with local LiteParse + OCRia-nano-1 PDF (2-page mixed digital/scanned: 47/47 &amp; 48/48 tokens, 664.5 ms warm p50, no Ollama), Python AST code, and SSRF-guarded web ingestion plus cited Ollama answers. Uses 4× INT8 vector compression while keeping 99.7% Recall@10 overlap. Removed the cross-encoder reranker after benchmarks showed it lowered Hit@1 by 3.2–6.3 percentage points while running 20×–25× slower, and tightened the confidence threshold to 0.65 on dense similarity to block 32/32 tested out-of-domain queries.</p>
+            <p class="project-summary">Local-first hybrid search (dense embeddings, BM25, and reciprocal rank fusion) and MCP server over 476,536 Wikipedia passages, local PDFs (with lightweight OCR), Python code, and web pages with cited Ollama answers. Reaches 96.9% top-5 accuracy in 114 ms median latency (32-query eval) with 4× INT8 vector compression and a 0.65 dense guardrail blocking 32/32 out-of-domain queries.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>
