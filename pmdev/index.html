@@ -387,7 +387,7 @@
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Controls</dt>
-                  <dd class="scene-spec-val"><strong>100% face detection</strong>, <strong>10/10 left-wink clicks</strong>, <strong>5/5 right-eye drags</strong> (<strong>0 cross-talk</strong>), and <strong>100% blink aim-freeze</strong> across live RGB and IR sessions, plus offline voice dictation and Win32 button snapping.</dd>
+                  <dd class="scene-spec-val"><strong>100% face detection</strong>, <strong>100% left-wink click</strong> and <strong>right-eye drag recall</strong> (<strong>0% cross-talk</strong>), and <strong>100% blink aim-freeze</strong> across live RGB and IR sessions, plus offline voice dictation and Win32 button snapping.</dd>
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Compute</dt>
@@ -461,7 +461,7 @@
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Safety</dt>
-                  <dd class="scene-spec-val">Locks deletion behind a deterministic guard blocking <strong>250/250 vital paths</strong> (<strong>0 false positives</strong>) with <strong>NTFS junction &amp; reparse-point resolution</strong>, <strong>13/13 dangerous commands</strong> blocked, <strong>50,000/50,000 lossless redaction round-trips</strong>, and Recycle-Bin-only cleanup.</dd>
+                  <dd class="scene-spec-val">Locks deletion behind a deterministic guard blocking <strong>100% of vital paths</strong> (<strong>0% false positives</strong> across 500 tested paths) with <strong>NTFS junction &amp; reparse-point resolution</strong>, <strong>100% dangerous-command blocking</strong>, <strong>100% lossless privacy redaction</strong> (50k round-trips), and Recycle-Bin-only cleanup.</dd>
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Speed</dt>
@@ -519,7 +519,7 @@
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Retrieval</dt>
-                  <dd class="scene-spec-val"><strong>96.9% top-5 accuracy</strong> in <strong>114 ms</strong> median latency (32-query eval) with <strong>4× INT8 vector compression</strong> (<strong>99.7% Recall@10</strong> overlap) and a <strong>0.65 dense similarity guardrail</strong> blocking <strong>32/32</strong> out-of-domain queries.</dd>
+                  <dd class="scene-spec-val"><strong>96.9% top-5 accuracy</strong> in <strong>114 ms</strong> median latency (32-query eval) with <strong>4× INT8 vector compression</strong> (<strong>99.7% Recall@10</strong> overlap) and a <strong>0.65 dense similarity guardrail</strong> blocking <strong>100%</strong> of tested out-of-domain queries.</dd>
                 </div>
               </dl>
               <details class="scene-bench-details">
@@ -710,7 +710,7 @@
 
           <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
             <h3>Pilot</h3>
-            <p class="project-summary">Hands-free Windows mouse and voice control for standard RGB webcams and dark-room Windows Hello Active IR, automatically returning to RGB via the Windows Ambient Light Sensor. Verified live with 100% face detection, 10/10 left-wink clicks, 5/5 right-eye drags (0 cross-talk), 100% blink aim-freeze, 11.1 ms median RGB compute, and 3.25% mean screen-diagonal aiming error.</p>
+            <p class="project-summary">Hands-free Windows mouse and voice control for standard RGB webcams and dark-room Windows Hello Active IR, automatically returning to RGB via the Windows Ambient Light Sensor. Verified live with 100% face detection, 100% left-wink click and right-eye drag recall (0% cross-talk), 100% blink aim-freeze, 11.1 ms median RGB compute, and 3.25% mean screen-diagonal aiming error.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
@@ -719,7 +719,7 @@
 
           <article class="project-card" id="project-windirstat-companion" data-project="windirstat-companion" data-name="WinDirStat AI Companion" data-category="Desktop Tools" data-color="#EDB872" data-featured="scene-windirstat" data-short="Adds a local or cloud AI assistant to WinDirStat that explains mysterious disk hogs and flags risky folders—while keeping file deletion strictly locked away from the AI." style="--card-color:#EDB872">
             <h3>WinDirStat AI Companion</h3>
-            <p class="project-summary">Lightweight C++ fork of WinDirStat embedding an assistant pane backed by a local .NET 10 server for Ollama or cloud models, keeping deletion behind deterministic Recycle-Bin-only guards. Parses folder snapshots in 77 µs median (205 µs p99, idle x64), completes 50,000/50,000 lossless redaction round-trips, and blocks 250/250 vital paths (0 false positives) with NTFS junction resolution.</p>
+            <p class="project-summary">Lightweight C++ fork of WinDirStat embedding an assistant pane backed by a local .NET 10 server for Ollama or cloud models, keeping deletion behind deterministic Recycle-Bin-only guards. Parses folder snapshots in 77 µs median (205 µs p99, idle x64), achieves 100% lossless redaction (50k round-trips), and blocks 100% of vital paths (0% false positives) with NTFS junction resolution.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> ↗</a>
             </div>
@@ -727,7 +727,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Local-first hybrid search engine for Simple English Wikipedia, local PDFs, code, and web pages with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Local-first hybrid search (dense embeddings, BM25, and reciprocal rank fusion) and MCP server over 476,536 Wikipedia passages, local PDFs (with lightweight OCR), Python code, and web pages with cited Ollama answers. Reaches 96.9% top-5 accuracy in 114 ms median latency (32-query eval) with 4× INT8 vector compression and a 0.65 dense guardrail blocking 32/32 out-of-domain queries.</p>
+            <p class="project-summary">Local-first hybrid search (dense embeddings, BM25, and reciprocal rank fusion) and MCP server over 476,536 Wikipedia passages, local PDFs (with lightweight OCR), Python code, and web pages with cited Ollama answers. Reaches 96.9% top-5 accuracy in 114 ms median latency (32-query eval) with 4× INT8 vector compression and a 0.65 dense guardrail blocking 100% of tested out-of-domain queries.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>
