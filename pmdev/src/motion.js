@@ -470,7 +470,7 @@ export function initMotion() {
 
   function updateActiveNavLink() {
     if (!scrollNavTargets.length) return;
-    const anchorY = Math.min(200, metrics.winHeight * 0.3);
+    const anchorY = Math.min(360, metrics.winHeight * 0.42);
     let winning = null;
     for (const entry of scrollNavTargets) {
       if (entry.target.getBoundingClientRect().top <= anchorY) {

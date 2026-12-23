@@ -7,15 +7,21 @@
   <meta name="theme-color" content="#06060B">
   <link rel="canonical" href="https://parthmohnot.dev/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <title>Parth Mohnot — AI Systems &amp; Tools</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Parth Mohnot">
   <meta property="og:url" content="https://parthmohnot.dev/">
   <meta property="og:title" content="Parth Mohnot — AI Systems &amp; Tools">
   <meta property="og:description" content="UCSB CS + Applied Math &amp; ArchLab researcher building AI systems, low-latency tools, and hands-free software.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://parthmohnot.dev/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth Mohnot — AI Systems & Low-Latency Tools">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Parth Mohnot — AI Systems &amp; Tools">
   <meta name="twitter:description" content="UCSB CS + Applied Math &amp; ArchLab researcher building AI systems, low-latency tools, and hands-free software.">
+  <meta name="twitter:image" content="https://parthmohnot.dev/og-card.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -135,11 +141,11 @@
             <a class="hero-meta-link" href="https://github.com/parm2006" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> profile (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             <span class="hero-meta-sep" aria-hidden="true">·</span>
             <a class="hero-meta-link" href="https://www.linkedin.com/in/parthmohnot/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
-            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span class="hero-meta-sep hero-meta-sep-loc" aria-hidden="true">·</span>
             <div class="hero-location-pill">
               <span>Located in Santa Barbara</span>
               <span class="hero-globe-wrap" aria-hidden="true">
-                <svg class="hero-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+                <svg class="hero-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"/>
                   <ellipse cx="12" cy="12" rx="4.2" ry="9"/>
                   <line x1="3.5" y1="9" x2="20.5" y2="9"/>
@@ -175,31 +181,31 @@
           <div class="research-rows">
             <article class="research-row">
               <div class="research-row-head">
-                <h3>Memory-Constrained Training Systems</h3>
+                <h3>Forward-Only Training Paths</h3>
                 <span class="research-tag">PyTorch · Hugging Face</span>
               </div>
               <p>
-                Engineering reproducible PyTorch training and evaluation pipelines for strict memory budgets, with deterministic CPU/GPU execution and mixed-precision safeguards.
+                Built custom forward-only training paths across language and speech models—handling batched encoder-decoder passes, custom MLP and normalization hooks, and FP16 device loading under strict memory budgets.
               </p>
             </article>
 
             <article class="research-row">
               <div class="research-row-head">
-                <h3>Evaluation &amp; Numerical Reliability</h3>
-                <span class="research-tag">Python · Profiling</span>
+                <h3>Mixed-Precision Numerical Stability</h3>
+                <span class="research-tag">Deterministic Replay · FP16</span>
               </div>
               <p>
-                Building automated evaluation harnesses, memory profiling utilities, and numerical stability guards for floating-point workloads on resource-constrained hardware.
+                Eliminated low-precision training divergence via deterministic CPU/GPU random-state replay, FP16 activation clamps, NaN/Inf update guards, missing-activation fallbacks, and rank-aware tensor checks.
               </p>
             </article>
 
             <article class="research-row">
               <div class="research-row-head">
-                <h3>Independent Systems Foundation</h3>
-                <span class="research-tag">Personal Project</span>
+                <h3>Reproducible Sweeps &amp; Speech/Text Eval</h3>
+                <span class="research-tag">Automation · Benchmarks</span>
               </div>
               <p>
-                Separately from ArchLab, built tensor layout, finite-difference verification, and autograd internals from scratch in <a href="#scene-nnrust">Neural Networks in Rust</a> as a foundation for ML systems work.
+                Built a multi-configuration experiment runner with multi-thousand-step schedules, dry-run/smoke checks, TSV/JSON artifact logging, and end-to-end text and speech eval pipelines separating transcription errors from formatting penalties.
               </p>
             </article>
           </div>
@@ -249,44 +255,9 @@
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Performance</dt>
-                  <dd class="scene-spec-val"><strong>0.67 ms</strong> median loopback display (<strong>2.95 ms p99</strong>, 0 drops), <strong>0.41 ms</strong> Wi-Fi decode, and up to <strong>17.6 MiB/s</strong> LAN file paste.</dd>
+                  <dd class="scene-spec-val"><strong>0.67 ms</strong> median loopback display (<strong>2.95 ms p99</strong>, 0 drops); <strong>65s live 2-PC Wi-Fi soak</strong> ran <strong>0.41 ms</strong> decode / <strong>0.32 ms</strong> present (2,684 sender frames, 0 sender drops) and up to <strong>17.6 MiB/s</strong> LAN file paste.</dd>
                 </div>
               </dl>
-              <details class="scene-bench-details">
-                <summary>More info · Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body" data-lenis-prevent>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Pipeline / Soak Measurement</th><th>p50 / p95 / p99</th><th>Host / Context</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>Loopback Encode / Send (1620×1080)</td><td>4.45 / 7.12 / 11.68 ms · 0.15 / 0.24 / 0.49 ms</td><td>Snapdragon X Elite · 7a1ff3c · 229 f, 0 drops</td></tr>
-                        <tr><td>Loopback Decode / Present</td><td>0.31 / 0.88 / 2.08 ms · 0.30 / 0.49 / 0.78 ms</td><td>Snapdragon X Elite · 7a1ff3c · first_frame 279.5 ms</td></tr>
-                        <tr><td>Loopback first_rx → present</td><td>0.67 / 1.48 / 2.95 ms (0.74 ms p50 i5-9400 QSV)</td><td>Snapdragon 7a1ff3c / i5-9400 2b5ce6b</td></tr>
-                        <tr><td>65s 2-PC Wi-Fi Sender (QSV / Send)</td><td>13.68 / 20.59 / 23.54 ms · 0.50 / 2.01 / 8.23 ms</td><td>i5-9400 → Surface · 2,684 f (41.3 FPS) · 0 drops/errs</td></tr>
-                        <tr><td>65s 2-PC Wi-Fi Decode / Present</td><td>0.41 / 1.17 / 3.06 ms · 0.32 / 0.69 / 1.75 ms</td><td>i5-9400 → Surface · 1,828 f · 2.70 ms p50 rx→pres</td></tr>
-                        <tr><td>65s 2-PC Wi-Fi Auth &amp; Live FEC</td><td>35,973/35,973 auth · 1,004 frags / 302 f recov.</td><td>0 auth / 0 replay rejects · 0 queue overflows</td></tr>
-                        <tr><td>AES-256-GCM Enc / Dec (1,280 B)</td><td>0.8 / 1.3 / 1.4 µs · 0.7 / 1.2 / 1.3 µs</td><td>BCrypt · 20k packets · ARM64 idle</td></tr>
-                        <tr><td>Multi-PC Wi-Fi Logs (App)</td><td>10.9 / 29.4 ms switch · 1.17 / 9.54 ms rx→present</td><td>p50 / p95 · 13.2 med / 17.6 peak MiB/s</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Prod-C++ XOR FEC (36k frames, 0 corrupt)</th><th>Uniform 3% / 5% / 10%</th><th>Burst 3% (L=2 / 3 / 4)</th><th>Burst 5% (L=2 / 3 / 4)</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>P-frame (10 frags, 20% parity)</td><td>74.4→97.2% / 60.2→94.2% / 34.5→77.7%</td><td>84.7→95.0 / 88.9→95.5 / 91.4→94.1%</td><td>74.5→90.9 / 79.0→89.1 / 84.4→89.7%</td></tr>
-                        <tr><td>IDR (65 frags, 24.6% parity)</td><td>15.3→87.6% / 4.2→69.7% / 0.1→26.0%</td><td>35.4→89.9 / 49.7→93.3 / 60.5→91.6%</td><td>17.6→75.5 / 32.6→81.8 / 40.4→84.3%</td></tr>
-                        <tr><td>Parity Enc / 1-Loss Asm+Rec (p50/p95/p99)</td><td>P: 1.0/1.0/2.0 µs · 14.0/17.0/39.0 µs</td><td>IDR: 5.0/7.0/12.0 µs · 105/218/512 µs</td><td>N=1,000 frames/cell · g++ -O3</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="scene-bench-note">Testbeds: Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM; Lenovo Win 11 Home (26300), i5-9400 (6C/6T), 11.89 GiB DDR4, Intel UHD 630. Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md); Intel QSV loopback (2b5ce6b, 1080p, 2.2 s, 0 drops) ran 11.40 ms encode / 0.27 ms decode / 0.45 ms present p50. Paired 65 s live 2-PC Wi-Fi soak (17 ms ping RTT, 0% loss, fec=1): sender (v7.3.4 / <code>2b5ce6b</code> DLL, 1920×1080, 8 Mbps Intel QSV, n=2,048) ran acquire 3.52 / 26.26 / 31.90 ms (max 39.57), encode 13.68 / 20.59 / 23.54 ms (max 48.02), send 0.50 / 2.01 / 8.23 ms (max 21.82) with 32 keyframe reqs and 0 send_drops / send_failures / encoder_errors; receiver (<code>7a1ff3c</code>) forced an IDR keyframe every 2 s for sync, which inflated evicted/await-key stalls (13 evicted IDRs, 194 drop_await_key, 27.58/37.84 ms rx→present p95/p99); queue overflow/age drops remained 0. Gilbert-Elliott burst sweep uses deterministic 2-state Markov loss (1,000 frames/cell, 0/36,000 corrupted). External-camera physical glass-to-glass latency is not yet measured. Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget. Source: <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">parm2006/Conduit<span class="sr-only"> (opens in new tab)</span></a>.</p>
-                </div>
-              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -295,10 +266,47 @@
             <div class="scene-stage" data-widget="conduit" data-loading>
               <div class="widget-header">
                 <span class="widget-title">MULTI-PC KVM · WIRE &amp; PHONE PAIRING</span>
-                <span class="widget-disclaimer">Floating PC 2 window · QR phone bridge · live wire telemetry</span>
+                <span class="widget-disclaimer">Interactive simulator · PC 2 window · QR phone bridge · simulated telemetry</span>
               </div>
               <p class="w-note">Slide across the center edge to control PC 2 or a QR-paired phone, transfer files, or dial in packet loss/jitter.</p>
             </div>
+            <details class="scene-bench-details">
+              <summary>More info · Verified benchmarks &amp; methodology</summary>
+              <div class="scene-bench-body" data-lenis-prevent>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Conduit pipeline and 65-second 2-PC Wi-Fi soak benchmarks</caption>
+                    <thead>
+                      <tr><th scope="col">Pipeline / Soak Measurement</th><th scope="col">p50 / p95 / p99</th><th scope="col">Host / Context</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Loopback Encode / Send (1620×1080)</td><td>4.45 / 7.12 / 11.68 ms · 0.15 / 0.24 / 0.49 ms</td><td>Snapdragon X Elite · 7a1ff3c · 229 f, 0 drops</td></tr>
+                      <tr><td>Loopback Decode / Present</td><td>0.31 / 0.88 / 2.08 ms · 0.30 / 0.49 / 0.78 ms</td><td>Snapdragon X Elite · 7a1ff3c · first_frame 279.5 ms</td></tr>
+                      <tr><td>Loopback first_rx → present</td><td>0.67 / 1.48 / 2.95 ms (0.74 ms p50 i5-9400 QSV)</td><td>Snapdragon 7a1ff3c / i5-9400 2b5ce6b</td></tr>
+                      <tr><td>65s 2-PC Wi-Fi Sender (QSV / Send)</td><td>13.68 / 20.59 / 23.54 ms · 0.50 / 2.01 / 8.23 ms</td><td>i5-9400 → Surface · 2,684 f (41.3 FPS) · 0 drops/errs</td></tr>
+                      <tr><td>65s 2-PC Wi-Fi Decode / Present</td><td>0.41 / 1.17 / 3.06 ms · 0.32 / 0.69 / 1.75 ms</td><td>i5-9400 → Surface · 1,828 f · 2.70 ms p50 rx→pres</td></tr>
+                      <tr><td>65s 2-PC Wi-Fi Auth &amp; Live FEC</td><td>35,973/35,973 auth · 1,004 frags / 302 f recov.</td><td>0 auth / 0 replay rejects · 0 queue overflows</td></tr>
+                      <tr><td>AES-256-GCM Enc / Dec (1,280 B)</td><td>0.8 / 1.3 / 1.4 µs · 0.7 / 1.2 / 1.3 µs</td><td>BCrypt · 20k packets · ARM64 idle</td></tr>
+                      <tr><td>Multi-PC Wi-Fi Logs (App)</td><td>10.9 / 29.4 ms switch · 1.17 / 9.54 ms rx→present</td><td>p50 / p95 · 13.2 med / 17.6 peak MiB/s</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Conduit production C++ XOR FEC uniform and burst loss sweep</caption>
+                    <thead>
+                      <tr><th scope="col">Prod-C++ XOR FEC (36k frames, 0 corrupt)</th><th scope="col">Uniform 3% / 5% / 10%</th><th scope="col">Burst 3% (L=2 / 3 / 4)</th><th scope="col">Burst 5% (L=2 / 3 / 4)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>P-frame (10 frags, 20% parity)</td><td>74.4→97.2% / 60.2→94.2% / 34.5→77.7%</td><td>84.7→95.0 / 88.9→95.5 / 91.4→94.1%</td><td>74.5→90.9 / 79.0→89.1 / 84.4→89.7%</td></tr>
+                      <tr><td>IDR (65 frags, 24.6% parity)</td><td>15.3→87.6% / 4.2→69.7% / 0.1→26.0%</td><td>35.4→89.9 / 49.7→93.3 / 60.5→91.6%</td><td>17.6→75.5 / 32.6→81.8 / 40.4→84.3%</td></tr>
+                      <tr><td>Parity Enc / 1-Loss Asm+Rec (p50/p95/p99)</td><td>P: 1.0/1.0/2.0 µs · 14.0/17.0/39.0 µs</td><td>IDR: 5.0/7.0/12.0 µs · 105/218/512 µs</td><td>N=1,000 frames/cell · g++ -O3</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="scene-bench-note">Testbeds: Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM; Lenovo Win 11 Home (26300), i5-9400 (6C/6T), 11.89 GiB DDR4, Intel UHD 630. Note: 791 ms → 65 ms is a receiver-local startup diagnostic (VIDEO_STAGE1.md); Intel QSV loopback (2b5ce6b, 1080p, 2.2 s, 0 drops) ran 11.40 ms encode / 0.27 ms decode / 0.45 ms present p50. Paired 65 s live 2-PC Wi-Fi soak (17 ms ping RTT, 0% loss, fec=1): sender (v7.3.4 / <code>2b5ce6b</code> DLL, 1920×1080, 8 Mbps Intel QSV, n=2,048) ran acquire 3.52 / 26.26 / 31.90 ms (max 39.57), encode 13.68 / 20.59 / 23.54 ms (max 48.02), send 0.50 / 2.01 / 8.23 ms (max 21.82) with 32 keyframe reqs and 0 send_drops / send_failures / encoder_errors; receiver (<code>7a1ff3c</code>) forced an IDR keyframe every 2 s for sync, which inflated evicted/await-key stalls (13 evicted IDRs, 194 drop_await_key, 27.58/37.84 ms rx→present p95/p99); queue overflow/age drops remained 0. Gilbert-Elliott burst sweep uses deterministic 2-state Markov loss (1,000 frames/cell, 0/36,000 corrupted). External-camera physical glass-to-glass latency is not yet measured. Per-packet crypto uses &lt;0.1% of a 16.67 ms 60 FPS budget. Source: <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">parm2006/Conduit<span class="sr-only"> (opens in new tab)</span></a>.</p>
+              </div>
+            </details>
           </article>
 
           <!-- 02 NEURAL NETWORKS IN RUST -->
@@ -312,53 +320,17 @@
               <dl class="scene-spec">
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Core</dt>
-                  <dd class="scene-spec-val">Pure Rust using only <code>std</code> and <code>rand</code> (zero C/C++, PyTorch, or BLAS): strided broadcasting tensors, reverse-mode autograd, <code>no_grad</code> mode, and zero-alloc <code>SGD</code>/<code>AdamW</code> optimizers.</dd>
+                  <dd class="scene-spec-val">Pure Rust using only <code>std</code> and <code>rand</code> (zero C/C++, PyTorch, or BLAS): strided broadcasting tensors, reverse-mode autograd, <code>no_grad</code> mode (<strong>-29%</strong> forward allocs), and zero-allocation <code>SGD</code> &amp; <code>AdamW</code> optimizers.</dd>
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Training</dt>
-                  <dd class="scene-spec-val">Reaches <strong>96.69% MNIST accuracy</strong>; direct matrix-multiply backward cut <code>b=1</code> heap traffic <strong>98.5%</strong> (<strong>176 µs</strong> median x64 vs. 297 µs 1-thread NumPy) with <strong>18 µs</strong> median <code>SGD</code> steps.</dd>
+                  <dd class="scene-spec-val">Reaches <strong>96.69% MNIST accuracy</strong>; in-place direct matmul backward cuts <code>b=1</code> heap traffic <strong>98.5%</strong> (932.6 KB → 14.0 KB), speeds dense backward <strong>5.1×–5.9×</strong>, and runs <code>SGD::step</code> in <strong>18.0 µs</strong> median (<strong>20.9 µs p99</strong>, <strong>0 B</strong> allocs).</dd>
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Inference</dt>
-                  <dd class="scene-spec-val">Compiles to native x64 (<strong>37.0 µs</strong> median MNIST) and browser WebAssembly (<strong>51.8 µs</strong> median MNIST on Node V8) with zero-skipping enabled.</dd>
+                  <dd class="scene-spec-val">Compiles to native x64 (<strong>37.0 µs</strong> median MNIST) and browser WebAssembly (<strong>51.8 µs</strong> median MNIST in Node V8) — <strong>3.9×–4.1× faster</strong> with zero-skipping enabled.</dd>
                 </div>
               </dl>
-              <details class="scene-bench-details">
-                <summary>More info · Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body" data-lenis-prevent>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Native x64 Dense [-1,1] (i5-9400, MSELoss, p50/p95/p99 µs)</th><th>Rust e675631 (no_grad / fb)</th><th>C++ /O2</th><th>C++ AVX2</th><th>NumPy 1T</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>b = 1 fwd</td><td>142.1 / 161.0 / 191.3</td><td>14.5 / 14.9 / 22.2</td><td>9.5 / 10.9 / 20.7</td><td>20.0 / 21.5 / 30.3</td></tr>
-                        <tr><td>b = 32 fwd</td><td>4,523 / 4,749 / 4,962</td><td>479 / 574 / 659</td><td>299 / 377 / 482</td><td>154 / 209 / 279</td></tr>
-                        <tr><td>b = 256 fwd</td><td>35,914 / 37,098 / 39,094</td><td>4,006 / 5,190 / 8,415</td><td>2,387 / 2,812 / 3,435</td><td>641 / 769 / 865</td></tr>
-                        <tr><td>b = 1 fwd+bwd</td><td>176.0 / 205.9 / 244.6</td><td>43.3 / 55.9 / 152.5</td><td>36.4 / 46.3 / 101.6</td><td>297.1 / 391.0 / 437.9</td></tr>
-                        <tr><td>b = 32 fwd+bwd</td><td>5,220 / 5,489 / 5,697</td><td>1,216 / 1,487 / 2,219</td><td>898 / 1,021 / 1,093</td><td>351 / 474 / 513</td></tr>
-                        <tr><td>b = 256 fwd+bwd</td><td>41,427 / 43,970 / 51,753</td><td>9,434 / 9,615 / 9,674</td><td>7,079 / 7,488 / 7,935</td><td>2,140 / 2,442 / 2,590</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Native x64 e675631 (i5-9400, CrossEntropyLoss, p50/p95/p99)</th><th>no_grad Forward</th><th>fwd + bwd</th><th>fb Heap vs. 0e28e61</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>Dense [-1,1] · b = 1</td><td>141.2 / 145.8 / 176.5 µs</td><td>174.7 / 184.2 / 215.9 µs</td><td>14.7 KB (-98.4%)</td></tr>
-                        <tr><td>Dense [-1,1] · b = 32</td><td>4.46 / 4.58 / 4.75 ms</td><td>5.13 / 5.29 / 5.51 ms</td><td>314.9 KB (-78.0%)</td></tr>
-                        <tr><td>Dense [-1,1] · b = 256</td><td>35.95 / 37.06 / 39.24 ms</td><td>41.49 / 42.90 / 43.15 ms</td><td>2.48 MB (-50.4%)</td></tr>
-                        <tr><td>MNIST (81% zeros) · b = 1</td><td>37.0 / 39.3 / 53.7 µs</td><td>61.9 / 66.4 / 88.2 µs</td><td>14.7 KB (-98.4%)</td></tr>
-                        <tr><td>MNIST (81% zeros) · b = 32</td><td>1.11 / 1.15 / 1.18 ms</td><td>1.52 / 1.57 / 1.68 ms</td><td>314.9 KB (-78.0%)</td></tr>
-                        <tr><td>MNIST (81% zeros) · b = 256</td><td>9.03 / 9.36 / 9.55 ms</td><td>12.35 / 12.76 / 12.87 ms</td><td>2.48 MB (-50.4%)</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6; MSVC cl 19.51 and 1-thread NumPy 2.5.1 baselines from 0e28e61). Why <code>fwd_bwd / forward</code> is 1.15×–1.67× instead of ~3×: input <code>x</code> has <code>requires_grad = false</code>, so Layer 1 (<code>784×128</code>, ~92% of layer FLOPs) skips <code>dL/dx</code> while <code>dL/dW</code> accumulates directly in-place into <code>_grad</code> with zero temporary clones and skips ReLU/input zeros. At e675631 (idle ~4.9% CPU, N=1,000), <code>SGD::step</code> runs in <strong>18.0 / 18.1 / 20.9 µs</strong> (p50/p95/p99; 2.60× faster vs. 49.6 µs baseline) and <code>AdamW::step</code> runs in <strong>866.4 / 959.8 / 1,039.4 µs</strong>—both allocate 0 B (down from 12 allocs / 875.1 KB). no_grad cuts forward heap allocs -29.0% (62→44, saving up to 197 KB at b=256). Direct matmul backward cuts b=1 MSELoss fb heap by 98.5% (932.6 KB → 14.0 KB), speeds up dense backward by 5.1×–5.9× (2.6×–4.6× MNIST), and delivers net 1.33×–1.69× (dense) and 1.29×–2.19× (81%-zero MNIST) A/B speedups on fwd_bwd. Separate Surface ARM64 x64-emu A/B ablation confirmed dropping the aval == 0.0 guard gave 0% dense forward gain while slowing 81%-zero MNIST 3.6×–4.2×. Idle <code>nnrust.wasm</code> in Node v20.18.0 ARM64 V8 (N=5,000, b=1): 81%-zero MNIST p50 51.8 / p95 62.7 / p99 225.9 µs (max 6,294 µs); dense [-1,1] p50 151.4 / p95 244.3 / p99 589.7 µs (max 7,878 µs). Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
-                </div>
-              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
@@ -370,6 +342,44 @@
               </div>
               <p class="w-note">Trained from scratch in pure Rust (784→128→64→10, zero BLAS/C++). Draw over the canvas for live compiled WASM inference.</p>
             </div>
+            <details class="scene-bench-details">
+              <summary>More info · Verified benchmarks &amp; methodology</summary>
+              <div class="scene-bench-body" data-lenis-prevent>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Neural Networks in Rust native x64 CrossEntropyLoss latency and heap reduction</caption>
+                    <thead>
+                      <tr><th scope="col">Native x64 e675631 (i5-9400, CrossEntropyLoss, p50/p95/p99)</th><th scope="col">no_grad Forward</th><th scope="col">fwd + bwd</th><th scope="col">fb Heap vs. 0e28e61</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Dense [-1,1] · b = 1</td><td>141.2 / 145.8 / 176.5 µs</td><td>174.7 / 184.2 / 215.9 µs</td><td>14.7 KB (-98.4%)</td></tr>
+                      <tr><td>Dense [-1,1] · b = 32</td><td>4.46 / 4.58 / 4.75 ms</td><td>5.13 / 5.29 / 5.51 ms</td><td>314.9 KB (-78.0%)</td></tr>
+                      <tr><td>Dense [-1,1] · b = 256</td><td>35.95 / 37.06 / 39.24 ms</td><td>41.49 / 42.90 / 43.15 ms</td><td>2.48 MB (-50.4%)</td></tr>
+                      <tr><td>MNIST (81% zeros) · b = 1</td><td>37.0 / 39.3 / 53.7 µs</td><td>61.9 / 66.4 / 88.2 µs</td><td>14.7 KB (-98.4%)</td></tr>
+                      <tr><td>MNIST (81% zeros) · b = 32</td><td>1.11 / 1.15 / 1.18 ms</td><td>1.52 / 1.57 / 1.68 ms</td><td>314.9 KB (-78.0%)</td></tr>
+                      <tr><td>MNIST (81% zeros) · b = 256</td><td>9.03 / 9.36 / 9.55 ms</td><td>12.35 / 12.76 / 12.87 ms</td><td>2.48 MB (-50.4%)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Neural Networks in Rust optimization gains from 0e28e61 to e675631</caption>
+                    <thead>
+                      <tr><th scope="col">Optimization Gains (0e28e61 → e675631)</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Delta / Context</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>b = 1 fwd+bwd Heap (MSELoss)</td><td>932.6 KB</td><td>14.0 KB</td><td>-98.5% (in-place matmul bwd)</td></tr>
+                      <tr><td>Dense Backward Pass Speedup</td><td>1.0× baseline</td><td>5.1×–5.9× faster</td><td>1.33×–1.69× net fwd+bwd A/B</td></tr>
+                      <tr><td>SGD::step (109,386 params, N=1,000)</td><td>49.6 µs</td><td>18.0 / 18.1 / 20.9 µs</td><td>2.60× faster · 0 B allocs</td></tr>
+                      <tr><td>no_grad Forward Allocations</td><td>62 allocs</td><td>44 allocs</td><td>-29.0% (-197 KB at b=256)</td></tr>
+                      <tr><td>Zero-Skip (aval == 0.0) MNIST</td><td>dense baseline</td><td>3.9×–4.1× faster</td><td>b=32..256 · 0% dense overhead</td></tr>
+                      <tr><td>nnrust.wasm (Node v20 V8, N=5,000)</td><td>—</td><td>51.8 / 62.7 / 225.9 µs</td><td>p50 / p95 / p99 MNIST (b=1)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="scene-bench-note">784→128→64→10 ReLU MLP (109,386 params) on native x64 (Intel i5-9400 @ 2.90 GHz, 11.89 GiB RAM, Win 11 26300, rustc 1.97.1 x86_64-pc-windows-msvc / LLVM 22.1.6; idle ~4.9% CPU). Why <code>fwd_bwd / forward</code> is 1.15×–1.67× instead of ~3×: input <code>x</code> has <code>requires_grad = false</code>, so Layer 1 (<code>784×128</code>, ~92% of layer FLOPs) skips <code>dL/dx</code> while <code>dL/dW</code> accumulates directly in-place into <code>_grad</code> with zero temporary clones and skips ReLU/input zeros. Both <code>SGD::step</code> and <code>AdamW::step</code> allocate 0 B (down from 12 allocs / 875.1 KB). Separate Surface ARM64 x64-emu A/B ablation confirmed keeping the <code>aval == 0.0</code> guard gave 0% dense forward penalty while accelerating 81%-zero MNIST 3.6×–4.2×. Source: <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">parm2006/NeuralNetworksRust<span class="sr-only"> (opens in new tab)</span></a>.</p>
+              </div>
+            </details>
           </article>
 
           <!-- 03 PILOT -->
@@ -387,51 +397,13 @@
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Controls</dt>
-                  <dd class="scene-spec-val"><strong>100% face detection</strong>, <strong>100% left-wink click</strong> and <strong>right-eye drag recall</strong> (<strong>0% cross-talk</strong>), and <strong>100% blink aim-freeze</strong> across live RGB and IR sessions, plus offline voice dictation and Win32 button snapping.</dd>
+                  <dd class="scene-spec-val"><strong>100% face detection</strong>, <strong>100% left-wink click</strong> and <strong>right-eye drag recall</strong> (<strong>0% cross-talk</strong>), and <strong>100% blink aim-freeze</strong> across single-subject live RGB &amp; Active IR sessions, plus offline voice dictation and Win32 button snapping.</dd>
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Compute</dt>
                   <dd class="scene-spec-val"><strong>11.1 ms</strong> median RGB (<strong>14.6 ms</strong> IR) software compute at <strong>~30 FPS</strong> (<strong>79 FPS</strong> offline CPU ceiling), <strong>3.25% screen-diagonal</strong> mean aiming error, and <strong>-53.4%</strong> IR dwell jitter reduction.</dd>
                 </div>
               </dl>
-              <details class="scene-bench-details">
-                <summary>More info · Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body" data-lenis-prevent>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Live Human Session (Snapdragon X Elite, 2496×1664)</th><th>RGB (luma ~133)</th><th>Active IR (luma ~43)</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>Face Detection (Tests A / C / D)</td><td>100% / 100% / 100%</td><td>100% / 100% / 100%</td></tr>
-                        <tr><td>Aim-Freeze on Real Blinks (Test A)</td><td>100.0% (30 blinks)</td><td>100.0% (25 blinks)</td></tr>
-                        <tr><td>Left-Wink Click / Eye-Drag Cycle</td><td>10/10 (100%) · 5/5 (100%), 0 x-talk</td><td>10/10 (100%) · 5/5 (100%), 0 x-talk</td></tr>
-                        <tr><td>Effective Webcam FPS (Test C, N=200)</td><td>29.70 FPS</td><td>29.94 FPS</td></tr>
-                        <tr><td>MediaPipe (p50 / p95 / p99)</td><td>11.02 / 26.54 / 33.07 ms</td><td>14.51 / 22.59 / 31.13 ms</td></tr>
-                        <tr><td>Ridge + 1-Euro (p50 / p95 / p99)</td><td>0.036 / 0.073 / 0.102 ms</td><td>0.043 / 0.068 / 0.119 ms</td></tr>
-                        <tr><td>Software Compute (p50 / p95 / p99)</td><td>11.05 / 26.60 / 33.20 ms</td><td>14.55 / 22.64 / 31.25 ms</td></tr>
-                        <tr><td>CursorEngine Jitter Reduction (vs. raw)</td><td>-17.7% (101.9 → 83.9 px RMS)</td><td>-53.4% (75.6 → 35.3 px RMS)</td></tr>
-                        <tr><td>5-Target Aiming Error (mean / p50 / p95)</td><td>3.25% / 2.94% / 6.83% diag (97.5 / 88.1 px)</td><td>5.64% / 4.30% / 12.22% diag (169.3 / 129.1 px)</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Offline CPU Ceiling &amp; Synthetic Filter Sweep</th><th>Latency / Accuracy</th><th>Memory / Notes</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>MediaPipe FaceLandmarker 640×480</td><td>p50 12.25 / p95 15.01 / p99 17.28 ms (79.4 FPS)</td><td>145.7 MB peak RSS · 100% det (N=200)</td></tr>
-                        <tr><td>MediaPipe FaceLandmarker 1280×720</td><td>p50 12.08 / p95 16.17 / p99 16.90 ms (78.5 FPS)</td><td>154.4 MB peak RSS · 100% det (N=100)</td></tr>
-                        <tr><td>9-pt Ridge CV (synthetic σ=0.015/√10)</td><td>31.5 px (0.83°) test · 62.4 px p95</td><td>LOOCV mean 46.3 px (1.23°)</td></tr>
-                        <tr><td>OneEuro Default-like (fc=0.45, β=2.8)</td><td>3.25 px / 0.086° (-91.0% jitter)</td><td>6.23 px (-72.4%) dwell · 100.0 ms settle</td></tr>
-                        <tr><td>WinkDetector (synthetic blinks)</td><td>0.0% sym FP · 0.6–0.8% asym FP</td><td>Mid-wink dip 0%→100%</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="scene-bench-note">Testbed: Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM, 2496×1664 display. Live RGB and Active IR runs used the unmodified Pilot pipeline on real webcam frames (no OS mouse injected); Active IR auto-switches back to RGB via Windows <code>ISensorManager</code> Ambient Light Sensor hysteresis (≥35 lux &amp; +20 lux above entry held 2.0 s, commit <code>6fd3684</code>) with sunlight-flood fallback. Offline MediaPipe XNNPACK runs above 30 FPS webcam cadence; synthetic OneEuro sweep is N=200 @ 30 Hz. External-camera physical camera-to-cursor lag is not yet measured. Source: <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">parm2006/Pilot<span class="sr-only"> (opens in new tab)</span></a>.</p>
-                </div>
-              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -444,6 +416,46 @@
               </div>
               <p class="w-note">Move head to move cursor · Wink left eye to click · Hold right eye closed to drag · Say "recenter" to center or "stop" to turn off camera.</p>
             </div>
+            <details class="scene-bench-details">
+              <summary>More info · Verified benchmarks &amp; methodology</summary>
+              <div class="scene-bench-body" data-lenis-prevent>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Pilot live human RGB and Active IR session benchmarks</caption>
+                    <thead>
+                      <tr><th scope="col">Live Human Session (Snapdragon X Elite, 2496×1664)</th><th scope="col">RGB (luma ~133)</th><th scope="col">Active IR (luma ~43)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Face Detection (Tests A / C / D)</td><td>100% / 100% / 100%</td><td>100% / 100% / 100%</td></tr>
+                      <tr><td>Aim-Freeze on Real Blinks (Test A)</td><td>100.0% (30 blinks)</td><td>100.0% (25 blinks)</td></tr>
+                      <tr><td>Left-Wink Click / Eye-Drag Cycle</td><td>10/10 (100%) · 5/5 (100%), 0 x-talk</td><td>10/10 (100%) · 5/5 (100%), 0 x-talk</td></tr>
+                      <tr><td>Effective Webcam FPS (Test C, N=200)</td><td>29.70 FPS</td><td>29.94 FPS</td></tr>
+                      <tr><td>MediaPipe (p50 / p95 / p99)</td><td>11.02 / 26.54 / 33.07 ms</td><td>14.51 / 22.59 / 31.13 ms</td></tr>
+                      <tr><td>Ridge + 1-Euro (p50 / p95 / p99)</td><td>0.036 / 0.073 / 0.102 ms</td><td>0.043 / 0.068 / 0.119 ms</td></tr>
+                      <tr><td>Software Compute (p50 / p95 / p99)</td><td>11.05 / 26.60 / 33.20 ms</td><td>14.55 / 22.64 / 31.25 ms</td></tr>
+                      <tr><td>CursorEngine Jitter Reduction (vs. raw)</td><td>-17.7% (101.9 → 83.9 px RMS)</td><td>-53.4% (75.6 → 35.3 px RMS)</td></tr>
+                      <tr><td>5-Target Aiming Error (mean / p50 / p95)</td><td>3.25% / 2.94% / 6.83% diag (97.5 / 88.1 px)</td><td>5.64% / 4.30% / 12.22% diag (169.3 / 129.1 px)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Pilot offline CPU ceiling and synthetic filter sweep benchmarks</caption>
+                    <thead>
+                      <tr><th scope="col">Offline CPU Ceiling &amp; Synthetic Filter Sweep</th><th scope="col">Latency / Accuracy</th><th scope="col">Memory / Notes</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>MediaPipe FaceLandmarker 640×480</td><td>p50 12.25 / p95 15.01 / p99 17.28 ms (79.4 FPS)</td><td>145.7 MB peak RSS · 100% det (N=200)</td></tr>
+                      <tr><td>MediaPipe FaceLandmarker 1280×720</td><td>p50 12.08 / p95 16.17 / p99 16.90 ms (78.5 FPS)</td><td>154.4 MB peak RSS · 100% det (N=100)</td></tr>
+                      <tr><td>9-pt Ridge CV (synthetic σ=0.015/√10)</td><td>31.5 px (0.83°) test · 62.4 px p95</td><td>LOOCV mean 46.3 px (1.23°)</td></tr>
+                      <tr><td>OneEuro Default-like (fc=0.45, β=2.8)</td><td>3.25 px / 0.086° (-91.0% jitter)</td><td>6.23 px (-72.4%) dwell · 100.0 ms settle</td></tr>
+                      <tr><td>WinkDetector (synthetic blinks)</td><td>0.0% sym FP · 0.6–0.8% asym FP</td><td>Mid-wink dip 0%→100%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="scene-bench-note">Testbed: Surface Win 11 Home (26300), Snapdragon X Elite X1E80100 (12C), 31.6 GB RAM, 2496×1664 display. Live RGB and Active IR runs used the unmodified Pilot pipeline on real webcam frames (no OS mouse injected); Active IR auto-switches back to RGB via Windows <code>ISensorManager</code> Ambient Light Sensor hysteresis (≥35 lux &amp; +20 lux above entry held 2.0 s, commit <code>6fd3684</code>) with sunlight-flood fallback. Offline MediaPipe XNNPACK runs above 30 FPS webcam cadence; synthetic OneEuro sweep is N=200 @ 30 Hz. External-camera physical camera-to-cursor lag is not yet measured. Source: <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">parm2006/Pilot<span class="sr-only"> (opens in new tab)</span></a>.</p>
+              </div>
+            </details>
           </article>
 
           <!-- 04 WINDIRSTAT AI COMPANION -->
@@ -468,29 +480,6 @@
                   <dd class="scene-spec-val">Parses bounded folder snapshots in <strong>77 µs</strong> median (<strong>205 µs p99</strong>, idle x64) and classifies paths at <strong>157k–226k paths/sec</strong>.</dd>
                 </div>
               </dl>
-              <details class="scene-bench-details">
-                <summary>More info · Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body" data-lenis-prevent>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Component (.NET 10 Release, idle p50/p95/p99)</th><th>x64 i5-9400 (10.0.401)</th><th>ARM64 X Elite (10.0.405, 39a36018)</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>FileSystemItemClassifier (50k)</td><td>157,190/s · 5.9 / 7.1 / 12.0 µs</td><td>226,029/s · 3.3 / 7.8 / 8.6 µs</td></tr>
-                        <tr><td>KnownPathKnowledgeBase (50k)</td><td>138,661/s · 5.9 / 17.3 / 23.8 µs (56.7% hit)</td><td>48,123/s · 4.6 / 15.2 / 35.1 µs (25.0% hit)</td></tr>
-                        <tr><td>ParseJson IPC (20-child valid)</td><td>77.0 / 99.5 / 204.7 µs (4,953 B)</td><td>158.6 / 344.2 / 3,233.3 µs (5,229 B, N=5k)</td></tr>
-                        <tr><td>MetadataRedactor (50k round-trips)</td><td>—</td><td>60,003/s · 6.5 / 9.3 / 16.6 µs · 50k/50k restore</td></tr>
-                        <tr><td>AgentHttpServer /api/state (200)</td><td>—</td><td>401 unauth · 200: 0.285 / 0.801 / 5.577 ms</td></tr>
-                        <tr><td>Live NTFS Collect (2,000 files)</td><td>—</td><td>2,300/s · 173.7 / 2,200.1 / 5,427.5 µs · 81.4 MB WS</td></tr>
-                        <tr><td>SafeFileActionExecutor (500-path PC corpus)</td><td>—</td><td>250/250 vital · 0/250 FP · p50 5.1 / p99 11.3 µs</td></tr>
-                        <tr><td>NTFS Junction / Reparse Guard</td><td>—</td><td>Protected junctions blocked · benign temp allowed</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="scene-bench-note">Testbeds: both idle — i5-9400 / 11.89 GiB / Win 11 Home (26300), .NET 10.0.401 vs. Snapdragon X Elite X1E80100 / 31.6 GB / Win 11 Home (26300), .NET 10.0.405 (commit <code>39a36018</code>). Oversized IPC (21, 50, 200, 1,000, 2,000 items): 5/5 rejected (<code>InvalidDataException</code>). Cross-PC 500-path audit (V5.3.2 <code>39a36018</code>) hardened IsProtectedPath from 144/248 → 250/250 vital paths blocked with 0/250 false positives (dual-boot, EFI/Boot/Recovery, hives, DPAPI/SSH creds, NTFS meta; 180,875 checks/s; 282 ms median server startup on <code>86770d04</code>), plus 13/13 catastrophic commands (incl. <code>C:\Windows\System32</code>). <code>MetadataRedactor</code> achieved 50,000/50,000 literal + JSON-escaped <code>\u003c…\u003e</code> lossless round-trips with 0 leaks on tested user/host tokens. Real NTFS junction &amp; reparse-point resolution (<code>e855c592</code>: <code>ResolveLinkTarget</code> hop-by-hop, depth cap 16, fail-closed on cycles, OneDrive cloud-placeholder safe): real <code>mklink /J</code> junctions targeting <code>C:\Windows\System32</code> (and child <code>kernel32.dll</code>) are blocked while benign temp junctions pass. Dead pre-V5 WPF UI &amp; <code>&lt;UseWPF&gt;</code> removed in <code>86770d04</code> (-5,563 net lines). Source: <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">parm2006/windirstat_companion<span class="sr-only"> (opens in new tab)</span></a>.</p>
-                </div>
-              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — WinDirStat AI Companion (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
@@ -502,6 +491,30 @@
               </div>
               <p class="w-note">Click any block or test a cleanup prompt to inspect the v1 JSON IPC contract and NTFS safety boundary.</p>
             </div>
+            <details class="scene-bench-details">
+              <summary>More info · Verified benchmarks &amp; methodology</summary>
+              <div class="scene-bench-body" data-lenis-prevent>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">WinDirStat AI Companion .NET 10 release benchmarks on idle x64 and ARM64</caption>
+                    <thead>
+                      <tr><th scope="col">Component (.NET 10 Release, idle p50/p95/p99)</th><th scope="col">x64 i5-9400 (10.0.401)</th><th scope="col">ARM64 X Elite (10.0.405, 39a36018)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>FileSystemItemClassifier (50k)</td><td>157,190/s · 5.9 / 7.1 / 12.0 µs</td><td>226,029/s · 3.3 / 7.8 / 8.6 µs</td></tr>
+                      <tr><td>KnownPathKnowledgeBase (50k)</td><td>138,661/s · 5.9 / 17.3 / 23.8 µs (56.7% hit)</td><td>48,123/s · 4.6 / 15.2 / 35.1 µs (25.0% hit)</td></tr>
+                      <tr><td>ParseJson IPC (20-child valid)</td><td>77.0 / 99.5 / 204.7 µs (4,953 B)</td><td>158.6 / 344.2 / 3,233.3 µs (5,229 B, N=5k)</td></tr>
+                      <tr><td>MetadataRedactor (50k round-trips)</td><td>—</td><td>60,003/s · 6.5 / 9.3 / 16.6 µs · 50k/50k restore</td></tr>
+                      <tr><td>AgentHttpServer /api/state (200)</td><td>—</td><td>401 unauth · 200: 0.285 / 0.801 / 5.577 ms</td></tr>
+                      <tr><td>Live NTFS Collect (2,000 files)</td><td>—</td><td>2,300/s · 173.7 / 2,200.1 / 5,427.5 µs · 81.4 MB WS</td></tr>
+                      <tr><td>SafeFileActionExecutor (500-path PC corpus)</td><td>—</td><td>250/250 vital · 0/250 FP · p50 5.1 / p99 11.3 µs</td></tr>
+                      <tr><td>NTFS Junction / Reparse Guard</td><td>—</td><td>Protected junctions blocked · benign temp allowed</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="scene-bench-note">Testbeds: both idle — i5-9400 / 11.89 GiB / Win 11 Home (26300), .NET 10.0.401 vs. Snapdragon X Elite X1E80100 / 31.6 GB / Win 11 Home (26300), .NET 10.0.405 (commit <code>39a36018</code>). Oversized IPC (21, 50, 200, 1,000, 2,000 items): 5/5 rejected (<code>InvalidDataException</code>). Cross-PC 500-path audit (V5.3.2 <code>39a36018</code>) hardened IsProtectedPath from 144/248 → 250/250 vital paths blocked with 0/250 false positives (dual-boot, EFI/Boot/Recovery, hives, DPAPI/SSH creds, NTFS meta; 180,875 checks/s; 282 ms median server startup on <code>86770d04</code>), plus 13/13 catastrophic commands (incl. <code>C:\Windows\System32</code>). <code>MetadataRedactor</code> achieved 50,000/50,000 literal + JSON-escaped <code>\u003c…\u003e</code> lossless round-trips with 0 leaks on tested user/host tokens. Real NTFS junction &amp; reparse-point resolution (<code>e855c592</code>: <code>ResolveLinkTarget</code> hop-by-hop, depth cap 16, fail-closed on cycles, OneDrive cloud-placeholder safe): real <code>mklink /J</code> junctions targeting <code>C:\Windows\System32</code> (and child <code>kernel32.dll</code>) are blocked while benign temp junctions pass. Dead pre-V5 WPF UI &amp; <code>&lt;UseWPF&gt;</code> removed in <code>86770d04</code> (-5,563 net lines). Source: <a href="https://github.com/parm2006/windirstat_companion" target="_blank" rel="noopener noreferrer">parm2006/windirstat_companion<span class="sr-only"> (opens in new tab)</span></a>.</p>
+              </div>
+            </details>
           </article>
 
           <!-- 05 SIMPLE ENGLISH RAG -->
@@ -519,40 +532,9 @@
                 </div>
                 <div class="scene-spec-row">
                   <dt class="scene-spec-key">Retrieval</dt>
-                  <dd class="scene-spec-val"><strong>96.9% top-5 accuracy</strong> in <strong>114 ms</strong> median latency (32-query eval) with <strong>4× INT8 vector compression</strong> (<strong>99.7% Recall@10</strong> overlap) and a <strong>0.65 dense similarity guardrail</strong> blocking <strong>100%</strong> of tested out-of-domain queries.</dd>
+                  <dd class="scene-spec-val"><strong>96.9% top-5 accuracy</strong> in <strong>114 ms</strong> median latency on the 476k Qdrant Cloud snapshot (32-query eval); <strong>4× INT8 compression</strong> (<strong>99.7% Recall@10</strong> on local validation subset) and a <strong>0.65 dense guardrail</strong> blocking <strong>100%</strong> of tested out-of-domain queries (32-query subset).</dd>
                 </div>
               </dl>
-              <details class="scene-bench-details">
-                <summary>More info · Verified benchmarks &amp; methodology</summary>
-                <div class="scene-bench-body" data-lenis-prevent>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Full Corpus (476,536 chunks, k=5, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>Latency p50</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>Dense Only (bge-small-en-v1.5)</td><td>71.9% / 90.6%</td><td>0.795</td><td>91 ms</td></tr>
-                        <tr><td>Hybrid (Dense + BM25 + RRF)</td><td>68.8% / 96.9%</td><td>0.802</td><td>114 ms</td></tr>
-                        <tr><td>Cross-Encoder (removed)</td><td>65.6% / 90.6%</td><td>0.759</td><td>2,257 ms</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="scene-bench-table-wrap">
-                    <table class="scene-bench-table">
-                      <thead>
-                        <tr><th>Post-Fix Dump Subset (858d986, 465 ch, N=32)</th><th>Hit@1 / Hit@5</th><th>MRR</th><th>p50 / p95 / p99 (ms)</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>BM25-Only</td><td>96.9% / 100.0%</td><td>0.984</td><td>1.13 / 3.35 / 45.10</td></tr>
-                        <tr><td>Dense-Only FP32</td><td>96.9% / 100.0%</td><td>0.984</td><td>64.63 / 154.17 / 291.12</td></tr>
-                        <tr><td>Hybrid (Dense + BM25 + RRF) FP32</td><td>100.0% / 100.0%</td><td>1.000</td><td>39.39 / 76.56 / 89.00</td></tr>
-                        <tr><td>Hybrid (Dense + BM25 + RRF) INT8</td><td>100.0% / 100.0%</td><td>1.000</td><td>54.68 / 112.82 / 252.69</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="scene-bench-note">Full-corpus table: retrieval-only N=32 zero-keyword conceptual queries (small sample; ±3.1 pp per query) on the historical 476,536-chunk Qdrant Cloud snapshot (p50 only logged); Hybrid is default, and the removed INT8 cross-encoder trailed Dense by -6.3 pp Hit@1 (24.8× slower) and Hybrid by -3.2 pp Hit@1 (19.8× slower). Post-fix dump subset (<code>858d986</code>, Snapdragon X Elite CPU idle, 77 matched + 60 distractor articles = 465 section-labeled chunks): exact INT8 vs. FP32 overlap Recall@5 0.975 / Recall@10 0.956; OOD sweep (32 in vs. 32 OOD) — <code>0.40</code> blocks 0/32 (100% FPR), <code>0.55</code> blocks 22/32 (31.2% FPR), <code>0.60</code> blocks 32/32 (100% recall, 0.0% FPR), <code>0.65</code> blocks 32/32 (96.9% recall, 0.0% FPR). Local i5-9400 793-chunk stage split (embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; Recall@10 0.997) and solo XML stream (2,251 chunks/s). Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks (66.40% breadcrumbs, 0 heading-line leaks), projected FP32→INT8 1,137.6→284.4 MiB. Local PDF ingestion (<code>LiteParse</code> + <code>OCRia-nano-1</code>, no Ollama, Snapdragon X Elite ARM64): 2-page mixed PDF (digital text + rasterized 200 DPI zero-text-layer scanned page) parsed 2/2 pages in 664.5 ms warm p50 (332.2 ms/page; 3,285.8 ms cold) with 47/47 digital and 48/48 scanned OCR token recovery and 2/2 heading breadcrumbs. The widget below is a precomputed 56-topic browser simulator. Source: <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">parm2006/SimpleEnglishRag<span class="sr-only"> (opens in new tab)</span></a>.</p>
-                </div>
-              </details>
               <div class="scene-links">
                 <a class="btn btn-primary btn-magnetic" href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
               </div>
@@ -564,6 +546,39 @@
               </div>
               <p class="w-note">Search science, CS, or engineering topics — low-confidence queries trigger the citation guardrail.</p>
             </div>
+            <details class="scene-bench-details">
+              <summary>More info · Verified benchmarks &amp; methodology</summary>
+              <div class="scene-bench-body" data-lenis-prevent>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Simple English RAG 476,536-chunk Qdrant Cloud retrieval benchmarks</caption>
+                    <thead>
+                      <tr><th scope="col">Full Corpus (476,536 chunks, k=5, N=32)</th><th scope="col">Hit@1 / Hit@5</th><th scope="col">MRR</th><th scope="col">Latency p50</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Dense Only (bge-small-en-v1.5)</td><td>71.9% / 90.6%</td><td>0.795</td><td>91 ms</td></tr>
+                      <tr><td>Hybrid (Dense + BM25 + RRF)</td><td>68.8% / 96.9%</td><td>0.802</td><td>114 ms</td></tr>
+                      <tr><td>Cross-Encoder (removed)</td><td>65.6% / 90.6%</td><td>0.759</td><td>2,257 ms</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="scene-bench-table-wrap">
+                  <table class="scene-bench-table">
+                    <caption class="sr-only">Simple English RAG post-fix 465-chunk dump subset retrieval benchmarks</caption>
+                    <thead>
+                      <tr><th scope="col">Post-Fix Dump Subset (858d986, 465 ch, N=32)</th><th scope="col">Hit@1 / Hit@5</th><th scope="col">MRR</th><th scope="col">p50 / p95 / p99 (ms)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>BM25-Only</td><td>96.9% / 100.0%</td><td>0.984</td><td>1.13 / 3.35 / 45.10</td></tr>
+                      <tr><td>Dense-Only FP32</td><td>96.9% / 100.0%</td><td>0.984</td><td>64.63 / 154.17 / 291.12</td></tr>
+                      <tr><td>Hybrid (Dense + BM25 + RRF) FP32</td><td>100.0% / 100.0%</td><td>1.000</td><td>39.39 / 76.56 / 89.00</td></tr>
+                      <tr><td>Hybrid (Dense + BM25 + RRF) INT8</td><td>100.0% / 100.0%</td><td>1.000</td><td>54.68 / 112.82 / 252.69</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="scene-bench-note">Full-corpus table: retrieval-only N=32 zero-keyword conceptual queries (small sample; ±3.1 pp per query) on the historical 476,536-chunk Qdrant Cloud snapshot (p50 only logged); Hybrid is default, and the removed INT8 cross-encoder trailed Dense by -6.3 pp Hit@1 (24.8× slower) and Hybrid by -3.2 pp Hit@1 (19.8× slower). Post-fix dump subset (<code>858d986</code>, Snapdragon X Elite CPU idle, 77 matched + 60 distractor articles = 465 section-labeled chunks): exact INT8 vs. FP32 overlap Recall@5 0.975 / Recall@10 0.956; OOD sweep (32 in vs. 32 OOD) — <code>0.40</code> blocks 0/32 (100% FPR), <code>0.55</code> blocks 22/32 (31.2% FPR), <code>0.60</code> blocks 32/32 (100% recall, 0.0% FPR), <code>0.65</code> blocks 32/32 (96.9% recall, 0.0% FPR). Local i5-9400 793-chunk stage split (embed 12.81 ms, vector 2.70 ms, hybrid 27.26 ms p50; Recall@10 0.997) and solo XML stream (2,251 chunks/s). Post-fix full dump (345.5 MiB compressed, 242,710 eligible articles): 776,617 section-aligned chunks (66.40% breadcrumbs, 0 heading-line leaks), projected FP32→INT8 1,137.6→284.4 MiB. Local PDF ingestion (<code>LiteParse</code> + <code>OCRia-nano-1</code>, no Ollama, Snapdragon X Elite ARM64): 2-page mixed PDF (digital text + rasterized 200 DPI zero-text-layer scanned page) parsed 2/2 pages in 664.5 ms warm p50 (332.2 ms/page; 3,285.8 ms cold) with 47/47 digital and 48/48 scanned OCR token recovery and 2/2 heading breadcrumbs. The widget below is a precomputed 56-topic browser simulator. Source: <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">parm2006/SimpleEnglishRag<span class="sr-only"> (opens in new tab)</span></a>.</p>
+              </div>
+            </details>
           </article>
             </div>
           </div>
@@ -580,7 +595,7 @@
 
         <div class="projects-grid">
           <!-- 01. Terraria Pixel Art Converter -->
-          <article class="project-card project-row" id="project-terraria-pixel-converter" tabindex="0" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Image Processing" data-color="#7CE0E6" data-preview-idx="0" data-has-demo="terraria" data-short="Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list." data-detail="Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game and exports categorized block and wall counts." style="--card-color:#7CE0E6">
+          <article class="project-card project-row" id="project-terraria-pixel-converter" data-project="terraria-pixel-converter" data-name="Terraria Pixel Art Converter" data-category="Image Processing" data-color="#7CE0E6" data-preview-idx="0" data-has-demo="terraria" data-short="Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list." data-detail="Automatically reconstructs the true pixel grid and cleans blurry or noisy source cells with consensus logic, then matches 544 Terraria blocks and walls using perceptual CIE Lab color distance so builds look faithful in-game and exports categorized block and wall counts." style="--card-color:#7CE0E6">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">01</span>
@@ -594,7 +609,7 @@
                     </g>
                   </svg>
                 </div>
-                <h3>Terraria Pixel Art Converter</h3>
+                <h3><button type="button" class="project-row-trigger">Terraria Pixel Art Converter</button></h3>
               </div>
               <p class="project-summary">Turns any pixel art image into a Terraria block-and-wall blueprint with a complete in-game material list. Open for the interactive quantizer demo.</p>
             </div>
@@ -611,14 +626,14 @@
           </article>
 
           <!-- 02. Freezlit -->
-          <article class="project-card project-row" id="project-freezlit" tabindex="0" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="1" data-short="Free, offline-first study app for Windows and Mac with flashcards, spaced review, and zero tracking." data-detail="Free, offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero tracking or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#3DF5C8">
+          <article class="project-card project-row" id="project-freezlit" data-project="freezlit" data-name="Freezlit" data-category="Desktop Tools" data-color="#3DF5C8" data-preview-idx="1" data-short="Free, offline-first study app for Windows and Mac with flashcards, spaced review, and zero tracking." data-detail="Free, offline-first Windows and Mac study app storing decks, images, and SQLite progress locally with zero tracking or accounts. Includes Flashcards, SM-2-inspired Spaced Review, continuous Learn mode, Write &amp; Spell, configurable Tests, six study games, cloze/image-occlusion authoring, Quizlet/CSV/TSV/JSON import-export, and a self-updating Windows installer." style="--card-color:#3DF5C8">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">02</span>
                 <div class="project-visual">
                   <img src="/assets/freezlit-icon.svg" alt="Freezlit app icon: splayed deck of flashcards" width="52" height="52" loading="lazy">
                 </div>
-                <h3>Freezlit</h3>
+                <h3><button type="button" class="project-row-trigger">Freezlit</button></h3>
               </div>
               <p class="project-summary">Free, offline-first study app for Windows and Mac with flashcards, spaced review, and zero tracking.</p>
             </div>
@@ -636,7 +651,7 @@
           </article>
 
           <!-- 03. Scholarly Search Engine (Particle) -->
-          <article class="project-card project-row" id="project-scholarly-search-engine" tabindex="0" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF6E4A" data-preview-idx="2" data-short="Search engine foundation for Particle—a YouTube-style feed for scholarly papers where you follow researchers, explore related papers, and spotlight underrepresented scholars." data-detail="Search and indexing engine powering Particle, a YouTube-style discovery platform for scholarly papers where readers follow researchers, browse related papers, and discover work from women and underrepresented scholars—built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion." style="--card-color:#FF6E4A">
+          <article class="project-card project-row" id="project-scholarly-search-engine" data-project="scholarly-search-engine" data-name="Scholarly Search Engine" data-category="AI &amp; Search" data-color="#FF6E4A" data-preview-idx="2" data-short="Search engine foundation for Particle—a YouTube-style feed for scholarly papers where you follow researchers, explore related papers, and spotlight underrepresented scholars." data-detail="Search and indexing engine powering Particle, a YouTube-style discovery platform for scholarly papers where readers follow researchers, browse related papers, and discover work from women and underrepresented scholars—built with FastAPI, SQLAlchemy, PostgreSQL, React/TypeScript, and arXiv/Crossref/OpenAlex ingestion." style="--card-color:#FF6E4A">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">03</span>
@@ -649,7 +664,7 @@
                     <circle cx="29.5" cy="12" r="2.2" fill="#3DF5C8"/>
                   </svg>
                 </div>
-                <h3>Scholarly Search Engine</h3>
+                <h3><button type="button" class="project-row-trigger">Scholarly Search Engine</button></h3>
               </div>
               <p class="project-summary">Search engine foundation for Particle—a YouTube-style feed for scholarly papers where you follow researchers, explore related papers, and spotlight underrepresented scholars.</p>
             </div>
@@ -665,14 +680,14 @@
           </article>
 
           <!-- 04. Idea Queue -->
-          <article class="project-card project-row" id="project-ideaqueue" tabindex="0" data-project="ideaqueue" data-name="Idea Queue" data-category="Web Apps" data-color="#7AB4FF" data-preview-idx="3" data-short="Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth." data-detail="Spiral-notebook-inspired priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration." style="--card-color:#7AB4FF">
+          <article class="project-card project-row" id="project-ideaqueue" data-project="ideaqueue" data-name="Idea Queue" data-category="Web Apps" data-color="#7AB4FF" data-preview-idx="3" data-short="Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth." data-detail="Spiral-notebook-inspired priority queue backed by React 19, TypeScript, Supabase Postgres, and Google OAuth with row-level security. Keeps a browser binary heap synchronized with indexed Postgres priority aging, supports typed/dictated capture and an iPhone Shortcut Wi-Fi outbox, configurable reviewed-note retention, storage caps, and OAuth/MCP agent API integration." style="--card-color:#7AB4FF">
             <div class="project-row-main">
               <div class="project-row-head">
                 <span class="project-row-num" aria-hidden="true">04</span>
                 <div class="project-visual is-note">
                   <img src="/assets/ideaqueue-note.png" alt="Idea Queue sticky note" width="52" height="52" loading="lazy">
                 </div>
-                <h3>Idea Queue</h3>
+                <h3><button type="button" class="project-row-trigger">Idea Queue</button></h3>
               </div>
               <p class="project-summary">Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth.</p>
             </div>
@@ -702,7 +717,7 @@
 
           <article class="project-card" id="project-neuralnetworksrust" data-project="neuralnetworksrust" data-name="Neural Networks in Rust" data-category="AI &amp; Search" data-color="#FF6B4A" data-featured="scene-nnrust" data-short="A deep-learning framework built from scratch in Rust—zero C/C++, PyTorch, or BLAS dependencies." style="--card-color:#FF6B4A">
             <h3>Neural Networks in Rust</h3>
-            <p class="project-summary">Pure-Rust deep-learning framework using only std and rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, no_grad mode, and zero-alloc SGD/AdamW optimizers reaching 96.69% MNIST accuracy. Direct matrix-multiply backward cuts b=1 heap traffic by 98.5% (176 µs median x64 vs. 297 µs 1-thread NumPy), running MNIST inference in 37.0 µs native x64 and 51.8 µs Node V8 WebAssembly.</p>
+            <p class="project-summary">Pure-Rust deep-learning framework using only std and rand (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, no_grad mode (-29% forward allocs), and zero-alloc SGD/AdamW optimizers reaching 96.69% MNIST accuracy. Direct matmul backward cuts b=1 heap traffic 98.5% (932.6 KB → 14.0 KB), speeds dense backward 5.1×–5.9×, and runs MNIST inference in 37.0 µs native x64 and 51.8 µs Node V8 WebAssembly.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> ↗</a>
             </div>
@@ -710,7 +725,7 @@
 
           <article class="project-card" id="project-pilot" data-project="pilot" data-name="Pilot" data-category="Systems" data-color="#C9D1E4" data-featured="scene-pilot" data-short="Control a Windows PC hands-free using just a standard webcam and your voice." style="--card-color:#C9D1E4">
             <h3>Pilot</h3>
-            <p class="project-summary">Hands-free Windows mouse and voice control for standard RGB webcams and dark-room Windows Hello Active IR, automatically returning to RGB via the Windows Ambient Light Sensor. Verified live with 100% face detection, 100% left-wink click and right-eye drag recall (0% cross-talk), 100% blink aim-freeze, 11.1 ms median RGB compute, and 3.25% mean screen-diagonal aiming error.</p>
+            <p class="project-summary">Hands-free Windows mouse and voice control for standard RGB webcams and dark-room Windows Hello Active IR, automatically returning to RGB via the Windows Ambient Light Sensor. Verified across single-subject live RGB and Active IR sessions with 100% face detection, 100% left-wink click and right-eye drag recall (0% cross-talk), 100% blink aim-freeze, 11.1 ms median RGB compute, and 3.25% mean screen-diagonal aiming error.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
               <a href="https://github.com/parm2006/Pilot/releases/latest" target="_blank" rel="noopener noreferrer">Latest release<span class="sr-only"> — Pilot (opens in new tab)</span> ↗</a>
@@ -727,7 +742,7 @@
 
           <article class="project-card" id="project-simpleenglishrag" data-project="simpleenglishrag" data-name="Simple English RAG" data-category="AI &amp; Search" data-color="#F4C95D" data-featured="scene-ser" data-short="Local-first hybrid search engine for Simple English Wikipedia, local PDFs, code, and web pages with cited answers." style="--card-color:#F4C95D">
             <h3>Simple English RAG</h3>
-            <p class="project-summary">Local-first hybrid search (dense embeddings, BM25, and reciprocal rank fusion) and MCP server over 476,536 Wikipedia passages, local PDFs (with lightweight OCR), Python code, and web pages with cited Ollama answers. Reaches 96.9% top-5 accuracy in 114 ms median latency (32-query eval) with 4× INT8 vector compression and a 0.65 dense guardrail blocking 100% of tested out-of-domain queries.</p>
+            <p class="project-summary">Local-first hybrid search (dense embeddings, BM25, and reciprocal rank fusion) and MCP server over 476,536 Wikipedia passages, local PDFs (with lightweight OCR), Python code, and web pages with cited Ollama answers. Reaches 96.9% top-5 accuracy in 114 ms median latency on the 476k Qdrant Cloud snapshot (32-query eval), with 4× INT8 compression (99.7% Recall@10 on local subset) and a 0.65 dense guardrail blocking 100% of tested out-of-domain queries.</p>
             <div class="project-card-links">
               <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> ↗</a>
             </div>
@@ -753,7 +768,7 @@
                   <div class="timeline-card">
                     <div class="timeline-identity">
                       <span class="timeline-mark" data-mark="archlab">
-                        <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" loading="eager">
+                        <img src="/assets/orgs/ucsb-cs.png" alt="UCSB Computer Science logo" width="54" height="54" loading="lazy" decoding="async">
                       </span>
                       <div>
                         <time class="timeline-date" datetime="2026-03">Mar 2026–present</time>
@@ -763,7 +778,7 @@
                         <p class="timeline-role">Undergraduate researcher</p>
                       </div>
                     </div>
-                    <p class="timeline-detail">Researching memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
+                    <p class="timeline-detail">Building custom forward-only PyTorch paths, mixed-precision stability guards, and reproducible evaluation runners for memory-constrained hardware.</p>
                   </div>
                 </li>
 
@@ -772,7 +787,7 @@
                   <div class="timeline-card">
                     <div class="timeline-identity">
                       <span class="timeline-mark" data-mark="coder">
-                        <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" loading="eager">
+                        <img src="/assets/orgs/coder-school-favicon.png" alt="The Coder School icon" width="54" height="54" loading="lazy" decoding="async">
                       </span>
                       <div>
                         <time class="timeline-date" datetime="2026-05">May 2026–present</time>
@@ -794,7 +809,7 @@
                   <div class="timeline-card">
                     <div class="timeline-identity">
                       <span class="timeline-mark" data-mark="ucsb">
-                        <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" loading="eager">
+                        <img src="/assets/orgs/ucsb.svg" alt="UC Santa Barbara wordmark" width="54" height="54" loading="lazy" decoding="async">
                       </span>
                       <div>
                         <time class="timeline-date" datetime="2024-09">2024–2028 (expected)</time>
@@ -820,13 +835,15 @@
             <div class="primitives-group">
               <h4 class="primitives-cat">Systems &amp; Native</h4>
               <div class="primitives-list">
+                <span class="primitive-chip">C</span>
                 <span class="primitive-chip">C++ / MFC</span>
                 <span class="primitive-chip">C# / .NET</span>
                 <span class="primitive-chip">Rust (std-only)</span>
                 <span class="primitive-chip">DXGI &amp; Direct3D 11</span>
                 <span class="primitive-chip">H.264 MFT</span>
                 <span class="primitive-chip">AES-256-GCM UDP</span>
-                <span class="primitive-chip">AutoHotkey v2 / ADB</span>
+                <span class="primitive-chip">Linux</span>
+                <span class="primitive-chip">Docker</span>
               </div>
             </div>
 
@@ -851,9 +868,9 @@
                 <span class="primitive-chip">TypeScript</span>
                 <span class="primitive-chip">React</span>
                 <span class="primitive-chip">FastAPI</span>
+                <span class="primitive-chip">SQL</span>
                 <span class="primitive-chip">PostgreSQL &amp; SQLite</span>
                 <span class="primitive-chip">Supabase</span>
-                <span class="primitive-chip">CIE Lab Imaging</span>
               </div>
             </div>
           </aside>
@@ -1096,7 +1113,7 @@
       <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Search sections, projects, and actions">
         <div class="palette-input-row">
           <svg class="palette-search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.2 12.2L16 16" stroke-linecap="round"/></svg>
-          <input id="palette-input" class="palette-input" type="text" placeholder="Search projects, sections, or run SER…" autocomplete="off">
+          <input id="palette-input" class="palette-input" type="text" placeholder="Search projects, sections, or run SER…" aria-label="Search sections, projects, and actions" autocomplete="off">
           <kbd class="palette-kbd" id="palette-dialog-kbd">Ctrl K</kbd>
         </div>
         <div class="palette-body">

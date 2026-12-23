@@ -232,7 +232,7 @@ export function mount(el) {
     <div class="nn-stats" aria-label="Measured MNIST benchmarks">
       <div class="nn-stat-pill"><span>MNIST Accuracy (MLP)</span><strong class="is-hi">96.69%</strong></div>
       <div class="nn-stat-pill"><span>b=1 (i5-9400 x64)</span><strong class="is-hi">37.0 µs MNIST · 141.2 µs dense</strong></div>
-      <div class="nn-stat-pill"><span>Node v20 V8 WASM (p50/p95/p99)</span><strong>51.8 / 62.7 / 225.9 µs MNIST · 151.4 / 244.3 / 589.7 µs dense</strong></div>
+      <div class="nn-stat-pill"><span>Node v20 V8 WASM</span><strong>51.8 µs median MNIST (p95 62.7 µs)</strong></div>
       <div class="nn-stat-pill"><span>Dependencies</span><strong>std + rand only</strong></div>
     </div>
   `;
@@ -268,6 +268,7 @@ export function mount(el) {
   const predOut = root.querySelector('[data-out="pred"]');
 
   let wasm = null;
+  let wasmWarmed = false;
   let mem = null;
   let isDefaultSample = false;
   let userInteracted = false;
@@ -391,6 +392,12 @@ export function mount(el) {
     if (!wasm) return;
 
     new Float32Array(wasm.memory.buffer, mem.inPtr, 784).set(x);
+    if (!wasmWarmed) {
+      for (let i = 0; i < 40; i += 1) {
+        wasm.nn_infer(mem.inPtr, mem.probsPtr, mem.h1Ptr, mem.h2Ptr);
+      }
+      wasmWarmed = true;
+    }
     const BENCH_RUNS = 20;
     const t0 = performance.now();
     let pred = -1;

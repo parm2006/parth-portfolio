@@ -708,6 +708,12 @@ body.is-light-chapter .fab-menu {
   will-change: transform, opacity;
 }
 
+@media (max-width: 520px) {
+  .hero-meta-sep-loc {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .hero-sonar-tag {
     font-size: 0.72rem;
@@ -873,6 +879,12 @@ body.is-light-chapter .fab-menu {
   display: flex;
   align-items: center;
   overflow: hidden;
+  border-radius: 4px;
+}
+
+.terminal-input-wrap:focus-within {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
 }
 
 .terminal-input-mirror {
@@ -1331,6 +1343,11 @@ body.wheel-active .scene-stage {
   color: rgba(245, 242, 235, 0.92);
   overflow: hidden;
   max-width: 100%;
+}
+
+.scene > .scene-bench-details {
+  grid-column: 1 / -1;
+  margin-top: -6px;
 }
 
 .scene-bench-details summary {
@@ -1840,6 +1857,26 @@ body.is-light-chapter .project-visual {
   line-height: 1.5;
   max-width: 68ch;
   transition: color 0.09s ease;
+}
+
+.project-row-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-row-trigger:focus-visible {
+  outline: 2px solid var(--card-color, var(--lime));
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .project-row-meta {
@@ -2606,7 +2643,7 @@ body.is-light-chapter .timeline-item.is-primary .timeline-card {
 .footer-meta-label {
   font-size: 0.66rem;
   letter-spacing: 0.1em;
-  color: #8F8BA3;
+  color: #A39FB8;
 }
 
 .footer-bottom a {
@@ -2693,7 +2730,7 @@ body.is-light-chapter .footer-bottom {
 }
 
 body.is-light-chapter .footer-meta-label {
-  color: #615F6E;
+  color: #52505F;
 }
 
 body.is-light-chapter .footer-bottom a {
@@ -2812,6 +2849,10 @@ body.is-light-chapter .footer-bottom a:hover {
   gap: 12px;
   padding: 15px 20px;
   border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+}
+
+.palette-input-row:focus-within {
+  box-shadow: inset 0 -2px 0 var(--lime);
 }
 
 .palette-search-icon {
@@ -3437,6 +3478,18 @@ body.is-light-chapter .footer-bottom a:hover {
     width: calc(100% - 20px);
     min-height: 54px;
     border-radius: 14px;
+  }
+
+  .site-nav::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: -12px;
+    height: 22px;
+    background: linear-gradient(to bottom, #06060B 65%, transparent);
+    z-index: -1;
+    pointer-events: none;
   }
 
   .featured-intro {

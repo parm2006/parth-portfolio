@@ -7,15 +7,20 @@
   <meta name="theme-color" content="#06060B">
   <link rel="canonical" href="https://parthmohnot.dev/resume">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <title>Parth Mohnot — Resume</title>
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Parth Mohnot">
   <meta property="og:url" content="https://parthmohnot.dev/resume">
   <meta property="og:title" content="Parth Mohnot — Resume">
   <meta property="og:description" content="UCSB ArchLab research, AI systems, native tooling, experience, and technical skills.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://parthmohnot.dev/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Parth Mohnot — Resume">
   <meta name="twitter:description" content="UCSB ArchLab research, AI systems, native tooling, experience, and technical skills.">
+  <meta name="twitter:image" content="https://parthmohnot.dev/og-card.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -106,30 +111,30 @@
       <div class="resume-grid">
         <article class="resume-card">
           <div class="resume-card-head">
-            <h3>Neural Networks in Rust</h3>
-            <span class="resume-tag">Rust (std + rand only) · Autograd · WebAssembly</span>
-          </div>
-          <ul class="resume-bullets">
-            <li>Built a pure-Rust deep-learning framework from scratch (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, <code>no_grad</code> mode, and zero-alloc <code>SGD</code>/<code>AdamW</code> optimizers.</li>
-            <li>Trains a 3-layer MLP to <strong>96.69% MNIST accuracy</strong>, runs single-sample training in <strong>176 µs median</strong> on x64 (<strong>1.7× faster</strong> than 1-thread NumPy; <strong>18 µs median</strong> <code>SGD</code>), and compiles to <strong>51.8 µs median</strong> WebAssembly.</li>
-          </ul>
-          <div class="resume-links">
-            <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="resume-card">
-          <div class="resume-card-head">
             <h3>Conduit</h3>
             <span class="resume-tag">Python · C++ · Hardware Video · Encrypted Networking</span>
           </div>
           <ul class="resume-bullets">
             <li>Built a wireless Windows KVM sharing mouse, keyboard, clipboard, files, and hardware H.264 screen streaming over Wi-Fi, pairing a native C++ streamer with a Python control plane over <strong>AES-256-GCM UDP</strong>.</li>
-            <li>Runs at <strong>0.67 ms median</strong> (<strong>2.95 ms p99</strong>) loopback decode-to-display on Snapdragon (<strong>0 drops</strong>) and sustained a <strong>65-second 2-PC Wi-Fi stream</strong> (<strong>2,684 frames</strong>, <strong>0 sender drops</strong>, <strong>302 frames recovered</strong> via XOR FEC).</li>
+            <li>Runs at <strong>0.67 ms median</strong> (<strong>2.95 ms p99</strong>) loopback display on Snapdragon (<strong>0 drops</strong>); sustained a <strong>65s 2-PC Wi-Fi soak</strong> (<strong>0.41 ms</strong> decode, <strong>2,684 sender frames</strong>, <strong>0 sender drops</strong>, <strong>302 frames recovered</strong> via XOR FEC).</li>
           </ul>
           <div class="resume-links">
             <a href="https://github.com/parm2006/Conduit" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/parm2006/Conduit/releases/latest" target="_blank" rel="noopener noreferrer">Release<span class="sr-only"> — Conduit (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="resume-card">
+          <div class="resume-card-head">
+            <h3>Neural Networks in Rust</h3>
+            <span class="resume-tag">Rust (std + rand only) · Autograd · WebAssembly</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Built a pure-Rust deep-learning framework from scratch (zero C/C++, PyTorch, or BLAS) with strided broadcasting tensors, reverse-mode autograd, <code>no_grad</code> mode (<strong>-29% allocs</strong>), and zero-alloc <code>SGD</code>/<code>AdamW</code> optimizers.</li>
+            <li>Reaches <strong>96.69% MNIST accuracy</strong>; in-place backward cuts <code>b=1</code> heap <strong>98.5%</strong> (<strong>5.1×–5.9×</strong> faster dense backward; <strong>18 µs</strong> median <code>SGD</code>), compiling to <strong>37.0 µs</strong> x64 and <strong>51.8 µs</strong> Node V8 WASM inference.</li>
+          </ul>
+          <div class="resume-links">
+            <a href="https://github.com/parm2006/NeuralNetworksRust" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Neural Networks in Rust (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -140,7 +145,7 @@
           </div>
           <ul class="resume-bullets">
             <li>Built a local-first hybrid search engine and MCP server combining dense embeddings, BM25 keyword search, and rank fusion across <strong>476,536 Wikipedia passages</strong>, local PDFs (with OCR), code, and web pages.</li>
-            <li>Reaches <strong>96.9% top-5 retrieval accuracy</strong> in <strong>114 ms median latency</strong> (32-query eval) with <strong>4× INT8 vector compression</strong> (<strong>99.7%</strong> Recall@10 overlap) and a <strong>0.65 dense similarity guardrail</strong> blocking out-of-domain queries.</li>
+            <li>Hits <strong>96.9% top-5 accuracy</strong> in <strong>114 ms median</strong> on the 476k Qdrant Cloud eval (32 queries), with <strong>4× INT8 compression</strong> (<strong>99.7%</strong> local Recall@10) and a <strong>0.65 guardrail</strong> blocking <strong>100%</strong> of tested OOD queries.</li>
           </ul>
           <div class="resume-links">
             <a href="https://github.com/parm2006/SimpleEnglishRag" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> — Simple English RAG (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
@@ -165,17 +170,10 @@
 
     <section class="resume-sec" id="timeline">
       <div class="resume-sec-head">
-        <h2>Experience &amp; Education</h2>
+        <h2>Additional Experience &amp; Education</h2>
         <span>2024 — PRESENT</span>
       </div>
       <div class="resume-list">
-        <div class="resume-row">
-          <div class="resume-card-head">
-            <h3>UCSB ArchLab — Undergraduate Researcher</h3>
-            <span class="resume-tag">Mar 2026 – Present</span>
-          </div>
-          <p>Memory-efficient machine learning systems and reproducible PyTorch evaluation tooling.</p>
-        </div>
         <div class="resume-row">
           <div class="resume-card-head">
             <h3>The Coder School — Coding Instructor</h3>

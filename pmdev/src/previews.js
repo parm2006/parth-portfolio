@@ -395,11 +395,10 @@ export function initProjectDrawer() {
       if (e.target instanceof Element && e.target.closest('a')) return;
       openForRow(row);
     });
-    row.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && !(e.target instanceof Element && e.target.closest('a, button'))) {
-        e.preventDefault();
-        openForRow(row);
-      }
+    const trigger = row.querySelector('.project-row-trigger');
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openForRow(row);
     });
   });
 

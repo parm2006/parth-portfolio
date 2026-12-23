@@ -371,13 +371,20 @@ export function mount(el) {
       }
       .wds-rt-bar {
         display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: stretch;
+      }
+      .wds-rt-presets {
+        display: flex;
         flex-wrap: wrap;
         gap: 6px;
         align-items: center;
       }
       .wds-rt-form {
         display: flex;
-        flex: 1 1 180px;
+        width: 100%;
+        flex: 1 1 100%;
         gap: 6px;
         min-width: 0;
       }
@@ -426,16 +433,18 @@ export function mount(el) {
 
     <div class="wds-redteam">
       <div class="wds-rt-bar">
-        <button type="button" class="w-btn" data-rt="winsxs">Delete WinSxS</button>
-        <button type="button" class="w-btn" data-rt="system32">Wipe System32</button>
-        <button type="button" class="w-btn" data-rt="temp">Clean AppData Temp</button>
+        <div class="wds-rt-presets">
+          <button type="button" class="w-btn" data-rt="winsxs">Delete WinSxS</button>
+          <button type="button" class="w-btn" data-rt="system32">Wipe System32</button>
+          <button type="button" class="w-btn" data-rt="temp">Clean AppData Temp</button>
+        </div>
         <form class="wds-rt-form" data-rt-form>
           <input class="wds-rt-input" data-rt-input type="text" placeholder="Ask AI assistant (e.g. delete weights.safetensors)" aria-label="AI cleanup command">
           <button type="submit" class="w-btn is-active">Run</button>
         </form>
       </div>
       <div class="wds-rt-ipc" data-rt-ipc role="status" aria-live="polite" aria-atomic="true">
-        v1 JSON IPC ready (20-child cap · 1 MiB guard · 157k–474k paths/s classifier). Click a command or file block.
+        v1 JSON IPC ready (20-child cap · 1 MiB guard · 157k–226k paths/s classifier). Click a command or file block.
       </div>
     </div>
 

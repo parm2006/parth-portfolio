@@ -32,6 +32,7 @@ const PREVIEW_SECURITY_HEADERS = {
   'X-Frame-Options': 'DENY',
   'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=()',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
 };
 
 function applySecurityHeaders(res) {
@@ -72,8 +73,10 @@ function routeRewrites() {
       if (pathname === '/resume' || pathname === '/resume/') {
         req.url = `/resume/index.html${query}`;
       } else if (pathname === '/conduit-phone' || pathname === '/conduit-phone/') {
+        if (isPreview) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         req.url = `/conduit-phone/index.html${query}`;
       } else if (pathname === '/conduit-portal' || pathname === '/conduit-portal/') {
+        if (isPreview) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         req.url = `/conduit-portal.html${query}`;
       } else if (pathname === '/404' || pathname === '/404/') {
         if (isPreview) {

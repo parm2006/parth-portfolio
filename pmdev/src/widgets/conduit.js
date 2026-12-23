@@ -152,7 +152,7 @@ export function mount(el) {
         text-align: left;
         font-family: var(--font-mono);
         font-size: 0.69rem;
-        color: rgba(200, 196, 216, 0.52);
+        color: rgba(220, 218, 232, 0.78);
         white-space: nowrap;
         pointer-events: none;
         user-select: none;
