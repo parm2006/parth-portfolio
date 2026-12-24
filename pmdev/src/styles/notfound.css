@@ -49,6 +49,9 @@
 }
 
 .nf-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   pointer-events: auto;
   position: absolute;
   left: 0;

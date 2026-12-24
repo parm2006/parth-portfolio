@@ -205,7 +205,7 @@ export function mount(el) {
         align-items: center;
         gap: 8px;
       }
-      .ser-thresh-wrap input { width: 96px; accent-color: #F4C95D; }
+      .ser-thresh-wrap input { width: 96px; height: 28px; cursor: pointer; accent-color: #F4C95D; }
       .ser-out-box {
         padding: 11px 12px;
         border-radius: 9px;

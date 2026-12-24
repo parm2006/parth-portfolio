@@ -51,7 +51,7 @@ export function initProjectPreviews() {
   const moveY = gsap.quickTo(modal, 'y', { duration: 0.36, ease: 'power3.out' });
 
   const MODAL_W = 360;
-  const MODAL_H = 240;
+  const MODAL_H = 272;
   const PAD = 18;
 
   const positionModal = (clientX, clientY) => {

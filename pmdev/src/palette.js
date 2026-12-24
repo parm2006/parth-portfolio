@@ -10,6 +10,13 @@ function fuzzyMatch(query, text) {
   if (!query) return { score: 0, indices: [] };
   const q = query.toLowerCase();
   const t = text.toLowerCase();
+  const subIdx = t.indexOf(q);
+  if (subIdx !== -1) {
+    return {
+      score: q.length * 12 + (subIdx === 0 || /[\s\-_/]/.test(t[subIdx - 1]) ? 12 : 0),
+      indices: Array.from({ length: q.length }, (_, k) => subIdx + k),
+    };
+  }
   let qi = 0;
   let score = 0;
   let streak = 0;

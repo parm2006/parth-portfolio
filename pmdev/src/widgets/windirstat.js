@@ -439,7 +439,7 @@ export function mount(el) {
           <button type="button" class="w-btn" data-rt="temp">Clean AppData Temp</button>
         </div>
         <form class="wds-rt-form" data-rt-form>
-          <input class="wds-rt-input" data-rt-input type="text" placeholder="Ask AI assistant (e.g. delete weights.safetensors)" aria-label="AI cleanup command">
+          <input class="wds-rt-input" data-rt-input type="text" placeholder="Ask AI (e.g. delete weights.safetensors)" aria-label="AI cleanup command">
           <button type="submit" class="w-btn is-active">Run</button>
         </form>
       </div>
@@ -512,7 +512,7 @@ export function mount(el) {
 
   function applySelection(file, action = 'inspect') {
     selectedPath = file.path;
-    hoverEl.textContent = `${file.path} — ${file.size}`;
+    hoverEl.textContent = `${file.path} — ${file.size.replace(' ', '\u00A0')}`;
     badgeEl.textContent = file.rule;
     ruleText.textContent = file.ruleDetail;
     llmText.textContent = file.llm;
@@ -601,7 +601,7 @@ export function mount(el) {
       }
 
       btn.addEventListener('pointerenter', () => {
-        hoverEl.textContent = `${lr.file.path} — ${lr.file.size}`;
+        hoverEl.textContent = `${lr.file.path} — ${lr.file.size.replace(' ', '\u00A0')}`;
       });
       btn.addEventListener('click', () => applySelection(lr.file));
       overlayEl.append(btn);

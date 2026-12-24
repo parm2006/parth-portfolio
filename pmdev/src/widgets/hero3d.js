@@ -285,6 +285,9 @@ export async function mount(el, options = {}) {
   const isToned = variant !== 'original';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tooltip = el.querySelector('#hero-node-tooltip, .hero-node-tooltip');
+  if (tooltip && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    tooltip.textContent = 'Drag to orbit · tap any planet to jump.';
+  }
   const cursorTip = el.querySelector('#hero-cursor-tooltip, .hero-cursor-tooltip');
   const rawProjects = Array.isArray(options.projects) ? options.projects : readProjectsFromDOM();
   const projects = rawProjects.length ? rawProjects : [];

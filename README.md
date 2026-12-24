@@ -5,7 +5,7 @@ Interactive engineering portfolio hosted at **[parthmohnot.dev](https://parthmoh
 
 ## Research — [UCSB ArchLab](https://www.arch.cs.ucsb.edu/) (Mar 2026 – Present)
 
-Undergraduate researcher in [UCSB ArchLab](https://www.arch.cs.ucsb.edu/people/index.html) ([UCSB CS](https://cs.ucsb.edu/)) working on memory-efficient machine learning systems, reproducible PyTorch evaluation tooling, and numerical stability for resource-constrained hardware.
+Undergraduate researcher in [UCSB ArchLab](https://www.arch.cs.ucsb.edu/) ([UCSB CS](https://cs.ucsb.edu/)) working on memory-efficient machine learning systems, reproducible PyTorch evaluation tooling, and numerical stability for resource-constrained hardware.
 
 ---
 

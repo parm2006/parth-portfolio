@@ -115,9 +115,9 @@ function initNotFoundScene() {
   const cardsLayer = document.getElementById('nf-cards-layer');
   if (!canvas || !cardsLayer) return;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const off = document.createElement('canvas');
-  const offCtx = off.getContext('2d');
+  const offCtx = off.getContext('2d', { willReadFrequently: true });
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Separate pure red palette for the two "4"s and pure white palette for the "0"
@@ -293,11 +293,11 @@ function initNotFoundScene() {
 
   let lastBumpSfx = 0;
   const bodies = CARDS_DATA.map((item) => {
-    const el = document.createElement('div');
+    const el = document.createElement('a');
     el.className = 'nf-card';
+    el.href = item.href;
+    el.draggable = false;
     el.dataset.href = item.href;
-    el.setAttribute('role', 'link');
-    el.setAttribute('tabindex', '0');
     el.style.setProperty('--card-accent', item.accent);
     el.innerHTML = `
       <span class="nf-card-tag">${item.tag}</span>
@@ -343,6 +343,7 @@ function initNotFoundScene() {
     const { el } = body;
 
     el.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
       e.stopPropagation();
       body.dragging = true;
       body.moved = false;
@@ -383,16 +384,12 @@ function initNotFoundScene() {
       if (!body.dragging) return;
       body.dragging = false;
       el.classList.remove('is-dragging');
-      if (e.type !== 'pointercancel' && !body.moved && performance.now() - body.downTime < 350) {
-        window.location.assign(body.href);
-      }
     };
     el.addEventListener('pointerup', release);
     el.addEventListener('pointercancel', release);
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+    el.addEventListener('click', (e) => {
+      if (body.moved) {
         e.preventDefault();
-        window.location.assign(body.href);
       }
     });
   });

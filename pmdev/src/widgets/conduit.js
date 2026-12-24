@@ -210,7 +210,7 @@ export function mount(el) {
         gap: 6px;
         min-width: 0;
       }
-      .conduit-slider input { width: 100%; max-width: 96px; accent-color: #3DF5C8; }
+      .conduit-slider input { width: 100%; max-width: 96px; height: 28px; cursor: pointer; accent-color: #3DF5C8; }
       .conduit-pkt-btn {
         padding: 5px 11px;
         border-radius: 7px;
