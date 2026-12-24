@@ -2,8 +2,8 @@ import { readProjectsFromDOM, scrollToTarget } from '../nav.js';
 import { runtime, exposeForWebdriver } from '../runtime.js';
 
 const ATMO_THEMES = {
-  'featured-overview': {
-    tint: '#0A1D42',
+  'archlab-research': {
+    tint: '#140F09',
     glow: 'rgba(255, 184, 62, 0.88)',
     cloud1: 'rgba(255, 234, 164, 0.88)',
     cloud2: 'rgba(255, 126, 36, 0.78)',
@@ -14,8 +14,8 @@ const ATMO_THEMES = {
     cloud1: 'rgba(232, 236, 246, 0.92)',
     cloud2: 'rgba(134, 142, 164, 0.80)',
   },
-  'archlab-research': {
-    tint: '#0E111B',
+  simpleenglishrag: {
+    tint: '#2A1D06',
     glow: 'rgba(244, 204, 102, 0.88)',
     cloud1: 'rgba(255, 242, 192, 0.92)',
     cloud2: 'rgba(218, 166, 62, 0.82)',
@@ -32,14 +32,14 @@ const ATMO_THEMES = {
     cloud1: 'rgba(255, 208, 186, 0.90)',
     cloud2: 'rgba(198, 72, 42, 0.82)',
   },
-  'windirstat-companion': {
-    tint: '#27180C',
+  oratorai: {
+    tint: '#141219',
     glow: 'rgba(232, 172, 110, 0.86)',
     cloud1: 'rgba(248, 228, 198, 0.92)',
     cloud2: 'rgba(194, 122, 74, 0.82)',
   },
-  simpleenglishrag: {
-    tint: '#2A1D06',
+  'windirstat-companion': {
+    tint: '#281D0A',
     glow: 'rgba(235, 206, 132, 0.86)',
     cloud1: 'rgba(252, 240, 202, 0.92)',
     cloud2: 'rgba(208, 174, 96, 0.80)',
@@ -66,11 +66,11 @@ const ATMO_THEMES = {
 
 const SONAR_TAGS = {
   pilot: 'Pilot',
-  'archlab-research': 'ArchLab Research',
+  simpleenglishrag: 'Simple English RAG',
   conduit: 'Conduit',
   neuralnetworksrust: 'Neural Networks in Rust',
+  oratorai: 'OratorAI',
   'windirstat-companion': 'WinDirStat AI',
-  simpleenglishrag: 'Simple English RAG',
   'terraria-pixel-converter': 'Terraria Pixel Art',
   freezlit: 'Freezlit',
   'scholarly-search-engine': 'Scholarly Search',
@@ -78,11 +78,11 @@ const SONAR_TAGS = {
 
 const PLANET_SPEC = [
   { id: 'pilot', planet: 'Mercury', radius: 0.135, orbit: 1.05, kind: 'mercury', color: '#A8A6AE', speed: 0.0048 },
-  { id: 'archlab-research', planet: 'Venus', radius: 0.17, orbit: 1.44, kind: 'venus', color: '#EED68A', speed: 0.0038 },
+  { id: 'simpleenglishrag', planet: 'Venus', radius: 0.17, orbit: 1.44, kind: 'venus', color: '#EED68A', speed: 0.0038 },
   { id: 'conduit', planet: 'Earth', radius: 0.185, orbit: 1.86, kind: 'earth', color: '#4A90E2', speed: 0.0031 },
   { id: 'neuralnetworksrust', planet: 'Mars', radius: 0.155, orbit: 2.22, kind: 'mars', color: '#E26346', speed: 0.0026 },
-  { id: 'windirstat-companion', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
-  { id: 'simpleenglishrag', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
+  { id: 'oratorai', planet: 'Jupiter', radius: 0.29, orbit: 2.98, kind: 'jupiter', color: '#D8A373', speed: 0.0019 },
+  { id: 'windirstat-companion', planet: 'Saturn', radius: 0.25, orbit: 3.60, kind: 'saturn', color: '#E7C77A', speed: 0.0015, ring: 'prominent' },
   { id: 'terraria-pixel-converter', planet: 'Uranus', radius: 0.18, orbit: 4.18, kind: 'uranus', color: '#7CE0E6', speed: 0.0011, ring: 'thin' },
   { id: 'freezlit', planet: 'Neptune', radius: 0.17, orbit: 4.68, kind: 'neptune', color: '#3B6EE8', speed: 0.00085 },
   { id: 'scholarly-search-engine', planet: 'Pluto', radius: 0.07, orbit: 5.14, kind: 'pluto', color: '#D2C2B0', speed: 0.00065 },
@@ -472,13 +472,13 @@ export async function mount(el, options = {}) {
   rimLight.position.set(-5, 4, -5);
   scene.add(ambient, sunLight, rimLight);
 
-  // Central Sun = Featured Builds overview
+  // Central Sun = UCSB ArchLab Research
   const sunProj = {
-    id: 'featured-overview',
-    name: 'Featured Builds',
-    category: 'Parth Mohnot · 5 Flagships',
-    domId: 'featured',
-    featuredId: 'featured',
+    id: 'archlab-research',
+    name: 'UCSB ArchLab Research',
+    category: 'ML Systems · Mar 2026–Present',
+    domId: 'research',
+    featuredId: 'research',
   };
   const SUN_SCALE = Math.cbrt(0.9);
   const SUN_RADIUS = 0.48 * SUN_SCALE;
@@ -496,7 +496,7 @@ export async function mount(el, options = {}) {
     radius: SUN_RADIUS,
     proj: sunProj,
     tooltipHtml: `<strong style="color:#FFC857">${escapeHtml(sunProj.name)}</strong> · ${escapeHtml(sunProj.category)}`,
-    target: sunProj.featuredId || 'featured',
+    target: sunProj.featuredId || 'research',
   };
   solarSystem.add(sunMesh);
 
@@ -739,11 +739,11 @@ export async function mount(el, options = {}) {
   // Fiery Red Solar Flare CME: pool of 4 turbulent plasma waves + 140 coronal ember particles + 9 non-overwriting HUD labels
   const FLARE_TAG_DURATION = {
     pilot: 4.4,
-    'archlab-research': 4.4,
+    simpleenglishrag: 4.4,
     conduit: 4.4,
     neuralnetworksrust: 4.4,
+    oratorai: 4.0,
     'windirstat-companion': 4.4,
-    simpleenglishrag: 4.4,
     'terraria-pixel-converter': 3.6,
     freezlit: 3.4,
     'scholarly-search-engine': 3.4,
@@ -1113,7 +1113,7 @@ export async function mount(el, options = {}) {
     updateFlashOrigin();
 
     const proj = mesh.userData.proj || {};
-    const theme = ATMO_THEMES[proj.id] || ATMO_THEMES['featured-overview'];
+    const theme = ATMO_THEMES[proj.id] || ATMO_THEMES['archlab-research'];
     overlay.style.setProperty('--atmo-tint', theme.tint);
     overlay.style.setProperty('--atmo-glow', theme.glow);
     overlay.style.setProperty('--atmo-cloud-1', theme.cloud1);

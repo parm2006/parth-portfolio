@@ -1213,8 +1213,8 @@ body.wheel-active .scene-stage {
   background: radial-gradient(circle at 14% 18%, rgba(201, 209, 228, 0.16), transparent 48%), radial-gradient(circle at 88% 85%, rgba(134, 146, 178, 0.16), transparent 46%), #171922;
 }
 .scene-windirstat {
-  --section-accent: #EDB872;
-  background: radial-gradient(circle at 15% 20%, rgba(237, 184, 114, 0.20), transparent 46%), radial-gradient(circle at 85% 82%, rgba(194, 112, 66, 0.18), transparent 48%), #27180C;
+  --section-accent: #E7C77A;
+  background: radial-gradient(circle at 15% 20%, rgba(231, 199, 122, 0.20), transparent 46%), radial-gradient(circle at 85% 82%, rgba(203, 176, 110, 0.16), transparent 48%), #281D0A;
 }
 .scene-ser {
   --section-accent: #F4C95D;
@@ -1512,7 +1512,7 @@ body.wheel-active .scene-bench-body {
 
 /* UCSB ArchLab Research (Dark Chapter) */
 .research-section {
-  --section-accent: #7AB4FF;
+  --section-accent: #FFB84D;
   --section-border: rgba(245, 242, 235, 0.16);
   --section-surface: rgba(255, 255, 255, 0.04);
   --section-ink: #F5F2EB;
@@ -1546,7 +1546,7 @@ body.wheel-active .scene-bench-body {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--page-accent-blue);
+  color: var(--section-accent);
 }
 
 .research-statement {
@@ -1610,8 +1610,8 @@ body.wheel-active .scene-bench-body {
 .research-note {
   margin: 2px 0 0;
   padding: 8px 12px;
-  border-left: 2px solid var(--page-accent-blue);
-  background: rgba(122, 180, 255, 0.08);
+  border-left: 2px solid var(--section-accent);
+  background: rgba(255, 184, 77, 0.08);
   border-radius: 0 8px 8px 0;
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -1623,7 +1623,7 @@ body.wheel-active .scene-bench-body {
 .research-link {
   font-weight: 700;
   font-size: 0.92rem;
-  color: var(--page-accent-blue);
+  color: var(--section-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1663,7 +1663,7 @@ body.wheel-active .scene-bench-body {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--page-accent-blue);
+  color: var(--section-accent);
   letter-spacing: 0.04em;
 }
 
@@ -1676,7 +1676,7 @@ body.wheel-active .scene-bench-body {
 }
 
 .research-row p a {
-  color: var(--page-accent-blue);
+  color: var(--section-accent);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 3px;
