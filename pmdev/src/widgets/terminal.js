@@ -48,6 +48,8 @@ const PROJECT_ALIASES = {
     'windirstat disk storage ntfs mfc c++ c# dotnet ollama llm treemap safety ipc guard',
   simpleenglishrag:
     'ser rag wikipedia wiki search qdrant bm25 rrf onnx mcp pdf int8 embeddings citation guardrail',
+  oratorai:
+    'orator oratorai speaking coach presentation debate arena gemini tts voice prosody teleprompter roleplay curriculum drills rubric react typescript vercel supabase postgres rls 18+',
   'terraria-pixel-converter':
     'terraria pixel art converter cie lab color blocks walls blueprint web app frontend quantizer',
   freezlit:

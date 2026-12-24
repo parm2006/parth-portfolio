@@ -24,6 +24,7 @@ Undergraduate researcher in [UCSB ArchLab](https://www.arch.cs.ucsb.edu/people/i
 
 ## More Projects
 
+- [**OratorAI**](https://github.com/parm2006/Orator-AI) ([Live app](https://oratorai-app.vercel.app)) — Full-stack AI speaking, presentation, and live debate coaching web app (18+) with a 12-week curriculum, branching roleplay, cue-note teleprompter with prosody metrics, and dual voiced AI debaters (React 19, TypeScript, Vercel Serverless, Google Gemini + Gemini 3.8 TTS, Supabase PostgreSQL/RLS).
 - [**Freezlit**](https://github.com/parm2006/freezlit) ([Live website](https://parm2006.github.io/freezlit/) · [Releases](https://github.com/parm2006/freezlit/releases/latest)) — Free, offline-first study app (`v1.5.5`) for Windows and Mac with flashcards, spaced review, and zero tracking.
 - [**Scholarly Search Engine**](https://github.com/parm2006/Scholarly-Search-Engine) — Search engine foundation for Particle, a YouTube-style feed for scholarly papers to follow researchers, explore related papers, and spotlight underrepresented scholars.
 - [**Idea Queue**](https://github.com/parm2006/IdeaQueue) ([Live app](https://ideaqueue.vercel.app) · [iPhone Shortcut](https://www.icloud.com/shortcuts/893e0a8928bf45df9fd9c9e8bec8a7ea)) — Spiral-notebook-inspired priority queue for capturing and ranking ideas, backed by React, Supabase, and Google OAuth.

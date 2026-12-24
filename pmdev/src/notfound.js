@@ -45,7 +45,7 @@ function findClosestRoute(rawPath) {
     { tokens: ['resume', 'brief', 'cv', 'pdf', 'download'], route: routeByPath('/resume') },
     { tokens: ['featured', 'pilot', 'conduit', 'nnrust', 'ser', 'windirstat'], route: routeByPath('/#featured') },
     { tokens: ['research', 'archlab'], route: routeByPath('/#research') },
-    { tokens: ['projects', 'terraria', 'freezlit', 'ideaqueue', 'scholarly'], route: routeByPath('/#projects') },
+    { tokens: ['projects', 'orator', 'oratorai', 'terraria', 'freezlit', 'ideaqueue', 'scholarly'], route: routeByPath('/#projects') },
     { tokens: ['timeline', 'experience', 'stack', 'skills'], route: routeByPath('/#timeline') },
   ];
 
