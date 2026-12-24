@@ -480,7 +480,10 @@ body.is-light-chapter .fab-menu {
 .hero-kicker {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
+  row-gap: 2px;
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid rgba(198, 244, 50, 0.35);
@@ -1065,13 +1068,13 @@ body.is-light-chapter .fab-menu {
 }
 
 .wheel-pill:hover {
-  border-color: var(--section-accent, var(--lime));
+  border-color: var(--pill-accent, var(--section-accent, var(--lime)));
   color: #FFFFFF;
 }
 
 .wheel-pill.is-active {
-  background: var(--section-accent, var(--lime));
-  border-color: var(--section-accent, var(--lime));
+  background: var(--pill-accent, var(--section-accent, var(--lime)));
+  border-color: var(--pill-accent, var(--section-accent, var(--lime)));
   color: #08080D;
 }
 
@@ -3492,6 +3495,26 @@ body.is-light-chapter .footer-bottom a:hover {
     pointer-events: none;
   }
 
+  .wheel-pill {
+    min-height: 44px;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-drawer-socials a,
+  .nav-drawer-socials button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 6px;
+  }
+
+  .project-drawer-close {
+    width: 44px;
+    height: 44px;
+  }
+
   .featured-intro {
     position: static;
     margin-right: 0;
@@ -4069,6 +4092,13 @@ body.is-light-chapter .footer-bottom a:hover {
 .terminal-shell[data-loading],
 .scene-stage[data-loading] {
   position: relative;
+  min-height: 420px;
+}
+
+@media (max-width: 380px) {
+  .kicker-sep-last {
+    display: none;
+  }
 }
 
 .hero-stage[data-loading]::after,

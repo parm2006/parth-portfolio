@@ -243,3 +243,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 900px) {
+  .resume-body .nav-brand {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .resume-body .nav-resume-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}

@@ -269,7 +269,7 @@ export function initMotion() {
     const resY = Math.max(1, researchTop - winH * 0.42);
     const stops = [
       { y: 0, bg: hexToRgb('#06060B'), accent: hexToRgb('#F5F2EB'), light: 0 },
-      { y: resY, bg: hexToRgb('#0E111B'), accent: hexToRgb('#7AB4FF'), light: 0 },
+      { y: resY, bg: hexToRgb('#140F09'), accent: hexToRgb('#FFB84D'), light: 0 },
     ];
 
     let startLightY = metrics.runwayTop + metrics.runwayTravel;
@@ -322,8 +322,11 @@ export function initMotion() {
       s.style.removeProperty('--wheel-dim');
       s.style.removeProperty('--wheel-focus');
       s.classList.remove('is-wheel-active');
+      s.inert = false;
+      s.removeAttribute('aria-hidden');
       delete s.dataset.peekSide;
     });
+    featuredSection?.style.setProperty('--pill-accent', scenes[0]?.dataset.accent || '#6EB5FF');
     pills.forEach((p, idx) => {
       const active = idx === 0;
       p.classList.toggle('is-active', active);
@@ -357,8 +360,12 @@ export function initMotion() {
       const absRel = Math.abs(rel);
       if (i === mobileIdx) {
         delete scene.dataset.peekSide;
+        scene.inert = false;
+        scene.removeAttribute('aria-hidden');
       } else {
         scene.dataset.peekSide = rel < 0 ? 'left' : 'right';
+        scene.inert = true;
+        scene.setAttribute('aria-hidden', 'true');
       }
       const tx = rel * stepPx;
       const ty = Math.min(26, absRel * 14);
@@ -391,8 +398,12 @@ export function initMotion() {
     if (isMobileWheel) {
       clampedP = mobileIdx;
       scenes.forEach((scene, i) => {
+        const isActiveMobile = i === mobileIdx;
         scene.style.removeProperty('--wheel-dim');
-        scene.classList.toggle('is-wheel-active', i === mobileIdx);
+        scene.classList.toggle('is-wheel-active', isActiveMobile);
+        scene.inert = !isActiveMobile;
+        if (isActiveMobile) scene.removeAttribute('aria-hidden');
+        else scene.setAttribute('aria-hidden', 'true');
       });
       layoutMobileCarousel(0, false);
     } else {
@@ -431,6 +442,7 @@ export function initMotion() {
     }
 
     currentActiveIdx = Math.max(0, Math.min(scenes.length - 1, Math.round(clampedP)));
+    featuredSection?.style.setProperty('--pill-accent', scenes[currentActiveIdx]?.dataset.accent || '#6EB5FF');
     pills.forEach((pill, i) => {
       const active = i === currentActiveIdx;
       pill.classList.toggle('is-active', active);
@@ -480,7 +492,12 @@ export function initMotion() {
     if (contactElForSpy && contactElForSpy.getBoundingClientRect().top <= anchorY) {
       winning = null;
     }
-    allNavLinks.forEach((a) => a.classList.toggle('is-active', a === winning));
+    allNavLinks.forEach((a) => {
+      const active = a === winning;
+      a.classList.toggle('is-active', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
   }
 
   function runScrollTick() {
@@ -528,6 +545,7 @@ export function initMotion() {
       }
       if (activeIdx !== currentActiveIdx || wheelCounterEl) {
         currentActiveIdx = activeIdx;
+        featuredSection?.style.setProperty('--pill-accent', scenes[activeIdx]?.dataset.accent || '#6EB5FF');
         pills.forEach((pill, i) => {
           const active = i === activeIdx;
           pill.classList.toggle('is-active', active);
@@ -585,6 +603,7 @@ export function initMotion() {
   }
 
   function goToMobileCard(nextIdx, { align = false, immediate = false } = {}) {
+    if (!wheelActive) return;
     const n = scenes.length;
     if (!n) return;
     mobileIdx = ((nextIdx % n) + n) % n;
@@ -593,11 +612,16 @@ export function initMotion() {
     lastMobileSwitchAt = performance.now();
 
     scenes.forEach((s, i) => {
+      const isActiveMobile = i === mobileIdx;
       gsap.killTweensOf(s);
-      s.classList.toggle('is-wheel-active', i === mobileIdx);
+      s.classList.toggle('is-wheel-active', isActiveMobile);
+      s.inert = !isActiveMobile;
+      if (isActiveMobile) s.removeAttribute('aria-hidden');
+      else s.setAttribute('aria-hidden', 'true');
     });
 
     currentActiveIdx = mobileIdx;
+    featuredSection?.style.setProperty('--pill-accent', scenes[mobileIdx]?.dataset.accent || '#6EB5FF');
     pills.forEach((pill, i) => {
       const active = i === mobileIdx;
       pill.classList.toggle('is-active', active);
@@ -635,7 +659,7 @@ export function initMotion() {
   }
 
   runtime.resetFeaturedToFirst = () => {
-    if (isMobileWheel) {
+    if (wheelActive && isMobileWheel) {
       goToMobileCard(0, { align: false, immediate: true });
     }
   };

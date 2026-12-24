@@ -164,6 +164,13 @@ export function mount(el) {
         border-color: #FF7A3D;
         color: #08080D;
       }
+      @media (max-width: 900px) {
+        .nn-preset-btn {
+          min-width: 44px;
+          height: 44px;
+          font-size: 0.82rem;
+        }
+      }
       .nn-stats {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));

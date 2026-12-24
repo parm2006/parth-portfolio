@@ -235,7 +235,7 @@ function initNotFoundScene() {
 
   const CARDS_DATA = [
     { tag: 'ME · HOME', title: 'Parth Mohnot', desc: 'UCSB CS + Math · Solar System', accent: '#FF5A36', href: '/' },
-    { tag: 'SYSTEMS · SUN', title: 'Conduit', desc: '1.17 ms p50 H.264 · Wireless KVM', accent: '#3DF5C8', href: '/#scene-conduit' },
+    { tag: 'SYSTEMS · EARTH', title: 'Conduit', desc: '0.67 ms loopback · Wireless KVM', accent: '#6EB5FF', href: '/#scene-conduit' },
     { tag: 'ACCESSIBILITY', title: 'Pilot', desc: '79.4 FPS · 12.1 µs 1-Euro', accent: '#C6F432', href: '/#scene-pilot' },
     { tag: 'UCSB ARCHLAB', title: 'ArchLab Research', desc: 'Memory-efficient ML systems', accent: '#5AC8FA', href: '/#research' },
     { tag: 'RUST AUTOGRAD', title: 'Neural Networks in Rust', desc: '37.0 µs MNIST x64 · std-only', accent: '#FF7A3D', href: '/#scene-nnrust' },

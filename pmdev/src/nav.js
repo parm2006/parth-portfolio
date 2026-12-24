@@ -88,6 +88,33 @@ export function scrollToTarget(hashOrId, { immediate = false } = {}) {
     location.hash = `#${cleanId}`;
   }
 
+  // Re-align after lazy-mounted #featured widgets settle if scroll shifted mid-flight
+  if (!immediate && wheelY === null) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cancelled = false;
+    const cancelEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const timers = [];
+    const cleanup = () => {
+      cancelled = true;
+      timers.forEach((id) => clearTimeout(id));
+      cancelEvents.forEach((evt) => window.removeEventListener(evt, cleanup));
+    };
+    cancelEvents.forEach((evt) => window.addEventListener(evt, cleanup, { once: true, passive: true }));
+    [550, 950].forEach((delay, idx) => {
+      timers.push(
+        window.setTimeout(() => {
+          if (cancelled) return;
+          const diff = target.getBoundingClientRect().top - getNavOffset();
+          if (Math.abs(diff) > 16) {
+            const top = Math.max(0, window.scrollY + diff);
+            window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
+          }
+          if (idx === 1) cleanup();
+        }, delay),
+      );
+    });
+  }
+
   if (target.hasAttribute('data-project')) {
     target.classList.add('is-highlighted');
     setTimeout(() => {
@@ -131,6 +158,7 @@ export function initNavDrawer() {
   let sStartX = 0;
   let sStartY = 0;
   let sDx = 0;
+  backdrop.inert = true;
 
   const open = () => {
     if (isOpen) return;
@@ -140,6 +168,7 @@ export function initNavDrawer() {
     isOpen = true;
     sMode = 'idle';
     sDx = 0;
+    backdrop.inert = false;
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     setBackgroundInert(true, backdrop);
@@ -174,19 +203,20 @@ export function initNavDrawer() {
     fab.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('drawer-open');
+    backdrop.inert = true;
+    setBackgroundInert(false);
+    if (restoreFocus) {
+      const targetFocus = fab || lastFocused;
+      targetFocus?.focus({ preventScroll: true });
+    }
     if (!immediate) runtime.sfx?.playTransition();
 
     const finish = () => {
       if (gen !== animGen) return;
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
-      setBackgroundInert(false);
       runtime.lenis?.start();
       runtime.lenis?.scrollTo(window.scrollY, { immediate: true });
-      if (restoreFocus) {
-        const targetFocus = fab || lastFocused;
-        targetFocus?.focus({ preventScroll: true });
-      }
       lastFocused = null;
     };
 

@@ -492,7 +492,8 @@ export function mount(el) {
       verdict = `ALLOWED (${file.rule}) · safe user-temp recycle candidate`;
     } else {
       rtIpcEl.classList.add('is-confirm');
-      verdict = `CONFIRM REQUIRED (${file.rule}) · explicit prompt before trash`;
+      const cleanRule = file.rule.replace(/\s*\(CONFIRM\)/i, '');
+      verdict = `CONFIRM REQUIRED (${cleanRule}) · explicit prompt before trash`;
     }
     rtIpcEl.textContent = `IPC v1 (20-child cap, 1 MiB, 77 µs p50 parse x64) · action:"${requestedAction}" path:"${file.path}" → ${verdict}`;
   }

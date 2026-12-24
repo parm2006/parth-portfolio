@@ -239,6 +239,7 @@ export function initCommandPalette() {
       empty.className = 'palette-group-header';
       empty.textContent = 'No matches.';
       list.append(empty);
+      input.removeAttribute('aria-activedescendant');
       renderPreview(null);
       return;
     }
@@ -265,6 +266,9 @@ export function initCommandPalette() {
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
+      btn.id = `palette-opt-${idx}`;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
       btn.className = `palette-item${idx === 0 ? ' is-selected' : ''}`;
       btn.dataset.idx = String(idx);
 
@@ -308,13 +312,20 @@ export function initCommandPalette() {
       list.append(li);
     });
 
+    input.setAttribute('aria-activedescendant', activeItems.length ? 'palette-opt-0' : '');
     renderPreview(activeItems[0]);
   }
 
   function updateSelection(scrollInto = true) {
     const btns = [...list.querySelectorAll('.palette-item[data-idx]')];
-    btns.forEach((b) => b.classList.toggle('is-selected', Number(b.dataset.idx) === selectedIdx));
+    btns.forEach((b) => {
+      const sel = Number(b.dataset.idx) === selectedIdx;
+      b.classList.toggle('is-selected', sel);
+      b.setAttribute('aria-selected', sel ? 'true' : 'false');
+    });
     const current = btns.find((b) => Number(b.dataset.idx) === selectedIdx);
+    if (current?.id) input.setAttribute('aria-activedescendant', current.id);
+    else input.removeAttribute('aria-activedescendant');
     if (scrollInto) current?.scrollIntoView({ block: 'nearest' });
     renderPreview(activeItems[selectedIdx]);
   }

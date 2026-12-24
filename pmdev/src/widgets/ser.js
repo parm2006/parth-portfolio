@@ -44,7 +44,7 @@ const CORPUS = [
   { id: 'rl', title: 'Reinforcement Learning & Policy Gradients', cat: 'Machine Learning', text: 'Optimizes sequential action policies against scalar reward signals balancing exploration with value estimation.' },
   { id: 'diffusion', title: 'Denoising Diffusion Models', cat: 'Generative AI', text: 'Learns iterative score matching gradients to reverse Gaussian corruption schedules back into coherent signals and images.' },
   { id: 'lora', title: 'Low-Rank Adaptation (LoRA)', cat: 'ML Systems', text: 'Freezes pretrained transformer weights and trains compact low-rank A·B adapter matrices, slashing optimizer state footprint.' },
-  { id: 'flashattn', title: 'FlashAttention & SRAM Tiling', cat: 'GPU Systems', text: 'Reorders flash attention softmax passes inside fast GPU on-chip SRAM to avoid materializing quadratic N×N matrices in HBM.' },
+  { id: 'flashattn', title: 'Flash Attention (FlashAttention) & SRAM Tiling', cat: 'GPU Systems', text: 'Reorders flash attention softmax passes inside fast GPU on-chip SRAM to avoid materializing quadratic N×N matrices in HBM.' },
   { id: 'kvcache', title: 'Transformer KV Cache Management', cat: 'Inference Systems', text: 'Stores prior key and value tensors across autoregressive decoding steps, trading VRAM bandwidth for linear token latency.' },
   { id: 'fp16', title: 'IEEE-754 & Mixed-Precision Arithmetic', cat: 'Computer Architecture', text: 'Balances exponent dynamic range against mantissa precision across FP32, BF16, FP16, and INT8 tensor formats.' },
   { id: 'cache', title: 'CPU Cache Lines & Strided Locality', cat: 'Computer Architecture', text: 'Sequential strides saturate 64-byte L1 cache lines, whereas transposed row walks suffer cache misses and TLB thrashing.' },
@@ -287,8 +287,9 @@ export function mount(el) {
         <div class="w-controls">
           <button type="button" class="w-btn" data-q="scientific computing">scientific computing</button>
           <button type="button" class="w-btn" data-q="why is the sky blue">why is the sky blue</button>
-          <button type="button" class="w-btn" data-q="black holes gravity">black holes</button>
+          <button type="button" class="w-btn" data-q="black holes">black holes</button>
           <button type="button" class="w-btn" data-q="flash attention">flash attention</button>
+          <button type="button" class="w-btn" data-q="quantum computer">borderline (slider)</button>
           <button type="button" class="w-btn" data-q="quantum unicorn recipe">low confidence test</button>
         </div>
 
@@ -404,7 +405,7 @@ export function mount(el) {
 
     const ms = Math.max(0.05, performance.now() - t0).toFixed(2);
     if (timingEl) timingEl.textContent = `${ms} ms`;
-    if (hitCountEl) hitCountEl.textContent = `Top ${fused.length} citations`;
+    if (hitCountEl) hitCountEl.textContent = `Top ${fused.length} ${fused.length === 1 ? 'citation' : 'citations'}`;
 
     fusedOut.innerHTML = `
       <ol class="ser-list">

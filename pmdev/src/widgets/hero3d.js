@@ -1038,7 +1038,17 @@ export async function mount(el, options = {}) {
   const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  function startPlanetDive(mesh) {
+  function focusLandedTarget(targetId) {
+    const dest = document.getElementById(targetId);
+    if (!dest) return;
+    const focusable = dest.querySelector('.project-row-trigger, h2, h3, a, button') || dest;
+    if (!focusable.matches('a, button, input, select, textarea, [tabindex]') && !focusable.hasAttribute('tabindex')) {
+      focusable.setAttribute('tabindex', '-1');
+    }
+    focusable.focus({ preventScroll: true });
+  }
+
+  function startPlanetDive(mesh, { focusOnLand = false } = {}) {
     if (!mesh?.userData?.target || diveState) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const overlay = document.getElementById('atmo-dive-overlay');
@@ -1065,6 +1075,7 @@ export async function mount(el, options = {}) {
     ) {
       runtime.sfx?.playPlanet();
       scrollToTarget(mesh.userData.target);
+      if (focusOnLand) focusLandedTarget(mesh.userData.target);
       return;
     }
 
@@ -1138,6 +1149,7 @@ export async function mount(el, options = {}) {
       startQuat,
       endQuat,
       landedEl: null,
+      focusOnLand,
     };
 
     const tickDive = (now) => {
@@ -1223,7 +1235,10 @@ export async function mount(el, options = {}) {
         cloudMid.style.transform = '';
         cloudNear.style.opacity = '';
         cloudNear.style.transform = '';
+        const landedTargetId = diveState.targetId;
+        const shouldFocus = diveState.focusOnLand;
         diveState = null;
+        if (shouldFocus) focusLandedTarget(landedTargetId);
         if (isVisible && !document.hidden && !rafId) loop();
         return;
       }
@@ -1766,8 +1781,9 @@ export async function mount(el, options = {}) {
         }
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           scrollToTarget(mesh.userData.target);
+          focusLandedTarget(mesh.userData.target);
         } else {
-          startPlanetDive(mesh);
+          startPlanetDive(mesh, { focusOnLand: true });
         }
       });
       planetNav.append(btn);
