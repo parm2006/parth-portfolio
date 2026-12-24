@@ -121,8 +121,8 @@ export function mount(el) {
       .ser-widget { display: flex; flex-direction: column; gap: 12px; color: #F5F2EB; min-width: 0; }
       .ser-term-shell {
         border-radius: 12px;
-        border: 1px solid rgba(255, 90, 54, 0.36);
-        background: rgba(11, 7, 13, 0.88);
+        border: 1px solid rgba(244, 201, 93, 0.34);
+        background: rgba(18, 13, 5, 0.90);
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -141,14 +141,14 @@ export function mount(el) {
       }
       .ser-dots { display: inline-flex; gap: 5px; }
       .ser-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(245, 242, 235, 0.25); }
-      .ser-dots span:nth-child(1) { background: #FF5F56; }
-      .ser-dots span:nth-child(2) { background: #FFBD2E; }
-      .ser-dots span:nth-child(3) { background: #27C93F; }
+      .ser-dots span:nth-child(1) { background: rgba(244, 201, 93, 0.72); }
+      .ser-dots span:nth-child(2) { background: rgba(244, 201, 93, 0.44); }
+      .ser-dots span:nth-child(3) { background: rgba(244, 201, 93, 0.24); }
       .ser-term-badge {
         padding: 2px 8px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 90, 54, 0.4);
-        color: #FF8E74;
+        border: 1px solid rgba(244, 201, 93, 0.42);
+        color: #F4C95D;
         font-size: 0.66rem;
       }
       .ser-term-body {
@@ -163,11 +163,11 @@ export function mount(el) {
         gap: 8px;
         padding: 6px 8px 6px 11px;
         border-radius: 9px;
-        border: 1.5px solid rgba(255, 90, 54, 0.48);
-        background: rgba(5, 4, 8, 0.8);
+        border: 1.5px solid rgba(244, 201, 93, 0.44);
+        background: rgba(10, 8, 3, 0.82);
       }
       .ser-form:focus-within {
-        border-color: rgba(255, 107, 74, 0.85);
+        border-color: rgba(244, 201, 93, 0.88);
       }
       .ser-prompt {
         font-family: var(--font-mono);
@@ -186,7 +186,7 @@ export function mount(el) {
         font-size: 0.8rem;
       }
       .ser-input:focus-visible {
-        outline: 2px solid #FF6B4A;
+        outline: 2px solid #F4C95D;
         outline-offset: 2px;
         border-radius: 4px;
       }
@@ -205,7 +205,7 @@ export function mount(el) {
         align-items: center;
         gap: 8px;
       }
-      .ser-thresh-wrap input { width: 96px; accent-color: #FF5A36; }
+      .ser-thresh-wrap input { width: 96px; accent-color: #F4C95D; }
       .ser-out-box {
         padding: 11px 12px;
         border-radius: 9px;
@@ -219,7 +219,7 @@ export function mount(el) {
         align-items: center;
         margin-bottom: 8px;
         font-size: 0.68rem;
-        color: #FF8E74;
+        color: #F4C95D;
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
@@ -249,7 +249,7 @@ export function mount(el) {
         margin-left: 6px;
         font-family: var(--font-mono);
         font-size: 0.66rem;
-        color: #FF9D87;
+        color: #EED07C;
       }
       .ser-row-score {
         font-family: var(--font-mono);
